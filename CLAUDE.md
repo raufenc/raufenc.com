@@ -2,7 +2,7 @@
 
 ## Basılı kitaplardaki kalıcı bağlantılar
 
-`AGENTS.md` içindeki NöroTerbiye QR adresleri ve yayın korumaları bağlayıcıdır. Rauf'un 26 Ekim 2026 talimatıyla bu üç basılı adres silinmez, yeniden adlandırılmaz veya başka hedefe çevrilmez. `scripts/verify-book-qr.mjs` kontrolü ve Vercel yayın bağlantısı korunur.
+`AGENTS.md` içindeki NöroTerbiye QR adresleri ve yayın korumaları bağlayıcıdır. Rauf'un 26 Ekim 2026 talimatıyla bu üç basılı adres silinmez, yeniden adlandırılmaz veya başka hedefe çevrilmez. 3 Aralık 2026'dan beri (Rauf'un açık talimatıyla) her biri, ziyareti sayıp aynı hedefe giden bir sayfadır; `vercel.json` yönlendirmesine geri çevrilmez. `scripts/verify-book-qr.mjs` kontrolü ve Vercel yayın bağlantısı korunur. Yeni karekodlar `raufenc.com/k/<ad>/` üzerinden yapılır (bkz. AGENTS.md, "Ziyaret sayacı ve karekodlar").
 
 ## Üslup ve edep (her metinde, her seslendirmede — istisnasız)
 

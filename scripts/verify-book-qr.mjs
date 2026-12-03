@@ -4,30 +4,66 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 // Printed in NöroTerbiye. Rauf's instruction, 2026-10-26: preserve these forever.
-// Keep this independent of vercel.json so a removed or changed mapping fails the build.
+// 2026-12-03 (Rauf: "Evet, çevir"): the addresses and destinations stay exactly the same, but each address
+// is now a small page that counts the scan (k/git.js → Vercel Web Analytics) and then opens the destination.
+// Keep this list independent of the pages so a removed page or changed destination fails the build.
 const bookLinks = [
   ['/neuroterbiye-adalet', 'https://www.youtube.com/watch?v=mZLrfNy2Ia8'],
   ['/neuroterbiye-nasilbuhalegeldik', 'https://www.youtube.com/watch?v=LBsY-GBSQwQ'],
   ['/neuroterbiye-mhrs', 'https://www.mhrs.gov.tr/'],
 ];
 
-export function verifyBookQr(config) {
-  const expected = bookLinks.flatMap(([path, destination]) =>
-    [path, `${path}/`].map(source => ({ source, destination, permanent: true }))
-  );
-  assert.ok(Array.isArray(config.redirects), 'Kitap QR yönlendirmeleri eksik.');
-  assert.deepEqual(
-    config.redirects.slice(0, expected.length),
-    expected,
-    'Basılı NöroTerbiye adresleri değiştirilemez. Altı koşulsuz, kalıcı kural listenin başında korunmalı.'
-  );
-  for (const { source } of expected) {
-    assert.equal(
-      config.redirects.filter(rule => rule.source === source).length,
-      1,
-      `Kitap adresi için birden fazla yönlendirme var: ${source}`
-    );
+const siteRoot = new URL('..', import.meta.url);
+const readSite = (file) => readFileSync(new URL(file, siteRoot), 'utf8');
+
+// Rough path-to-regexp: enough to tell whether a vercel.json rule would catch a printed address first.
+function ruleMatches(source, path) {
+  let re = '';
+  for (let i = 0; i < source.length;) {
+    const named = /^:[A-Za-z_]\w*/.exec(source.slice(i));
+    if (named) {
+      i += named[0].length;
+      if (source[i] === '(') {
+        let depth = 0, j = i;
+        do { if (source[j] === '(') depth++; else if (source[j] === ')') depth--; j++; } while (depth && j < source.length);
+        re += source.slice(i, j); i = j;
+      } else re += '[^/]+';
+      if (source[i] === '*') { re += '.*'; i++; } else if (source[i] === '?' || source[i] === '+') { re += source[i]; i++; }
+      continue;
+    }
+    if (source[i] === '(') {
+      let depth = 0, j = i;
+      do { if (source[j] === '(') depth++; else if (source[j] === ')') depth--; j++; } while (depth && j < source.length);
+      re += source.slice(i, j); i = j; continue;
+    }
+    re += source[i].replace(/[.*+?^${}|[\]\\]/g, '\\$&'); i++;
   }
+  try { return new RegExp(`^${re}$`).test(path); } catch { return true; }
+}
+
+const htmlAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
+export function verifyBookQr(config, read = readSite) {
+  assert.ok(Array.isArray(config.redirects), 'vercel.json redirects listesi okunamadı.');
+  for (const [path, destination] of bookLinks) {
+    for (const p of [path, `${path}/`]) {
+      const rule = config.redirects.find(r => !r.has && !r.missing && ruleMatches(r.source, p));
+      assert.ok(!rule, `Basılı NöroTerbiye adresi ${p} bir yönlendirme kuralına takılıyor (${rule?.source}); sayaç sayfası açılmaz.`);
+    }
+    let html;
+    try {
+      html = read(`${path.slice(1)}/index.html`);
+    } catch {
+      throw new Error(`Basılı NöroTerbiye adresi eksik: ${path}/ (sayfa silinemez, taşınamaz).`);
+    }
+    const hedef = htmlAttr(destination);
+    assert.ok(html.includes(`<script src="/k/git.js" data-hedef="${hedef}"></script>`),
+      `${path}/ sayacı yükleyip tam olarak ${destination} adresine gitmeli.`);
+    assert.ok(html.includes(`<meta http-equiv="refresh" content="3; url=${hedef}">`),
+      `${path}/ betik çalışmasa da ${destination} adresine gitmeli.`);
+    assert.equal(html.split('data-hedef=').length, 2, `${path}/ tek bir hedef taşımalı.`);
+  }
+  assert.ok(read('k/git.js').includes('location.replace(hedef)'), 'k/git.js hedefe yönlendirmeli.');
   assert.equal(
     config.buildCommand,
     'node scripts/verify-book-qr.mjs',
@@ -126,7 +162,7 @@ export function verifyKarekodPages(root = new URL('..', import.meta.url)) {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
     verifyBookQr(JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')));
-    console.log('NöroTerbiye: 3 basılı QR adresi ve son eğik çizgili karşılıkları korundu.');
+    console.log('NöroTerbiye: 3 basılı QR adresi sayaç sayfasıyla yerinde, hedefleri aynı.');
     verifyIyilikPages();
     console.log('İyiliklerle Büyüyorum: /iyilik/ ve 3 basılı kitap adresi yerinde.');
     verifyBirBeyitPage();

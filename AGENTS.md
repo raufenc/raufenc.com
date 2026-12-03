@@ -9,7 +9,7 @@ Rauf'un 26 Ekim 2026 talimatı: NöroTerbiye kitabındaki üç QR adresini onar 
 | `/neuroterbiye-mhrs` | `https://www.mhrs.gov.tr/` |
 
 - `neuroterbiye` yazımını `noroterbiye` olarak düzeltme; QR kodlarda ilk yazım basılıdır.
-- `vercel.json` içindeki altı kuralı (sonunda `/` olan ve olmayan adresler), sabit hedeflerini ve `permanent: true` değerlerini koru. Bu kurallar yönlendirme listesinin başında kalır.
+- **3 Aralık 2026 (Rauf'un açık talimatı: "Evet, çevir")**: bu adresler artık `vercel.json` yönlendirmesi DEĞİL, ziyareti sayıp aynı hedefe giden sayfalardır: `neuroterbiye-adalet/index.html`, `neuroterbiye-nasilbuhalegeldik/index.html`, `neuroterbiye-mhrs/index.html` (`k/git.js` + 3 sn meta refresh). Sayfaları silme, taşıma, hedeflerini değiştirme; `vercel.json`'a bu adresleri yakalayan bir yönlendirme kuralı (joker dâhil) EKLEME, yoksa sayfa açılmaz ve yayın durur.
 - `scripts/verify-book-qr.mjs`, Vercel `buildCommand`, `.vercelignore` içindeki bu dosyaya ait istisna ve `.github/workflows/book-qr-links.yml` korumalarını kaldırma veya atlatma. Kontrolü geçirmek için beklenen adresleri değiştirme.
 - Hedef değişikliği ancak Rauf'un bu bağlantıya yönelik açık yeni talimatıyla yapılabilir; eski basılı adres yine korunur.
 - Yayımdan önce `node scripts/verify-book-qr.mjs` ve `node --test tests/book-qr-redirects.test.mjs` çalıştır. Yayından sonra üç gerçek adresin doğru hedefe yönlendiğini kontrol et.
@@ -53,5 +53,5 @@ Sitenin her sayfası Vercel Web Analytics ile sayılır; her karekod okutması d
   2. `python3 scripts/karekod.py` → `k/<ad>/index.html` yazılır.
   3. Karekodu `https://raufenc.com/k/<ad>/` için üret; adla birlikte commit + push.
   - Basılmış bir `/k/` adı silinmez, değiştirilmez; yalnız hedefi değişebilir. `verifyKarekodPages` yayın kontrolü bunu korur.
-- **vercel.json'da dış adrese yönlendirme kuralı ile karekod yapma**: sayfa açılmadığı için sayılamaz. (Eski üç NöroTerbiye adresi bu yüzden sayılmıyor; yukarıdaki koruma gereği dokunulmaz.)
-- **Sayım raporu:** `python3 scripts/karekod-sayim.py [gün]`; `/k/` sayfaları ile basılı kitap adreslerini (masal, iyilik, 52beyit, `/aruz/?kitap` → `/k/sair-s108`) listeler. Hobby planı yalnız son 31 günü verir; anahtar eskiyse önce `vercel whoami`.
+- **vercel.json'da dış adrese yönlendirme kuralı ile karekod yapma**: sayfa açılmadığı için sayılamaz. (Üç eski NöroTerbiye adresi de bu yüzden 3 Aralık'ta sayaç sayfasına çevrildi.)
+- **Sayım raporu:** `python3 scripts/karekod-sayim.py [gün]`; `/k/` sayfaları ile basılı kitap adreslerini (NöroTerbiye üçlüsü, masal, iyilik, 52beyit, `/aruz/?kitap` → `/k/sair-s108`) listeler. Hobby planı yalnız son 31 günü verir; anahtar eskiyse önce `vercel whoami`.

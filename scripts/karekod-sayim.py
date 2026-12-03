@@ -15,8 +15,7 @@ Ne sayılır:
   /masal/1..7  Pedagojik Masallar film karekodları
   /iyilik/1..3 İyiliklerle Büyüyorum cilt karekodları
   /52beyit     Şair Ne Demek İstedi? arka kapak (ve eski /bir-beyit-bir-alem)
-Sayılamayan: vercel.json'da doğrudan dış adrese yönlenen basılı NöroTerbiye adresleri
-(/neuroterbiye-adalet, -nasilbuhalegeldik, -mhrs) — sayfa açılmadığı için sayaç çalışmaz.
+  /neuroterbiye-adalet, -nasilbuhalegeldik, -mhrs  NöroTerbiye kitabı (3 Ara 2026'dan beri sayılıyor)
 """
 import datetime as dt, json, subprocess, sys, urllib.parse
 from pathlib import Path
@@ -24,7 +23,7 @@ from pathlib import Path
 PROJE = "prj_yAsY8JRj5qlITCH23jhaEbmXxnQw"   # rauf-lab = raufenc.com
 TAKIM = "team_oljixZeMChjLf1vZZt3xQqLq"
 AUTH = Path.home() / "Library/Application Support/com.vercel.cli/auth.json"
-BASILI = ["/masal/%d" % i for i in range(1, 8)] + ["/masal", "/iyilik/1", "/iyilik/2", "/iyilik/3", "/52beyit"]
+BASILI = ["/neuroterbiye-adalet", "/neuroterbiye-nasilbuhalegeldik", "/neuroterbiye-mhrs"] + ["/masal/%d" % i for i in range(1, 8)] + ["/masal", "/iyilik/1", "/iyilik/2", "/iyilik/3", "/52beyit"]
 
 
 def sorgu(filtre, gun):
