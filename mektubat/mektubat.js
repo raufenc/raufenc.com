@@ -31,8 +31,12 @@
   }
   if (kipler.length) {
     kipler.forEach(b => b.addEventListener('click', () => { kipKur(b.dataset.kip, true); D.querySelector('.kip-sec').scrollIntoView({ block: 'start', behavior: 'smooth' }); }));
-    kipKur(new URLSearchParams(location.search).get('kip') || al('okuma', 'terceme'), false);
+    let ilk = new URLSearchParams(location.search).get('kip') || al('okuma', 'terceme'); if (ilk === 'asil') ilk = 'fa';
+    kipKur(ilk, false);
   }
+  const dilKur = d => { D.body.dataset.dil = d; koy('dil', d); };
+  D.body.dataset.dil = new URLSearchParams(location.search).get('dil') || al('dil', 'fa');
+  D.querySelectorAll('.dil-sec [data-dil]').forEach(b => b.addEventListener('click', () => dilKur(b.dataset.dil)));
 
   /* sözlük açılır kutusu */
   let pop = null;

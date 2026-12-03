@@ -441,5 +441,29 @@ body[data-kip=asil] .fa-sutun{display:block;max-width:46rem;margin:0 auto}
 .asl .s-ders .s-buyuk:hover{background:var(--laci);color:#fff}
 .asl .serlevha-ic{box-shadow:none}
 .asl .durak{display:none}.asl .blok h2{color:var(--laci)}
+/* yazılı asıl: Farsça (Şâmile) ve Arapça (Kazânî) */
+body[data-kip=fa] .tr-sutun,body[data-kip=ar] .tr-sutun{display:none}
+body[data-kip=fa] .fa-sutun,body[data-kip=ar] .fa-sutun{display:block;max-width:46rem;margin:0 auto}
+body[data-kip=fa] .dil-blok[data-dil=ar],body[data-kip=ar] .dil-blok[data-dil=fa]{display:none}
+.dil-sec{display:none;gap:0;margin:0 0 .8rem}
+.dil-sec button{font-family:var(--f-arayuz);font-size:.9rem;padding:.35rem .9rem;border:1.5px solid var(--laci);background:var(--kagit);color:var(--laci)}
+.dil-sec button:first-child{border-radius:99px 0 0 99px}.dil-sec button:last-child{border-radius:0 99px 99px 0;margin-left:-1.5px}
+@media(min-width:1000px){
+  body[data-kip=yanyana] .dil-sec{display:flex}
+  body[data-kip=yanyana][data-dil=ar] .dil-blok[data-dil=fa],body[data-kip=yanyana]:not([data-dil=ar]) .dil-blok[data-dil=ar]{display:none}
+  body[data-kip=yanyana]:not([data-dil=ar]) .dil-sec [data-dil=fa],body[data-kip=yanyana][data-dil=ar] .dil-sec [data-dil=ar]{background:var(--laci);color:#fff}
+}
+.asl-metin{font-size:calc(1.42rem*var(--boy));line-height:2.15;text-align:justify;color:var(--murekkep);margin-bottom:1.2rem}
+.asl-metin[lang=fa]{font-family:"Noto Naskh Arabic","Amiri",serif}
+.asl-metin[lang=ar]{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:calc(1.5rem*var(--boy))}
+.asl-metin p{margin:0 0 .7rem}
+.asl-metin .ilave{color:var(--soluk);font-size:.85em}
+.sayfa-isaret{float:left;clear:left;margin:.45rem 0 .2rem .8rem;font-family:var(--f-arayuz);font-size:.72rem;color:var(--soluk);border:1px solid var(--cizgi);border-radius:99px;padding:.05rem .5rem;text-decoration:none;background:var(--kagit)}
+a.sayfa-isaret:hover{color:var(--laci);border-color:var(--laci)}
+.baski{margin:1rem 0 2rem;border-top:1px solid var(--cizgi);padding-top:.6rem}
+.baski summary{cursor:pointer;font-family:var(--f-arayuz);color:var(--laci);font-size:.98rem;padding:.4rem 0}
+.baski figure{margin-top:.8rem}
+@media(max-width:520px){.asl-metin{font-size:calc(1.3rem*var(--boy));line-height:2.05;text-align:right}.kip-sec button{padding:.55rem .75rem;font-size:.95rem}}
+.kip-sec button:nth-child(2){border-radius:0!important}@media(max-width:999px){.kip-sec button:nth-child(3){border-radius:0 99px 99px 0}}@media(min-width:1000px){.kip-sec button:nth-child(3){border-radius:0}}
 
 .ilave{color:var(--soluk)}
