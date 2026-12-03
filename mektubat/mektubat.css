@@ -479,4 +479,53 @@ html.gece .c.secili{background:rgba(176,138,62,.38);box-shadow:0 0 0 2px rgba(17
 .cp-metin[lang=fa]{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:1.2rem;line-height:2;text-align:right}
 .cp-metin[lang=ar]{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.3rem;line-height:1.95;text-align:right}
 
+/* ders çalarken okunan cümle; hocanın uzun durduğu cümle */
+.c.okunuyor{background:rgba(79,107,58,.17);box-shadow:0 0 0 2px rgba(79,107,58,.17)}
+html.gece .c.okunuyor{background:rgba(140,170,110,.22);box-shadow:0 0 0 2px rgba(140,170,110,.22)}
+.durak-dk{all:unset;cursor:pointer;font-family:var(--f-arayuz);font-size:.72rem;line-height:1;white-space:nowrap;color:var(--nefti);border:1px solid rgba(79,107,58,.45);border-radius:99px;padding:.18rem .5rem;margin:0 .15rem;vertical-align:.12em;text-indent:0}
+.durak-dk:hover{background:rgba(79,107,58,.1)}
+html.gece .durak-dk{color:#a9c48e;border-color:rgba(169,196,142,.5)}
+.cp-dinle{all:unset;cursor:pointer;display:inline-block;margin-top:.7rem;font-family:var(--f-arayuz);font-size:.82rem;color:var(--nefti);border:1px solid rgba(79,107,58,.45);border-radius:99px;padding:.3rem .8rem}
+.sohbet-dug{all:unset;cursor:pointer;font-family:var(--f-arayuz);font-size:.8rem;font-weight:600;color:var(--laci);border:1px solid var(--altin);border-radius:99px;padding:.28rem .8rem;margin:.55rem .2rem 0 0}
+html.gece .sohbet-dug{color:var(--altin2)}
+/* sohbet ekranı */
+.sohbet{display:none;position:fixed;inset:0;z-index:65;background:#14110d;color:#f3ead6;flex-direction:column}
+body.sohbet-acik{overflow:hidden}
+body.sohbet-acik .sohbet{display:flex}
+.sh-ust,.sh-alt{display:flex;align-items:center;gap:.5rem;padding:.7rem 1.1rem;font-family:var(--f-arayuz);font-size:.9rem;color:#bfb196}
+.sh-ust b{color:#e2c98d;font-weight:600}.sh-say{margin-left:.6rem}.sh-ara{flex:1}
+.sohbet button{all:unset;cursor:pointer;font-family:var(--f-arayuz);font-size:.88rem;color:#e9dfc7;border:1px solid #4a3f2c;border-radius:99px;padding:.4rem .9rem}
+.sohbet button:hover{border-color:#b08a3e}
+.sohbet button[hidden]{display:none}
+.sh-alt{justify-content:center;gap:.8rem;padding-bottom:1.1rem}
+.sh-alt [data-sh=dinle]{color:#c9dcb3;border-color:#4f6b3a}
+.sh-govde{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 5vw;cursor:pointer}
+.sh-ic{--o:1;max-width:min(78rem,100%);text-align:center}
+.sh-tr{font-family:var(--f-metin);font-size:calc(clamp(1.5rem,3.1vw,3.1rem)*var(--o));line-height:1.45}
+.sh-asl{margin-top:calc(1.6rem*var(--o));color:#e2c98d;font-size:calc(clamp(1.5rem,3vw,3rem)*var(--o));line-height:1.9}
+.sh-asl[lang=fa]{font-family:"Noto Naskh Arabic","Amiri",serif}
+.sh-asl[lang=ar]{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:calc(clamp(1.6rem,3.2vw,3.2rem)*var(--o))}
+body.sohbet-acik #oynatici{z-index:80}
+@media(max-width:640px){.sh-ust{flex-wrap:wrap;font-size:.8rem}.sh-ust [data-sh=tam]{display:none}.sohbet button{padding:.35rem .7rem;font-size:.8rem}}
+
+.kip-sec.iki button:nth-child(2){border-radius:0 99px 99px 0!important}
+@media(min-width:1000px){.kip-sec.iki button:nth-child(2){border-radius:0!important}.kip-sec.iki button:nth-child(3){border-radius:0 99px 99px 0!important}}
+.cp-metin[lang=ar][data-dil=fa]{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.3rem}
+.asl-metin[lang=ar][data-dil=fa]{font-family:"Amiri","Noto Naskh Arabic",serif}
+
+/* taşbaskıda yeri */
+.cp-tas{all:unset;cursor:pointer;display:inline-block;margin:.7rem .4rem 0 0;font-family:var(--f-arayuz);font-size:.82rem;color:var(--laci);border:1px solid var(--altin);border-radius:99px;padding:.3rem .8rem}
+html.gece .cp-tas{color:var(--altin2)}
+.tas-kutu{position:fixed;inset:0;z-index:75;background:rgba(20,16,10,.86);overflow:auto;padding:0 0 2rem}
+body.tas-acik{overflow:hidden}
+.tas-ust{position:sticky;top:0;display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem;background:#14110d;color:#e9dfc7;font-family:var(--f-arayuz);font-size:.9rem;z-index:2}
+.tas-ust span{flex:1;color:#bfb196}
+.tas-ust button{all:unset;cursor:pointer;border:1px solid #4a3f2c;border-radius:99px;padding:.35rem .9rem}
+.tas-kutu figure{margin:1rem auto;max-width:min(760px,96vw)}
+.tas-sayfa{position:relative;background:#f6eedb;border-radius:3px}
+.tas-sayfa img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.tas-sayfa i{position:absolute;background:rgba(214,170,60,.33);outline:2px solid rgba(190,140,30,.85);border-radius:3px;mix-blend-mode:multiply}
+.tas-kutu figcaption{text-align:center;color:#bfb196;font-family:var(--f-arayuz);font-size:.82rem;padding-top:.35rem}
+.tas-not{text-align:center;color:#9d927c;font-family:var(--f-arayuz);font-size:.78rem;margin:0 1rem}
+
 .ilave{color:var(--soluk)}

@@ -50,15 +50,20 @@
     pop.style.top = (r.bottom + scrollY + 8) + 'px';
   }
   /* cümle karşılığı: Türkçe ↔ Farsça ↔ Arapça */
-  const DILLER = [['tr', 'Türkçesi', '.kunye-cumle .c, .tr-sutun .c'], ['fa', 'Farsçası', '.asl-metin[lang=fa] .c'], ['ar', 'Arapçası', '.asl-metin[lang=ar] .c']];
+  const adi = d => { const x = D.querySelector(`.asl-metin[data-dil=${d}]`); return x ? x.dataset.ad : ''; };
+  const DILLER = [['tr', 'Türkçesi', '.kunye-cumle .c, .tr-sutun .c'], ['fa', adi('fa'), '.asl-metin[data-dil=fa] .c'], ['ar', adi('ar'), '.asl-metin[data-dil=ar] .c']];
+  const dkYaz = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
   const grupMetni = (sec, g) => [...D.querySelectorAll(sec)].filter(x => x.dataset.g === g).map(x => x.textContent.trim()).join(' ');
   function cumleAc(c) {
-    const g = c.dataset.g, kendi = c.closest('.asl-metin') ? c.closest('.asl-metin').lang : 'tr';
+    const g = c.dataset.g, kendi = c.closest('.asl-metin') ? c.closest('.asl-metin').dataset.dil : 'tr';
     D.querySelectorAll('.c').forEach(x => x.classList.toggle('secili', x.dataset.g === g));
-    const govde = DILLER.filter(d => d[0] !== kendi).map(([dil, ad, sec]) => {
+    let govde = DILLER.filter(d => d[0] !== kendi).map(([dil, ad, sec]) => {
       const m = grupMetni(sec, g); if (!m) return '';
-      return `<div class="cp-dil"><small>${ad}</small><div class="cp-metin"${dil === 'tr' ? '' : ` lang="${dil}" dir="rtl"`}>${m.replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]))}</div></div>`;
+      return `<div class="cp-dil"><small>${ad}</small><div class="cp-metin"${dil === 'tr' ? '' : ` lang="${D.querySelector(`.asl-metin[data-dil=${dil}]`).lang}" data-dil="${dil}" dir="rtl"`}>${m.replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]))}</div></div>`;
     }).join('');
+    if (tasSatir(+g).length) govde += `<button class="cp-tas" data-tas="${g}">Taşbaskıda görün</button>`;
+    const z = (VERI.cz || [])[+g];
+    if (z) govde += `<button class="cp-dinle" data-oynat="${z[0]}" data-t="${z[1]}">▶ Hocadan dinleyin · ${dkYaz(z[1])}</button>`;
     const secili = D.querySelectorAll('.c.secili');
     popKoy([...secili].filter(x => x.closest('.asl-metin, .tr-sutun, .kunye-cumle') === c.closest('.asl-metin, .tr-sutun, .kunye-cumle')).pop() || c, govde, true);
     /* yan yana: öbür sütunu da o cümleye getir */
@@ -84,8 +89,8 @@
     popKoy(t, `<b>${m.ad}${m.ar ? ` <span class="osm" lang="ar" dir="rtl">${m.ar}</span>` : ''}</b><div>${m.kisa}</div><a href="/mektubat/sozluk/#${t.dataset.t}">Lügatte aç</a>${m.dl ? ` · <a href="https://www.dinilugat.com/ne-demek/${m.dl}" target="_blank" rel="noopener">Dînî Lügat →</a>` : ''}`);
   });
   D.addEventListener('keydown', e => { if (e.key === 'Escape') popKapat(); });
-  { const q = new URLSearchParams(location.search).get('c'); const c = q && [...D.querySelectorAll('.tr-sutun .c, .kunye-cumle .c, .asl-metin .c')].find(x => x.dataset.g === q && x.offsetParent);
-    if (c) { c.scrollIntoView({ block: 'center' }); cumleAc(c); } }
+  { const u = new URLSearchParams(location.search), q = !u.has('sohbet') && u.get('c'); const c = q && [...D.querySelectorAll('.tr-sutun .c, .kunye-cumle .c, .asl-metin .c')].find(x => x.dataset.g === q && x.offsetParent);
+    if (c) (D.fonts ? D.fonts.ready : Promise.resolve()).then(() => { c.scrollIntoView({ block: 'center' }); cumleAc(c); }); }
 
   /* YouTube oynatıcı */
   let oy = null, oyHazir = false, bekleyen = null, simdikiVideo = null, izci = null;
@@ -113,16 +118,28 @@
       else { oy.seekTo(t, true); if (basla) oy.playVideo(); }
     });
   }
+  /* ders çalarken: okunan cümle yanar, sayfa onu takip eder (okur kendisi kaydırınca 6 sn bekler) */
+  let simdiG = -1, elle = 0;
+  ['wheel', 'touchmove', 'keydown'].forEach(ev => addEventListener(ev, () => { elle = Date.now(); }, { passive: true }));
   function izle(e) {
     clearInterval(izci);
-    if (e.data !== 1 || !VERI.hiz) return;
+    if (e.data !== 1 || !VERI.cz) return;
     izci = setInterval(() => {
       if (!oy || !oy.getCurrentTime) return;
-      const t = oy.getCurrentTime(); let p = -1;
-      VERI.hiz.forEach((h, i) => { if (h && h.video === simdikiVideo && h.t <= t + 1) p = i; });
-      D.querySelectorAll('.pasaj.simdi').forEach(x => x.classList.remove('simdi'));
-      if (p >= 0) { const el = D.getElementById('p' + (p + 1)); if (el) { el.classList.add('simdi'); if (D.body.classList.contains('kip-ders') && al('takip', true)) { const r = el.getBoundingClientRect(); if (r.top > innerHeight * .7 || r.bottom < 80) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } }
-    }, 1500);
+      const t = oy.getCurrentTime(); let g = -1;
+      VERI.cz.forEach((x, i) => { if (x && x[0] === simdikiVideo && x[1] <= t + .3) g = i; });
+      if (g === simdiG) return; simdiG = g;
+      D.querySelectorAll('.c.okunuyor').forEach(x => x.classList.remove('okunuyor'));
+      if (g < 0) return;
+      const els = [...D.querySelectorAll('.c')].filter(x => x.dataset.g === String(g));
+      els.forEach(x => x.classList.add('okunuyor'));
+      D.dispatchEvent(new CustomEvent('mkt-okunan', { detail: g }));
+      if (D.body.classList.contains('sohbet-acik') || Date.now() - elle < 6000) return;
+      const yan = D.querySelector('.fa-sutun');
+      const ana = els.find(x => x.offsetParent && !yan.contains(x)) || els.find(x => x.offsetParent);
+      if (ana) { const r = ana.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight * .62) scrollTo({ top: r.top + scrollY - innerHeight * .28, behavior: 'smooth' }); }
+      if (D.body.dataset.kip === 'yanyana' && yan) { const f = els.find(x => yan.contains(x) && x.offsetParent); if (f) yan.scrollTo({ top: f.getBoundingClientRect().top - yan.getBoundingClientRect().top + yan.scrollTop - 80, behavior: 'smooth' }); }
+    }, 400);
   }
   D.addEventListener('click', e => {
     const b = e.target.closest('[data-oynat]'); if (!b) return;
@@ -131,6 +148,94 @@
   if (kutu) {
     kutu.querySelector('[data-oy=kucult]').addEventListener('click', () => kutu.classList.toggle('kucuk'));
     kutu.querySelector('[data-oy=kapat]').addEventListener('click', () => { kutu.classList.remove('acik'); if (oy && oy.pauseVideo) oy.pauseVideo(); });
+  }
+
+  /* taşbaskıda yeri: grubun aslı hangi satırlarda */
+  function tasSatir(g) {
+    if (!VERI.tas || !VERI.gfa) return [];
+    const bas = VERI.gfa[g], son = g + 1 < VERI.gfa.length ? VERI.gfa[g + 1] : VERI.fan;
+    const hep = [];
+    Object.keys(VERI.tas).map(Number).sort((a, b) => a - b).forEach(p => VERI.tas[p].s.forEach(x => hep.push({ p, i: x[0], y0: x[1], y1: x[2] })));
+    return hep.filter((x, k) => { const e = k + 1 < hep.length ? hep[k + 1].i : VERI.fan; return x.i < son && e > bas; }).filter(x => x.y0 >= 0);
+  }
+  function tasAc(g) {
+    const ss = tasSatir(g); if (!ss.length) return;
+    popKapat();
+    const kutu = D.createElement('div'); kutu.className = 'tas-kutu'; kutu.setAttribute('role', 'dialog');
+    const sayfalar = [...new Set(ss.map(x => x.p))];
+    kutu.innerHTML = `<div class="tas-ust"><b>Amritsar baskısı</b><span>s. ${sayfalar.join(', ')}</span><button data-tas-kapat aria-label="Kapat">✕ Kapat</button></div>` + sayfalar.map(p => {
+      const t = VERI.tas[p], x0 = t.x[0] * 100, x1 = 100 - t.x[1] * 100;
+      return `<figure><div class="tas-sayfa"><img src="/mektubat/fa/${String(p).padStart(3, '0')}.png" alt="Sayfa ${p}">` +
+        ss.filter(x => x.p === p).map(x => `<i style="top:${(x.y0 - 6) / t.h * 100}%;height:${(x.y1 - x.y0 + 12) / t.h * 100}%;left:${x0}%;right:${x1}%"></i>`).join('') +
+        `</div><figcaption>Sayfa ${p}</figcaption></figure>`;
+    }).join('') + '<p class="tas-not">Satır yeri baskının görüntüsünden çıkarılmıştır; bir satır kayabilir.</p>';
+    D.body.appendChild(kutu); D.body.classList.add('tas-acik');
+    const ilk = kutu.querySelector('.tas-sayfa i'); const img = kutu.querySelector('img');
+    const git = () => ilk && kutu.scrollTo({ top: ilk.getBoundingClientRect().top - kutu.getBoundingClientRect().top + kutu.scrollTop - innerHeight * .3 });
+    img.complete ? git() : img.addEventListener('load', git);
+    const kapat = () => { kutu.remove(); D.body.classList.remove('tas-acik'); };
+    kutu.addEventListener('click', e => { if (e.target.closest('[data-tas-kapat]') || e.target === kutu) kapat(); });
+    D.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { kapat(); D.removeEventListener('keydown', k); } });
+  }
+  D.addEventListener('click', e => { const b = e.target.closest('[data-tas]'); if (b) tasAc(+b.dataset.tas); });
+  if (new URLSearchParams(location.search).has('tas')) tasAc(+new URLSearchParams(location.search).get('tas'));
+
+  /* sohbet ekranı: evde topluca okumak için, cümle cümle büyük yazı */
+  const shAc = D.querySelector('[data-sohbet]');
+  if (shAc) {
+    const G = Math.max(...[...D.querySelectorAll('.c')].map(x => +x.dataset.g)) + 1;
+    let i = 0, dil = 'fa', boy = al('sh-boy', 1);
+    const sh = D.createElement('div'); sh.className = 'sohbet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', 'Sohbet ekranı');
+    sh.innerHTML = `<div class="sh-ust"><b>${VERI.no}. Mektup</b><span class="sh-say"></span><span class="sh-ara"></span>
+      <button data-sh="kucuk" aria-label="Yazıyı küçült">A−</button><button data-sh="buyuk" aria-label="Yazıyı büyüt">A+</button>
+      <button data-sh="dil"></button><button data-sh="tam">Tam ekran</button><button data-sh="kapat" aria-label="Kapat">✕</button></div>
+      <div class="sh-govde"><div class="sh-ic"><div class="sh-tr"></div><div class="sh-asl" dir="rtl"></div></div></div>
+      <div class="sh-alt"><button data-sh="geri">‹ Önceki</button><button data-sh="dinle">▶ Hocadan dinleyin</button><button data-sh="ileri">Sonraki ›</button></div>`;
+    D.body.appendChild(sh);
+    const $ = q => sh.querySelector(q);
+    function sigdir() {
+      const ic = $('.sh-ic'), kap = $('.sh-govde'); let o = boy;
+      ic.style.setProperty('--o', o);
+      while (ic.scrollHeight > kap.clientHeight - 16 && o > .45) { o -= .05; ic.style.setProperty('--o', o); }
+    }
+    function goster(n) {
+      i = Math.max(0, Math.min(G - 1, n));
+      $('.sh-tr').textContent = grupMetni('.kunye-cumle .c, .tr-sutun .c', String(i));
+      const a = $('.sh-asl'), kay = D.querySelector(`.asl-metin[data-dil=${dil}]`); a.lang = kay ? kay.lang : dil; a.textContent = grupMetni(`.asl-metin[data-dil=${dil}] .c`, String(i));
+      $('.sh-say').textContent = `${i + 1} / ${G}`;
+      const ob = $('[data-sh=dil]'); ob.hidden = !D.querySelector('.asl-metin[data-dil=ar]'); ob.textContent = dil === 'fa' ? adi('ar') : adi('fa');
+      const z = (VERI.cz || [])[i]; $('[data-sh=dinle]').hidden = !z;
+      sigdir();
+    }
+    function ac() {
+      const s = D.querySelector('.c.secili, .c.okunuyor'); popKapat();
+      D.body.classList.add('sohbet-acik'); goster(s ? +s.dataset.g : i);
+    }
+    function kapat() { D.body.classList.remove('sohbet-acik'); if (D.fullscreenElement) D.exitFullscreen(); const c = [...D.querySelectorAll('.tr-sutun .c, .kunye-cumle .c')].find(x => x.dataset.g === String(i)); if (c) c.scrollIntoView({ block: 'center' }); }
+    shAc.addEventListener('click', ac);
+    sh.addEventListener('click', e => {
+      const b = e.target.closest('[data-sh]');
+      if (!b) { if (!e.target.closest('.sh-alt, .sh-ust')) goster(i + (e.clientX > innerWidth / 3 ? 1 : -1)); return; }
+      const k = b.dataset.sh;
+      if (k === 'ileri') goster(i + 1); else if (k === 'geri') goster(i - 1);
+      else if (k === 'kapat') kapat();
+      else if (k === 'dil') { dil = dil === 'fa' ? 'ar' : 'fa'; goster(i); }
+      else if (k === 'tam') { D.fullscreenElement ? D.exitFullscreen() : sh.requestFullscreen && sh.requestFullscreen(); }
+      else if (k === 'buyuk' || k === 'kucuk') { boy = Math.min(1.6, Math.max(.6, Math.round((boy + (k === 'buyuk' ? .1 : -.1)) * 10) / 10)); koy('sh-boy', boy); goster(i); }
+      else if (k === 'dinle') { const z = VERI.cz[i]; if (z) oynat(z[0], z[1]); }
+    });
+    D.addEventListener('keydown', e => {
+      if (!D.body.classList.contains('sohbet-acik')) return;
+      if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); goster(i + 1); }
+      else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); goster(i - 1); }
+      else if (e.key === 'Escape') kapat();
+    });
+    let dx = null;
+    sh.addEventListener('touchstart', e => { dx = e.touches[0].clientX; }, { passive: true });
+    sh.addEventListener('touchend', e => { if (dx === null) return; const d = e.changedTouches[0].clientX - dx; if (Math.abs(d) > 50) goster(i + (d < 0 ? 1 : -1)); dx = null; });
+    D.addEventListener('mkt-okunan', e => { if (D.body.classList.contains('sohbet-acik')) goster(e.detail); });
+    addEventListener('resize', () => { if (D.body.classList.contains('sohbet-acik')) sigdir(); });
+    if (new URLSearchParams(location.search).has('sohbet')) { const q = new URLSearchParams(location.search).get('c'); if (q) i = +q; ac(); }
   }
 
   /* kaldığım yer + kişisel not */
