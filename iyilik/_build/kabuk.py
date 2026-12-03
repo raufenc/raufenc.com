@@ -7,7 +7,7 @@ NAV = [('home', 'home', 'Ana sayfa'), ('konular', 'book', 'Konular'), ('boya', '
 def page(book=None):
     pre = ''
     if book:
-        pre = f'\n  <script>if(!location.hash||location.hash==="#home"){{history.replaceState(null,"","/iyilik/#kitap/{book}")}}</script>'
+        pre = f'\n  <script>window.__iyKitap={book};if(!location.hash||location.hash==="#home"){{history.replaceState(null,"","/iyilik/#kitap/{book}")}}</script>'
     nav = ''.join(f'<a href="#{k}" data-nav="{k}" data-icon="{ic}"><i></i>{t}</a>' for k, ic, t in NAV)
     return f'''<!doctype html>
 <html lang="tr">
@@ -32,7 +32,9 @@ def page(book=None):
   <link rel="preload" as="font" type="font/woff2" href="font/nunito-latin-ext.woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
   <script type="module" src="js/app.js"></script>
-  <script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}}</script>
+  <script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};
+  /* Sayaç (3 Ara 2026): #kitap/1 gibi iç sayfalar /iyilik/kitap/1/ olarak sayılır; basılı cilt karekodu ilk açılışta /iyilik/1/ olarak. */
+  (function(){{var ilk=true;va("beforeSend",function(e){{if(e.type!=="pageview")return e;var h=location.hash.replace(/^#\/?/,"").replace(/[^a-z0-9\/_-]/gi,"");var p="/iyilik/"+(h&&h!=="home"?h+"/":"");if(ilk&&window.__iyKitap)p="/iyilik/"+window.__iyKitap+"/";ilk=false;e.url=location.origin+p;return e}});addEventListener("hashchange",function(){{va("pageview",{{}})}})}})();</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>

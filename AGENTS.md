@@ -48,6 +48,9 @@ Rauf'un 3 Kasım 2026 talimatı: kitabın dijital sitesi yönlendirme olarak de�
 Sitenin her sayfası Vercel Web Analytics ile sayılır; her karekod okutması da sayılır.
 
 - **Her yeni HTML sayfasının `<head>`'ine** `<script defer src="/_vercel/insights/script.js"></script>` konur. Sayfa üreten betiklere (beyitdefteri, usturlab `kur.py`, iyilik `kabuk.py`, masal `masal_site.py`) etiket eklendi; yeni üreteç yazarken de ekle. Denetim: `python3 scripts/sayac-denetle.py` (eksik varsa `--duzelt`).
+- **Güvence (yeni bölümler için):** Vercel yayınında `scripts/sayac-ekle.mjs` (verify-book-qr.mjs'in sonunda çalışır) etiketi unutulmuş her HTML sayfasına sayacı kendisi ekler; yeni bir bölüm etiketsiz gelse de yayında sayılır. Yine de etiketi kaynakta koy: yerel önizleme ve başka sunucular için. `.vercelignore`'daki `!scripts/sayac-ekle.mjs` istisnasını kaldırma.
+- **Tek sayfa uygulamalarda (# ile gezilen)** sayaç yalnız ilk açılışı görür; iç sayfaları saymak için `va('beforeSend')` ile adresi `#rota` → `/bolum/rota/` yap ve `hashchange`'te `va('pageview',{})` çağır (örnek: `iyilik/_build/kabuk.py`).
+- **Bir bölümün trafiği:** `python3 scripts/trafik.py <bölüm> [gün]` (ör. `trafik.py iyilik`): kişi, sayfa, gün gün, en çok bakılan sayfalar, nereden gelindiği.
 - **Yeni basılacak her karekod `https://raufenc.com/k/<ad>/` adresine gider**, doğrudan hedefe değil. Hedef her yer olabilir (bu site, GitHub Pages, YouTube, PDF). Sayfa ziyareti sayar (`k/git.js`), sonra hedefe gönderir.
   1. `k/kodlar.json` içine `"<ad>": {"hedef": "...", "not": "hangi kitap, hangi sayfa"}` ekle (ad: küçük harf, rakam, tire).
   2. `python3 scripts/karekod.py` → `k/<ad>/index.html` yazılır.

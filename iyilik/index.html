@@ -21,7 +21,9 @@
   <link rel="preload" as="font" type="font/woff2" href="font/nunito-latin-ext.woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
   <script type="module" src="js/app.js"></script>
-  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+  /* Sayaç (3 Ara 2026): #kitap/1 gibi iç sayfalar /iyilik/kitap/1/ olarak sayılır; basılı cilt karekodu ilk açılışta /iyilik/1/ olarak. */
+  (function(){var ilk=true;va("beforeSend",function(e){if(e.type!=="pageview")return e;var h=location.hash.replace(/^#\/?/,"").replace(/[^a-z0-9\/_-]/gi,"");var p="/iyilik/"+(h&&h!=="home"?h+"/":"");if(ilk&&window.__iyKitap)p="/iyilik/"+window.__iyKitap+"/";ilk=false;e.url=location.origin+p;return e});addEventListener("hashchange",function(){va("pageview",{})})})();</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>

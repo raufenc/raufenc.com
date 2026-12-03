@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // Printed in NöroTerbiye. Rauf's instruction, 2026-10-26: preserve these forever.
 // 2026-12-03 (Rauf: "Evet, çevir"): the addresses and destinations stay exactly the same, but each address
@@ -173,5 +173,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   } catch (error) {
     console.error(`Yayın durduruldu: ${error.message}`);
     process.exitCode = 1;
+  }
+  // Yalnız Vercel yayınında: etiketi unutulmuş sayfalara ziyaret sayacını ekle (depoya dokunmaz).
+  if (process.env.VERCEL && !process.exitCode) {
+    try {
+      const { sayacEkle } = await import('./sayac-ekle.mjs');
+      const { eklenen, taranan } = sayacEkle(fileURLToPath(new URL('..', import.meta.url)));
+      console.log(`Ziyaret sayacı: ${taranan} sayfa tarandı, ${eklenen} sayfaya etiket eklendi.`);
+    } catch (error) {
+      console.warn(`UYARI: ziyaret sayacı eklenemedi (yayın sürüyor): ${error.message}`);
+    }
   }
 }
