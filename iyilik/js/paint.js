@@ -99,7 +99,9 @@ export async function openStudio(host, { b, p, toast, say, onDone }) {
     for (let y = 0; y < h; y++) out.data.set(src.subarray(((by + y) * sw + bx) * 4, ((by + y) * sw + bx + w) * 4), y * w * 4);
     return out;
   }
-  function pushUndo(e) { undo.push(e); if (undo.length > MAXUNDO) undo.shift(); redo.length = 0; markDirty(); }
+  const olay = ad => { try { window.iyOlay?.(`${ad}/${b}/${p}`); } catch {} }; // sayaç: kabuk.py
+  let boyandi = false;
+  function pushUndo(e) { if (!boyandi) { boyandi = true; olay('boyandi'); } undo.push(e); if (undo.length > MAXUNDO) undo.shift(); redo.length = 0; markDirty(); }
   function updButtons() { $('[data-act=undo]').disabled = !undo.length; $('[data-act=redo]').disabled = !redo.length; }
 
   function fillAt(x, y) {
@@ -240,7 +242,7 @@ export async function openStudio(host, { b, p, toast, say, onDone }) {
   async function finish() {
     $('.bravo')?.remove(); stopCele?.();
     if (coverage() < 0.05) { toast('Biraz daha boyamak ister misin? Sonra yine “Bitti”ye dokun.'); say?.('az'); sfx.soft(); return; }
-    await persist();
+    await persist(); olay('bitirdi');
     const said = onDone?.() || {};
     stopCele = celebrate({ stage, paper, colors: [...used], text: said.text }); sfx.chime();
     stage.insertAdjacentHTML('beforeend', `<div class="bravo" role="status"><div class="seal">${icon('star')}</div><p>${said.text || 'Mâşallah, ne güzel boyamışsın!'}</p>
@@ -254,7 +256,7 @@ export async function openStudio(host, { b, p, toast, say, onDone }) {
     const url = URL.createObjectURL(blob), a = document.createElement('a');
     a.href = url; a.download = `iyilik-kitap${b}-sayfa${p}-resmim.png`; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 15000);
-    toast('Resmin kaydedildi.');
+    toast('Resmin kaydedildi.'); olay('indirdi');
   }
 
   const onClick = async ev => {

@@ -40,8 +40,9 @@ def main():
     bugun = dt.date.today()
     ortak = {"since": (bugun - dt.timedelta(days=gun - 1)).isoformat(),
              "until": (bugun + dt.timedelta(days=1)).isoformat()}
-    if bolum:
-        ortak["filter"] = f"requestPath eq '/{bolum}' or startswith(requestPath,'/{bolum}/')"
+    kapsam = f"(requestPath eq '/{bolum}' or startswith(requestPath,'/{bolum}/'))" if bolum else ""
+    olay_f = (kapsam + " and " if kapsam else "") + "contains(requestPath,'/olay/')"
+    ortak["filter"] = (kapsam + " and " if kapsam else "") + "not contains(requestPath,'/olay/')"
     ad = f"/{bolum}/" if bolum else "bütün site"
 
     gunluk = api("aggregate", by="day", limit=40, **ortak)
@@ -66,6 +67,30 @@ def main():
         for r in api("aggregate", by=boyut, limit=n, **ortak):
             etiket = r.get(boyut) or ("(doğrudan: adres, karekod, WhatsApp…)" if boyut == "referrerHostname" else "?")
             print(f"  {etiket:<42} {r['visitors']:>5} kişi {r['pageviews']:>6} sayfa")
+    olaylar(ortak, olay_f)
+
+
+def olaylar(ortak, olay_f):
+    """/olay/ kayıtları (ör. İyilik: boyandi, bitirdi, indirdi, sure-5dk). Gerçek sayfa değil, sayaç işareti."""
+    satir = api("aggregate", by="requestPath", limit=100, **{**ortak, "filter": olay_f})
+    satir = [r for r in satir if r.get("requestPath") != "Others"]
+    if not satir:
+        return
+    toplam = {}
+    for r in satir:
+        ad = r["requestPath"].split("/olay/", 1)[1].split("/")[0]
+        t = toplam.setdefault(ad, [0, 0]); t[0] += r["visitors"]; t[1] += r["pageviews"]
+    adlar = {"boyandi": "boyamaya başladı", "bitirdi": "boyamayı bitirdi (Bitti)", "indirdi": "resmini indirdi",
+             "sure-1dk": "1 dakikadan fazla kaldı", "sure-5dk": "5 dakikadan fazla kaldı", "sure-15dk": "15 dakikadan fazla kaldı"}
+    print("\nNe yaptılar (olay sayımı)")
+    for ad, (k, n) in sorted(toplam.items(), key=lambda x: -x[1][1]):
+        print(f"  {adlar.get(ad, ad):<42} {k:>5} kişi {n:>6} kez")
+    boya = sorted(((r["requestPath"].split("/olay/", 1)[1].strip("/"), r["pageviews"]) for r in satir
+                   if "/olay/boyandi/" in r["requestPath"]), key=lambda x: -x[1])[:10]
+    if boya:
+        print("\nEn çok boyanan sayfalar (cilt/sayfa)")
+        for yol, n in boya:
+            print(f"  {yol.replace('boyandi/', ''):<42} {n:>6} kez")
 
 
 if __name__ == "__main__":

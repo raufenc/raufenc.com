@@ -33,8 +33,12 @@ def page(book=None):
   <link rel="stylesheet" href="css/app.css">
   <script type="module" src="js/app.js"></script>
   <script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};
-  /* Sayaç (3 Ara 2026): #kitap/1 gibi iç sayfalar /iyilik/kitap/1/ olarak sayılır; basılı cilt karekodu ilk açılışta /iyilik/1/ olarak. */
-  (function(){{var ilk=true;va("beforeSend",function(e){{if(e.type!=="pageview")return e;var h=location.hash.replace(/^#\/?/,"").replace(/[^a-z0-9\/_-]/gi,"");var p="/iyilik/"+(h&&h!=="home"?h+"/":"");if(ilk&&window.__iyKitap)p="/iyilik/"+window.__iyKitap+"/";ilk=false;e.url=location.origin+p;return e}});addEventListener("hashchange",function(){{va("pageview",{{}})}})}})();</script>
+  /* Sayaç (3 Ara 2026): #kitap/1 gibi iç sayfalar /iyilik/kitap/1/ olarak sayılır; basılı cilt karekodu ilk açılışta /iyilik/1/ olarak.
+     Olaylar /iyilik/olay/<ad>/ olarak sayılır (kişisel bilgi yok): boyandi/<cilt>/<sayfa>, bitirdi/…, indirdi/…, sure-1dk, sure-5dk, sure-15dk (sayfa açık ve görünürken geçen süre). */
+  (function(){{var ilk=true,kuyruk=[];window.iyOlay=function(ad){{kuyruk.push(String(ad).replace(/[^a-z0-9\/_-]/gi,""));va("pageview",{{}})}};
+  va("beforeSend",function(e){{if(e.type!=="pageview")return e;var p;if(kuyruk.length)p="/iyilik/olay/"+kuyruk.shift()+"/";else{{var h=location.hash.replace(/^#\/?/,"").replace(/[^a-z0-9\/_-]/gi,"");p="/iyilik/"+(h&&h!=="home"?h+"/":"");if(ilk&&window.__iyKitap)p="/iyilik/"+window.__iyKitap+"/";ilk=false}}e.url=location.origin+p;return e}});
+  addEventListener("hashchange",function(){{va("pageview",{{}})}});
+  var sn=0,esik=[[60,"sure-1dk"],[300,"sure-5dk"],[900,"sure-15dk"]];setInterval(function(){{if(document.hidden||!esik.length)return;sn+=15;if(sn>=esik[0][0])iyOlay(esik.shift()[1])}},15000)}})();</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
