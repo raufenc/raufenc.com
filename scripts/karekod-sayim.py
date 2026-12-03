@@ -30,8 +30,8 @@ BASILI = ["/masal/%d" % i for i in range(1, 8)] + ["/masal", "/iyilik/1", "/iyil
 def sorgu(filtre, gun):
     bugun = dt.date.today()
     q = {
-        "projectId": PROJE, "teamId": TAKIM, "by": "requestPath", "limit": 200,
-        "since": (bugun - dt.timedelta(days=gun)).isoformat(), "until": bugun.isoformat(),
+        "projectId": PROJE, "teamId": TAKIM, "by": "requestPath", "limit": 100,
+        "since": (bugun - dt.timedelta(days=gun)).isoformat(), "until": (bugun + dt.timedelta(days=1)).isoformat(),
         "filter": filtre,
     }
     url = "https://api.vercel.com/v1/query/web-analytics/visits/aggregate?" + urllib.parse.urlencode(q)
