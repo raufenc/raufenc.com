@@ -466,4 +466,17 @@ a.sayfa-isaret:hover{color:var(--laci);border-color:var(--laci)}
 @media(max-width:520px){.asl-metin{font-size:calc(1.3rem*var(--boy));line-height:2.05;text-align:right}.kip-sec button{padding:.55rem .75rem;font-size:.95rem}}
 .kip-sec button:nth-child(2){border-radius:0!important}@media(max-width:999px){.kip-sec button:nth-child(3){border-radius:0 99px 99px 0}}@media(min-width:1000px){.kip-sec button:nth-child(3){border-radius:0}}
 
+/* cümle karşılığı */
+.c{cursor:pointer;border-radius:3px;transition:background-color .15s;-webkit-tap-highlight-color:transparent}
+@media(hover:hover){.c:hover{background:rgba(176,138,62,.13)}}
+.c.secili{background:rgba(216,189,122,.42);box-shadow:0 0 0 2px rgba(216,189,122,.42)}
+html.gece .c.secili{background:rgba(176,138,62,.38);box-shadow:0 0 0 2px rgba(176,138,62,.38)}
+.cumle-ipucu{font-family:var(--f-arayuz);font-size:.8rem;color:var(--soluk);text-align:center;margin:-.4rem auto 1.2rem;max-width:40rem;padding:0 1rem}
+.pop.cumle-pop{max-width:none;max-height:62vh;overflow:auto;padding:.7rem 1rem .8rem}
+.cp-dil+.cp-dil{border-top:1px solid var(--cizgi);margin-top:.6rem;padding-top:.55rem}
+.cp-dil small{display:block;font-family:var(--f-arayuz);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk);margin-bottom:.2rem}
+.cp-metin{font-family:var(--f-metin);font-size:1.05rem;line-height:1.6}
+.cp-metin[lang=fa]{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:1.2rem;line-height:2;text-align:right}
+.cp-metin[lang=ar]{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.3rem;line-height:1.95;text-align:right}
+
 .ilave{color:var(--soluk)}

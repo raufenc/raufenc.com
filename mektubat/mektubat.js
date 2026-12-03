@@ -40,21 +40,52 @@
 
   /* sözlük açılır kutusu */
   let pop = null;
-  function popKapat() { if (pop) { pop.remove(); pop = null; } }
-  D.addEventListener('click', e => {
-    const t = e.target.closest('.t');
-    if (!t) { if (pop && !e.target.closest('.pop')) popKapat(); return; }
-    e.preventDefault(); popKapat();
-    const m = (VERI.terimler || {})[t.dataset.t]; if (!m) return;
-    pop = D.createElement('div'); pop.className = 'pop'; pop.setAttribute('role', 'dialog');
-    pop.innerHTML = `<b>${m.ad}${m.ar ? ` <span class="osm" lang="ar" dir="rtl">${m.ar}</span>` : ''}</b><div>${m.kisa}</div><a href="/mektubat/sozluk/#${t.dataset.t}">Lügatte aç</a>${m.dl ? ` · <a href="https://www.dinilugat.com/ne-demek/${m.dl}" target="_blank" rel="noopener">Dînî Lügat →</a>` : ''}`;
-    D.body.appendChild(pop);
-    const r = t.getBoundingClientRect(), w = Math.min(352, innerWidth - 24);
+  function popKapat() { if (pop) { pop.remove(); pop = null; } D.querySelectorAll('.c.secili').forEach(x => x.classList.remove('secili')); }
+  function popKoy(el, html, genis) {
+    pop = D.createElement('div'); pop.className = 'pop' + (genis ? ' cumle-pop' : ''); pop.setAttribute('role', 'dialog');
+    pop.innerHTML = html; D.body.appendChild(pop);
+    const r = el.getBoundingClientRect(), w = Math.min(genis ? 440 : 352, innerWidth - 24);
     pop.style.width = w + 'px';
     pop.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + scrollX - 20)) + 'px';
     pop.style.top = (r.bottom + scrollY + 8) + 'px';
+  }
+  /* cümle karşılığı: Türkçe ↔ Farsça ↔ Arapça */
+  const DILLER = [['tr', 'Türkçesi', '.kunye-cumle .c, .tr-sutun .c'], ['fa', 'Farsçası', '.asl-metin[lang=fa] .c'], ['ar', 'Arapçası', '.asl-metin[lang=ar] .c']];
+  const grupMetni = (sec, g) => [...D.querySelectorAll(sec)].filter(x => x.dataset.g === g).map(x => x.textContent.trim()).join(' ');
+  function cumleAc(c) {
+    const g = c.dataset.g, kendi = c.closest('.asl-metin') ? c.closest('.asl-metin').lang : 'tr';
+    D.querySelectorAll('.c').forEach(x => x.classList.toggle('secili', x.dataset.g === g));
+    const govde = DILLER.filter(d => d[0] !== kendi).map(([dil, ad, sec]) => {
+      const m = grupMetni(sec, g); if (!m) return '';
+      return `<div class="cp-dil"><small>${ad}</small><div class="cp-metin"${dil === 'tr' ? '' : ` lang="${dil}" dir="rtl"`}>${m.replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]))}</div></div>`;
+    }).join('');
+    const secili = D.querySelectorAll('.c.secili');
+    popKoy([...secili].filter(x => x.closest('.asl-metin, .tr-sutun, .kunye-cumle') === c.closest('.asl-metin, .tr-sutun, .kunye-cumle')).pop() || c, govde, true);
+    /* yan yana: öbür sütunu da o cümleye getir */
+    if (D.body.dataset.kip === 'yanyana') {
+      const yan = kendi === 'tr' ? D.querySelector('.fa-sutun') : null;
+      const hedef = kendi === 'tr' ? [...yan.querySelectorAll('.dil-blok')].find(b => getComputedStyle(b).display !== 'none') : D.querySelector('.tr-sutun');
+      const ilk = hedef && [...hedef.querySelectorAll('.c')].find(x => x.dataset.g === g);
+      if (ilk && yan) yan.scrollTo({ top: ilk.getBoundingClientRect().top - yan.getBoundingClientRect().top + yan.scrollTop - 60, behavior: 'smooth' });
+      else if (ilk) { const r = ilk.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight) scrollTo({ top: r.top + scrollY - 120, behavior: 'smooth' }); }
+    }
+  }
+  D.addEventListener('click', e => {
+    const t = e.target.closest('.t');
+    if (!t) {
+      if (e.target.closest('.pop')) return;
+      popKapat();
+      const c = e.target.closest('.c');
+      if (c && !e.target.closest('a, button') && !String(getSelection())) cumleAc(c);
+      return;
+    }
+    e.preventDefault(); popKapat();
+    const m = (VERI.terimler || {})[t.dataset.t]; if (!m) return;
+    popKoy(t, `<b>${m.ad}${m.ar ? ` <span class="osm" lang="ar" dir="rtl">${m.ar}</span>` : ''}</b><div>${m.kisa}</div><a href="/mektubat/sozluk/#${t.dataset.t}">Lügatte aç</a>${m.dl ? ` · <a href="https://www.dinilugat.com/ne-demek/${m.dl}" target="_blank" rel="noopener">Dînî Lügat →</a>` : ''}`);
   });
   D.addEventListener('keydown', e => { if (e.key === 'Escape') popKapat(); });
+  { const q = new URLSearchParams(location.search).get('c'); const c = q && [...D.querySelectorAll('.tr-sutun .c, .kunye-cumle .c, .asl-metin .c')].find(x => x.dataset.g === q && x.offsetParent);
+    if (c) { c.scrollIntoView({ block: 'center' }); cumleAc(c); } }
 
   /* YouTube oynatıcı */
   let oy = null, oyHazir = false, bekleyen = null, simdikiVideo = null, izci = null;
