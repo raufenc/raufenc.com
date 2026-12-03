@@ -528,4 +528,40 @@ body.tas-acik{overflow:hidden}
 .tas-kutu figcaption{text-align:center;color:#bfb196;font-family:var(--f-arayuz);font-size:.82rem;padding-top:.35rem}
 .tas-not{text-align:center;color:#9d927c;font-family:var(--f-arayuz);font-size:.78rem;margin:0 1rem}
 
+/* kavramın izi */
+.kavram h1{font-family:var(--f-baslik);color:var(--laci);margin:.2rem 0 .6rem}
+.kavram h1 .osm{font-size:.8em;color:var(--altin);margin-left:.4rem}
+.kavram .ust-satir{font-family:var(--f-arayuz);font-size:.8rem;color:var(--soluk)}
+.kavram h2{font-family:var(--f-baslik);font-size:1.3rem;color:var(--laci);margin:2rem 0 .7rem;border-bottom:1px solid var(--cizgi);padding-bottom:.3rem}
+.kavram h2 small{font-family:var(--f-arayuz);font-size:.78rem;color:var(--soluk);font-weight:400;margin-left:.4rem}
+.kv-tarif{font-size:1.12rem;line-height:1.65}
+.kv-anlar p{margin:.55rem 0;line-height:1.6}
+.kv-anlar mark,.kv-tr mark{background:rgba(216,189,122,.45);color:inherit;border-radius:2px}
+.kv-no{font-family:var(--f-arayuz);font-size:.78rem;color:var(--soluk);margin-right:.3rem;white-space:nowrap}
+.kv-asil article{border-left:3px solid var(--altin2);padding:.2rem 0 .2rem .9rem;margin:1rem 0}
+.kv-fa{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:1.25rem;line-height:2;margin:.3rem 0}
+.kv-fa[lang=ar]{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.35rem}
+.kv-tr{color:var(--murekkep);margin:.2rem 0}
+.kv-alt a{display:inline-block;margin:0 .15rem}
+
+/* hocanın kıssaları */
+.ks{background:var(--kagit);border:1px solid var(--cizgi);border-radius:8px;padding:.9rem 1.1rem;margin:.8rem 0}
+.ks-ust{font-family:var(--f-arayuz);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--nefti)}
+.ks[data-tur=misal] .ks-ust{color:var(--altin)}
+.ks h3{font-family:var(--f-baslik);font-size:1.2rem;color:var(--laci);margin:.25rem 0 .45rem;line-height:1.35}
+.ks p{margin:.3rem 0;line-height:1.65}
+.ks summary{list-style:none;cursor:pointer}.ks summary::-webkit-details-marker{display:none}
+.ks details[open] summary{display:none}
+.ks-ac{display:block;font-family:var(--f-arayuz);font-size:.8rem;color:var(--laci);margin-top:.35rem;text-decoration:underline}
+.ks-alt{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:.7rem;font-family:var(--f-arayuz);font-size:.85rem}
+.ks-alt .dug{border-color:var(--nefti);color:var(--nefti);padding:.35rem .9rem;font-size:.84rem}
+.ks-mektup{font-family:var(--f-arayuz);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soluk);margin:1.6rem 0 .2rem}
+.ks-mektup a{color:inherit;text-decoration:none}
+.ks-sec{display:flex;gap:.4rem;justify-content:center;margin:0 0 1rem}
+.ks-sec button{all:unset;cursor:pointer;font-family:var(--f-arayuz);font-size:.88rem;border:1.5px solid var(--laci);color:var(--laci);border-radius:99px;padding:.35rem .9rem}
+.ks-sec button[aria-pressed=true]{background:var(--laci);color:#fff}
+.s-kissa{max-width:var(--sutun);margin:2.2rem auto;padding:0 1rem}
+.s-kissa h2{font-family:var(--f-baslik);color:var(--laci);font-size:1.35rem}
+html.gece .ks h3,html.gece .s-kissa h2{color:var(--altin2)}
+
 .ilave{color:var(--soluk)}

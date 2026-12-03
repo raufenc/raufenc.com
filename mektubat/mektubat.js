@@ -86,7 +86,7 @@
     }
     e.preventDefault(); popKapat();
     const m = (VERI.terimler || {})[t.dataset.t]; if (!m) return;
-    popKoy(t, `<b>${m.ad}${m.ar ? ` <span class="osm" lang="ar" dir="rtl">${m.ar}</span>` : ''}</b><div>${m.kisa}</div><a href="/mektubat/sozluk/#${t.dataset.t}">Lügatte aç</a>${m.dl ? ` · <a href="https://www.dinilugat.com/ne-demek/${m.dl}" target="_blank" rel="noopener">Dînî Lügat →</a>` : ''}`);
+    popKoy(t, `<b>${m.ad}${m.ar ? ` <span class="osm" lang="ar" dir="rtl">${m.ar}</span>` : ''}</b><div>${m.kisa}</div><a href="/mektubat/kavram/${t.dataset.t}/">Kavramın izi</a> · <a href="/mektubat/sozluk/#${t.dataset.t}">Lügat</a>${m.dl ? ` · <a href="https://www.dinilugat.com/ne-demek/${m.dl}" target="_blank" rel="noopener">Dînî Lügat →</a>` : ''}`);
   });
   D.addEventListener('keydown', e => { if (e.key === 'Escape') popKapat(); });
   { const u = new URLSearchParams(location.search), q = !u.has('sohbet') && u.get('c'); const c = q && [...D.querySelectorAll('.tr-sutun .c, .kunye-cumle .c, .asl-metin .c')].find(x => x.dataset.g === q && x.offsetParent);
@@ -237,6 +237,13 @@
     addEventListener('resize', () => { if (D.body.classList.contains('sohbet-acik')) sigdir(); });
     if (new URLSearchParams(location.search).has('sohbet')) { const q = new URLSearchParams(location.search).get('c'); if (q) i = +q; ac(); }
   }
+
+  /* kıssalar süzgeci */
+  D.querySelectorAll('[data-ks]').forEach(b => b.addEventListener('click', () => {
+    D.querySelectorAll('[data-ks]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    D.querySelectorAll('.ks').forEach(k => { k.hidden = b.dataset.ks && k.dataset.tur !== b.dataset.ks; });
+    D.querySelectorAll('.ks-mektup').forEach(h => { let n = h.nextElementSibling, var_ = false; while (n && n.classList.contains('ks')) { if (!n.hidden) var_ = true; n = n.nextElementSibling; } h.hidden = !var_; });
+  }));
 
   /* kaldığım yer + kişisel not */
   if (VERI.no) {
