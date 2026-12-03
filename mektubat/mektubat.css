@@ -297,4 +297,68 @@ footer.alt a{color:var(--altin2)}
 .dl-bas{display:flex;justify-content:space-between;align-items:center}
 .dl p{margin:.2rem 0}.dl a{font-family:var(--f-arayuz);font-size:.78rem}
 
+/* ===== SADE GÖRÜNÜM (3 Ara: "ev hanımı da rahat kullansın") ===== */
+body.sade{font-size:1.06rem}
+.sade .ust-ic{gap:.6rem}
+.sade .ust nav{display:flex!important;position:static!important;flex-direction:row!important;background:none!important;padding:0!important;border:0!important;margin-left:auto;gap:.1rem}
+.sade .ust nav a{font-size:1rem;padding:.4rem .7rem}
+.sade .boyut{border:1px solid var(--cizgi);background:var(--kagit);border-radius:99px;width:2.6rem;height:2.6rem;font-family:var(--f-baslik);font-size:1.15rem;color:var(--laci);flex:0 0 auto}
+.sade .serlevha-ic{padding:2rem 1.2rem 1.8rem}
+.sade .serlevha h1{font-size:clamp(1.9rem,6vw,3.1rem)}
+.sade .serlevha .ust-satir{font-size:.85rem;letter-spacing:.12em}
+.sade .tablo figcaption{font-size:.95rem}
+.s-kisaca,.s-ders,.s-dusun,.s-hafta,.s-liste,.s-not,.s-ipucu,.s-paylas,.sade .sema{max-width:var(--sutun);margin-left:auto;margin-right:auto}
+.s-kisaca{margin-top:1.6rem;background:var(--kagit);border:1px solid var(--cizgi);border-radius:10px;padding:1.2rem 1.4rem;box-shadow:var(--golge);margin-inline:max(1rem,calc(50% - var(--sutun)/2))}
+.s-kisaca h2,.s-dusun h2,.s-liste h2,.sade .sema h2{font-family:var(--f-baslik);color:var(--gul);font-size:1.5rem;margin:0 0 .4rem}
+.s-kisaca .ozcumle{font-size:1.3rem}
+.s-kisaca ul,.s-dusun ul{margin:.3rem 0 0;padding-left:1.2rem}
+.s-kisaca li,.s-dusun li{margin:.35rem 0;font-size:1.08rem}
+.s-ders{margin:1.4rem auto;padding:0 1rem;text-align:center}
+.s-ders-ic{display:flex;flex-direction:column;gap:.6rem;align-items:stretch}
+.s-ders p{font-size:.98rem;color:var(--soluk);margin:.6rem 0 0}
+.s-buyuk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-height:3.4rem;padding:.7rem 1.4rem;border-radius:14px;border:0;
+  background:var(--gul);color:#fff;font-family:var(--f-arayuz);font-size:1.2rem;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(168,67,47,.25)}
+.s-buyuk small{font-weight:400;font-size:.88rem;opacity:.9}
+.s-buyuk.koyu{background:var(--laci);box-shadow:0 4px 14px rgba(29,47,90,.25)}
+.s-not,.s-ipucu{padding:0 1rem;text-align:center;color:var(--soluk)}
+.s-not{margin:1.4rem auto;font-size:1.02rem;background:var(--kagit2);border-radius:10px;padding:.9rem 1rem;max-width:calc(var(--sutun) - 2rem)}
+.s-ipucu{font-size:.92rem;margin:1.6rem auto .2rem;font-family:var(--f-arayuz)}
+.sade .pasaj h3{font-family:var(--f-baslik);color:var(--laci);font-size:1.45rem;line-height:1.25;margin:0 0 .6rem}
+.sade .metin{font-size:1.28rem}
+.sade .serh{font-size:1.12rem;line-height:1.75}
+.sade .serh .etiket{font-size:.85rem;letter-spacing:.06em;text-transform:none;color:var(--nefti)}
+.sade .dinle{margin-top:.8rem;font-size:1rem;padding:.55rem 1.1rem;border-width:1.5px}
+.sade .sema{margin-top:2.4rem;padding:1.2rem 1rem}
+.sade .sema h3{font-size:1.15rem}
+.s-dusun{margin:2.2rem auto 0;padding:1.2rem 1.4rem;background:var(--kagit);border:1px solid var(--cizgi);border-radius:10px;margin-inline:max(1rem,calc(50% - var(--sutun)/2))}
+.s-paylas{text-align:center;margin:1.6rem auto}
+.s-paylas .dug{font-size:1.05rem;padding:.65rem 1.4rem}
+.sade .gezinti a{font-size:1.02rem}
+/* ana sayfa */
+.s-hafta{margin:1.6rem auto 0;background:var(--kagit);border:1px solid var(--cizgi);border-radius:12px;box-shadow:var(--golge);padding:1.2rem;margin-inline:max(1rem,calc(50% - var(--sutun)/2))}
+.s-hafta .etiket{font-size:.9rem;letter-spacing:.06em;text-transform:none;margin-bottom:.6rem}
+.s-hafta-resim img{border-radius:8px;width:100%}
+.s-hafta h2{font-family:var(--f-baslik);font-size:1.7rem;line-height:1.2;margin:.8rem 0 .3rem}
+.s-hafta h2 a{color:var(--laci);text-decoration:none}
+.s-hafta p{font-size:1.12rem;margin:.2rem 0 1rem}
+.s-iki{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.s-hafta.kaldigim{display:none}.s-hafta.kaldigim.var{display:block}
+.s-liste{margin:2.2rem auto 2rem;padding:0 1rem}
+.s-liste h2{text-align:center;margin-bottom:.9rem}
+.s-satir{display:flex;gap:.9rem;align-items:center;text-decoration:none;color:var(--murekkep);background:var(--kagit);border:1px solid var(--cizgi);border-radius:10px;padding:.6rem;margin-bottom:.6rem}
+.s-satir img{width:96px;height:64px;object-fit:cover;border-radius:6px;flex:0 0 96px}
+.s-satir .no{flex:0 0 96px;height:64px;display:grid;place-items:center;background:var(--kagit2);border:1px solid var(--cizgi);color:var(--laci);border-radius:6px;font-family:var(--f-baslik);font-size:1.6rem}
+.s-satir b{display:block;font-family:var(--f-baslik);color:var(--laci);font-size:1.18rem;line-height:1.25}
+.s-satir small{display:block;font-size:.92rem;color:var(--soluk);line-height:1.4;margin-top:.15rem}
+.s-satir em{display:inline-block;margin-top:.3rem;font-style:normal;font-family:var(--f-arayuz);font-size:.78rem;background:var(--nefti);color:#fff;border-radius:99px;padding:.05rem .6rem}
+.s-satir em.yakinda{background:none;color:var(--soluk);border:1px solid var(--cizgi)}
+@media(max-width:520px){
+  .sade .marka span{display:none}
+  .sade .ust nav a{font-size:.98rem;padding:.4rem .5rem}
+  .s-iki{grid-template-columns:1fr}
+  .sade .metin{font-size:1.2rem;padding:.9rem 1rem}
+  .s-satir img,.s-satir .no{width:84px;flex-basis:84px;height:60px}
+  .sade .gezinti{flex-direction:column}.sade .gezinti a{max-width:100%}
+}
+
 .ilave{color:var(--soluk)}

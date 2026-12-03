@@ -11,6 +11,7 @@
   D.querySelectorAll('[data-ayar]').forEach(b => b.addEventListener('click', () => {
     const a = b.dataset.ayar;
     if (a === 'gece') { H.classList.toggle('gece'); koy('gece', H.classList.contains('gece')); }
+    else if (a === 'boyut') { const sira = [1, 1.15, 1.3]; const boy = sira[(sira.indexOf(al('boy', 1)) + 1) % sira.length]; koy('boy', boy); H.style.setProperty('--boy', boy); b.textContent = boy === 1 ? 'Aa' : boy === 1.15 ? 'Aa+' : 'Aa++'; }
     else {
       let boy = al('boy', 1) + (a === 'buyut' ? .08 : -.08);
       boy = Math.min(1.4, Math.max(.84, Math.round(boy * 100) / 100));
