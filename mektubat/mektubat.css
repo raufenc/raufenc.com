@@ -360,5 +360,11 @@ body.sade{font-size:1.06rem}
   .s-satir img,.s-satir .no{width:84px;flex-basis:84px;height:60px}
   .sade .gezinti{flex-direction:column}.sade .gezinti a{max-width:100%}
 }
+.sade .serh.derste{background:#f3f6ee;border:1px solid #d9e2cc;border-radius:10px;padding:.9rem 1.1rem;margin-top:1rem}
+html.gece .sade .serh.derste{background:#1b2a22;border-color:#2f4434}
+.sade .serh.derste .etiket{color:var(--nefti);font-weight:700}
+.sade .yazili{margin-top:.8rem;font-size:1.02rem}
+.sade .yazili summary{cursor:pointer;font-family:var(--f-arayuz);font-size:.95rem;color:var(--soluk);padding:.3rem 0}
+.sade .yazili div{padding:.4rem 0 0;line-height:1.7}
 
 .ilave{color:var(--soluk)}
