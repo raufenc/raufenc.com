@@ -82,6 +82,7 @@
   function openRoom(n, opts = {}) {
     const p = byNo(n); if (!p) return;
     current = n;
+    window.sayac?.olay("beyit", n); // sayaç: lib/sayac.js
     const room = $("room");
     const im = $("room-img");
     im.srcset = `${img(n, true)} 900w, ${img(n)} 2000w`; im.sizes = "(max-width: 980px) 100vw, 62vw"; im.src = img(n); im.alt = `${n}. beytin tablosu`;
@@ -155,7 +156,7 @@
       player = new YT.Player("yt", {
         host: "https://www.youtube-nocookie.com", videoId: r.video_id,
         playerVars: { start: r.start_seconds || 0, end: r.end_seconds || undefined, autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1 },
-        events: { onStateChange: (e) => { if (e.data === 0 && seq) { const n = nextRecorded(p.number, 1); if (n) setTimeout(() => openRoom(n, { autoplay: true }), 900); } } }
+        events: { onStateChange: (e) => { if (e.data === 1) window.sayac?.olay("dinledi", p.number); if (e.data === 0 && seq) { const n = nextRecorded(p.number, 1); if (n) setTimeout(() => openRoom(n, { autoplay: true }), 900); } } }
       });
     } catch (_) {
       frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${r.video_id}?start=${r.start_seconds || 0}${r.end_seconds ? "&end=" + r.end_seconds : ""}&autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="Okuyuş"></iframe>`;

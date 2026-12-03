@@ -63,6 +63,7 @@ const Ses = (() => {
   /* dizi: [{b:1|2|3, ayak, sira, ayakBoy, sonAyak, ara}] */
   function cal(dizi, { adim, bitti } = {}) {
     dur();
+    window.sayac?.olay("dinledi", location.hash.replace(/^#\/?/, "") || "giris"); // sayaç: rota başına bir kez
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     ctx = new AC(); if (ctx.state === "suspended") ctx.resume();
     const birim = Kayit.d.ayar.birim, mod = Kayit.d.ayar.mod; let t = ctx.currentTime + 0.1; bitince = bitti;
@@ -391,7 +392,7 @@ function vurusKur(el, o) {
   el.innerHTML = `<div class="vurus"><div class="v-heceler">${gr.map(g => `<span class="v-ayak">${g.map(i => `<span class="v-h" data-i="${i}"><span class="is">${isaret(bek[i] === 3 ? "—·" : bek[i] === 2 ? "—" : "·")}</span><span class="yz">${esc(o.yazilar[i])}</span></span>`).join("")}</span>`).join("")}</div>
     <div class="v-olcu"><span>Kalıbın ölçüsü</span><div class="v-cubuk">${bek.map(b => `<i class="${b === 1 ? "k" : b === 3 ? "m" : ""}" style="--b:${b}"></i>`).join("")}</div></div>
     <div class="v-olcu"><span>Sizin vuruşunuz</span><div class="v-cubuk v-sizin"><i class="v-bos" style="--b:1"></i></div></div>
-    <div class="v-eylem"><button class="v-pad" data-vpad type="button" aria-label="Vur"><b>Vur</b><small>buraya dokunun</small></button>
+    <div class="v-eylem"><button class="v-pad" data-vpad data-sayac="vurus-denedi" type="button" aria-label="Vur"><b>Vur</b><small>buraya dokunun</small></button>
       <div class="v-yan"><div class="calar"><button class="cal-dugme kucuk" data-vdinle type="button" aria-label="Ritmi dinle">${OYNA}</button><span>Önce dinleyin</span></div>
         <p class="v-sonuc" aria-live="polite">${ilkSoz} <span class="v-klavye">Klavyede boşluk tuşu da olur.</span></p>
         <button class="dugme dugme-cizgi dugme-kucuk gizli" data-vbastan type="button">Bir daha vurun</button></div></div></div>`;

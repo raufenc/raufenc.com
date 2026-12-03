@@ -16,20 +16,11 @@
 
 /* Sayaç (3 Ara 2026): her test /noroterbiye/olay/<olay>/<test>/ adresiyle sayılır (kişisel bilgi yok).
  * Olaylar: test-basladi (ilk cevap), test-yarisi (soruların yarısı), test-bitirdi (sonuç), test-paylasti.
- * Vercel özel olayları Pro ister; bu yüzden sanal sayfa görüntüleme. Rapor: scripts/trafik.py noroterbiye */
+ * Ortak sayaç lib/sayac.js üzerinden. Rapor: scripts/trafik.py noroterbiye */
 function ntOlay(ad) {
   try {
     const slug = (location.pathname.match(/\/testler\/([a-z0-9-]+)/) || [, 'test'])[1];
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    (window.__ntKuyruk = window.__ntKuyruk || []).push(`/noroterbiye/olay/${ad}/${slug}/`);
-    if (!window.__ntSayac) {
-      window.__ntSayac = true;
-      window.va('beforeSend', e => {
-        if (e.type === 'pageview' && window.__ntKuyruk.length) e.url = location.origin + window.__ntKuyruk.shift();
-        return e;
-      });
-    }
-    window.va('pageview', {});
+    window.sayac?.olay(ad, slug); // lib/sayac.js (yayında her sayfada)
   } catch (e) { /* sayaç hiçbir zaman testi bozmasın */ }
 }
 // Bir test turunda her olay bir kez: başladı, yarısı, bitirdi

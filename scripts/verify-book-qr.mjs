@@ -178,8 +178,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   if (process.env.VERCEL && !process.exitCode) {
     try {
       const { sayacEkle } = await import('./sayac-ekle.mjs');
-      const { eklenen, taranan } = sayacEkle(fileURLToPath(new URL('..', import.meta.url)));
-      console.log(`Ziyaret sayacı: ${taranan} sayfa tarandı, ${eklenen} sayfaya etiket eklendi.`);
+      const { eklenen, ortak, taranan } = sayacEkle(fileURLToPath(new URL('..', import.meta.url)));
+      console.log(`Ziyaret sayacı: ${taranan} sayfa tarandı, ${eklenen} sayfaya Vercel etiketi, ${ortak} sayfaya ortak sayaç (lib/sayac.js) eklendi.`);
     } catch (error) {
       console.warn(`UYARI: ziyaret sayacı eklenemedi (yayın sürüyor): ${error.message}`);
     }

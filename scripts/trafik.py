@@ -70,34 +70,46 @@ def main():
     olaylar(ortak, olay_f)
 
 
+ADLAR = {
+    "sure-1dk": "1 dakikadan fazla kaldı", "sure-5dk": "5 dakikadan fazla kaldı", "sure-15dk": "15 dakikadan fazla kaldı",
+    "dinledi": "ses dinledi", "izledi": "video izledi", "dis-baglanti": "dışarı giden bağlantıya tıkladı",
+    "boyandi": "boyamaya başladı", "bitirdi": "boyamayı bitirdi (Bitti)", "indirdi": "resmini indirdi",
+    "test-basladi": "teste başladı", "test-yarisi": "testin yarısına geldi",
+    "test-bitirdi": "testi bitirdi (sonucu gördü)", "test-paylasti": "sonucunu paylaştı",
+    "beyit": "beyit açtı", "kart": "kart açtı", "album-tamam": "36 kartı tamamladı",
+    "oyun-basladi": "oyuna başladı", "oyun-bitti": "oyunu bitirdi", "vurus-denedi": "ritim vurmayı denedi",
+}
+
+
 def olaylar(ortak, olay_f):
-    """/olay/ kayıtları (ör. İyilik: boyandi, bitirdi, indirdi, sure-5dk). Gerçek sayfa değil, sayaç işareti."""
+    """/olay/ kayıtları (lib/sayac.js): gerçek sayfa değil, ne yapıldığının sayımı."""
     satir = api("aggregate", by="requestPath", limit=100, **{**ortak, "filter": olay_f})
     satir = [r for r in satir if r.get("requestPath") != "Others"]
     if not satir:
         return
-    toplam = {}
+    toplam, ayrinti, huni = {}, {}, {}
     for r in satir:
-        ad = r["requestPath"].split("/olay/", 1)[1].split("/")[0]
-        t = toplam.setdefault(ad, [0, 0]); t[0] += r["visitors"]; t[1] += r["pageviews"]
-    adlar = {"boyandi": "boyamaya başladı", "bitirdi": "boyamayı bitirdi (Bitti)", "indirdi": "resmini indirdi",
-             "test-basladi": "teste başladı", "test-yarisi": "testin yarısına geldi",
-             "test-bitirdi": "testi bitirdi (sonucu gördü)", "test-paylasti": "sonucunu paylaştı",
-             "sure-1dk": "1 dakikadan fazla kaldı", "sure-5dk": "5 dakikadan fazla kaldı", "sure-15dk": "15 dakikadan fazla kaldı"}
-    print("\nNe yaptılar (olay sayımı)")
-    for ad, (k, n) in sorted(toplam.items(), key=lambda x: -x[1][1]):
-        print(f"  {adlar.get(ad, ad):<42} {k:>5} kişi {n:>6} kez")
-    boya = sorted(((r["requestPath"].split("/olay/", 1)[1].strip("/"), r["pageviews"]) for r in satir
-                   if "/olay/boyandi/" in r["requestPath"]), key=lambda x: -x[1])[:10]
-    if boya:
-        print("\nEn çok boyanan sayfalar (cilt/sayfa)")
-        for yol, n in boya:
-            print(f"  {yol.replace('boyandi/', ''):<42} {n:>6} kez")
-    huni = {}
-    for r in satir:
-        parca = r["requestPath"].split("/olay/", 1)[1].strip("/").split("/")
-        if parca[0].startswith("test-") and len(parca) > 1:
-            huni.setdefault(parca[1], {})[parca[0]] = r["visitors"]
+        bolum, kalan = r["requestPath"].strip("/").split("/olay/", 1)
+        parca = kalan.strip("/").split("/")
+        ad, ayr = parca[0], "/".join(parca[1:])
+        anahtar = (bolum, ad)
+        t = toplam.setdefault(anahtar, [0, 0]); t[0] += r["visitors"]; t[1] += r["pageviews"]
+        if ayr:
+            ayrinti.setdefault(anahtar, []).append((ayr, r["pageviews"]))
+        if ad.startswith("test-") and ayr:
+            huni.setdefault(ayr, {})[ad] = r["visitors"]
+    bolumler = sorted({b for b, _ in toplam})
+    print("\nNe yaptılar (olay sayımı; 'kişi' ayrıntılar toplandığı için yaklaşık)")
+    for b in bolumler:
+        if len(bolumler) > 1:
+            print(f"  [{b}]")
+        for (bb, ad), (k, n) in sorted(toplam.items(), key=lambda x: -x[1][1]):
+            if bb != b:
+                continue
+            print(f"    {ADLAR.get(ad, ad):<40} {k:>5} kişi {n:>6} kez")
+            ust = sorted(ayrinti.get((bb, ad), []), key=lambda x: -x[1])[:5]
+            if ust and not ad.startswith("test-"):
+                print("      en çok: " + ", ".join(f"{a} ({n2})" for a, n2 in ust))
     if huni:
         print("\nTestler (kişi): başladı → yarısı → bitirdi → paylaştı · bitirme oranı")
         for test, h in sorted(huni.items(), key=lambda x: -x[1].get("test-basladi", 0)):

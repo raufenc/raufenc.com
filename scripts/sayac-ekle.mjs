@@ -7,10 +7,12 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ETIKET = '<script defer src="/_vercel/insights/script.js"></script>';
+// Ortak sayaç (süre, ses/video, dış bağlantı, data-sayac, uygulama olayları): Vercel etiketinden hemen önce
+const SAYAC = '<script defer src="/lib/sayac.js"></script>';
 const ATLA = new Set(['node_modules', '.git', '.github', '.vercel', '_video-studio', 'tools', 'tests']);
 
 export function sayacEkle(kok) {
-  let eklenen = 0, taranan = 0;
+  let eklenen = 0, ortak = 0, taranan = 0;
   const gez = (dizin) => {
     for (const g of readdirSync(dizin, { withFileTypes: true })) {
       if (g.isDirectory()) {
@@ -21,14 +23,22 @@ export function sayacEkle(kok) {
       const yol = join(dizin, g.name);
       const t = readFileSync(yol, 'utf8');
       taranan++;
-      if (t.includes('/_vercel/insights/script.js') || t.includes('src="/k/git.js"')) continue;
+      if (t.includes('src="/k/git.js"')) continue;                  // karekod sayfası: kendi sayacı var
       if (/http-equiv="refresh"\s+content="0/i.test(t)) continue; // anında yönlenen ara sayfa
-      const m = /<\/head>/i.exec(t);
-      if (!m) continue; // parça / şablon
-      writeFileSync(yol, t.slice(0, m.index) + ETIKET + '\n' + t.slice(m.index));
-      eklenen++;
+      let yeni = t;
+      if (!yeni.includes('/_vercel/insights/script.js')) {
+        const m = /<\/head>/i.exec(yeni);
+        if (!m) continue; // parça / şablon
+        yeni = yeni.slice(0, m.index) + ETIKET + '\n' + yeni.slice(m.index);
+        eklenen++;
+      }
+      if (!yeni.includes('src="/lib/sayac.js"')) {
+        const m = /<script[^>]*\/_vercel\/insights\/script\.js[^>]*>/i.exec(yeni);
+        if (m) { yeni = yeni.slice(0, m.index) + SAYAC + '\n' + yeni.slice(m.index); ortak++; }
+      }
+      if (yeni !== t) writeFileSync(yol, yeni);
     }
   };
   gez(kok);
-  return { eklenen, taranan };
+  return { eklenen, ortak, taranan };
 }
