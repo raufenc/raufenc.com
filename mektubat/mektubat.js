@@ -21,19 +21,17 @@
   const menu = D.querySelector('.menu-dugme');
   if (menu) menu.addEventListener('click', () => D.querySelector('.ust nav').classList.toggle('acik'));
 
-  /* okuma kipleri */
-  const kipler = D.querySelectorAll('.kipler [data-kip]');
-  function kipKur(k) {
-    D.body.classList.remove('kip-metin', 'kip-serh', 'kip-ders');
-    D.body.classList.add('kip-' + k);
+  /* okuma biçimi: Türkçesi / Farsça aslı / yan yana */
+  const kipler = D.querySelectorAll('.kip-sec [data-kip]');
+  function kipKur(k, kaydet) {
+    if (k === 'yanyana' && innerWidth < 1000) k = 'terceme';
+    D.body.dataset.kip = k;
     kipler.forEach(b => b.setAttribute('aria-pressed', b.dataset.kip === k));
-    koy('kip', k);
-    if (k === 'ders' && VERI.videolar && VERI.videolar.length) oynat(VERI.videolar[0].id, VERI.hiz && VERI.hiz[0] ? VERI.hiz[0].t : 0, false);
+    if (kaydet) koy('okuma', k);
   }
   if (kipler.length) {
-    kipler.forEach(b => b.addEventListener('click', () => kipKur(b.dataset.kip)));
-    let k = al('kip', 'serh'); if (k === 'ders' && !(VERI.videolar || []).length) k = 'serh';
-    D.body.classList.add('kip-' + k); kipler.forEach(b => b.setAttribute('aria-pressed', b.dataset.kip === k));
+    kipler.forEach(b => b.addEventListener('click', () => { kipKur(b.dataset.kip, true); D.querySelector('.kip-sec').scrollIntoView({ block: 'start', behavior: 'smooth' }); }));
+    kipKur(new URLSearchParams(location.search).get('kip') || al('okuma', 'terceme'), false);
   }
 
   /* sözlük açılır kutusu */
@@ -45,7 +43,7 @@
     e.preventDefault(); popKapat();
     const m = (VERI.terimler || {})[t.dataset.t]; if (!m) return;
     pop = D.createElement('div'); pop.className = 'pop'; pop.setAttribute('role', 'dialog');
-    pop.innerHTML = `<b>${m.ad}${m.ar ? ` <span class="osm" lang="ar" dir="rtl">${m.ar}</span>` : ''}</b><div>${m.kisa}</div>${m.hal ? '<div class="hal-notu" style="font-size:.8rem;color:var(--gul);font-style:italic;margin-top:.3rem">Bu, yaşanarak bilinen bir hâldir; tarif yalnız kelimenin anlaşılması içindir.</div>' : ''}<a href="/mektubat/sozluk/#${t.dataset.t}">Sözlükte aç →</a>${m.dl ? ` · <a href="https://www.dinilugat.com/ne-demek/${m.dl}" target="_blank" rel="noopener">Dînî Lügat</a>` : ''}`;
+    pop.innerHTML = `<b>${m.ad}${m.ar ? ` <span class="osm" lang="ar" dir="rtl">${m.ar}</span>` : ''}</b><div>${m.kisa}</div><a href="/mektubat/sozluk/#${t.dataset.t}">Lügatte aç</a>${m.dl ? ` · <a href="https://www.dinilugat.com/ne-demek/${m.dl}" target="_blank" rel="noopener">Dînî Lügat →</a>` : ''}`;
     D.body.appendChild(pop);
     const r = t.getBoundingClientRect(), w = Math.min(352, innerWidth - 24);
     pop.style.width = w + 'px';
@@ -127,6 +125,13 @@
   if (sz) sz.addEventListener('input', () => {
     const q = sade(sz.value.trim());
     D.querySelectorAll('.madde').forEach(m => { m.hidden = q && !sade(m.textContent).includes(q); });
+  });
+
+  /* mektup listesi süzgeci */
+  const ls = D.getElementById('liste-suz');
+  if (ls) ls.addEventListener('input', () => {
+    const q = sade(ls.value.trim());
+    D.querySelectorAll('.s-satir').forEach(m => { const no = m.querySelector('.no').textContent; m.hidden = q && !(/^\d+$/.test(q) ? no === q : sade(m.textContent).includes(q)); });
   });
 
   /* arama */

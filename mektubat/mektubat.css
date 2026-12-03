@@ -367,4 +367,79 @@ html.gece .sade .serh.derste{background:#1b2a22;border-color:#2f4434}
 .sade .yazili summary{cursor:pointer;font-family:var(--f-arayuz);font-size:.95rem;color:var(--soluk);padding:.3rem 0}
 .sade .yazili div{padding:.4rem 0 0;line-height:1.7}
 
+/* ===== ASLIYLA (3 Ara: YZ metni yok; Hakîkat metni + Farsça aslı + hocanın sözü) ===== */
+.asl{background:var(--zemin)}
+.asl .serlevha{background:none;color:var(--laci);max-width:var(--sutun);margin:2rem auto 0;border-radius:0;overflow:visible}
+.asl .serlevha::before,.asl .serlevha::after{display:none}
+.asl .serlevha-ic{padding:1.4rem 1.2rem 1.2rem;border-top:3px double var(--altin);border-bottom:1px solid var(--altin);background:none}
+.asl .serlevha-ic::before,.asl .serlevha-ic::after{display:none}
+.asl .serlevha .ust-satir{color:var(--soluk);letter-spacing:.08em;text-transform:none;font-size:.9rem}
+.asl .serlevha h1{color:var(--laci);margin:.3rem 0 .5rem}
+.asl .serlevha .alt{color:var(--murekkep);font-style:normal}
+.kunye-cumle{font-family:var(--f-metin);font-style:italic;font-size:1.22rem;line-height:1.55;margin:.2rem auto .7rem;max-width:36rem;color:var(--murekkep)}
+.kunye-alt{font-family:var(--f-arayuz);font-size:.86rem;color:var(--soluk)}
+.asl .pasaj + .pasaj::before{display:none}
+.asl .pasaj{padding:.2rem 0 .9rem}
+.asl .metin{background:none;border:0;padding:0;box-shadow:none;font-size:1.3rem;line-height:1.8;margin:0;text-indent:1.6em;hyphens:auto}
+.asl .pasaj:first-child .metin{text-indent:0}
+.asl .metin .t{font:inherit}
+.okuma{max-width:var(--sutun);margin:0 auto;padding:0 1.2rem}
+.tr-sutun{min-width:0}
+/* okuma biçimi seçici */
+.kip-sec{display:flex;justify-content:center;gap:0;margin:1.4rem auto 1.6rem;max-width:var(--sutun);padding:0 1rem}
+.kip-sec button{font-family:var(--f-arayuz);font-size:1rem;padding:.6rem 1.1rem;border:1.5px solid var(--laci);background:var(--kagit);color:var(--laci);margin-left:-1.5px}
+.kip-sec button:first-child{border-radius:99px 0 0 99px;margin-left:0}.kip-sec button:last-child{border-radius:0 99px 99px 0}
+.kip-sec button[aria-pressed=true]{background:var(--laci);color:#fff}
+.kip-sec .genis{display:none}
+@media(min-width:1000px){.kip-sec .genis{display:block}.kip-sec button:nth-child(2){border-radius:0}}
+@media(max-width:999px){.kip-sec button:nth-child(2){border-radius:0 99px 99px 0}}
+/* Farsça sütun */
+.fa-sutun{display:none}
+.fa-ust{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-family:var(--f-arayuz);color:var(--laci);border-bottom:1px solid var(--cizgi);padding-bottom:.4rem;margin-bottom:.5rem}
+.fa-ust span{color:var(--soluk);font-size:.88rem}
+.fa-not{font-family:var(--f-arayuz);font-size:.88rem;color:var(--soluk);margin:.2rem 0 .8rem}
+.fa-sutun figure{margin:0 0 1rem;background:#f6eedb;border:1px solid var(--cizgi);border-radius:4px;padding:.5rem;box-shadow:var(--golge)}
+.fa-sutun img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.fa-sutun figcaption{font-family:var(--f-arayuz);font-size:.82rem;color:var(--soluk);text-align:center;padding-top:.35rem}
+body[data-kip=asil] .tr-sutun{display:none}
+body[data-kip=asil] .fa-sutun{display:block;max-width:46rem;margin:0 auto}
+@media(min-width:1000px){
+  body[data-kip=yanyana] .okuma{max-width:84rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4rem;align-items:start}
+  body[data-kip=yanyana] .fa-sutun{display:block;position:sticky;top:4.6rem;max-height:calc(100vh - 5.4rem);overflow:auto;padding-right:.3rem}
+}
+@media(max-width:999px){body[data-kip=yanyana] .fa-sutun{display:block;margin-top:2rem}}
+/* hocanın sözü */
+.hoca{margin:.7rem 0 .4rem;background:#f1f4ec;border:1px solid #d5dfc6;border-radius:10px}
+.hoca summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;padding:.7rem 1rem;font-family:var(--f-arayuz)}
+.hoca summary::-webkit-details-marker{display:none}
+.hoca summary::before{content:"＋";color:var(--nefti);font-weight:700}
+.hoca[open] summary::before{content:"－"}
+.hoca summary span{color:var(--nefti);font-weight:600;font-size:1.02rem}
+.hoca summary small{color:var(--soluk);font-size:.86rem}
+.hoca-ic{padding:0 1.1rem .8rem;font-family:var(--f-serh);font-size:1.1rem;line-height:1.75}
+.hoca-ic p{margin:.2rem 0 .8rem}
+.zaman{font-family:var(--f-arayuz);font-size:.78rem;border:1px solid var(--nefti);color:var(--nefti);background:#fff;border-radius:99px;padding:.05rem .55rem;margin-right:.2rem;vertical-align:.12em;cursor:pointer}
+.zaman:hover{background:var(--nefti);color:#fff}
+.asl .dinle{margin:.3rem 0 .6rem}
+/* lügat */
+.s-lugat{max-width:var(--sutun);margin:2.4rem auto 0;padding:1.2rem 1.4rem;border-top:3px double var(--altin);margin-inline:max(1rem,calc(50% - var(--sutun)/2))}
+.s-lugat h2{font-family:var(--f-baslik);color:var(--laci);font-size:1.45rem;margin:0 0 .6rem}
+.s-lugat p{font-size:1.04rem;line-height:1.6;margin:.35rem 0}
+.s-lugat .kaynak{font-family:var(--f-arayuz);font-size:.85rem;color:var(--soluk);margin-top:.8rem}
+.harf{font-family:var(--f-baslik);color:var(--gul);font-size:1.6rem;margin:1.4rem 0 .2rem}
+/* ana sayfa ve liste */
+.fa-kesit{display:block;background:#f6eedb;border:1px solid var(--cizgi);border-radius:6px;padding:.4rem;overflow:hidden}
+.fa-kesit img{mix-blend-mode:multiply;border-radius:0}
+.asl .s-satir .no{flex:0 0 3.2rem;width:3.2rem;height:3.2rem;border-radius:50%}
+.s-hepsi{text-align:center;margin-top:1.2rem}.s-hepsi .s-buyuk{display:inline-flex}
+#liste-suz{margin:0 0 1rem}
+@media(max-width:520px){.asl .metin{font-size:1.2rem;padding:0;text-indent:1.2em}.kunye-cumle{font-size:1.1rem}.okuma{padding:0 1rem}}
+.asl .metin .t,.asl .metin .ilave{text-indent:0}
+.asl .bordur{background:none;height:4px;border-top:1px solid var(--altin);border-bottom:1px solid var(--altin)}
+.asl .s-ders-ic{flex-direction:row;flex-wrap:wrap;justify-content:center}
+.asl .s-ders .s-buyuk{flex:1 1 15rem;max-width:22rem;background:var(--kagit);color:var(--laci);border:1.5px solid var(--laci);box-shadow:none;font-size:1.08rem;min-height:3rem}
+.asl .s-ders .s-buyuk:hover{background:var(--laci);color:#fff}
+.asl .serlevha-ic{box-shadow:none}
+.asl .durak{display:none}.asl .blok h2{color:var(--laci)}
+
 .ilave{color:var(--soluk)}
