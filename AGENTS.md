@@ -42,3 +42,16 @@ Rauf'un 3 Kasım 2026 talimatı: kitabın dijital sitesi yönlendirme olarak de�
 
 - `iyilik/1/`, `iyilik/2/`, `iyilik/3/` sayfaları silinmez, taşınmaz, yeniden adlandırılmaz. Site yeniden tasarlansa da bu adresler o kitabı açmaya devam eder.
 - `scripts/verify-book-qr.mjs` içindeki `verifyIyilikPages` kontrolünü kaldırma veya atlatma.
+
+## Ziyaret sayacı ve karekodlar (Rauf, 3 Aralık 2026: "hepsini sayabilmeliyiz")
+
+Sitenin her sayfası Vercel Web Analytics ile sayılır; her karekod okutması da sayılır.
+
+- **Her yeni HTML sayfasının `<head>`'ine** `<script defer src="/_vercel/insights/script.js"></script>` konur. Sayfa üreten betiklere (beyitdefteri, usturlab `kur.py`, iyilik `kabuk.py`, masal `masal_site.py`) etiket eklendi; yeni üreteç yazarken de ekle. Denetim: `python3 scripts/sayac-denetle.py` (eksik varsa `--duzelt`).
+- **Yeni basılacak her karekod `https://raufenc.com/k/<ad>/` adresine gider**, doğrudan hedefe değil. Hedef her yer olabilir (bu site, GitHub Pages, YouTube, PDF). Sayfa ziyareti sayar (`k/git.js`), sonra hedefe gönderir.
+  1. `k/kodlar.json` içine `"<ad>": {"hedef": "...", "not": "hangi kitap, hangi sayfa"}` ekle (ad: küçük harf, rakam, tire).
+  2. `python3 scripts/karekod.py` → `k/<ad>/index.html` yazılır.
+  3. Karekodu `https://raufenc.com/k/<ad>/` için üret; adla birlikte commit + push.
+  - Basılmış bir `/k/` adı silinmez, değiştirilmez; yalnız hedefi değişebilir. `verifyKarekodPages` yayın kontrolü bunu korur.
+- **vercel.json'da dış adrese yönlendirme kuralı ile karekod yapma**: sayfa açılmadığı için sayılamaz. (Eski üç NöroTerbiye adresi bu yüzden sayılmıyor; yukarıdaki koruma gereği dokunulmaz.)
+- **Sayım raporu:** `python3 scripts/karekod-sayim.py [gün]`; `/k/` sayfaları ile basılı kitap adreslerini (masal, iyilik, 52beyit, `/aruz/?kitap` → `/k/sair-s108`) listeler. Hobby planı yalnız son 31 günü verir; anahtar eskiyse önce `vercel whoami`.

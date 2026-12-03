@@ -104,6 +104,25 @@ export function verifyMasalPages(root = new URL('..', import.meta.url)) {
   }
 }
 
+// Karekod sayacı (Rauf, 3 Aralık 2026): basılan her yeni karekod raufenc.com/k/<ad>/ adresine gider;
+// sayfa ziyareti Vercel Web Analytics'e yazıp hedefe yönlendirir. k/kodlar.json'daki her ad için sayfa
+// yerinde olmalı; basılmış bir ad silinmez. Sayfalar: python3 scripts/karekod.py
+export function verifyKarekodPages(root = new URL('..', import.meta.url)) {
+  const read = (file) => {
+    try {
+      return readFileSync(new URL(file, root), 'utf8');
+    } catch {
+      throw new Error(`Karekod sayfası eksik: /${file.replace(/index\.html$/, '')} (python3 scripts/karekod.py)`);
+    }
+  };
+  assert.ok(read('k/git.js').includes('/_vercel/insights/script.js'), 'k/git.js sayaç betiğini yüklemeli.');
+  const { kodlar } = JSON.parse(read('k/kodlar.json'));
+  for (const ad of Object.keys(kodlar)) {
+    assert.ok(read(`k/${ad}/index.html`).includes('src="/k/git.js"'), `/k/${ad}/ sayfası sayaçla yönlendirmeli.`);
+  }
+  return Object.keys(kodlar).length;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
     verifyBookQr(JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')));
@@ -114,6 +133,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     console.log('Şair Ne Demek İstedi?: /52beyit/ (dış karekod), /aruz/ (iç karekod) ve eski adres yönlendirmesi yerinde.');
     verifyMasalPages();
     console.log('Pedagojik Masallar: /masal/ ve 7 basılı karekod adresi yerinde.');
+    console.log(`Karekod sayacı: /k/ altında ${verifyKarekodPages()} karekod sayfası yerinde.`);
   } catch (error) {
     console.error(`Yayın durduruldu: ${error.message}`);
     process.exitCode = 1;
