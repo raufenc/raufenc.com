@@ -14,6 +14,31 @@
  * }
  */
 
+/* Sayaç (3 Ara 2026): her test /noroterbiye/olay/<olay>/<test>/ adresiyle sayılır (kişisel bilgi yok).
+ * Olaylar: test-basladi (ilk cevap), test-yarisi (soruların yarısı), test-bitirdi (sonuç), test-paylasti.
+ * Vercel özel olayları Pro ister; bu yüzden sanal sayfa görüntüleme. Rapor: scripts/trafik.py noroterbiye */
+function ntOlay(ad) {
+  try {
+    const slug = (location.pathname.match(/\/testler\/([a-z0-9-]+)/) || [, 'test'])[1];
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    (window.__ntKuyruk = window.__ntKuyruk || []).push(`/noroterbiye/olay/${ad}/${slug}/`);
+    if (!window.__ntSayac) {
+      window.__ntSayac = true;
+      window.va('beforeSend', e => {
+        if (e.type === 'pageview' && window.__ntKuyruk.length) e.url = location.origin + window.__ntKuyruk.shift();
+        return e;
+      });
+    }
+    window.va('pageview', {});
+  } catch (e) { /* sayaç hiçbir zaman testi bozmasın */ }
+}
+// Bir test turunda her olay bir kez: başladı, yarısı, bitirdi
+function ntIlerleme(tur, cevaplanan, toplam) {
+  if (cevaplanan >= 1 && !tur.basladi) { tur.basladi = true; ntOlay('test-basladi'); }
+  if (toplam > 1 && cevaplanan >= Math.ceil(toplam / 2) && cevaplanan < toplam && !tur.yarisi) { tur.yarisi = true; ntOlay('test-yarisi'); }
+}
+function ntBitti(tur) { if (!tur.bitti) { tur.bitti = true; ntOlay('test-bitirdi'); } }
+
 const TestEngine = {
   state: { current: 0, answers: [], total: 0, totalScore: 0 },
   config: null,
@@ -21,6 +46,7 @@ const TestEngine = {
   init(config) {
     this.config = config;
     this.state = { current: 0, answers: [], total: config.questions.length, totalScore: 0 };
+    this.tur = {};
     this.render();
   },
 
@@ -59,6 +85,7 @@ const TestEngine = {
     const q = this.config.questions[this.state.current];
     const secenek = q.secenekler[idx];
     this.state.answers[this.state.current] = { idx, puan: secenek.puan || 0 };
+    ntIlerleme(this.tur || (this.tur = {}), this.state.answers.filter(Boolean).length, this.state.total);
     this.state.totalScore = this.state.answers.reduce((sum, a) => sum + (a ? a.puan : 0), 0);
 
     // Kısa geri bildirim
@@ -87,6 +114,7 @@ const TestEngine = {
   },
 
   showResult(container) {
+    ntBitti(this.tur || (this.tur = {}));
     const { totalScore, total, answers } = this.state;
     const maxScore = this.config.questions.reduce((sum, q) =>
       sum + Math.max(...q.secenekler.map(s => s.puan || 0)), 0);
@@ -140,6 +168,7 @@ const TestEngine = {
   },
 
   shareResult() {
+    ntOlay('test-paylasti');
     const data = NT.load(`test_${this.config.slug || 'test'}`);
     if (!data) { NT.share(this.config.title, '', window.location.href); return; }
     const title = this.config.title || 'NöroTerbiye Test';
@@ -337,6 +366,7 @@ const KavramQuiz = {
     this.state.total = this.state.questions.length;
     this.state.current = 0;
     this.state.correct = 0;
+    this.tur = {};
     this.render();
   },
 
@@ -376,6 +406,7 @@ const KavramQuiz = {
     const q = this.state.questions[this.state.current];
     const isCorrect = key === q.dogru;
     if (isCorrect) this.state.correct++;
+    ntIlerleme(this.tur || (this.tur = {}), this.state.current + 1, this.state.total);
 
     const options = document.querySelectorAll('.nt-quiz-option');
     options.forEach(o => {
@@ -398,6 +429,7 @@ const KavramQuiz = {
   },
 
   showResult(container) {
+    ntBitti(this.tur || (this.tur = {}));
     const { correct, total } = this.state;
     const result = NT.calcScore(correct, total);
 
@@ -410,7 +442,7 @@ const KavramQuiz = {
           <div class="nt-meter-fill" style="width:${result.pct}%;background:var(--nt-${result.pct >= 60 ? 'green' : result.pct >= 40 ? 'amber' : 'red'})"></div>
         </div>
         <div class="nt-result-actions">
-          <button class="nt-btn nt-btn-primary" onclick="NT.share('Kavram Quizi Sonucum', '🧠 Kavram Quizi\\n📊 Sonuç: ${correct}/${total} — ${result.label}', window.location.href)">Sonucumu Paylaş</button>
+          <button class="nt-btn nt-btn-primary" onclick="ntOlay('test-paylasti');NT.share('Kavram Quizi Sonucum', '🧠 Kavram Quizi\\n📊 Sonuç: ${correct}/${total} — ${result.label}', window.location.href)">Sonucumu Paylaş</button>
           <button class="nt-btn nt-btn-secondary" onclick="KavramQuiz.init(SORU_BANKASI_DATA)">Tekrar Dene</button>
           <a href="/noroterbiye/sozluk/" class="nt-btn nt-btn-secondary">Sözlüğe Git</a>
           <a href="/noroterbiye/testler/" class="nt-btn nt-btn-ghost">Diğer Testler</a>

@@ -81,6 +81,8 @@ def olaylar(ortak, olay_f):
         ad = r["requestPath"].split("/olay/", 1)[1].split("/")[0]
         t = toplam.setdefault(ad, [0, 0]); t[0] += r["visitors"]; t[1] += r["pageviews"]
     adlar = {"boyandi": "boyamaya başladı", "bitirdi": "boyamayı bitirdi (Bitti)", "indirdi": "resmini indirdi",
+             "test-basladi": "teste başladı", "test-yarisi": "testin yarısına geldi",
+             "test-bitirdi": "testi bitirdi (sonucu gördü)", "test-paylasti": "sonucunu paylaştı",
              "sure-1dk": "1 dakikadan fazla kaldı", "sure-5dk": "5 dakikadan fazla kaldı", "sure-15dk": "15 dakikadan fazla kaldı"}
     print("\nNe yaptılar (olay sayımı)")
     for ad, (k, n) in sorted(toplam.items(), key=lambda x: -x[1][1]):
@@ -91,6 +93,17 @@ def olaylar(ortak, olay_f):
         print("\nEn çok boyanan sayfalar (cilt/sayfa)")
         for yol, n in boya:
             print(f"  {yol.replace('boyandi/', ''):<42} {n:>6} kez")
+    huni = {}
+    for r in satir:
+        parca = r["requestPath"].split("/olay/", 1)[1].strip("/").split("/")
+        if parca[0].startswith("test-") and len(parca) > 1:
+            huni.setdefault(parca[1], {})[parca[0]] = r["visitors"]
+    if huni:
+        print("\nTestler (kişi): başladı → yarısı → bitirdi → paylaştı · bitirme oranı")
+        for test, h in sorted(huni.items(), key=lambda x: -x[1].get("test-basladi", 0)):
+            b, y, s, pay = (h.get(k, 0) for k in ("test-basladi", "test-yarisi", "test-bitirdi", "test-paylasti"))
+            oran = f"%{round(100 * s / b)}" if b else "-"
+            print(f"  {test:<30} {b:>4} → {y:>4} → {s:>4} → {pay:>4}   {oran:>5}")
 
 
 if __name__ == "__main__":
