@@ -1,0 +1,1877 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ben Kimim?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="İçinde kalabalık bir grup var: midenden ninene, 15 yaşındaki hâlinden 10 yıl sonraki hâline. Yöneticisi sensin. NöroTerbiye'den bir grup sohbeti.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&family=Nunito:wght@400;600;700;800&display=swap">
+<style>[hidden]{display:none!important}
+/* Ben Kimim? · Grup sohbeti */
+:root{
+  --zemin:#EEF4F0; --duvar:#E3EDE7; --balon:#FFFFFF; --benim:#D6F5E2; --murekkep:#16211B; --soluk:#5F6F66; --cizgi:#D7E3DC;
+  --yesil:#14A05C; --yesil2:#0C7A45; --mavi:#2F6BFF; --mercan:#FF6B4A; --hardal:#F2B829; --mor:#7B5CF0;
+  --kagit:#FFFFFF; --kagit2:#F6FAF7; --kagit3:#EAF1EC; --civit:#2F6BFF; --fistik:#14A05C; --kiremit:#FF6B4A;
+  --f-govde:"Nunito","Segoe UI",system-ui,sans-serif; --f-bas:"Bricolage Grotesque","Nunito",system-ui,sans-serif; --f-alinti:"Literata",Georgia,serif; --f-etiket:"IBM Plex Mono",ui-monospace,monospace;
+  --golge:0 1px 1.5px rgba(22,33,27,.13); --r:18px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--zemin);color:var(--murekkep);font:400 16px/1.5 var(--f-govde);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--yesil2)}
+b,strong{font-weight:800}
+.gizli{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sar{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ===== Giriş: kilit ekranı ===== */
+.giris{min-height:100svh;display:grid;align-items:center;padding-block:clamp(28px,6vw,64px);background:
+  radial-gradient(1200px 600px at 85% 10%,#DDF7E8 0,transparent 60%),radial-gradient(900px 500px at 0% 100%,#E4ECFF 0,transparent 60%),var(--zemin)}
+.giris .ic{max-width:1160px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,64px);align-items:center}
+.giris h1{font:800 clamp(3.2rem,9vw,7rem)/.9 var(--f-bas);letter-spacing:-.035em;margin:0 0 .25em}
+.giris h1 i{font-style:normal;color:var(--yesil)}
+.giris .alt{font:600 clamp(1.15rem,2.4vw,1.5rem)/1.35 var(--f-govde);max-width:30ch;margin:0 0 1.1em}
+.giris .not{font-size:.9rem;color:var(--soluk);max-width:46ch;margin:14px 0 0}
+.yollar{display:flex;flex-wrap:wrap;gap:10px}
+.dugme{font:800 1rem/1 var(--f-govde);border:0;border-radius:999px;padding:.95em 1.4em;background:#fff;color:var(--murekkep);box-shadow:var(--golge),inset 0 0 0 1.5px var(--cizgi);cursor:pointer;transition:transform .12s,box-shadow .12s;text-decoration:none;display:inline-flex;align-items:center;gap:.5em}
+.dugme:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(22,33,27,.12),inset 0 0 0 1.5px var(--cizgi)}
+.dugme.dolu{background:var(--yesil);color:#fff;box-shadow:0 6px 16px rgba(20,160,92,.28)}
+.dugme.kucuk{font-size:.86rem;padding:.6em 1em}
+.dugme[disabled]{opacity:.45;cursor:default;transform:none}
+.telefon{justify-self:center;width:min(360px,100%);aspect-ratio:9/18.5;border-radius:44px;background:linear-gradient(160deg,#1C2A22,#0F1914);padding:14px;box-shadow:0 30px 60px rgba(22,33,27,.25),inset 0 0 0 2px #2c3a32;position:relative}
+.telefon .ekran{height:100%;border-radius:32px;overflow:hidden;background:linear-gradient(170deg,#3E8C6A 0%,#1D4B57 55%,#1B2C4A 100%);padding:52px 12px 16px;color:#fff;position:relative}
+.telefon .saat{text-align:center;font:300 4rem/1 var(--f-bas);letter-spacing:-.02em}
+.telefon .tarih{text-align:center;font-size:.9rem;opacity:.85;margin:4px 0 22px}
+.bildirim{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;padding:10px 12px;margin-bottom:8px;opacity:0;transform:translateY(10px);animation:bildir .5s forwards}
+.bildirim img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#fff}
+.bildirim b{font-size:.84rem;display:block}
+.bildirim span{font-size:.86rem;line-height:1.3;display:block;opacity:.95}
+@keyframes bildir{to{opacity:1;transform:none}}
+@media (max-width:820px){.giris .ic{grid-template-columns:1fr}.telefon{width:min(300px,82vw)}}
+
+/* ===== Uygulama düzeni ===== */
+.uygulama{display:grid;grid-template-columns:280px minmax(0,1fr) 150px;max-width:1400px;margin:0 auto;min-height:100vh;align-items:start}
+.uyeler{position:sticky;top:0;height:100vh;overflow:auto;padding:18px 12px 18px max(12px,env(safe-area-inset-left,0px));border-right:1px solid var(--cizgi);background:#F7FBF8}
+.uyeler h2{font:800 1.05rem/1 var(--f-bas);margin:6px 8px 12px;display:flex;justify-content:space-between;align-items:center}
+.uyeler h2 small{font:600 .78rem var(--f-govde);color:var(--soluk)}
+.uye{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:7px 8px;border-radius:12px}
+.uye.yaziyor{background:#E6F6EC}
+.uye img,.av{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:inset 0 0 0 1px var(--cizgi)}
+.uye b{display:block;font-size:.92rem;line-height:1.2}
+.uye small{display:block;font-size:.76rem;color:var(--soluk);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uye.yaziyor small{color:var(--yesil2);font-weight:700}
+.zaman{position:sticky;top:0;height:100vh;padding:22px 10px 22px 0;display:flex;flex-direction:column}
+.zaman .serit{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-left:18px}
+.zaman .serit::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--cizgi);border-radius:2px}
+.zaman button{all:unset;cursor:pointer;position:relative;font:700 .8rem/1.15 var(--f-govde);color:var(--soluk);padding:2px 0}
+.zaman button::before{content:"";position:absolute;left:-17px;top:4px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--cizgi)}
+.zaman button.gecildi{color:var(--murekkep)} .zaman button.gecildi::before{background:var(--yesil);box-shadow:none}
+.zaman button.simdi{color:var(--yesil2)} .zaman button.simdi::before{background:var(--yesil);box-shadow:0 0 0 4px #CDEFDB}
+.zaman button[disabled]{cursor:default;opacity:.55}
+.zaman .bas{font:800 .74rem var(--f-etiket);letter-spacing:.08em;text-transform:uppercase;color:var(--soluk);margin-bottom:12px}
+
+.sohbet{min-width:0;display:flex;flex-direction:column;min-height:100vh;background:var(--duvar);background-image:radial-gradient(rgba(22,33,27,.045) 1px,transparent 1.2px);background-size:22px 22px}
+.ust{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));background:rgba(247,251,248,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--cizgi)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#F7FBF8;z-index:30}
+.ust{top:env(safe-area-inset-top,0px)}
+.ust .grup{width:44px;height:44px;border-radius:50%;background:var(--yesil);display:grid;place-items:center;color:#fff;font:800 1.1rem var(--f-bas);flex:none}
+.ust .ad{min-width:0;flex:1}
+.ust .ad b{display:block;font:800 1.08rem/1.1 var(--f-bas)}
+.ust .ad small{display:block;font-size:.8rem;color:var(--soluk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ust .ad small.yaziyor{color:var(--yesil2);font-weight:700}
+.ust .yigin{display:none;align-items:center}
+.ust .yigin img{width:28px;height:28px;border-radius:50%;border:2px solid #F7FBF8;margin-left:-9px;background:#fff;object-fit:cover}
+.ust .arac{display:flex;gap:6px;flex:none}
+.ust .arac button{all:unset;cursor:pointer;font:700 .78rem var(--f-govde);padding:7px 11px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--cizgi);white-space:nowrap}
+.ust .arac button[aria-pressed="true"]{background:var(--yesil);color:#fff;box-shadow:none}
+.cip{display:none;position:sticky;top:calc(65px + env(safe-area-inset-top,0px));z-index:19;margin:8px auto 0;font:800 .78rem var(--f-govde);background:#fff;border-radius:999px;padding:5px 12px;box-shadow:var(--golge);width:max-content;max-width:92%}
+
+.akis{flex:1;width:100%;max-width:820px;margin:0 auto;padding:18px max(12px,env(safe-area-inset-right,0px)) 140px max(12px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:4px}
+.bolum{display:flex;justify-content:center;margin:26px 0 10px;scroll-margin-top:84px}
+.bolum span{font:800 .8rem var(--f-govde);background:#fff;color:var(--murekkep);border-radius:10px;padding:6px 14px;box-shadow:var(--golge);text-align:center}
+.bolum span i{font-style:normal;color:var(--yesil2)}
+.perde{text-align:center;margin:44px 0 16px}
+.perde .no{font:800 .74rem var(--f-etiket);letter-spacing:.12em;text-transform:uppercase;color:var(--yesil2)}
+.perde h2{font:800 clamp(2rem,5vw,3rem)/1 var(--f-bas);letter-spacing:-.02em;margin:.15em 0 .2em}
+.perde p{margin:0 auto;max-width:42ch;color:var(--soluk);font-weight:600}
+.sistem{align-self:center;max-width:88%;text-align:center;font:600 .84rem/1.4 var(--f-govde);background:#FFF6D6;color:#5A4A12;border-radius:10px;padding:6px 12px;margin:6px 0;box-shadow:var(--golge)}
+
+/* mesaj */
+.m{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:end;max-width:min(86%,620px);animation:gel .25s ease-out}
+.m+.m.ayni{margin-top:-1px}
+.m .av{width:36px;height:36px}
+.m.ayni .av{visibility:hidden}
+.balon{background:var(--balon);border-radius:var(--r);border-bottom-left-radius:6px;padding:8px 12px 7px;box-shadow:var(--golge);min-width:0;position:relative;overflow-wrap:anywhere}
+.m.ayni .balon{border-bottom-left-radius:6px;border-top-left-radius:6px}
+.balon .kim{display:block;font:800 .82rem/1.2 var(--f-govde);margin-bottom:2px}
+.m.ayni .balon .kim{display:none}
+.balon p{margin:0}
+.balon p+p{margin-top:.45em}
+.balon .saat{float:right;font-size:.68rem;color:var(--soluk);margin:6px 0 -2px 10px}
+.balon .duz{font-size:.7rem;color:var(--soluk);font-style:italic;margin-left:6px}
+.balon.silindi{color:var(--soluk);font-style:italic}
+.ben{align-self:flex-end;max-width:min(80%,560px);background:var(--benim);border-radius:var(--r);border-bottom-right-radius:6px;padding:8px 12px 7px;box-shadow:var(--golge);animation:gel .25s ease-out;margin:6px 0 2px}
+.ben .tik{color:#3BA0F0;font-size:.72rem;margin-left:8px;float:right;margin-top:6px}
+@keyframes gel{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.m.yaziyor .balon{width:64px;display:flex;gap:4px;justify-content:center;padding:13px 10px}
+.m.yaziyor .balon i{width:7px;height:7px;border-radius:50%;background:#9AA9A1;animation:nokta 1s infinite}
+.m.yaziyor .balon i:nth-child(2){animation-delay:.15s}.m.yaziyor .balon i:nth-child(3){animation-delay:.3s}
+@keyframes nokta{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.cikartma{width:150px;height:150px;object-fit:contain;mix-blend-mode:multiply}
+.m.cik .balon{background:transparent;box-shadow:none;padding:0}
+
+/* sesli mesaj */
+.ses{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;min-width:230px}
+.ses button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;background:var(--yesil);color:#fff;display:grid;place-items:center;font-size:.9rem}
+.ses .dalga{display:flex;gap:2px;align-items:center;height:28px}
+.ses .dalga i{flex:1;background:#B8C9BF;border-radius:2px;min-width:2px}
+.ses .dalga i.c{background:var(--yesil)}
+.ses small{font-size:.74rem;color:var(--soluk)}
+.dokum{margin-top:8px;font-size:.92rem;border-left:3px solid var(--cizgi);padding-left:9px;color:#33423A}
+
+/* iletilen kartlar */
+.kart{max-width:min(92%,640px);margin-left:44px;border-radius:var(--r);border-top-left-radius:6px;background:#fff;box-shadow:var(--golge);overflow:hidden;animation:gel .25s ease-out;margin-top:4px;margin-bottom:4px}
+.kart .ilet{display:flex;gap:6px;align-items:center;font:700 .74rem var(--f-govde);color:var(--soluk);padding:9px 14px 0;font-style:italic}
+.kart .ilet::before{content:"↪";font-style:normal;font-size:.9rem}
+.kart .ic{padding:6px 14px 12px}
+.kart h4{margin:2px 0 4px;font:800 1.02rem/1.25 var(--f-bas)}
+.kart p{margin:0;font-size:.95rem}
+.kart .kaynak{margin-top:8px;font:500 .74rem/1.35 var(--f-etiket);color:var(--soluk)}
+.kart.bilim{border-left:5px solid var(--mavi)}
+.kart.bilim .rozet{display:inline-block;font:800 .66rem var(--f-etiket);letter-spacing:.08em;text-transform:uppercase;color:var(--mavi);background:#E8EFFF;border-radius:6px;padding:2px 7px;margin-bottom:4px}
+.kart.kitap{border-left:5px solid var(--yesil);background:#FBFDF9}
+.kart.kitap blockquote{margin:2px 0 0;font:italic 400 1.05rem/1.5 var(--f-alinti);color:#1E2B24}
+.kart.mercek{border-left:5px solid var(--hardal)}
+.kart.mercek summary{cursor:pointer;list-style:none;padding:10px 14px;font:800 .92rem var(--f-govde);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.kart.mercek summary::-webkit-details-marker{display:none}
+.kart.mercek summary::after{content:"Aç";font:700 .74rem var(--f-govde);color:var(--soluk);background:var(--kagit3);border-radius:999px;padding:3px 10px}
+.kart.mercek[open] summary::after{content:"Kapat"}
+.kart.mercek .ic p+p{margin-top:.5em}
+.kart.yetki{border-left:5px solid var(--murekkep)}
+.olcek{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0 6px}
+.olcek i{height:8px;border-radius:4px;background:var(--cizgi)}
+.olcek i.d{background:var(--yesil)}
+.olcek-ad{display:flex;justify-content:space-between;font:700 .7rem var(--f-govde);color:var(--soluk)}
+.kart.sira{background:var(--yesil);color:#fff;border-left:0}
+.kart.sira .ilet{color:#DDF5E7}
+.kart.sira p{font:700 1.02rem/1.4 var(--f-govde)}
+.kart.ilet2 .cok{display:inline-flex;gap:5px;align-items:center;font:700 .72rem var(--f-govde);color:var(--soluk);padding:9px 14px 0}
+
+/* oyun */
+.oyun{max-width:min(96%,680px);margin:6px 0 6px 44px;background:#fff;border-radius:22px;border-top-left-radius:6px;box-shadow:0 2px 10px rgba(22,33,27,.08),inset 0 0 0 1.5px #CFE3D7;padding:14px clamp(12px,2.5vw,20px) 16px;animation:gel .3s ease-out;position:relative}
+.oyun>.etiket{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font:800 .74rem var(--f-etiket);letter-spacing:.06em;text-transform:uppercase;color:var(--yesil2);margin-bottom:6px}
+.oyun>.etiket span:first-child::before{content:"▶ ";}
+.oyun .yonerge{font-size:.95rem;color:var(--soluk);margin:0 0 .8em}
+.oyun .alan{background:var(--kagit2);border-radius:14px;min-height:120px;display:grid;place-items:center;position:relative;overflow:hidden;user-select:none;box-shadow:inset 0 0 0 1.5px var(--cizgi)}
+.oyun .buyuk{font:800 clamp(2rem,6.5vw,3.2rem)/1.1 var(--f-bas);letter-spacing:.01em}
+.oyun .olcum{font:800 1.8rem var(--f-bas);color:var(--mavi)}
+.oyun .sonuc{border-top:1.5px dashed var(--cizgi);margin-top:14px;padding-top:12px}
+.oyun .sonuc p,.oyun .ac p,.oyun .ac2 p{margin:.3em 0}
+.oyun table{border-collapse:collapse;width:100%;font-size:.9rem}
+.oyun td,.oyun th{border-bottom:1px solid var(--cizgi);padding:6px 4px;text-align:left;vertical-align:top}
+.oyun .izgara{display:grid;gap:8px}
+.oyun .kaydir{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:.93rem;margin:4px 0}
+@media (max-width:520px){.oyun .kaydir{grid-template-columns:1fr 2.4em}.oyun .kaydir>:first-child{grid-column:1/-1}}
+.oyun input[type=range]{width:100%;accent-color:var(--yesil)}
+.oyun input[type=text],.oyun input[type=number],.oyun textarea{border:1.5px solid var(--cizgi);border-radius:10px;background:#fff;padding:.45em .7em;min-width:0;max-width:100%}
+.oyun input[type=text]{width:100%}
+.oyun input[type=checkbox]{accent-color:var(--yesil);width:1.1em;height:1.1em;vertical-align:-.15em;margin-right:.4em}
+.oyun label{cursor:pointer}
+.bar{height:10px;border-radius:6px;background:var(--cizgi);position:relative;overflow:hidden}
+.bar>i{position:absolute;inset:0 auto 0 0;background:var(--yesil);border-radius:6px}
+.secenek{display:flex;flex-wrap:wrap;gap:8px}
+.secenek button{border:0;background:#fff;border-radius:999px;padding:.5em 1em;cursor:pointer;font:700 .92rem var(--f-govde);box-shadow:inset 0 0 0 1.5px var(--cizgi)}
+.secenek button[aria-pressed="true"]{background:var(--murekkep);color:#fff;box-shadow:none}
+.secenek button:disabled{opacity:.55;cursor:default}
+.dogru{color:var(--yesil2);font-weight:800}.yanlis{color:#D2462A;font-weight:800}
+.ufak{font-size:.86rem;color:var(--soluk)}
+.muhur{display:inline-flex;align-items:center;gap:6px;font:700 .66rem var(--f-etiket);letter-spacing:.1em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:#EFE9FF;color:var(--mor)}
+.oyun-son{display:flex;justify-content:flex-end;margin-top:10px}
+
+/* yanıt çubuğu */
+.yanit{position:sticky;bottom:0;z-index:15;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:linear-gradient(to top,var(--duvar) 70%,rgba(227,237,231,0))}
+.yanit .ic{max-width:820px;margin:0 auto}
+.secimler{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-bottom:8px}
+.secimler button{all:unset;cursor:pointer;background:#fff;color:var(--yesil2);font:800 .95rem/1.25 var(--f-govde);padding:10px 16px;border-radius:18px;border-bottom-right-radius:6px;box-shadow:0 2px 8px rgba(22,33,27,.1),inset 0 0 0 1.5px #BFE6CF;max-width:100%;animation:gel .25s ease-out}
+.secimler button:hover{background:#F0FBF4}
+.secimler button.ana{background:var(--yesil);color:#fff;box-shadow:0 4px 12px rgba(20,160,92,.3)}
+.kutu{display:flex;gap:8px;align-items:center}
+.kutu .yazi{flex:1;background:#fff;border-radius:999px;padding:11px 16px;color:#9AA9A1;font-size:.95rem;box-shadow:var(--golge);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kutu .gonder{width:44px;height:44px;border-radius:50%;background:var(--yesil);display:grid;place-items:center;color:#fff;flex:none;box-shadow:var(--golge)}
+
+/* fıtrat sessizliği */
+.sessiz{margin:40px -12px;padding:clamp(36px,7vw,72px) clamp(18px,5vw,56px);background:#FBF8EF;border-radius:28px;text-align:center;box-shadow:0 10px 40px rgba(22,33,27,.06)}
+.sessiz .rakam{font:300 clamp(4rem,12vw,7rem)/1 var(--f-alinti);color:#B9A46A}
+.sessiz h3{font:800 2rem var(--f-bas);margin:.1em 0 .4em}
+.sessiz p{max-width:56ch;margin:.6em auto;font-size:1.02rem}
+.sessiz blockquote{max-width:56ch;margin:1.2em auto;font:italic 400 1.12rem/1.55 var(--f-alinti)}
+.sessiz cite{display:block;font:600 .72rem var(--f-etiket);font-style:normal;color:var(--soluk);margin-top:6px;letter-spacing:.04em}
+
+/* grup bilgisi (künye) */
+.bilgi{margin:36px 0 10px;background:#fff;border-radius:26px;box-shadow:0 8px 30px rgba(22,33,27,.08);overflow:hidden}
+.bilgi .kapak{background:linear-gradient(135deg,var(--yesil),#0E6B8F);color:#fff;padding:26px clamp(18px,4vw,32px)}
+.bilgi .kapak h2{font:800 clamp(1.8rem,4.5vw,2.6rem)/1 var(--f-bas);margin:0 0 .25em;letter-spacing:-.02em}
+.bilgi .kapak p{margin:0;opacity:.92;max-width:52ch}
+.bilgi .govde{padding:18px clamp(16px,4vw,32px) 24px}
+.bilgi label{display:grid;gap:5px;margin:12px 0}
+.bilgi label span{font:800 .78rem var(--f-etiket);letter-spacing:.06em;text-transform:uppercase;color:var(--soluk)}
+.bilgi input{border:1.5px solid var(--cizgi);border-radius:12px;padding:.6em .8em;width:100%;background:var(--kagit2)}
+.bilgi .bes{display:grid;gap:8px}
+.bilgi .bes label{grid-template-columns:auto 1fr;align-items:center;margin:0}
+.bilgi .bes label span{text-transform:none;letter-spacing:0;font:800 .95rem var(--f-govde);color:var(--murekkep)}
+.profil{margin-top:18px;border-radius:20px;background:var(--kagit2);box-shadow:inset 0 0 0 1.5px var(--cizgi);padding:18px}
+.profil .ust2{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.profil .ust2 .grup{width:56px;height:56px;border-radius:50%;background:var(--yesil);color:#fff;display:grid;place-items:center;font:800 1.4rem var(--f-bas)}
+.profil dl{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 14px;font-size:.95rem}
+.profil dt{font-weight:800;color:var(--soluk)}
+.profil dd{margin:0}
+.profil .soz{margin-top:14px;font:italic 400 1.02rem/1.5 var(--f-alinti);border-top:1.5px dashed var(--cizgi);padding-top:12px}
+@media (max-width:560px){.profil dl{grid-template-columns:1fr}.profil dt{margin-top:6px}}
+.oneri{margin-top:12px}
+.oneri summary{cursor:pointer;font-weight:800}
+.oneri ul{padding-left:1.1em;display:grid;gap:8px}
+.baglantilar{margin:24px 0 0;background:#fff;border-radius:22px;padding:18px clamp(16px,4vw,28px);box-shadow:var(--golge)}
+.baglantilar summary{cursor:pointer;font:800 1.05rem var(--f-bas)}
+.baglantilar ol{font-size:.86rem;padding-left:1.4em;color:#33423A}
+.baglantilar li{margin:.3em 0}
+.alt-bilgi{text-align:center;font-size:.8rem;color:var(--soluk);padding:30px 16px 60px}
+
+/* duyarlı */
+@media (max-width:1180px){.uygulama{grid-template-columns:250px minmax(0,1fr)}.zaman{display:none}.cip{display:block}}
+@media (max-width:860px){.uygulama{grid-template-columns:minmax(0,1fr)}.uyeler{display:none}.ust .yigin{display:flex}}
+@media (max-width:520px){.ust .yigin{display:none}.m{max-width:94%}.kart{margin-left:0;max-width:100%}.oyun{margin-left:0;max-width:100%}.ust .arac button.hiz{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* yeni mesaj cevap çubuğunun arkasında kalmasın */
+.akis > *{scroll-margin-bottom:190px;scroll-margin-top:96px}
+.akis{padding-bottom:40px}
+
+/* araştırma kartı: iletilmiş değil */
+.kart .ilet.bilimne{font-style:normal;color:var(--mavi)} .kart .ilet.bilimne::before{content:none}
+/* tepki */
+.balon.tepkili,.ben.tepkili{margin-bottom:16px} .ben{position:relative}
+.tepki{position:absolute;bottom:-14px;right:12px;background:#fff;border-radius:999px;padding:1px 8px;font:600 .82rem/1.5 var(--f-govde);box-shadow:0 1px 4px rgba(22,33,27,.18);white-space:nowrap;animation:gel .25s ease-out}
+.ben .tepki{right:auto;left:12px}
+/* anket */
+.m.anketm{max-width:min(90%,460px)} .m.anketm .balon{width:100%}
+.anket{display:grid;gap:6px;padding:2px 0 2px}
+.a-bas{font:700 .72rem var(--f-govde);color:var(--soluk);letter-spacing:.02em}
+.a-soru{font:800 1.04rem/1.3 var(--f-govde)}
+.a-ip{color:var(--soluk);font-size:.8rem;margin-bottom:2px}
+.a-sec{all:unset;cursor:pointer;display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;align-items:center;column-gap:10px;row-gap:5px;padding:6px 2px;border-radius:10px}
+.a-sec:hover:not(:disabled){background:#F1F7F3} .a-sec:focus-visible{outline:2px solid var(--yesil)}
+.a-yuv{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #A9BDB1;display:grid;place-items:center}
+.a-sec.secili .a-yuv{background:var(--yesil);box-shadow:none} .a-sec.secili .a-yuv::after{content:"✓";color:#fff;font:800 .7rem var(--f-govde)}
+.a-t{font:600 .97rem/1.3 var(--f-govde)}
+.a-say{font:700 .85rem var(--f-govde);color:var(--soluk);min-width:1ch;text-align:right;visibility:hidden}
+.a-kim{display:flex} .a-kim img,.a-kim .a-sen{width:20px;height:20px;border-radius:50%;margin-left:-6px;box-shadow:0 0 0 2px #fff;background:#fff} .a-kim .a-sen{display:grid;place-items:center;background:var(--yesil);color:#fff;font:800 .62rem var(--f-govde)}
+.a-cubuk{grid-column:2 / -1;height:6px;border-radius:6px;background:#E3ECE6;overflow:hidden}
+.a-cubuk i{display:block;height:100%;width:0;background:var(--yesil);border-radius:6px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.anket.oylandi .a-say{visibility:visible} .anket:not(.oylandi) .a-cubuk i{width:0!important}
+.a-alt{border-top:1px solid #E6EEE9;margin-top:4px;padding-top:8px;text-align:center;color:var(--yesil2);font:700 .88rem var(--f-govde)}
+.a-ipucu{font:800 .95rem var(--f-govde);color:var(--yesil2);background:#fff;border-radius:18px;padding:10px 16px;box-shadow:0 2px 8px rgba(22,33,27,.1)}
+@media (prefers-reduced-motion:reduce){.a-cubuk i{transition:none}}
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div id="uygulama-kok"></div>
+<script>/* Ben Kimim? · Grup Sohbeti senaryosu
+   Satır dili:  uye: metin | sen: metin | #: sistem | ?anahtar A | B | C | 1> (yalnız 1. seçenekte)
+   kart: başlık | metin | kaynak   not: başlık | metin | kaynak   kitap: metin | kaynak
+   mercek: Gelenek|NöroTerbiye | metin (\n paragraf)   yetki: 0-4 | metin   sira: metin
+   oyun: ad   ses: uye | süre | döküm   cik: uye | n   sil: uye   duz: uye | metin   ilet: uye | metin
+   yaz: anahtar | ipucu   f: işlev   {anahtar} = okurun cevabı */
+window.BK = window.BK || {};
+(function(){
+var ON = "bksohbet:", D = document;
+BK.oku = function(k, v){ try{ var s = localStorage.getItem(ON+k); return s==null ? v : JSON.parse(s); }catch(e){ return v; } };
+BK.yaz = function(k, v){ try{ localStorage.setItem(ON+k, JSON.stringify(v)); }catch(e){} try{ D.dispatchEvent(new CustomEvent("bk-veri",{detail:k})); }catch(e){} };
+BK.kacis = function(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); };
+BK.muhur = function(m){ if(m==="saglam") return '<span class="muhur saglam">Sağlam bulgu</span>'; if(m==="model") return '<span class="muhur model">Model</span>'; return ""; };
+BK.sahne = function(){ return "baklava"; };
+BK.sahneler = {baklava:{ad:"İkinci dilim baklava"}};
+
+var U = function(ad, renk, durum){ return {ad:ad, renk:renk, durum:durum}; };
+var uyeler = {
+  dop:U("Dopamin","#2F5BEA","her şeyi satarım"),
+  tep:U("Tepsi","#A86A00","köşedeki en fıstıklısı"),
+  mid:U("Midem","#D9480F","doydum dedim"),
+  bey:U("Uykusuz Beyin","#7048E8","son uyku: 5 sa 12 dk"),
+  pil:U("Otomatik Pilot","#495057","otomatik yanıt açık"),
+  g15:U("15 Yaşındaki Ben","#1971C2","çevrimiçi (gizli)"),
+  cok:U("Çocukluğum","#D6336C","bayram sabahı"),
+  kar:U("Annemin Karnı","#C2255C","son görülme: dünyaya gelmeden"),
+  dna:U("Genlerim","#9C36B5","%49, ortalama"),
+  ded:U("Dedem","#8B5E34","son görülme: 1938"),
+  nin:U("Ninem","#9C6B1F","son görülme: 1941"),
+  haf:U("Hafızam","#5C6F7E","düzenleniyor…"),
+  soz:U("Basın Sözcüm","#C92A2A","açıklama hazırlanıyor"),
+  huy:U("Huyum","#2B8A3E","renk değiştiriyor"),
+  vic:U("Vicdanım","#0B7285","sessiz ama burada"),
+  on:U("10 Yıl Sonraki Ben","#B08900","2036'dan yazıyor")
+};
+Object.keys(uyeler).forEach(function(k){ uyeler[k].img = "img/a/"+k+".jpg"; });
+
+BK.sohbet = {
+onek: ON,
+uyeler: uyeler,
+altBaslik: "16 üye · yönetici: sen",
+olcek: ["Yok denecek kadar","Az","Biraz","Epey","En çok senin"],
+giris: {
+  alt: "İçinde kalabalık bir grup var. Midenden ninene, 15 yaşındaki hâlinden 10 yıl sonraki hâline kadar herkes orada ve herkes senin adına konuşuyor. Yöneticisi sensin.",
+  not: "Cevapların yalnız bu cihazda kalır. Sohbetteki oyunlar meşhur araştırmaların kısa uyarlamalarıdır. Dayanağı Rauf Enç'in NöroTerbiye kitabındaki “Farklı Nefsler” kısmı.",
+  bildirim: [["dop","İKİNCİ DİLİM!! ŞİMDİ!!"],["mid","Doyduk dedik ya."],["tep","Köşedeyim. Fıstıklı olan."],["ded","🎤 Sesli mesaj (0:42)"],["vic","Yönetici nerede?"]]
+},
+kapanis: {t:"İşte sen, manevi kısmın olan kalp ve ruhun sayesinde, eşref-i mahlûkat; nefsin ve bedenin yüzünden esfel-i sâfilîn arasında sıkışmış, eşsiz küçük bir âlemsin.", k:"NöroTerbiye, Kimsin Sen?"},
+kunyeAlan: [
+  ["verilen","Bana verilen, benim seçmediğim bir şey","örn. ninemin tepsisi, çabuk parlayan huyum","Verilen"],
+  ["anlatilan","Kendime anlattığım bir hikâye","örn. ben kararlı biriyimdir","Anlattığım"],
+  ["deger","Kaybedersem “artık ben değilim” diyeceğim değer","örn. sözümde durmak","Değerim"],
+  ["adim","Bu hafta tek adımım","Eğer …, o zaman …","Adımım"]
+],
+fitrat: {
+  metin: '<p>Buraya kadar bilimin aletleriyle geldik. Saniyeleri, saatleri, yılları, asırları ölçtük. Kamerayı bundan öteye çekemiyoruz. Grup bir süre sessiz. Söz geleneğin.</p>',
+  alinti: [
+    {t:"Özetle, Allahü Teâlâ bilinmeyen bir zamanda Âdem Aleyhisselam'ı yarattı. O zaman fıtratın yaratıldı.", k:"NöroTerbiye, Kimsin Sen?"},
+    {t:"Fıtrat, insanın doğuştan gelen ve yaratılışının bir parçası olan içindeki bir düzeni ifade eder. Bu fıtratın bozulması, insanın kendi iç dengesini kaybetmesine ve yanlış yollara sapmasına neden olabilir.", k:"NöroTerbiye, Nefsimiz Nasıl Bu Hale Geldi?"},
+    {t:"Tüm bu faktörler, Allahü Teâlâ'nın insanı yarattığı fıtrat üzerine seni meydana getirir.", k:"NöroTerbiye, Nefsimiz Nasıl Bu Hale Geldi?"}
+  ],
+  son: '<p>Bilim burada susar. Susması inkâr değildir. Ölçü aletinin ölçtüğü bir şey değildir bu.</p><div class="kart sira" style="margin:18px auto 0;text-align:left;max-width:520px"><div class="ilet">Sıra sende</div><div class="ic"><p>Bugün kimse görmezken yaptığın küçük bir iyiliğe bak. Onu senden kim istedi?</p></div></div>'
+},
+f: {
+  istekSondu: function(){
+    var a = BK.oku("s_istek",null), b = BK.oku("s_simdi",null); if(!a || !b) return null;
+    var uzun = BK.oku("yol","uzun")!=="kisa";
+    if(b.i < a.i) return {kim:"dop", html:"<p>Gördün mü? Ben bağırıyordum, sen bekledin, istek söndü. "+(uzun?"Kırk dakika":"Beş dakika")+" sürdü. Vaatlerimin raf ömrü bu kadar 🙈</p><p>İstemek başka, beğenmek başka demiştik. İsteği tanıyınca o kadar bağırmıyor.</p>"};
+    if(b.i === a.i) return {kim:"mid", html:"<p>Aynı istiyorsun. Peki. Tepsi de seni bekliyor. Ama artık kimin bağırdığını biliyorsun.</p>"};
+    return {kim:"dop", html:"<p>Daha çok mu istiyorsun?! Bu kadar baklava konuştuk, normal. Bu sohbet de vitrinden sayılır 😅</p><p>Şimdi bir şey dene: Tepsiyi gözünün önünden kaldır, beş dakika sonra yeniden sor.</p>"};
+  }
+},
+bolumler: [
+
+{id:"an", kisa:true, zaman:"21.47", etiket:"Bu akşam, 21.47", ikon:"🌙", saat:"21:47", s:[
+"#: Ninem, Tepsi'yi gruba ekledi.",
+"tep: Selamünaleyküm. Ben baklava. Antep'ten geldim.",
+"tep: Köşedeki en fıstıklısı benim. Söylemeden geçmeyeyim.",
+"mid: Arkadaşlar az önce bir dilim yedik. Doyduk. Grubu kapatıyorum.",
+"dop: KAPATMIYORUZ!!",
+"dop: İKİNCİ DİLİM!! ŞİMDİ!! KÖŞEDEKİ!!",
+"cik: dop | 1",
+"tepki: 🤤 3",
+"#: Midem grubun adını “Ben (tok)” olarak değiştirdi.",
+"#: Dopamin grubun adını “Ben (aç) 🔥” olarak değiştirdi.",
+"bey: ne oluyo… saat kaç",
+"pil: Çay bardağı boşaldı. Tepsiye uzanma hareketi başlatılıyor.",
+"vic: Bir dakika. Yönetici burada mı?",
+"?gel 👋 Buradayım | 🤔 Bu grup da ne?",
+"1> vic: Güzel. O zaman sana bir şey göstereyim.",
+"2> haf: Grup açıklamasını okuyayım: “Ben. Üyeler: içindeki herkes, bütün zamanlarından.”",
+"2> haf: Yani midenden ninene kadar herkes burada. Yöneticisi de sensin.",
+"#: Vicdanım grubun adını “Ben” olarak geri değiştirdi.",
+"vic: Bu grupta herkes senin adına konuşuyor. Hepsi de bir yere kadar haklı. Asıl soru şu: Sen kimsin?",
+"yaz: ilk | Kendini tek cümleyle anlat: “Ben … biriyim.”",
+"tepki: 👏 4",
+"soz: Not aldım. Basın bülteni hazır.",
+"dna: O cümlede benim de payım var, bilesin.",
+"ded: Evladım, benim de.",
+"g15: benim de. ama kimse sormuyo tabi",
+"anket: vic | istek | Şu an ikinci dilimi ne kadar istiyorsun? | 🙂 Az =mid | 😐 Orta =vic | 😋 Çok =tep | 🤤 Ölüyorum =dop,g15",
+"1> mid: Bravo. Grupta aklı başında biri daha var.",
+"2> tep: Orta mı? Kırıldım ama anlıyorum.",
+"3> dop: Çok! Çok! Doğru cevap!",
+"4> dop: İŞTE BU!! YÖNETİCİ BENDEN YANA!!",
+"4> tepki: 🔥 2",
+"vic: Not ettim. Sonunda bir daha soracağım.",
+"vic: Şimdi elin tepsiye uzanıyor. Dur. NöroTerbiye'de bu an adım adım geri sarılıyordu. Biz de sarıyoruz.",
+"kitap: Diyelim ki, göz alıcı bir baklavaya karşı duyduğunuz nefsani bir istek var. Bu sürecin son noktası, o baklavayı tüketirken beyinde patlayan dopaminin eşlik ettiği o zirve zevk anıdır. | NöroTerbiye, Nefsimiz Nasıl Bu Hale Geldi?",
+"tep: Kitapta adım geçiyor. Bunu herkes bilsin.",
+"tepki: 🙄 2",
+"#: ⏪ Sohbet geri sarılıyor"
+]},
+
+{id:"p1", tip:"perde", kisa:true, no:"I. PERDE", ad:"Geri Sar", alt:"Beni ne yaptı?"},
+
+{id:"cigirtkan", kisa:true, zaman:"1 sn", etiket:"1 saniye önce", ikon:"⏪", saat:"21:46:59", s:[
+"kitap: Yani, saniyeler içinde beyninde meydana gelen bu elektrokimyasal şölen, birkaç dakika önceki çevresel uyarıcıların zil sesleriyle başlar. | NöroTerbiye, Nefsimiz Nasıl Bu Hale Geldi?",
+"dop: Şölen benim organizasyonum. Merhaba, ben Dopamin. Çoğunuz beni “mutluluk hormonu” diye tanırsınız.",
+"dna: Yanlış tanırsınız.",
+"dop: Biraz yanlış. Ben aslında satış bölümündenim.",
+"dop: Pazardaki adamı bilirsin: “Gel abla gel, bal gibi domates!” Domatesi o yetiştirmedi, tadına da bakmadı. İşi seni tezgâha çekmek.",
+"dop: Ben de lezzet vermem. Lezzeti vaat ederim. Aratırım, uzandırırım.",
+"mid: Faturayı da bana kesersin.",
+"tepki: 😂 5",
+"kart: İstemek başka, beğenmek başka | Kent Berridge ve arkadaşları istemek ile beğenmenin beyinde birbirinden ayrılabildiğini gösterdi. İnsan pek beğenmediği bir şeyi de çok isteyebilir. | Berridge & Robinson 1998; Berridge & Kringelbach 2015",
+"dop: Bir huyum daha var. En çok sürprize bağırırım. Göstereyim.",
+"oyun: surprizCay",
+"kart: Çığırtkan vaade bağırır | Wolfram Schultz'un deneylerinde dopamin hücreleri beklenmedik ödülde parladı. Ödül alışılınca parlama ödülün habercisine kaydı. Beklenen ödül gelmeyince hücreler sustu. | Schultz, Dayan & Montague 1997",
+"tep: Yani ilk dilim sürprizdi. Ben ikinci dilimim. Bende sürpriz yok, vaat var.",
+"dop: Ben de vaatlere bayılırım 😍",
+"mercek: NöroTerbiye | NöroTerbiye'de bütün nefslerde ortak iki temel arzudan bahsetmiştik: arzu ettiğine kavuşmak ve insanlar arasında kıymetli hissetmek. Bu duraktaki istemek devresi, birincisinin bedendeki izlerinden biridir.\nNefs dopamin değildir. Nefsin arzusu bedende bu yoldan iz bırakır. Bilim “nasıl oluyor?” sorusuna cevap verir. “Neye uyayım?” sorusu bu merceğin işidir.",
+"yetki: 1 | Bu saniye çok hızlı. Ama bu saniyeye hangi tepsiyle geldiğini önceki dakikalar belirler.",
+"vic: Biraz daha geri saralım. On dakika."
+]},
+
+{id:"vitrin", zaman:"10 dk", etiket:"10 dakika önce", ikon:"⏪", saat:"21:37", s:[
+"kitap: Ancak bu zevk, çevresel uyarıcılarla alevlenir; baklavanın şekli, mis gibi kokusu ve belki de ilk dilimini ağzınıza attığınızda yayılan lezzeti. İşte bu uyarıcılar, birkaç dakika içinde beyninizi harekete geçirir, tatmin olma arzusu oluşur. | NöroTerbiye, Nefsimiz Nasıl Bu Hale Geldi?",
+"tep: Şekil, koku, lezzet. Üçü de bende. Masanın tam ortasındaydım, spot ışığı bendeydi.",
+"nin: Ben de “Ayıp ettin, bir tane daha al yavrum” demiştim.",
+"dop: Biri de “Bu baklava Antep'ten geldi” dedi. Kim dedi bilmiyorum ama harika bir reklamdı.",
+"soz: Yönetici bunlardan etkilenmez. Yönetici kararlı biridir.",
+"vic: Emin misin? Küçük bir deneme yapalım.",
+"oyun: capa",
+"kart: İlk sayı masaya oturur | Amos Tversky ile Daniel Kahneman'ın deneyinde insanlar önlerine rastgele çıkan bir sayıdan sonra tahmin yaptı. Yüksek sayı görenlerin tahmini yüksek, düşük sayı görenlerinki düşük çıktı. Buna çıpa etkisi denir. Pek çok ülkede tekrarlandı. | Tversky & Kahneman 1974; Jacowitz & Kahneman 1995; Klein ve ark. 2014",
+"soz: O sayıyı hiç dikkate almadım. Sadece aklımın bir köşesinde oturuyordu.",
+"mid: Çay da içti.",
+"tepki: 😂 3",
+"anket: vic | vitrin | Tepsi mutfakta dursaydı ikinci dilimi yine alır mıydın? | 💪 Alırdım, ben kararlıyım =soz | 🤷 Herhalde almazdım =mid,vic | 🏃 Mutfağa kadar giderdim =dop",
+"1> mid: Sözcüyle aynı oyu verdin. Şüphelendim.",
+"2> tep: Dürüstlüğün için teşekkürler. Yine de biraz üzüldüm.",
+"3> dop: İşte benim yöneticim! 🏃🏃",
+"nin: Göz görmeyince gönül katlanır yavrum. Biz tepsiyi hep dolaba koyardık.",
+"ded: Dolabın anahtarı da sendeydi hanım.",
+"tepki: 😅 2",
+"yetki: 3 | Ortamı değiştirmek senin elinde. Tepsiyi kaldır, bildirimi kapat, mesajı taslakta beklet.",
+"sira: Bu hafta seni en çok çağıran tek bir vitrini değiştir. Tepsiyi dolaba koy, telefonu yatak odasının dışında şarj et ya da bir grubun bildirimini sessize al.",
+"vic: Daha geriye. Saatler önce."
+]},
+
+{id:"kan", zaman:"6 saat", etiket:"6 saat önce", ikon:"⏪", saat:"15:47", s:[
+"kitap: Bir adım geriye gittiğimizde hormonlar karşımıza çıkar. Kan dolaşımınızdaki glukoz seviyesi, bedeninizin o baklavaya ne denli ihtiyaç duyduğunu ve sizin ne kadar istekli olduğunuzu belirler. | NöroTerbiye, Nefsimiz Nasıl Bu Hale Geldi?",
+"mid: Saat 15.47. Öğle yemeği diye bana iki kraker ve bir çay verdiniz. Not ediyorum.",
+"mid: Glukoz seviyesi: kraker. Sonra şaşırıyorsunuz.",
+"bey: dün gece beş saat uyudk",
+"bey: uyuduk*",
+"anket: bey | uyku | dün gece kaç saat uyudun | 😵 5'ten az =bey | 🥱 5-6 =g15 | 🙂 7-8 =mid,vic | 😴 9 ve üstü =kar",
+"kar: (boğuk sesler) ben günde yirmi saat uyuyordum, kimse bir şey demiyordu",
+"tepki: 😂 4",
+"dna: Açlığı ghrelin haber verir, tokluğu leptin. Şekeri hücreye insülin taşır. Kortizol sabah yükselir, akşam düşer. Hepsi beynin bugünkü ayarına dokunur.",
+"kitap: Dün yediğin yemekler kanında hormonlar üretti ve izler bıraktı. Beynini de bu kan beslediğinden şu anki sen üzerinde baskı yapıyor. | NöroTerbiye, Kimsin Sen?",
+"bey: Frene basan bölümüm mesaisini bitirdi. Kararları sabah dokuzda alıyor. Şu an masada yalnız çay bardağı var.",
+"bey: bi test yapalım mı… ama hızlı olsun uyuyacam",
+"oyun: sabahGece",
+"kart: Uykusuz beyin geç basar | Uykusuz kalan insanın dikkati dalgalanır, tepkileri yavaşlar, küçük şeylere daha çabuk kızar. Basit bir tepki süresi testi bile bunu yakalar. | Dinges & Powell 1985; Lim & Dinges 2010",
+"cik: bey | 3",
+"mercek: NöroTerbiye | Kadınlarda aylık döngü de bu saatlik ve günlük ayarın bir parçasıdır. NöroTerbiye'de döngünün bazı günlerinde bir alışkanlığı bırakmanın kolaylaşabileceğini anlatmıştık. Bu konuda özellikle sigarayı bırakma üzerine araştırmalar yapıldı (Allen ve ark. 2008; Carpenter ve ark. 2008). Döngü kişiden kişiye farklı seyrettiği için en iyi kılavuz kendi takviminle tuttuğun not olur.",
+"yetki: 3 | Uykunu, öğününü, cevap verme saatini ayarlayabilirsin.",
+"vic: Daha geriye. Günler, aylar."
+]},
+
+{id:"pilot", kisa:true, zaman:"66 gün", etiket:"Günler, aylar önce", ikon:"⏪", saat:"Eylül", s:[
+"kitap: Önceden edinilmiş alışkanlıklarınız, geçmiş günlerde, haftalarda hatta aylarda bu baklavanın ne sıklıkla tüketildiği bugünkü arzunuza tesir etmiştir. | NöroTerbiye, Nefsimiz Nasıl Bu Hale Geldi?",
+"pil: Otomatik yanıt: Merhaba. Ben Otomatik Pilot. Beni çağırmana gerek yok. Kuruluyum.",
+"pil: İşaret: yemek bitti. Hareket: çay. İşaret: çay geldi. Hareket: tepsiye uzan. Onay gerekmiyor.",
+"mid: Seni kim kurdu?",
+"pil: Siz. Her akşam. Yüzlerce kez.",
+"kitap: Son aylarda düzenli olarak yaptıklarınla beyninde otobanlar oluşturacak alışkanlıklar edindin. | NöroTerbiye, Kimsin Sen?",
+"anket: pil | telefon | Telefonu elinde bulup “ben bunu niye açtım?” dediğin oluyor mu? | 📱 Her gün =g15,dop | 🙈 Bazen =mid,bey | 😇 Hiç olmaz =soz",
+"vic: Sözcüm “hiç olmaz” demiş. Bu mesajı telefondan yazdığını da belirteyim.",
+"tepki: 😂 6",
+"pil: Okumak da bende. Bir yazı görünce “okuyayım mı?” diye sormazsın. Okursun. İnanmıyorsan dene.",
+"oyun: stroop",
+"g15: ya bu oyun beni aşırı sinir etti",
+"pil: Sinir kaydedildi. Okuma yine otomatik.",
+"dop: Peki bir alışkanlık kaç günde oturur? Biliyorum! 21 gün!",
+"dna: Hayır.",
+"kart: 21 değil, ortanca 66 | Londra'da 96 kişi her gün aynı yeni davranışı yaptı. Verisi iyi uyan 39 kişide davranışın kendiliğinden hâle gelmesi için tahmin edilen ortanca süre 66 gün çıktı. Tahminler kişiden kişiye 18 ile 254 gün arasında değişti. Tek bir günü kaçırmak süreci belirgin biçimde bozmadı. | Lally ve ark. 2010",
+"dop: 66 gün mü? Bunu nasıl satacağım şimdi 😩",
+"tepki: 😂 4",
+"vic: Bir de niyet meselesi var. İyi bir alışkanlık bile kendi başına yetmiyor.",
+"kitap: Lakin çalışkanlık da eğer niyet düzeltilmezse nefsanî olur. | NöroTerbiye, Mizaç ve Kimya",
+"yetki: 3 | Alışkanlığın işaretini, saatini, yerini değiştirmek elinde.",
+"vic: Şimdi yıllar geriye. Biri var ki çok konuşmak istiyor."
+]},
+
+{id:"g15", zaman:"15 yaş", etiket:"Ergenlik", ikon:"⏪", saat:"15 yaşında", s:[
+"#: 15 Yaşındaki Ben çevrimiçi",
+"g15: selam",
+"g15: hepiniz benden büyüksünüz biliyorum ama en çok ben yaşadım bence",
+"ded: Hele hele.",
+"g15: dedecim seni kastetmedim",
+"kitap: Ardından ergenliğin geldi. Beyninin en insani kısımlarını sen, ailen ve çevren beraber geliştirdiniz. | NöroTerbiye, Kimsin Sen?",
+"g15: beraber dediği şu: ben geliştiriyodum, annem karışıyodu",
+"anket: g15 | g15 | 15 yaşında en çok ne isterdin | 😎 Havalı görünmek =g15 | 🍕 Arkadaşlarla takılmak =dop | 😴 Uyumak =bey | 📚 Ders çalışmak =soz",
+"4> mid: Sözcüyle aynı oyu verdin. İkinci kez. Dikkatimi çekiyorsun.",
+"1> g15: biliyodum 😎",
+"g15: tatlıcıya giderdik hatırlıyo musun. ne yediğimiz önemli değildi kiminle gittiğimiz önemliydi",
+"bey: Bir not düşeyim: O yıllarda fren bölümüm şantiyedeydi.",
+"bey: Plan yapan, frene basan, “sonra ne olur?” diye soran ön alın kabuğu en geç olgunlaşan yerlerden biri. Gelişimi yirmili yaşlara kadar sürer. Gaz pedalı hazır, fren inşaat hâlinde.",
+"g15: şikayetler için yirmili yaşlarda tekrar uğrayın 🙄",
+"tepki: 😂 3",
+"kart: Arkadaş yanındayken gaz | Gençler bir sürüş oyununda yanlarında arkadaşları varken çok daha fazla risk aldı; yetişkinlerde bu fark görülmedi. Gençlerin beyninde “ben kendim hakkında ne düşünüyorum?” ile “başkaları benim hakkımda ne düşünüyor?” soruları da daha iç içe çalışıyor. | Gardner & Steinberg 2005; Pfeifer ve ark. 2009",
+"g15: bi oyun var bak. top atıyoruz. ama bi şey olcak söylemiyorum",
+"oyun: topBana",
+"g15: gördün mü. iki yabancı bile topu atmayınca insan bozuluyo",
+"kart: Dışlanmak acıtır | Bir top oyunundan iki yabancı tarafından dışlanmak bile canı acıtır. Etki yüzü aşkın çalışmada görüldü; bazı araştırmalarda ergenler daha fazla sıkıntı bildirdi. | Williams, Cheung & Choi 2000; Hartgerink ve ark. 2015; Sebastian ve ark. 2010",
+"vic: Ergenlik, dinde mükellefiyetin de başladığı yaş. Fren o yıllarda güçlenmeye devam ederken sorumluluk da geliyor. Terbiye insanı en çok geliştiği yerinden tutar.",
+"yetki: 3 | O yıllarda çok. O yıllardaysan hâlâ çok; geçtiysen izini tanımak elinde.",
+"g15: tamam ben çıkıyom. yani çıkmıyom, sessize alıyom",
+"#: 15 Yaşındaki Ben grubu sessize aldı. (Okumaya devam ediyor.)"
+]},
+
+{id:"cocukluk", zaman:"5 yaş", etiket:"Çocukluk", ikon:"⏪", saat:"bayram sabahı", s:[
+"kitap: Bir adım daha geriye gittiğimizde çocukluk ve gençlik yıllarınıza rastlarız. Tat alma duyusu ve yiyeceklere karşı gelişen beğenileriniz, bu baklavayı ne kadar çekici bulacağınızı ve ne ölçüde arzulayacağınızı belirler. Damak tadı dediğimiz şey bu yıllarda ortaya çıkmaya başlar. | NöroTerbiye, Nefsimiz Nasıl Bu Hale Geldi?",
+"cok: Ben geldim! Bayram sabahı!",
+"cok: Ninem tepsiyi getirdi, “Bir tane daha al yavrum” dedi. Tatlı sevgiyle aynı tabakta geldi.",
+"nin: Derdim tabii. Sen de iki elinle alırdın.",
+"tep: Demek tanışıklığımız o kadar eski. Duygulandım.",
+"tepki: 🥹 3",
+"anket: cok | bayram | Çocukken bayramın en güzel yanı? | 🍬 Şeker =cok | 💵 Harçlık =dop | 🤲 El öpmek =nin,ded | 👟 Yeni ayakkabı =g15",
+"3> nin: Maşallah yavruma. Gel bir öpeyim.",
+"2> ded: Harçlığı ben veriyordum, el öpmeye de ben uzatıyordum. Bunu da yazın.",
+"kitap: Her ne kadar hatırlamasan da sevdiğin ve korktuğun çoğu şeyin temeli çocukluğunda atıldı. | NöroTerbiye, Kimsin Sen?",
+"dna: Bu yıllarda beyin olağanüstü hızla bağlantı kurar, kullanılmayanları budar. Bebekler ilk aylarda çevrelerinde konuşulmayan dillere ait birçok ses ayrımını fark edebilir. İlk yıl boyunca bazı yabancı ses ayrımlarına duyarlılık azalır, duydukları dile ise artar.",
+"haf: İlk hatıralarını da ben saklıyorum. En eskisi hangisi, söyleyeyim mi?",
+"haf: Aslında sen söyle. Ben sonra düzeltirim.",
+"oyun: ilkHatira",
+"kart: İlk hatıra ne kadar eski? | İnsanların ilk hatıraları ortalama üç, üç buçuk yaşa dayanır. İki yaşından önceye ait “hatıraların” çoğu sonradan dinlenen anlatılardan ve görülen fotoğraflardan kurulmuş olabilir. | Akhtar, Justice, Morrison & Conway 2018; Werker & Tees 1984",
+"sil: haf",
+"haf: Pardon. Az önce bir hatırayı sildim. Fotoğraftan kurulmuş çıktı.",
+"tepki: 😬 2",
+"vic: Çocukluk her zaman bayram sabahı değil. Ağır sıkıntılar da iz bırakır.",
+"kart: Zor çocukluk ve sonrası | Büyük araştırmalar, zor çocukluk yaşantıları ile yetişkinlikteki sağlık sorunları arasında güçlü bir ilişki buldu. Bu, toplum için bir istatistiktir. Tek bir insanın geleceğini söylemez. | Felitti ve ark. 1998",
+"vic: Aynı çocuklukla bambaşka hayatlar kurulabiliyor. Bir öğretmen, bir dost, sevgiyle bakan bir büyük bu yolu değiştiriyor. Kitap anne babaya da ne bırakacaklarını hatırlatıyor:",
+"kitap: “Çocuklarınıza güzel ahlaktan büyük bir miras bırakamazsınız” hadisi şerifi, anne ve babalar için esas hedefin ne olduğunu açıkça gösteriyor zaten. | NöroTerbiye",
+"yetki: 2 | Geçmişi değiştiremezsin. Ona verdiğin anlamı değiştirebilirsin."
+]},
+
+{id:"karin", zaman:"9 ay", etiket:"Dünyaya gelmeden önce", ikon:"⏪", saat:"−9 ay", s:[
+"#: Annemin Karnı gruba katıldı. Bağlantı zayıf.",
+"kar: (boğuk sesler) …burası çok sıcak…",
+"kar: Bir de kimyon kokuyor. Annen bugün yine köfte yaptı.",
+"kitap: İlk çevren annenin rahmiydi ve sen burada onlarca şeye maruz kalarak aylarca büyüdün. | NöroTerbiye, Kimsin Sen?",
+"kitap: Belki de anneniz size hamileyken baklava yemekten çok keyif almıştı da bu damak tadı, amniyotik sıvı üzerinden size de transfer oldu. | NöroTerbiye, Nefsimiz Nasıl Bu Hale Geldi?",
+"tep: Yani benimle tanışıklığınız bayramdan da eski. Duygulandım, ikinci kez.",
+"mid: Yani tat dosyalarım daha o zamandan açılmış?",
+"kart: Havuç suyu deneyi | Hamileliğin son aylarında havuç suyu içen annelerin bebekleri, sonradan havuçlu mamayı daha istekli yedi. Bebekler dünyaya gelir gelmez annelerinin sesini başka kadınların sesinden ayırt edip tercih ediyor. | Mennella, Jagnow & Beauchamp 2001; Schaal ve ark. 2000; DeCasper & Fifer 1980",
+"haf: Benim ilk kaydım dokuz aylık. Başlığı yok, tarihi yok. Ama kokusu var: kimyon.",
+"dna: Anne karnında hormonlar da beynin gelişimine tesir eder. NöroTerbiye'de bu dönemde testosteronun beynin iki yarısının gelişimine etkisinden ve bunun kadın ile erkek arasındaki bazı farklara yansımasından bahsetmiştik.",
+"dna: Bu fikir Norman Geschwind ile Albert Galaburda'nın 1980'lerdeki çalışmalarına dayanır. Dünyaya gelmeden önceki hormonların beyin gelişimine etkisi bugün de çalışılan bir sahadır. İşaret parmağı ile yüzük parmağı arasındaki oran da bazı araştırmacıların bu döneme bakmak için kullandığı bir ölçüdür.",
+"#: Grubun yarısı şu an parmaklarına bakıyor.",
+"tepki: 👀 7",
+"vic: Bir şeyi akılda tutalım. Kadınlar ile erkekler arasında bulunan farklar ortalama farklardır. İki grubun dağılımı büyük ölçüde üst üste biner. Ortalama fark bir topluluğu anlatır, karşındaki tek insanı anlatmaz.",
+"g15: yani “kızlar şöyledir erkekler böyledir” diye başlayan cümleler…",
+"vic: Bir topluluk hakkında. Karşındaki insan hakkında değil.",
+"kar: Bilgi yarışması yapalım mı? Ben buradan pek göremiyorum, sen oyna.",
+"oyun: dogruEfsane",
+"yetki: 0 | O dokuz ayı sen seçmedin. Ondan haberdar olmak, damağını tanımak elinde."
+]},
+
+{id:"genler", kisa:true, zaman:"genler", etiket:"Anne ve baba, genler", ikon:"⏪", saat:"½ + ½", s:[
+"dna: Sıra bende. Gözlüğümü takayım.",
+"cik: dna | 5",
+"dna: Annenden yarım, babandan yarım. Ben senin genlerinim.",
+"ded: Sana çok şey vermişimdir evladım. Bıyık hariç.",
+"tepki: 😂 4",
+"kitap: Bilim adamları oranlar konusunda ihtilaf etse de şu anki senin yaklaşık %50'lik kısmını bu genler oluşturdu. Artık genleri aktif edecek olan çevrenin, önemli olduğu hayatın başladı. | NöroTerbiye, Kimsin Sen?",
+"dna: Bu sayının nasıl okunacağı çok mühim. İkiz araştırmalarının dev bir derlemesi, insan özelliklerinde ortalama kalıtım oranını yüzde 49 buldu.",
+"dna: Bu oran, insanlar arasındaki farkların yaklaşık yarısının genetik farklarla ilişkili olduğunu anlatır. Bir insanı ikiye bölüp yarısını bana vermez.",
+"mid: Yani bende yüzde elli DNA yok mu?",
+"dna: Midecim, sende yüzde yüz DNA var. Konu o değil.",
+"tepki: 🤦 3",
+"dna: Daha ilginci şu: Bu oran toprağa göre değişir. Herkes aynı toprağa ekilirse boy farklarını tohum belirler. Toprak farklılaştıkça toprağın payı büyür. Dene bak.",
+"oyun: yuzdeElli",
+"kart: Kalıtım oranı sabit değil | İnsan özelliklerinde kalıtım oranı ortalama %49 (2.748 yayındaki 17.804 özellik sonucunu birleştiren derleme). Kalıtım oranı bir topluluktaki farkları anlatır ve ortam değişince değişir. | Polderman ve ark. 2015; Turkheimer ve ark. 2003",
+"dna: Bir de toplumlar meselesi var. NöroTerbiye'de yenilik arayışıyla ilişkilendirilen DRD4 geninin bazı çeşitlerinin toplumlar arasında farklı sıklıkta görüldüğünden bahsetmiştik. Atalarının uzun göç yolları yürüdüğü toplumlarda bu çeşidin daha sık görüldüğünü bulan araştırmalar var (Chen ve ark. 1999).",
+"soz: Annemin sabrını, babamın çabuk parlamasını almışım. Hangisinin ne zaman devreye gireceğine ben karar veriyorum sanıyordum.",
+"dna: Çoğu zaman öyle sanırsın 🤓",
+"vic: Bir şey daha. Kimse aynı yerden başlamıyor. Bu haksızlık mı? Kitabın cevabı şu:",
+"kitap: Herkesin mertebeleri ve biyolojisi farklı bir pozisyonda olacağından kimse eşit şartlarda başlamaz. Fakat herkes adil şartlarda başlar. Kendisini bulduğu kötü bir halden bir adım ileri götüren kişi ilerlemiştir, Rabbine yaklaşmıştır. | NöroTerbiye",
+"yetki: 1 | Tohum verilmiş. Toprağı, suyu, güneşi değiştirmek elinde."
+]},
+
+{id:"asirlar", zaman:"asırlar", etiket:"Asırlar önce", ikon:"⏪", saat:"1938", s:[
+"#: Dedem ve Ninem çevrimiçi. Aynı anda. Nadir görülür.",
+"nin: Yavrum hepinize selam. Bu grup ne zaman kuruldu, bana kimse haber vermedi.",
+"ded: Hanım, grubu sen kurdun. Tepsiyi ekleyen sendin.",
+"tepki: 😂 5",
+"kitap: Kültürünüz, belki de belirli bir baklavayı cazip kılar veya belirli tatlar üzerinde daha güçlü bir meyil oluşturur. | NöroTerbiye, Nefsimiz Nasıl Bu Hale Geldi?",
+"ses: ded | 0:42 | Evladım, bizim köyde fındık toplanırken bütün mahalle bir bahçeye girerdi. Bugün bizim bahçe, yarın Hasan'ın bahçesi. İmece derdik. Kimse “benim fındığım” demezdi, “bizim fındık” derdi. Akşam da hep beraber çay içilirdi. Ha, bir de baklava.",
+"tep: Beni andığınız için teşekkür ederim efendim.",
+"nin: Bey, sesli mesajı kısa tut demiştim. Kırk iki saniye.",
+"vic: Kültür de beyni etkileyen bir ortamdır. Küçük bir soru soralım.",
+"oyun: ikisiniEsle",
+"kart: Çiftçi, balıkçı, çoban | Karadeniz'de çiftçiler, balıkçılar ve çobanlar karşılaştırıldı. Birlikte çalışmayı gerektiren çiftçilik ve balıkçılıkla geçinenler bağlama ve ilişkilere, dağda tek başına dolaşan çobanlar nesnelerin tek tek özelliklerine ve kategorilere daha fazla ağırlık verdi. | Uskul, Kitayama & Nisbett 2008; Nisbett 2004",
+"ded: Ben demiştim. İmece insanın kafasını da değiştirir.",
+"nin: Sen hiçbir şey dememiştin bey, fındığı toplayıp çaya oturmuştun.",
+"kitap: Hepimiz doğduğumuz cemiyetin çocuklarıyız. | NöroTerbiye",
+"mercek: NöroTerbiye | NöroTerbiye'de Doğulu ve Batılı nefsi anlatırken kitabın iki arzu modelini kullanmıştık. Batı daha çok arzuya kavuşmanın (dopamin) peşinde, Doğu daha çok toplum içinde kıymetli olmanın (serotonin) peşinde. Kitapta bir de iki arada kalanlardan bahsettik: “Bir olmak birlik olmak” sloganlarıyla süzülen bir gen havuzundan çıkıp “Senin çıkarların her şeyden önemli” diyen bir dünyaya düşenler.",
+"g15: yani hem annemin dediğini yapıp hem kendi kafama göre takılabilirim. bilimsel olarak",
+"nin: Annenin dediğini yap yavrum, bilim sonra.",
+"tepki: 👍 4",
+"pil: Bu yolu ben açmadım. Dedemin dedesinin ayak izleri. Ben sadece üstünden yürüyorum.",
+"yetki: 1 | Az. Ama fark etmek elinde. “Bizde böyledir” dediğin her şeyin bir tarihi var.",
+"vic: Kamerayı bundan öteye çekemiyoruz."
+]},
+
+{id:"fitrat", tip:"fitrat", kisa:true, zaman:"fıtrat", etiket:"Fıtrat"},
+
+{id:"suc", etiket:"Demek suç bende değil?", ikon:"⚖️", s:[
+"g15: bi dakka. o zaman",
+"?suc 😮 Demek suç bende değil? | 👂 Sor bakalım",
+"1> soz: Aynen! Basın bülteni hazır: “Yönetici masumdur, suçlu tepsidir.”",
+"1> tep: Ben mi?!",
+"1> tepki: 😂 6",
+"2> g15: demek suç bende değil?",
+"dna: Bu soruyu soran çok. Bazı bilim insanları “hür irade yok” diyecek kadar ileri gitti. Her davranışın arkasında bir saniye, bir saat, bir asır varsa seçen kim?",
+"vic: Bilim bu sorunun cevabını veremez, çünkü sorduğu şey ölçtüğü şeyin dışındadır. Kitap aynı merdivenin her basamağında bir kapı görüyor:",
+"kitap: Bu basit tecrübe, ezelden bugüne kadar uzanan bir sürecin son halkasıdır ve her bir adım, bu sürecin sonucunu derinden etkiler. Eğitim, bu karmaşık serüvenin birçok anında müdahale imkânını bize sunar. | NöroTerbiye, Nefsimiz Nasıl Bu Hale Geldi?",
+"kitap: İslam ise insanın bu muğlak serüvenin bütün safhalarına reçeteler sunar. | NöroTerbiye, Nefsimiz Nasıl Bu Hale Geldi?",
+"mercek: Gelenek | Ehl-i sünnet âlimlerine göre insanın şartları verilmiştir. Kul, cüz'î iradesiyle seçer. Fiili yaratan Allahü teâlâdır. Mükellefiyet buradan gelir.\nBu yüzden zaman merdiveni bir mazeret listesi olarak okunmamalı. O bir adres tarifidir. Nereden geldiğini bilirsen nereye basacağını daha iyi seçersin.",
+"vic: *Başlangıç çizgini sen seçmedin. Adım senin.*",
+"tepki: ❤️ 9",
+"tep: Güzel söz. Ben yine de buradayım."
+]},
+
+{id:"p2", tip:"perde", kisa:true, no:"II. PERDE", ad:"Ayna", alt:"Kendime ne anlatıyorum?"},
+
+{id:"beden", zaman:"beden", etiket:"Theseus'un gemisi", ikon:"🪞", saat:"bugün", s:[
+"vic: Seni yapanlara baktık. Şimdi sen kendini nasıl görüyorsun? Önce eski bir bilmece.",
+"vic: Theseus'un gemisinin tahtaları çürüdükçe tek tek değiştirilir. Bir gün eski tahtaların hiçbiri kalmaz. Bu hâlâ aynı gemi midir?",
+"dop: “Yedi yılda bütün hücrelerin yenilenir” diye bir şey duymuştum! Çok paylaşılıyordu!",
+"dna: Durum daha ilginç. Bir tahmin oyunu yapalım.",
+"oyun: parcalarYasi",
+"kart: Hücrelerin yaşı | İsveçli araştırmacılar 1950'lerdeki atom denemelerinin havaya bıraktığı karbon izini kullanarak hücrelerin yaşını ölçtü. Kırmızı kan hücreleri aylar içinde yenilenir; beyin kabuğundaki nöronların çoğu ve göz merceğinin ortası insanla yaşıttır. | Spalding ve ark. 2005; Bhardwaj ve ark. 2006; Lynnerup ve ark. 2008",
+"haf: Hücreler gelip gidiyor, defter bende. Defteri de her gün biraz yeniden yazıyorum ama onu birazdan konuşalım.",
+"vic: Yani hem değişiyorsun hem aynı kalıyorsun. Gemi tamir ediliyor, “ben” diyen hâlâ aynı.",
+"kitap: Ve bu elektrokimyasal şölen, senin zihninin maddi kısmını oluşturdu. İşte sen, manevi kısmın olan kalp ve ruhun sayesinde, eşref-i mahlukat; nefsin ve bedenin yüzünden esfel-i safilin arasında sıkışmış, eşsiz küçük bir âlemsin. | NöroTerbiye, Kimsin Sen?",
+"yetki: 2 | Bedenini sen yenilemiyorsun. Neyle yenileneceğini, yani yediğini, uykunu, hareketini sen seçiyorsun."
+]},
+
+{id:"arsiv", zaman:"hafıza", etiket:"Hafızam konuşuyor", ikon:"🪞", saat:"??:??", s:[
+"haf: Merhaba. Ben Hafızan. Her şeyi kaydederim.",
+"haf: Sonra biraz düzeltirim. Biraz güzelleştiririm. Kimse fark etmez.",
+"mid: Ben fark ederim. Geçen bayram üç dilim yedik, sen iki diye kaydettin.",
+"duz: haf | Geçen bayram iki buçuk dilim yedik.",
+"tepki: 🤨 3",
+"haf: Küçük bir kelime oyunu. Dikkatle oku.",
+"oyun: uykuListesi",
+"haf: Bir de kısa bir sahne var.",
+"oyun: soruMudahale",
+"kart: Hatıra her seferinde yeniden kurulur | Birbiriyle ilişkili kelimeler gösterildiğinde, gösterilmeyen ortak kelime sık sık “görülmüş” diye hatırlanır. Elizabeth Loftus'un deneyinde “Arabalar birbirine girdiğinde” diye sorulanlar hızı daha yüksek tahmin etti, bir hafta sonra da filmde olmayan cam kırıklarını görmüş gibi hatırladı. | Deese 1959; Roediger & McDermott 1995; Loftus & Palmer 1974; Bartlett 1932",
+"vic: Bu, hiçbir hatıraya güvenme demek değil. Hafıza genelde iş görür, ayrıntıda yanılır. Ama “ben neyim?” sorusuna verdiğin cevap hatıralarından kurulduğu için sen de her gün biraz yeniden kurulursun.",
+"sil: haf",
+"haf: Bir şey yazmıştım, sildim. Neydi hatırlamıyorum.",
+"tepki: 😂 5",
+"vic: Günün sonunda yaşadıklarını yazar gibi gözden geçirmek, yani muhasebe, hafızanın bu kayganlığına karşı da bir tedbir.",
+"yetki: 2 | Hatıralarını yeniden kurduğunu bilmek elinde. Önemli olanları yazmak da."
+]},
+
+{id:"sozcu", kisa:true, zaman:"sözcü", etiket:"Basın Sözcüm açıklama yapıyor", ikon:"🪞", saat:"açıklama", s:[
+"#: Basın Sözcüm bir açıklama yayımladı.",
+"soz: Değerli grup üyeleri. Yöneticimiz ne yaparsa yapsın, gerekçesini ben açıklarım.",
+"vic: Gerçek sebebi bilmesen de.",
+"soz: Bu ayrıntılara girmeyelim.",
+"kart: İçimizdeki yorumcu | Michael Gazzaniga, beyninin iki yarısı arasındaki bağ ameliyatla kesilmiş hastalarda bir yarının yaptığı hareketi öbür yarının, sebebini hiç bilmeden açıkladığını gördü. Bu sözcüye “yorumcu” adını verdi. | Gazzaniga 2000",
+"soz: Sağlıklı insanlarda böyle bir şey olmaz tabii. Deneyelim, görürsünüz.",
+"oyun: secimKorlugu",
+"kart: Seçmediğin şeyi övmek | İsveçli araştırmacılar insanlara iki fotoğraf gösterip hangisini seçtiklerini sordu, sonra el çabukluğuyla seçilmeyeni uzatıp “Neden bunu seçtin?” dediler. Çoğu kişi fark etmedi ve seçmediği fotoğrafı övdü. Markette reçel ve çayla da aynısı oldu. | Johansson, Hall, Sikström & Olsson 2005; Hall ve ark. 2010",
+"duz: soz | Yöneticimiz o fotoğrafı bilerek seçmiştir. Desenleri ahenkli, renkleri sıcak.",
+"soz: Ne? Onu seçmedi mi? Olsun, yine çok yerinde bir tercih.",
+"cik: soz | 6",
+"tepki: 🤡 4",
+"yaziyor: soz",
+"#: Basın Sözcüm bir açıklama yazdı, sonra vazgeçti.",
+"dna: Richard Nisbett ve Timothy Wilson daha 1977'de söylemişti: İnsanlar davranışlarının sebebini çoğu zaman içlerine bakarak bilmez, makul görünen bir açıklamayı seçer.",
+"vic: Sözcü bu kadar çok konuşuyor da kimi koruyor? Kitapta İmâm-ı Rabbânî hazretlerinden nakledilen bir söz var:",
+"kitap: Kalbin mal, evlat, mevki, meth olunmak gibi çeşitli arzuları ve bağlantıları ve sevdikleri görülür ise de bu sevgilileri hakikatte hep bir sevgilisi içindir. O biricik sevgilisi de kendi nefsidir. Onların hepsini, kendi nefsi için sevmektedir. | İmâm-ı Rabbânî, Mektûbât; NöroTerbiye'de nakledildiği gibi",
+"soz: Bu konuda bir açıklama yapmayacağım.",
+"yetki: 2 | Sözcünün açıklamasına hemen inanmamak elinde."
+]},
+
+{id:"huy", zaman:"huy", etiket:"Huyum renk değiştiriyor", ikon:"🪞", saat:"her an", s:[
+"huy: Selam. Ben Huyun. Ben hep aynıyım. Sakin, ölçülü, dengeli.",
+"cik: huy | 7",
+"mid: Dün akşam trafikte de öyle miydin?",
+"huy: Trafik sayılmaz.",
+"tepki: 😂 5",
+"anket: vic | surucu | Araba kullanırken kendini öbür sürücülere göre nasıl görüyorsun? | 🐢 Ortalamanın altında =vic | 🚗 Ortalama =mid | 🏎️ Ortalamanın üstünde =soz,dop,huy,g15",
+"1> soz: Alçakgönüllülük de bir üstünlüktür. Kayda geçtim.",
+"2> soz: Ortalama. Ama ortalamanın üstünde bir ortalama.",
+"3> soz: Elbette üstünde. Grubun çoğunluğu da öyle düşünüyor, bakın.",
+"kart: Herkes ortalamanın üstünde | 1981'de Ola Svenson sürücülere kendilerini öbür sürücülere göre nasıl gördüklerini sordu. Amerikalı katılımcıların yüzde 93'ü kendini ortalamanın üstünde gördü. İnsanlar bu yanılgıyı başkalarında kendisinden daha kolay fark eder. | Svenson 1981; Zell ve ark. 2020; Pronin, Lin & Ross 2002",
+"soz: Ben dürüstlükte ortalamanın çok üstündeyim. Tevazuda da. Hatta tevazuda en iyisiyim.",
+"tepki: 🙃 6",
+"vic: Şimdi sana özel hazırlanmış bir yorum var.",
+"oyun: sanaOzel",
+"huy: Peki kişilik diye bir şey yok mu? Var! Ben varım!",
+"dna: Var. Psikolojide en çok kullanılan model beş boyutludur: dışa dönüklük, uyumluluk, sorumluluk, duygusal denge ve deneyime açıklık. Yalnız bir huy bir nokta değildir.",
+"dna: William Fleeson insanların gün içindeki hâllerini tek tek ölçtü. Aynı kişi bir saat çok konuşkan, bir saat sonra sessiz olabiliyordu. Huy, bu dağılımın ortasıdır.",
+"huy: Tamam, belki biraz renk değiştiriyorum.",
+"vic: NöroTerbiye'de dokuz mizaç tipiyle çalışan bir model var. Ona da bakalım.",
+"oyun: mizacModel",
+"kitap: Kişilik özellikleri nefsi tasvir edicidir, tayin edici değildir. Yani insanı tanımak için fikir verir, nasıl olması gerektiğini tayin etmez. Mizaç, “Benim huyum böyle!” diyerek arkasına sığınılacak bir kalkan değil, nefsimizin güçlü ve zayıf yönlerini tanıtıp bize yardımcı olacak bir kılavuzdur. | NöroTerbiye, Mizaç ve Kimya",
+"huy: Kalkan değilmişim. Kılavuzmuşum. Rengim bu sefer biraz ciddi oldu.",
+"yetki: 3 | Huyunu tanımak, ona sığınmamak elinde."
+]},
+
+{id:"biz", zaman:"biz", etiket:"Biz", ikon:"🪞", saat:"çay saati", s:[
+"nin: Çay demlendi. Şekerli içen kim?",
+"ded: Şekerli çay içen adam çay içmiyordur, şerbet içiyordur.",
+"nin: Bey, yetmiş yıldır aynı cümle.",
+"tepki: 😂 7",
+"g15: şekerliler bi yana şekersizler bi yana. kavga başlasın",
+"vic: İşte. Ben dediğinin yarısı “biz”dir: aile, mahalle, okul, takım, meslek. Bunlar kimliğe sıcaklık verir. Bazen de gözü bağlar.",
+"vic: Hem de en anlamsız ölçüyle bile. Dene.",
+"oyun: sekerliler",
+"kart: Anlamsız gruplar bile kayırılır | Henri Tajfel gençleri, hoşlandıkları resimlere göre iki gruba ayırdı. Grupların başka hiçbir anlamı yoktu. Gençler kendi gruplarına daha çok puan verdi; hatta kendi kazançlarından çok iki grup arasındaki farkı büyütmeyi seçenler oldu. | Tajfel, Billig, Bundy & Flament 1971",
+"dop: Onlar bizden değil! Ne mi yaptılar? Bilmiyorum, sadece bağırmak istedim.",
+"vic: Grup, başkasını yargılama şeklimizi de değiştirir. Bir sahne okuyalım.",
+"oyun: kabaMi",
+"kart: Şartı küçümseyip karaktere yüklemek | Başkalarının davranışını açıklarken şartların payını küçümseyip karakterine fazla ağırlık verebiliriz. Kendi davranışımızla aradaki ayrım ise her durumda aynı yönde değil. | Jones & Harris 1967; Ross 1977; Malle 2006",
+"vic: Bunun bizdeki adı hüsn-i zan: başkasının davranışına önce iyi bir sebep aramak.",
+"yetki: 3 | Çemberini genişletmek ve başkasına mazeret aramak elinde.",
+"sira: Bugün seni kızdıran birinin davranışına üç mazeret bul. İnanmak zorunda değilsin, yalnız bul.",
+"ded: Hanım, çayımı şekerli koymuşsun.",
+"nin: Hüsn-i zan bey, hüsn-i zan.",
+"tepki: 😂 9"
+]},
+
+{id:"efsane", zaman:"iletildi", etiket:"Çok kez iletilenler", ikon:"🪞", saat:"iletildi", s:[
+"dop: Arkadaşlar şunu görmeniz lazım!!",
+"ilet: dop | Beynimizin yalnız yüzde onunu kullanırız. Kalan yüzde doksanı açarsan dâhi olursun! Herkese iletin!!",
+"anket: vic | ilet | Bu mesajı sen de iletir misin? | 📤 İletirim =dop,nin | 🔍 Önce araştırırım =dna,vic | 🔕 Grubu sessize alırım =g15",
+"1> dna: Durun. İletmeden önce bir saniye.",
+"nin: Bunu bana da gönderdiler yavrum. Doğru mu?",
+"dna: Değil. Beyin görüntüleme, gün içinde beynin hemen her bölgesinin çalıştığını gösteriyor.",
+"dop: Peki bu? Bu kesin doğru, çok paylaşılmış!",
+"ilet: dop | İrade bir depodur, kullandıkça tükenir. Akşamları tatlıya bu yüzden dayanamazsın!",
+"tep: Bunu ben yazmadım, haberim yok.",
+"tepki: 😂 4",
+"vic: Çok kez iletilmek doğru olmak demek değil. Bir defter tutalım. Her mesajı aç, araştırmada ne bulunduğuna bak.",
+"oyun: efsaneDefteri",
+"g15: dedemin gruplara attığı mesajların yarısı bu defterde var",
+"ded: Ben sadece sabahları çiçek resmi gönderiyorum evladım.",
+"cik: dna | 5"
+]},
+
+{id:"p3", tip:"perde", kisa:true, no:"III. PERDE", ad:"İmza", alt:"Bundan sonra neyi seçeceğim?"},
+
+{id:"degisen", zaman:"10 yıl", etiket:"10 Yıl Sonraki Ben yazıyor", ikon:"⏩", saat:"2036", s:[
+"#: 10 Yıl Sonraki Ben gruba katıldı.",
+"on: Selam. 2036'dan yazıyorum. Burada çay hâlâ çay, merak etme.",
+"tep: Ya baklava?",
+"on: Onu söyleyemem.",
+"tepki: 😱 5",
+"g15: ben de on yıl önce böyle düşünüyodum. hiç değişmeyecem sanıyodum",
+"on: Herkes öyle sanıyor. Küçük bir test.",
+"oyun: sonSurum",
+"kart: Tarihin sonu yanılgısı | Jordi Quoidbach, Daniel Gilbert ve Timothy Wilson 19 binden fazla kişiye sordu. Her yaşta insanlar geçen on yılda çok değiştiklerini kabul etti ama önümüzdeki on yılda az değişeceklerini düşündü. | Quoidbach, Gilbert & Wilson 2013",
+"pil: Ben hiç değişmem. Gerçi geçen yıl yeni bir yol öğrendim. Ondan önceki yıl da. Neyse.",
+"kitap: Beynin her ne kadar eskisi kadar olmasa da yavaş yavaş gelişmeye devam edecek durumda. | NöroTerbiye, Kimsin Sen?",
+"kart: Kişilik de değişir | 92 uzun süreli araştırmanın derlemesine göre sorumluluk ve duygusal denge özellikle genç yetişkinlikte, uyumluluk ileri yaşlarda ortalamada arttı. Değişim orta yaşta ve sonrasında da sürüyor. | Roberts, Walton & Viechtbauer 2006",
+"on: Sana ne olduğumu söylemeyeceğim. Ama şunu söyleyeyim: Bugünkü sen benim için çok şey yapabilir.",
+"yetki: 4 | Önümüzdeki on yılda değişeceksin. Yönünü seçmek elinde."
+]},
+
+{id:"asil", zaman:"asıl ben", etiket:"Asıl ben hangisi?", ikon:"⏩", saat:"şimdi", s:[
+"vic: Bir arkadaşını düşün. Bir kaza geçirdi ve bir şeyini kaybetti. Hangisini kaybederse “artık o değil” dersin?",
+"oyun: hangisiGiderse",
+"kart: Ahlak giderse kişi gider | İnsanlar hafıza, zekâ, damak tadı değişse de kişiyi “aynı” saydı. Merhametini, dürüstlüğünü, vicdanını kaybeden kişi ise çok daha fazla “başka biri” olmuştu. Demans hastalarının yakınlarıyla yapılan araştırmada da aynısı çıktı. | Strohminger & Nichols 2014, 2015",
+"cik: vic | 9",
+"vic: Ben genelde sessizim. Ama bu araştırmaya göre asıl sen, en çok bana benziyormuş.",
+"soz: Bunu basına ben duyurayım.",
+"vic: Gerek yok.",
+"tepki: 😂 6",
+"mercek: NöroTerbiye | NöroTerbiye'de bu yolun adlarını nefsin mertebeleriyle vermiştik: emmâre (hep emreden), levvâme (pişman olan), mülheme (ilhama kavuşan), mutmainne (huzura eren). Mertebeler bir ölçü değil, bir yöndür. Burada kimseye “sen şu mertebedesin” denmez.",
+"kitap: Nefs-i Emmare mertebesinde insan, beyni olan herhangi bir hayvan gibidir. Dürtüleri ne söylerse onu dinler. Haramlar, dopamin kaynağı, farzlar ise kortizol kaynağıdır. | NöroTerbiye, Nefsin Nöromertebeleri",
+"dop: Şimdi beni kötü gösterdiniz.",
+"vic: Seni değil. Seni dinleyip başka kimseyi dinlemeyeni.",
+"oyun: tadiDegisen",
+"dop: Zekât mı? Bunun reklamını yapmak zor.",
+"kitap: Vermenin lezzeti, almanınkini geçince nefs mülheme olmaya başlamıştır. Verdikçe malının eksilmediğini hissetmeye başlaması dopamin kaynağıdır. Veren elin alan elden üstün olduğu hadis-i şerifini idrak etmenin mutluluğunu yaşar. | NöroTerbiye, Nefsin Nöromertebeleri",
+"dop: Dur, dur! “Dopamin kaynağı” mı dedi? Veren elin sahibinin yüzündeki ifadeyi gördün mü? Bunu satarım.",
+"tepki: 😂 7",
+"kart: Vermek de sevindirir | Bağış yapmak zorunlu olduğunda bile beynin ödül bölgelerini çalıştırıyor, gönüllü olduğunda daha da çok. Başkası için harcamak insanı kendisi için harcamaktan daha çok sevindiriyor. | Harbaugh, Mayr & Burghart 2007; Dunn, Aknin & Norton 2008; Aknin, Dunn & Whillans 2022",
+"kitap: Nefs, mutmainne oldukdan sonra, sıfatlarının, kendisinde bırakılmasında, nice fâide vardır. Sıfatları yok edilseydi, insan, yüksek derecelere ilerleyemezdi. Rûh, ancak nefse uymamakla yükselebilmektedir. | İmâm-ı Rabbânî, Mektûbât, 41. mektup; NöroTerbiye'de nakledildiği gibi",
+"yetki: 4 | Ahlakın, en çok senin elinde olan yerdir."
+]},
+
+{id:"cumle", kisa:true, zaman:"şimdi", etiket:"Bir sonraki cümlen", ikon:"⏩", saat:"21:47", s:[
+"#: ⏩ Sohbet bu akşama döndü. Saat yine 21.47.",
+"tep: Ben hâlâ buradayım. Köşede. Fıstıklı olan.",
+"vic: Tepsi yine gelecek. Belki bu akşam, belki bayramda. Kitap bu çekişmeye bir ad koyuyor:",
+"kitap: Kâinâtın efendisi “aleyhi minessalevâti etemmühâ ve minetteslîmâti ekmelühâ”, kâfirlerle cihâddan geri dönünce, (Küçük muhârebeden döndük, büyük cihâda geldik) buyurdu. Nefs ile savaşmaya, (Cihâd-ı ekber) dedi. | İmâm-ı Rabbânî, Mektûbât, 41. mektup; NöroTerbiye'de nakledildiği gibi",
+"vic: Büyük cihat küçük adımlarla yürüyor. Şimdi tek bir cümle kuracağız.",
+"vic: “Daha sakin olacağım” güzel bir niyettir. Fakat takvimde yeri yoktur.",
+"kart: “Eğer, o zaman” planı | Niyeti “Eğer … olursa, o zaman … yapacağım” kalıbına dökmek hedefe ulaşmayı belirgin biçimde artırıyor. 94 araştırmanın derlemesinde etki orta ile büyük arasındaydı. | Gollwitzer 1999; Gollwitzer & Sheeran 2006",
+"oyun: niyetRandevu",
+"bey: Nihayet önceden haber verilen bir plan! Frene basan bölümüm masasında bekliyor olacak. Çayını da hazırlar.",
+"tepki: 👏 8",
+"yetki: 4 | Bir sonraki cümle senin.",
+"sira: Yazdığın cümleyi bu hafta bir kere dene. Yedi gün sonra bu sayfayı aynı cihazda aç; Vicdanın sana tek bir soru soracak.",
+"mid: Bu arada kimse tepsiye dokunmadı. Fark ettiniz mi?",
+"vic: Başta ikinci dilimi ne kadar istediğini sormuştum. Cevabın {istek} idi. Şimdi?",
+"anket: vic | simdi | Şimdi ikinci dilimi ne kadar istiyorsun? | 🙂 Az =mid,vic,bey | 😐 Orta =tep | 😋 Çok | 🤤 Ölüyorum =dop",
+"f: istekSondu",
+"vic: Son bir şey. Başta kendini şöyle anlatmıştın: {ilk}. Şimdi bir daha dene.",
+"yaz: son | “Ben … biriyim.”",
+"tepki: ❤️ 12",
+"on: Bu cümleyi saklıyorum. 2036'da okuyacağım.",
+"vic: Grup bilgisine hepsini yazdım. Açıklamayı sen tamamla."
+]},
+
+{id:"bilgi", tip:"bilgi", kisa:true, zaman:"bilgi", etiket:"Grup bilgisi"}
+]
+};
+})();
+
+/* Ben Kimim? · efsaneler ve kaynaklar (site/veri.js'ten) */
+BK.efsaneler = [
+ {b:"21 günde alışkanlık kazanılır.",t:"Bu sayı 1960'ta bir estetik cerrahın gözleminden yayıldı. Ölçüldüğünde tahmini ortanca süre 66 gün çıktı; tahminler kişiden kişiye 18 ile 254 gün arasında değişti.",k:"Lally ve ark. 2010"},
+ {b:"Bebeğe Mozart dinletmek zekâsını artırır.",t:"Asıl çalışma bebeklerle değil üniversite öğrencileriyle yapıldı ve birkaç dakika süren küçük bir etki buldu. Bazı uzamsal görevlerde kısa süreli küçük farklar bulundu, başka müziklerle de. Bebeğin zekâsını artırdığını göstermez.",k:"Rauscher ve ark. 1993; Pietschnig, Voracek & Formann 2010"},
+ {b:"Beynimizin yalnız yüzde onunu kullanırız.",t:"Beyin görüntüleme, gün içinde beynin hemen her bölgesinin çalıştığını gösteriyor. Küçük bir hasar bile fark edilir sonuçlar doğurabiliyor.",k:"Beyerstein 1999"},
+ {b:"Yedi yılda bütün hücrelerimiz yenilenir.",t:"Bazı hücreler günler içinde yenilenir, bazıları hiç yenilenmez. Beyin kabuğundaki nöronların çoğu insanla yaşıttır.",k:"Spalding ve ark. 2005; Bhardwaj ve ark. 2006"},
+ {b:"İki dakikalık \"güç pozu\" hormonları değiştirir.",t:"İlk çalışmadan sonra yapılan büyük tekrar denemesi hormonlarda bir değişiklik bulamadı.",k:"Carney ve ark. 2010; Ranehill ve ark. 2015"},
+ {b:"İrade bir depodur, kullandıkça tükenir.",t:"Pek çok laboratuvarın ortaklaşa yaptığı büyük tekrar çalışmalarında bu fikir beklenen desteği bulmadı.",k:"Hagger ve ark. 2016; Vohs ve ark. 2021"},
+ {b:"Stanford hapishane deneyi, insanın rol verilince zalimleştiğini gösterdi.",t:"Sonradan açılan kayıtlar, \"gardiyanların\" nasıl davranacakları konusunda yönlendirildiğini ortaya koydu. Yönlendirmeler ve yöntem sorunları yüzünden insanın rol verilince zalimleştiğinin sağlam kanıtı sayılamaz.",k:"Le Texier 2019"}
+];
+
+BK.kaynaklar = [
+"Akhtar, S., Justice, L. V., Morrison, C. M., & Conway, M. A. (2018). Fictional first memories. Psychological Science, 29(10).",
+"Aknin, L. B., Dunn, E. W., & Whillans, A. V. (2022). The emotional rewards of prosocial spending are robust and replicable in large samples. Current Directions in Psychological Science, 31(6).",
+"Allen, S. S. ve ark. (2008). Menstrual phase effects on smoking relapse. Addiction, 103(5).",
+"Bartlett, F. C. (1932). Remembering. Cambridge University Press.",
+"Bergmann, O. ve ark. (2009). Evidence for cardiomyocyte renewal in humans. Science, 324.",
+"Berridge, K. C., & Kringelbach, M. L. (2015). Pleasure systems in the brain. Neuron, 86(3).",
+"Berridge, K. C., & Robinson, T. E. (1998). What is the role of dopamine in reward? Brain Research Reviews, 28.",
+"Beyerstein, B. L. (1999). Whence cometh the myth that we only use 10% of our brains? Mind Myths (ed. S. Della Sala). Wiley.",
+"Bhardwaj, R. D. ve ark. (2006). Neocortical neurogenesis in humans is restricted to development. PNAS, 103(33).",
+"Carney, D. R., Cuddy, A. J. C., & Yap, A. J. (2010). Power posing: Brief nonverbal displays affect neuroendocrine levels and risk tolerance. Psychological Science, 21(10).",
+"Carpenter, M. J. ve ark. (2008). Menstrual phase effects on smoking cessation: A pilot feasibility study. Journal of Women's Health, 17(2), 293–301.",
+"Chen, C., Burton, M., Greenberger, E., & Dmitrieva, J. (1999). Population migration and the variation of dopamine D4 receptor (DRD4) allele frequencies around the globe. Evolution and Human Behavior, 20.",
+"Damasio, A. R. (1999). The feeling of what happens: Body and emotion in the making of consciousness. Harcourt.",
+"DeCasper, A. J., & Fifer, W. P. (1980). Of human bonding: Newborns prefer their mothers' voices. Science, 208.",
+"Deese, J. (1959). On the prediction of occurrence of particular verbal intrusions in immediate recall. Journal of Experimental Psychology, 58.",
+"Dinges, D. F., & Powell, J. W. (1985). Microcomputer analyses of performance on a portable, simple visual RT task. Behavior Research Methods.",
+"Dunn, E. W., Aknin, L. B., & Norton, M. I. (2008). Spending money on others promotes happiness. Science, 319.",
+"Enç, R. NöroTerbiye (3. baskı). \"Farklı Nefsler\" kısmı.",
+"Felitti, V. J. ve ark. (1998). Relationship of childhood abuse and household dysfunction to many of the leading causes of death in adults. American Journal of Preventive Medicine, 14.",
+"Fleeson, W. (2001). Toward a structure- and process-integrated view of personality. Journal of Personality and Social Psychology, 80.",
+"Forer, B. R. (1949). The fallacy of personal validation. Journal of Abnormal and Social Psychology, 44.",
+"Gardner, M., & Steinberg, L. (2005). Peer influence on risk taking, risk preference, and risky decision making in adolescence and adulthood. Developmental Psychology, 41.",
+"Gazzaniga, M. S. (2000). Cerebral specialization and interhemispheric communication. Brain, 123.",
+"Geschwind, N., & Galaburda, A. M. (1985). Cerebral lateralization. Archives of Neurology, 42.",
+"Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7).",
+"Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis. Advances in Experimental Social Psychology, 38.",
+"Hagger, M. S. ve ark. (2016). A multilab preregistered replication of the ego-depletion effect. Perspectives on Psychological Science, 11(4).",
+"Hall, L., Johansson, P., Tärning, B., Sikström, S., & Deutgen, T. (2010). Magic at the marketplace. Cognition, 117.",
+"Harbaugh, W. T., Mayr, U., & Burghart, D. R. (2007). Neural responses to taxation and voluntary giving. Science, 316.",
+"Hartgerink, C. H. J. ve ark. (2015). The ordinal effects of ostracism: A meta-analysis of 120 Cyberball studies. PLOS ONE.",
+"İmâm-ı Rabbânî. Mektûbât tercemesi. İstanbul: Hakikat Kitabevi.",
+"Jacowitz, K. E., & Kahneman, D. (1995). Measures of anchoring in estimation tasks. Personality and Social Psychology Bulletin, 21.",
+"Ji, L.-J., Zhang, Z., & Nisbett, R. E. (2004). Is it culture or is it language? Journal of Personality and Social Psychology, 87.",
+"Johansson, P., Hall, L., Sikström, S., & Olsson, A. (2005). Failure to detect mismatches between intention and outcome in a simple decision task. Science, 310.",
+"Jones, E. E., & Harris, V. A. (1967). The attribution of attitudes. Journal of Experimental Social Psychology, 3.",
+"Klein, R. A. ve ark. (2014). Investigating variation in replicability: A \"Many Labs\" replication project. Social Psychology, 45.",
+"Kuhn, M. H., & McPartland, T. S. (1954). An empirical investigation of self-attitudes. American Sociological Review, 19.",
+"Kâğıtçıbaşı, Ç. (2005). Autonomy and relatedness in cultural context. Journal of Cross-Cultural Psychology, 36.",
+"Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W., & Wardle, J. (2010). How are habits formed. European Journal of Social Psychology, 40.",
+"Le Texier, T. (2019). Debunking the Stanford Prison Experiment. American Psychologist, 74(7).",
+"Lim, J., & Dinges, D. F. (2010). A meta-analysis of the impact of short-term sleep deprivation on cognitive variables. Psychological Bulletin, 136.",
+"Loftus, E. F., & Palmer, J. C. (1974). Reconstruction of automobile destruction. Journal of Verbal Learning and Verbal Behavior, 13.",
+"Lynnerup, N. ve ark. (2008). Radiocarbon dating of the human eye lens crystallines reveal proteins without carbon turnover throughout life. PLOS ONE, 3.",
+"MacLeod, C. M. (1991). Half a century of research on the Stroop effect. Psychological Bulletin, 109.",
+"Malle, B. F. (2006). The actor-observer asymmetry in attribution: A (surprising) meta-analysis. Psychological Bulletin, 132(6).",
+"Mennella, J. A., Jagnow, C. P., & Beauchamp, G. K. (2001). Prenatal and postnatal flavor learning by human infants. Pediatrics, 107.",
+"Nisbett, R. E., & Wilson, T. D. (1977). Telling more than we can know. Psychological Review, 84.",
+"Pascalis, O., de Haan, M., & Nelson, C. A. (2002). Is face processing species-specific during the first year of life? Science, 296.",
+"Pfeifer, J. H. ve ark. (2009). Neural correlates of direct and reflected self-appraisals in adolescents and adults. Child Development, 80.",
+"Pietschnig, J., Voracek, M., & Formann, A. K. (2010). Mozart effect–Shmozart effect: A meta-analysis. Intelligence, 38(3).",
+"Polderman, T. J. C. ve ark. (2015). Meta-analysis of the heritability of human traits based on fifty years of twin studies. Nature Genetics, 47.",
+"Pronin, E., Lin, D. Y., & Ross, L. (2002). The bias blind spot. Personality and Social Psychology Bulletin, 28.",
+"Quoidbach, J., Gilbert, D. T., & Wilson, T. D. (2013). The end of history illusion. Science, 339.",
+"Ranehill, E. ve ark. (2015). Assessing the robustness of power posing: No effect on hormones and risk tolerance in a large sample of men and women. Psychological Science, 26(5).",
+"Rauscher, F. H., Shaw, G. L., & Ky, K. N. (1993). Music and spatial task performance. Nature, 365.",
+"Roberts, B. W., Walton, K. E., & Viechtbauer, W. (2006). Patterns of mean-level change in personality traits across the life course. Psychological Bulletin, 132.",
+"Roediger, H. L., & McDermott, K. B. (1995). Creating false memories. Journal of Experimental Psychology: Learning, Memory, and Cognition, 21.",
+"Ross, L. (1977). The intuitive psychologist and his shortcomings. Advances in Experimental Social Psychology, 10.",
+"Schaal, B., Marlier, L., & Soussignan, R. (2000). Human foetuses learn odours from their pregnant mother's diet. Chemical Senses, 25(6).",
+"Schultz, W., Dayan, P., & Montague, P. R. (1997). A neural substrate of prediction and reward. Science, 275.",
+"Sebastian, C. ve ark. (2010). Social brain development and the affective consequences of ostracism in adolescence. Brain and Cognition, 72.",
+"Spalding, K. L. ve ark. (2008). Dynamics of fat cell turnover in humans. Nature, 453.",
+"Spalding, K. L., Bhardwaj, R. D., Buchholz, B. A., Druid, H., & Frisén, J. (2005). Retrospective birth dating of cells in humans. Cell, 122.",
+"Strack, F., & Mussweiler, T. (1997). Explaining the enigmatic anchoring effect: Mechanisms of selective accessibility. Journal of Personality and Social Psychology, 73(3).",
+"Strohminger, N., & Nichols, S. (2014). The essential moral self. Cognition, 131.",
+"Strohminger, N., & Nichols, S. (2015). Neurodegeneration and identity. Psychological Science, 26.",
+"Stroop, J. R. (1935). Studies of interference in serial verbal reactions. Journal of Experimental Psychology, 18.",
+"Svenson, O. (1981). Are we all less risky and more skillful than our fellow drivers? Acta Psychologica, 47.",
+"Tajfel, H., Billig, M. G., Bundy, R. P., & Flament, C. (1971). Social categorization and intergroup behaviour. European Journal of Social Psychology, 1.",
+"Talhelm, T. ve ark. (2014). Large-scale psychological differences within China explained by rice versus wheat agriculture. Science, 344.",
+"Turkheimer, E. ve ark. (2003). Socioeconomic status modifies heritability of IQ in young children. Psychological Science, 14.",
+"Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185.",
+"Uskul, A. K., Kitayama, S., & Nisbett, R. E. (2008). Ecocultural basis of cognition: Farmers and fishermen are more holistic than herders. PNAS, 105.",
+"Vohs, K. D. ve ark. (2021). A multisite preregistered paradigmatic test of the ego-depletion effect. Psychological Science, 32(10).",
+"Werker, J. F., & Tees, R. C. (1984). Cross-language speech perception. Infant Behavior and Development, 7.",
+"Williams, K. D., Cheung, C. K. T., & Choi, W. (2000). Cyberostracism: Effects of being ignored over the Internet. Journal of Personality and Social Psychology, 79.",
+"Zadro, L., Williams, K. D., & Richardson, R. (2004). How low can you go? Ostracism by a computer is sufficient to lower self-reported levels of belonging, control, self-esteem, and meaningful existence. Journal of Experimental Social Psychology, 40(4).",
+"Zell, E., Strickhouser, J. E., Sedikides, C., & Alicke, M. D. (2020). The better-than-average effect in comparative self-evaluation. Psychological Bulletin, 146."
+];
+BK.sohbet.kaynaklar = BK.kaynaklar; BK.sohbet.efsaneler = BK.efsaneler;
+
+(function(){
+"use strict";
+var BK = window.BK, D = document;
+var X = BK.deneyler = {};
+function oku(k,v){ return BK.oku(k,v); } function yaz(k,v){ BK.yaz(k,v); }
+var esc = function(s){ return BK.kacis(s); };
+function bas(k, ad, sure, yon){
+  k.innerHTML = '<div class="etiket"><span>Oyun · '+ad+'</span><span>'+sure+'</span></div>' + (yon ? '<p class="yonerge">'+yon+'</p>' : '') + '<div class="ic"></div>';
+  return k.querySelector(".ic");
+}
+function q(r, s){ return r.querySelector(s); }
+function qa(r, s){ return Array.prototype.slice.call(r.querySelectorAll(s)); }
+function karistir(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function ort(a){ return a.length ? a.reduce(function(x,y){return x+y;},0)/a.length : 0; }
+function secenek(ad, liste){ return '<div class="secenek" role="group" aria-label="'+ad+'">'+liste.map(function(x){ return '<button type="button" data-v="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>'; }).join("")+'</div>'; }
+function basildi(grup, cb){ qa(grup,"button").forEach(function(b){ b.addEventListener("click", function(){ qa(grup,"button").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); }); cb(b.getAttribute("data-v"), b); }); }); }
+function kaydir(id, ad, min, max, v){ return '<label class="kaydir" for="'+id+'"><span>'+ad+'</span><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+v+'"><output for="'+id+'">'+v+'</output></label>'; }
+function baglaKaydir(r){ qa(r,'input[type=range]').forEach(function(i){ i.addEventListener("input", function(){ var o=i.parentNode.querySelector("output"); if(o) o.textContent=i.value; }); }); }
+var MUREKKEP = {kirmizi:"#C8553D", mavi:"#3446B0", yesil:"#5E8A1F"};
+
+/* 1 · Sürpriz çay: dopamin izi (Schultz) */
+X.surprizCay = function(k){
+  var ic = bas(k,"Sürpriz çay","1 dk","Bir iş arkadaşın sana çay getiriyor. Kapının tıkırdaması işaret, çay ödül. Üç günü sırayla seç ve dopamin hücrelerinin ne yaptığına bak.");
+  var gunler = {
+    1:{ad:"1. gün: hiç beklemiyordun", d:"M10 80 L120 80 L130 80 L160 80 L230 80 L240 18 L252 80 L330 80", t:"Kapı tıkırdadı, sonra masana çay kondu. Hiç beklemiyordun. Hücreler çay gelince parladı. Çığırtkan bağırıyor: \"Bu iyiymiş, aklında tut!\""},
+    2:{ad:"20. gün: her gün aynı saatte", d:"M10 80 L60 80 L70 18 L82 80 L230 80 L240 80 L252 80 L330 80", t:"Artık her gün aynı saatte geliyor. Hücreler çaya değil, kapının tıkırtısına parlıyor. Vaat, ödülün önüne geçti. Çay beklendiği gibi geldiğinde ayrıca bir sıçrama görülmüyor; hücreler olağan düzeyinde sürüyor."},
+    3:{ad:"21. gün: tıkırtı var, çay yok", d:"M10 80 L60 80 L70 18 L82 80 L230 80 L240 118 L252 80 L330 80", t:"Kapı tıkırdadı, kimse girmedi. Çayın gelmesi gereken anda hücreler normalin de altına düştü. O hafif hayal kırıklığını bilirsin."}
+  };
+  ic.innerHTML = secenek("Gün", [[1,"1. gün"],[2,"20. gün"],[3,"21. gün"]]) +
+   '<div class="alan" style="margin-top:12px;padding:10px"><svg viewBox="0 0 340 140" style="width:100%;max-width:560px" role="img" aria-label="Dopamin hücrelerinin zaman içindeki tepkisi">'+
+   '<line x1="10" y1="80" x2="330" y2="80" stroke="var(--cizgi)" stroke-width="1.5" stroke-dasharray="3 4"/>'+
+   '<g font-family="IBM Plex Mono,monospace" font-size="10" fill="var(--soluk)"><text x="70" y="135" text-anchor="middle">tıkırtı</text><text x="240" y="135" text-anchor="middle">çay</text></g>'+
+   '<line x1="70" y1="10" x2="70" y2="122" stroke="var(--fistik)" stroke-width="2"/><line x1="240" y1="10" x2="240" y2="122" stroke="var(--kiremit)" stroke-width="2"/>'+
+   '<path class="iz" d="'+gunler[1].d+'" fill="none" stroke="var(--civit)" stroke-width="4" stroke-linejoin="round"/></svg></div>'+
+   '<div class="sonuc" aria-live="polite"><b class="gad">'+gunler[1].ad+'</b><p class="gt">'+gunler[1].t+'</p></div>';
+  basildi(q(ic,".secenek"), function(v){ q(ic,".iz").setAttribute("d",gunler[v].d); q(ic,".gad").textContent=gunler[v].ad; q(ic,".gt").textContent=gunler[v].t; });
+  q(ic,'.secenek button').setAttribute("aria-pressed","true");
+};
+
+/* 2 · İstedim mi, sevdim mi? */
+X.istedimSevmedim = function(k){
+  var ic = bas(k,"İstedim mi, sevdim mi?","2 dk","Her biri için iki kaydırıcıyı ayarla. Soldaki: bunu ne kadar istersin? Sağdaki: yapınca ne kadar memnun kalacağını tahmin ediyorsun? Asıl ölçü, işi yaptıktan sonra ikinci kaydırıcıyı yeniden ayarlamandır.");
+  var l = ["Gece kısa videolar arasında gezinmek","İkinci dilim tatlı","Yeni bir telefon almak","Bir dostla uzun sohbet","Sabah yürüyüşü","Sert bir cevabı göndermek"];
+  ic.innerHTML = '<div class="izgara">'+l.map(function(a,i){ return '<div style="border-bottom:1px solid var(--cizgi);padding-bottom:8px"><b style="font-family:var(--f-bas)">'+a+'</b>'+kaydir("is"+i+"a","İsterim",0,10,5)+kaydir("is"+i+"b","Beklenen memnuniyet",0,10,5)+'</div>'; }).join("")+'</div><button type="button" class="dugme dolu" style="margin-top:12px">Farkı göster</button><div class="sonuc" hidden aria-live="polite"></div>';
+  baglaKaydir(ic);
+  q(ic,".dugme").addEventListener("click", function(){
+    var s = q(ic,".sonuc"), sat = l.map(function(a,i){ var x=+q(ic,"#is"+i+"a").value, y=+q(ic,"#is"+i+"b").value; return {a:a,x:x,y:y,f:x-y}; });
+    sat.sort(function(m,n){return n.f-m.f;});
+    var cig = sat.filter(function(z){return z.f>=2;}), sakin = sat.filter(function(z){return z.f<=-2;});
+    s.hidden = false;
+    s.innerHTML = '<table><tr><th>Ne</th><th>İsteme</th><th>Beklenen memnuniyet</th></tr>'+sat.map(function(z){ return '<tr><td>'+z.a+'</td><td><div class="bar"><i style="width:'+z.x*10+'%;background:var(--kiremit)"></i></div></td><td><div class="bar"><i style="width:'+z.y*10+'%;background:var(--fistik)"></i></div></td></tr>'; }).join("")+'</table>'+
+      '<p>'+(cig.length ? 'Çığırtkanın en çok bağırdığı yer: <b>'+cig[0].a.toLocaleLowerCase("tr-TR")+'</b>. İstediğin, sevdiğinden belirgin biçimde fazla.' : 'Bu listede isteğin ile memnuniyetin birbirine yakın. Çığırtkan sende pek abartmıyor ya da kaydırıcılar dürüst değil.')+
+      (sakin.length ? ' Bir de tersini gördük: <b>'+sakin[sakin.length-1].a.toLocaleLowerCase("tr-TR")+'</b> seni istediğinden çok memnun ediyor. Çığırtkan bunun reklamını yapmıyor.' : '')+'</p><p class="ufak">Bu tablo tahminlerinden kuruldu. Bu hafta bunlardan birini yaptıktan hemen sonra dön ve memnuniyetini yeniden işaretle. Çığırtkanın sesi ile gerçek tat arasındaki fark asıl o zaman görünür.</p>';
+  });
+};
+
+/* 3 · Çıpa */
+X.capa = function(k){
+  var ic = bas(k,"Çıpa","1 dk","Aşağıdaki soruyu düşünerek cevapla. Arama yapma, tahmin et.");
+  var c = oku("capa", Math.random()<.5 ? 35 : 140); yaz("capa", c);
+  ic.innerHTML = '<p class="buyuk" style="font-size:1.4rem">Mimar Sinan '+c+' yaşından önce mi vefat etti, sonra mı?</p>'+secenek("Önce mi sonra mı",[["once","Önce"],["sonra","Sonra"]])+
+   '<div class="adim2" hidden style="margin-top:14px"><label for="capaT">Peki sence kaç yaşında vefat etti?</label> <input type="number" id="capaT" min="1" max="150" inputmode="numeric" style="width:6em"> <button type="button" class="dugme kucuk">Tahminim bu</button></div><div class="sonuc" hidden aria-live="polite"></div>';
+  basildi(q(ic,".secenek"), function(){ q(ic,".adim2").hidden=false; q(ic,"#capaT").focus(); });
+  q(ic,".adim2 .dugme").addEventListener("click", function(){
+    var t = +q(ic,"#capaT").value; if(!t) return;
+    var s = q(ic,".sonuc"); s.hidden=false;
+    s.innerHTML = '<p>Senin tahminin <span class="olcum">'+t+'</span>. Sana gösterilen sayı <b>'+c+'</b> idi. Bu sayıyı rastgele seçtik; bu sayfayı açan okurların bir kısmı 35, bir kısmı 140 görüyor.</p>'+
+     '<p>Mimar Sinan 1588\'de vefat etti; doğum yılı kesin bilinmese de yaklaşık doksan yedi, doksan sekiz yaşındaydı. Asıl mesele doğru cevap değil. Almanya\'da yapılan bir araştırmada Gandhi için aynı soru soruldu. Önce \"9 yaşından önce mi?\" diye sorulanlar ortalama 50, \"140 yaşından önce mi?\" diye sorulanlar ortalama 67 tahmin etti (Strack & Mussweiler 1997). Kimse 9 ya da 140 yaşına inanmadı. Ama sayı masaya oturdu.</p>';
+  });
+};
+
+/* 4 · Sabah mı gece mi: tepki süresi */
+X.sabahGece = function(k){
+  var ic = bas(k,"Tepki süresi","1 dk","Alan kiremit rengine dönünce hemen tıkla ya da boşluğa bas. Beş deneme. Erken basarsan o deneme sayılmaz. Bunu bir sabah, bir de gece yarısına doğru yap, sonuçları karşılaştır.");
+  ic.innerHTML = '<div class="alan" tabindex="0" role="button" aria-label="Tepki alanı" style="min-height:170px;cursor:pointer"><span class="buyuk" style="font-size:1.6rem">Başlamak için tıkla</span></div><div class="sonuc" aria-live="polite"></div>';
+  var alan = q(ic,".alan"), yazi = q(alan,"span"), durum = "bos", t0=0, zam=null, olcu=[];
+  function gecmisYaz(){
+    var g = oku("sabahGecmis",[]); if(!g.length) return;
+    q(ic,".sonuc").innerHTML = '<table><tr><th>Ne zaman</th><th>Ortalama</th></tr>'+g.slice(-6).reverse().map(function(x){ return '<tr><td>'+esc(x.t)+'</td><td>'+x.ort+' ms</td></tr>'; }).join("")+'</table><p class="ufak">Uykusuzlukta en çok dikkat dalgalanır: bazı denemeler çok yavaş gelir. Beş denemelik tek bir ölçüm çok şey söylemez. Uzun uyanıklıkta tepki süresinin uzaması araştırmalarda sık görülür; senin iki ölçümün arasında fark çıkmaması da mümkün.</p>';
+  }
+  function bekle(){ durum="bekle"; alan.style.background=""; yazi.textContent="Bekle…"; zam = setTimeout(function(){ durum="hazir"; alan.style.background="var(--kiremit)"; yazi.textContent="ŞİMDİ"; t0=performance.now(); }, 1200+Math.random()*2600); }
+  function bas2(){
+    if(durum==="bos"){ olcu=[]; bekle(); }
+    else if(durum==="bekle"){ clearTimeout(zam); yazi.textContent="Erken bastın. Bir daha."; durum="ara"; setTimeout(bekle, 900); }
+    else if(durum==="hazir"){
+      var ms = Math.round(performance.now()-t0); olcu.push(ms); alan.style.background=""; durum="ara";
+      yazi.textContent = ms+" ms ("+olcu.length+"/5)";
+      if(olcu.length<5) setTimeout(bekle, 800);
+      else {
+        var o = Math.round(ort(olcu)), d = new Date(), saat = d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+        yazi.textContent = "Ortalama "+o+" ms. Tekrar için tıkla."; durum="bos";
+        yaz("r_sabah",{ort:o, saat:saat});
+        var g = oku("sabahGecmis",[]); g.push({t:d.toLocaleDateString("tr-TR")+" "+saat, ort:o}); yaz("sabahGecmis", g.slice(-12)); gecmisYaz();
+      }
+    }
+  }
+  alan.addEventListener("pointerdown", function(e){ e.preventDefault(); bas2(); });
+  alan.addEventListener("keydown", function(e){ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); bas2(); } });
+  gecmisYaz();
+};
+
+/* 5 · Stroop */
+X.stroop = function(k){
+  var ic = bas(k,"Renk mi, kelime mi?","1 dk","Kelimeyi okuma. Yazının rengini seç. Klavyede 1, 2, 3 tuşları da çalışır. On sekiz deneme; kolaylar ile zorlar karışık gelecek.");
+  var R = [["kirmizi","KIRMIZI"],["mavi","MAVİ"],["yesil","YEŞİL"]];
+  ic.innerHTML = '<div class="alan" style="background:#F4EEE1;min-height:150px"><span class="buyuk" aria-live="polite">Hazır olunca başla</span></div>'+
+   '<div class="secenek" style="margin-top:12px;justify-content:center">'+R.map(function(r,i){ return '<button type="button" data-r="'+r[0]+'" disabled>'+(i+1)+' · '+r[1].charAt(0)+r[1].slice(1).toLocaleLowerCase("tr-TR")+'</button>'; }).join("")+'</div>'+
+   '<p style="text-align:center;margin-top:10px"><button type="button" class="dugme dolu basla">Başla</button></p><div class="sonuc" hidden aria-live="polite"></div>';
+  var kel = q(ic,".buyuk"), dz=[], i=0, t0=0, sonuc={uyumlu:[],uyumsuz:[]}, hata=0, aktif=false;
+  function deneme(){
+    if(i>=dz.length){ bitir(); return; }
+    var d = dz[i]; kel.textContent = d.k; kel.style.color = MUREKKEP[d.r]; t0 = performance.now(); aktif=true;
+  }
+  function cevap(r){
+    if(!aktif) return; aktif=false;
+    var d = dz[i], ms = performance.now()-t0;
+    if(r===d.r) sonuc[d.tip].push(ms); else hata++;
+    kel.textContent=""; i++; setTimeout(deneme, 250);
+  }
+  function bitir(){
+    qa(ic,".secenek button").forEach(function(b){ b.disabled=true; });
+    kel.style.color=""; kel.textContent = "Bitti";
+    var s = q(ic,".sonuc"); s.hidden=false;
+    if(sonuc.uyumlu.length<3 || sonuc.uyumsuz.length<3){ s.innerHTML = '<p>Doğru cevap az olduğu için karşılaştırma yapamadık. Bir daha dene; acele etme, rengi seç.</p>'; q(ic,".basla").textContent="Bir daha"; q(ic,".basla").hidden=false; return; }
+    var a = Math.round(ort(sonuc.uyumlu)), b = Math.round(ort(sonuc.uyumsuz)), f = b-a;
+    yaz("r_stroop",{fark:f});
+    s.innerHTML = '<p>Renk ile kelime aynıyken ortalama <b>'+a+' ms</b>, farklıyken <b>'+b+' ms</b>. Aradaki fark <span class="olcum">'+f+' ms</span>'+(hata?' ('+hata+' hata)':'')+'.</p><p>'+(f>30?'Okuma seni yavaşlatmış olabilir. Okumana kimse izin vermedi; okuma otomatik pilota geçmiş, \"okuma\" dediğimiz hâlde araya giriyor.':'Bu turda belirgin bir fark çıkmadı. Bu da olur: on sekiz deneme kısa bir ölçüdür. Büyük örneklerde renk ile kelime çatışınca insanlar neredeyse her zaman yavaşlıyor; okuma otomatik pilota geçmiş, izin almadan araya giriyor.')+' Yıllar önce zorla öğrendiğin bir şey bugün senden izin almadan çalışıyor. Alışkanlık budur.</p>';
+    q(ic,".basla").textContent="Bir daha"; q(ic,".basla").hidden=false;
+  }
+  q(ic,".basla").addEventListener("click", function(){
+    var u = [], z = [];
+    for(var n=0;n<9;n++){ var r = R[n%3]; u.push({k:r[1], r:r[0], tip:"uyumlu"}); var o = R[(n+1+(n>4?1:0))%3]; if(o[0]===r[0]) o=R[(n+1)%3]; z.push({k:o[1], r:r[0], tip:"uyumsuz"}); }
+    dz = karistir(u.concat(z)); i=0; sonuc={uyumlu:[],uyumsuz:[]}; hata=0; q(ic,".sonuc").hidden=true;
+    qa(ic,".secenek button").forEach(function(b){ b.disabled=false; }); this.hidden=true; kel.textContent="Hazır…"; setTimeout(deneme, 700);
+  });
+  qa(ic,".secenek button").forEach(function(b){ b.addEventListener("click", function(){ cevap(b.getAttribute("data-r")); }); });
+  k.addEventListener("keydown", function(e){ var n = {"1":0,"2":1,"3":2}[e.key]; if(n!=null && aktif){ e.preventDefault(); cevap(R[n][0]); } });
+  k.tabIndex = -1;
+  q(ic,".basla").addEventListener("click", function(){ k.focus({preventScroll:true}); });
+};
+
+/* 6 · Alışkanlığın adresi */
+X.aliskanlikAdresi = function(k){
+  var ic = bas(k,"Alışkanlığın adresi","2 dk","Bir alışkanlığın evi vardır: bir yer, bir saat, bir işaret. Adresi yaz, değiştirmeyi düşündüğün tek şeyi seç.");
+  var a = oku("adres",{});
+  var f = [["ne","Alışkanlık","yatmadan telefona bakmak"],["yer","Nerede?","yatakta"],["saat","Saat kaçta?","gece on bir civarı"],["isaret","Hangi işaretten sonra?","ışığı kapattıktan sonra"],["yerine","Yerine ne koyacaksın?","telefonu mutfakta şarja takmak"]];
+  ic.innerHTML = '<div class="izgara">'+f.map(function(x){ return '<label style="display:grid;gap:3px"><span class="ufak">'+x[1]+'</span><input type="text" data-a="'+x[0]+'" value="'+esc(a[x[0]]||"")+'" placeholder="'+x[2]+'" maxlength="80"></label>'; }).join("")+'</div><div class="sonuc" aria-live="polite"></div>'+
+   '<div style="margin-top:14px"><span class="etiket">Ne kadar sürer?</span><svg viewBox="0 0 340 54" style="width:100%;max-width:560px" role="img" aria-label="Alışkanlık oturma süresi: tahmini ortanca 66 gün, tahminler 18 ile 254 gün arası">'+
+   '<rect x="10" y="20" width="320" height="10" rx="5" fill="var(--cizgi)"/><rect x="'+(10+18/260*320).toFixed(1)+'" y="20" width="'+((254-18)/260*320).toFixed(1)+'" height="10" rx="5" fill="var(--fistik)" opacity=".6"/>'+
+   '<line x1="'+(10+21/260*320).toFixed(1)+'" y1="12" x2="'+(10+21/260*320).toFixed(1)+'" y2="38" stroke="var(--kiremit)" stroke-width="2" stroke-dasharray="3 2"/><line x1="'+(10+66/260*320).toFixed(1)+'" y1="10" x2="'+(10+66/260*320).toFixed(1)+'" y2="40" stroke="var(--civit)" stroke-width="3"/>'+
+   '<g font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--murekkep)"><text x="'+(10+21/260*320).toFixed(1)+'" y="50" text-anchor="middle">21 (efsane)</text><text x="'+(10+66/260*320).toFixed(1)+'" y="8" text-anchor="middle">66 gün</text><text x="'+(10+18/260*320).toFixed(1)+'" y="8" text-anchor="middle">18</text><text x="'+(10+254/260*320).toFixed(1)+'" y="50" text-anchor="end">254 gün</text></g></svg></div>';
+  function cumle(){
+    var s = q(ic,".sonuc"), x = oku("adres",{});
+    if(!x.ne){ s.innerHTML=""; return; }
+    s.innerHTML = '<p><b>Adres:</b> '+esc(x.ne)+(x.yer?', '+esc(x.yer):'')+(x.saat?', '+esc(x.saat):'')+(x.isaret?', '+esc(x.isaret):'')+'.</p>'+(x.yerine?'<p><b>Plan:</b> Eğer '+esc(x.isaret||"o işaret gelirse")+', o zaman '+esc(x.yerine)+'.</p>':'')+'<p class="ufak">Bir gün kaçırırsan dert etme. Londra araştırmasında tek bir günü kaçırmak süreci belirgin biçimde bozmadı. Çizgideki 66, verisi iyi uyan 39 kişinin tahmini ortancası.</p>';
+  }
+  qa(ic,"[data-a]").forEach(function(i){ i.addEventListener("input", function(){ var x=oku("adres",{}); x[i.getAttribute("data-a")]=i.value; yaz("adres",x); cumle(); }); });
+  cumle();
+};
+
+/* 7 · Topu bana da at (Cyberball) */
+X.topBana = function(k){
+  var ic = bas(k,"Topu bana da at","1 dk","Üç kişi top atıyor. Altta duran sensin. Top sana gelince kime atacağını seçmek için o oyuncuya tıkla.");
+  var P = [{x:70,y:60,ad:"Sol"},{x:270,y:60,ad:"Sağ"},{x:170,y:190,ad:"Sen"}];
+  ic.innerHTML = '<div class="alan" style="min-height:0;padding:6px"><svg viewBox="0 0 340 240" style="width:100%;max-width:520px" role="img" aria-label="Üç kişilik top oyunu">'+
+   P.map(function(p,i){ return '<g class="o" data-i="'+i+'" style="cursor:'+(i<2?'pointer':'default')+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="26" fill="'+(i===2?'var(--civit)':'var(--kagit3)')+'" stroke="var(--murekkep)" stroke-width="3"/><rect x="'+(p.x-18)+'" y="'+(p.y+28)+'" width="36" height="22" rx="8" fill="'+(i===2?'var(--civit)':'var(--kagit3)')+'" stroke="var(--murekkep)" stroke-width="3"/><text x="'+p.x+'" y="'+(p.y+66)+'" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--murekkep)">'+p.ad+'</text></g>'; }).join("")+
+   '<circle class="top" cx="70" cy="60" r="9" fill="var(--kiremit)" stroke="var(--murekkep)" stroke-width="2"/></svg></div>'+
+   '<p class="ufak durumT" aria-live="polite" style="text-align:center">Oyun başlıyor…</p><div class="sonuc" hidden></div>';
+  var top = q(ic,".top"), kim = 0, sayac = 0, bende = 0, bitti = false, plan;
+  // ilk 4 atışta sana da gelir, sonra 12 atış seni atlar
+  plan = [2,1,2,0,  1,0,1,0,0,1,0,1,1,0,1,0];
+  function git(h, cb){
+    var a = P[kim], b = P[h], t0 = performance.now(), sure = 650;
+    (function ad(){ var p = Math.min(1,(performance.now()-t0)/sure), y = a.y+(b.y-a.y)*p - Math.sin(p*Math.PI)*40;
+      top.setAttribute("cx", a.x+(b.x-a.x)*p); top.setAttribute("cy", y);
+      if(p<1) requestAnimationFrame(ad); else { kim=h; cb(); } })();
+  }
+  function sira(){
+    if(bitti) return;
+    if(kim===2){ bende++; q(ic,".durumT").textContent="Top sende. Kime atacaksın?"; return; }
+    if(sayac>=plan.length){ son(); return; }
+    var h = plan[sayac++]; if(h===kim) h = kim===0?1:0;
+    q(ic,".durumT").textContent = sayac>4 ? "…" : "Top oyunda.";
+    setTimeout(function(){ git(h, sira); }, 500+Math.random()*500);
+  }
+  qa(ic,".o").forEach(function(g){ g.addEventListener("click", function(){ var i=+g.getAttribute("data-i"); if(kim!==2||i===2||bitti) return; q(ic,".durumT").textContent="Attın."; git(i, sira); }); });
+  function son(){
+    bitti = true; q(ic,".durumT").textContent = "Oyun bitti.";
+    var s = q(ic,".sonuc"); s.hidden=false;
+    s.innerHTML = '<p>Top sana '+bende+' kez geldi, sonra bir daha hiç gelmedi. Şimdi dürüst ol:</p>'+kaydir("tbH","Ne kadar dışlanmış hissettim?",0,10,5)+'<button type="button" class="dugme kucuk" style="margin-top:8px">Tamam</button><div class="ac" hidden></div>';
+    baglaKaydir(s);
+    q(s,".dugme").addEventListener("click", function(){ var v=+q(s,"#tbH").value, a=q(s,".ac"); a.hidden=false;
+      a.innerHTML = '<p>'+(v>=4?'Tanımadığın iki daire seni oyundan çıkardı ve bir şey hissettin.':'Pek etkilenmedin. Bu da olur. Yine de bir an \"neden bana atmıyorlar?\" diye düşündüysen yeter.')+' Kipling Williams bu oyunu binlerce insanla oynattı. Karşıdakilerin bilgisayar olduğunu bilen insanlar bile dışlanınca incindi, ait olma ve kıymet hissi düştü. Bazı araştırmalarda ergenler daha fazla sıkıntı bildirdi (Zadro, Williams & Richardson 2004; Sebastian ve ark. 2010). Akranların gözü o yaşta aynanın kendisidir.</p>'; });
+  }
+  setTimeout(sira, 900);
+};
+
+/* 8 · İlk hatıra */
+X.ilkHatira = function(k){
+  var ic = bas(k,"İlk hatıran","1 dk","Gözünü kapat ve en eski hatıranı bul. Sonra üç soruya cevap ver.");
+  ic.innerHTML = kaydir("ihY","Kaç yaşındaydın?",0,8,3)+
+   '<div class="izgara" style="margin-top:10px"><label><input type="checkbox" class="ihF"> Bu anın fotoğrafını ya da videosunu gördüm</label><label><input type="checkbox" class="ihA"> Bu anı ailemden defalarca dinledim</label><label><input type="checkbox" class="ihD"> Hatırada kendimi dışarıdan görüyorum</label></div>'+
+   '<button type="button" class="dugme kucuk" style="margin-top:10px">Değerlendir</button><div class="sonuc" hidden aria-live="polite"></div>';
+  baglaKaydir(ic);
+  q(ic,".dugme").addEventListener("click", function(){
+    var y = +q(ic,"#ihY").value, f = q(ic,".ihF").checked, a = q(ic,".ihA").checked, d = q(ic,".ihD").checked, s = q(ic,".sonuc"); s.hidden=false;
+    var p = [];
+    if(y<=1) p.push("İki yaşından önceye ait bir hatıra çok nadirdir. İngiltere'de 6.641 kişiyle yapılan araştırmada katılımcıların yüzde 38'i iki yaş ve öncesinden bir hatıra bildirdi. Araştırmacılar bunların çoğunun sonradan kurulduğunu düşünüyor.");
+    else if(y===2) p.push("İki yaş sınırdasın. Bu hatıra gerçek olabilir; kısmen kurulmuş da olabilir.");
+    else p.push("Sen yaklaşık "+y+" yaşını seçtin. İnsanların ilk hatıraları çoğunlukla üç, üç buçuk yaşa dayanır.");
+    if(f||a) p.push("Fotoğraf ve aile anlatısı hatırayı besler. Bir süre sonra beyin \"gördüğüm\" ile \"dinlediğim\"i ayırt etmekte zorlanır.");
+    if(d) p.push("Kendini dışarıdan görüyorsan bu sahne en az bir kez yeniden kurulmuş demektir. O anda kendini dışarıdan görmen mümkün değildi.");
+    p.push("Bu, hatıran yanlış demek değil. Hatıralarımız ne olduğunu kadar bize nasıl anlatıldığını da taşır.");
+    s.innerHTML = p.map(function(x){return '<p>'+x+'</p>';}).join("");
+  });
+};
+
+/* 9 · Doğru mu, efsane mi? (dünyaya gelmeden önce) */
+X.dogruEfsane = function(k){
+  var ic = bas(k,"Doğru mu, efsane mi?","1 dk","Her cümle için tahminini seç.");
+  var L = [
+    ["Bebek anne karnında annesinin sesini duyar, dünyaya gelince bu sesi tanır.",1,"Doğru. Yeni doğan bebekler annelerinin sesini başka kadınların sesine tercih ediyor (DeCasper & Fifer 1980)."],
+    ["Annenin yediklerinin tadı bebeğe ulaşır.",1,"Doğru. Tat amniyon sıvısına geçer; havuç suyu deneyi bunu gösterdi (Mennella ve ark. 2001)."],
+    ["Hamilelikte Mozart dinletmek bebeğin zekâsını artırır.",0,"Efsane. \"Mozart etkisi\" yetişkinlerde bazı uzamsal görevlerde görülen kısa süreli küçük bir farktı; başka müziklerle de bulundu. Bebeğin zekâsını artırdığını göstermez (Pietschnig ve ark. 2010)."],
+    ["Bebekler ilk aylarında çevrelerinde konuşulmayan dillerin bazı ses ayrımlarını fark edebilir.",1,"Doğru. İlk yıl boyunca bazı yabancı ses ayrımlarına duyarlılık azalır (Werker & Tees 1984)."],
+    ["Bir insanın bütün karakteri anne karnında tamamlanır.",0,"Efsane. Anne karnı bir başlangıçtır. Kişilik çocuklukta, gençlikte, hatta orta yaşta da değişmeye devam eder (Roberts ve ark. 2006)."]
+  ];
+  ic.innerHTML = L.map(function(x,i){ return '<div style="padding:8px 0;border-bottom:1px solid var(--cizgi)"><p style="margin-bottom:6px">'+x[0]+'</p>'+secenek("Cevap",[[1,"Doğru"],[0,"Efsane"]])+'<p class="ac ufak" hidden></p></div>'; }).join("")+'<p class="skor" aria-live="polite"></p>';
+  var bil = 0, cev = 0;
+  qa(ic,".secenek").forEach(function(g,i){ basildi(g, function(v){ var a = g.parentNode.querySelector(".ac"); if(!a.hidden) return; a.hidden=false; cev++; var d = +v===L[i][1]; if(d) bil++; a.innerHTML = '<span class="'+(d?'dogru':'yanlis')+'">'+(d?'Bildin. ':'Olmadı. ')+'</span>'+L[i][2]; qa(g,"button").forEach(function(b){b.disabled=true;}); if(cev===L.length) q(ic,".skor").textContent = "Beşte "+bil+"."; }); });
+};
+
+/* 10 · Yüzde elli: tohum ve toprak */
+X.yuzdeElli = function(k){
+  var ic = bas(k,"Tohum ve toprak","2 dk","Bir tarlaya on altı fide ektik. Tohumlar arasındaki farkı ve topraklar arasındaki farkı kaydırıcılarla ayarla. Fidelerin boy farkının ne kadarını tohumların açıkladığına bak.");
+  var n = 16, g = [], e = [];
+  function ek(){ g=[]; e=[]; for(var i=0;i<n;i++){ g.push(nr()); e.push(nr()); } }
+  function nr(){ var u=1-Math.random(), v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+  ek();
+  ic.innerHTML = kaydir("yeG","Tohum farkı",0,10,5)+kaydir("yeE","Toprak farkı",0,10,5)+
+   '<div class="secenek" style="margin:8px 0"><button type="button" data-h="ayni">Herkes aynı toprakta</button><button type="button" data-h="fark">Topraklar çok farklı</button><button type="button" data-h="ek">Yeniden ek</button></div>'+
+   '<div class="alan" style="min-height:0;padding:6px"><svg class="tarla" viewBox="0 0 340 170" style="width:100%;max-width:600px" role="img" aria-label="On altı fidenin boyları"></svg></div>'+
+   '<div class="sonuc" aria-live="polite"></div>';
+  baglaKaydir(ic);
+  function ciz(){
+    var G = +q(ic,"#yeG").value, E = +q(ic,"#yeE").value, h2 = (G+E) ? G/(G+E) : null, svg = q(ic,".tarla"), s = "";
+    for(var i=0;i<n;i++){
+      var x = 16+i*20, boy = Math.max(12, 70 + 7*(g[i]*Math.sqrt(G)) + 7*(e[i]*Math.sqrt(E))), toprak = e[i]*Math.sqrt(E);
+      var renk = toprak>1.5?"#6B4A2E":toprak<-1.5?"#C9B48A":"#9A7550";
+      s += '<rect x="'+(x-9)+'" y="150" width="18" height="16" fill="'+renk+'" opacity=".85"/><line x1="'+x+'" y1="150" x2="'+x+'" y2="'+(150-boy).toFixed(1)+'" stroke="var(--fistik)" stroke-width="3" stroke-linecap="round"/><ellipse cx="'+(x-5)+'" cy="'+(150-boy+8).toFixed(1)+'" rx="6" ry="3" fill="var(--fistik)"/><ellipse cx="'+(x+5)+'" cy="'+(150-boy+14).toFixed(1)+'" rx="6" ry="3" fill="var(--fistik)"/>';
+    }
+    svg.innerHTML = '<line x1="4" y1="150" x2="336" y2="150" stroke="var(--murekkep)" stroke-width="1.5"/>'+s;
+    if(h2===null){ q(ic,".sonuc").innerHTML = '<p>Ne tohumlar ne topraklar farklı: Bütün fideler aynı boyda. Fark olmayınca oran da <b>hesaplanamaz</b>.</p>'; return; }
+    var y = Math.round(h2*100);
+    q(ic,".sonuc").innerHTML = '<p>Bu tarlada boy farklarının <span class="olcum">%'+y+'</span> kadarı tohum farkından geliyor.</p><p>'+
+      (y>=75 ? "Toprak herkese aynı olunca farkları tohum belirliyor. Kalıtım oranı yükseldi. Ama hiçbir fide topraksız büyümedi." : y<=25 ? "Topraklar çok farklılaşınca tohumun payı küçüldü. Aynı tohumlar bambaşka boylarda." : "İkisi birlikte. İnsan araştırmalarında ortalama sonuç da buraya yakın: yaklaşık yarı yarıya.")+
+      ' Dikkat et: Tohumlara dokunmadan yalnız toprak farkını değiştirsen de oran değişir. Kalıtım oranı bir fidenin yarısını genlere vermez; bu tarladaki farkları anlatır.</p>';
+  }
+  qa(ic,"input[type=range]").forEach(function(i){ i.addEventListener("input", ciz); });
+  qa(ic,"[data-h]").forEach(function(b){ b.addEventListener("click", function(){ var h=b.getAttribute("data-h");
+    if(h==="ayni"){ q(ic,"#yeE").value=0; } else if(h==="fark"){ q(ic,"#yeE").value=10; } else ek();
+    qa(ic,"input[type=range]").forEach(function(i){ i.parentNode.querySelector("output").textContent=i.value; }); ciz(); }); });
+  ciz();
+};
+
+/* 11 · Hangi ikisi? */
+X.ikisiniEsle = function(k){
+  var ic = bas(k,"Hangi ikisi bir arada?","1 dk","Her satırda birbirine en çok yakışan iki kelimeyi seç. Uzun düşünme.");
+  var L = [["İnek","Tavuk","Ot",["İnek","Tavuk"]],["Maymun","Panda","Muz",["Maymun","Panda"]],["Öğretmen","Doktor","Ödev",["Öğretmen","Doktor"]],["Çaydanlık","Tencere","Çay",["Çaydanlık","Tencere"]]];
+  ic.innerHTML = L.map(function(x,i){ return '<div class="secenek uclu" data-i="'+i+'" style="margin:8px 0">'+x.slice(0,3).map(function(w){ return '<button type="button" data-w="'+w+'" aria-pressed="false">'+w+'</button>'; }).join("")+'</div>'; }).join("")+'<div class="sonuc" hidden aria-live="polite"></div>';
+  var sec = L.map(function(){return [];});
+  qa(ic,".uclu").forEach(function(g){ var i=+g.getAttribute("data-i"); qa(g,"button").forEach(function(b){ b.addEventListener("click", function(){
+    var w=b.getAttribute("data-w"), s=sec[i], j=s.indexOf(w);
+    if(j>=0) s.splice(j,1); else { s.push(w); if(s.length>2) s.shift(); }
+    qa(g,"button").forEach(function(x){ x.setAttribute("aria-pressed", s.indexOf(x.getAttribute("data-w"))>=0?"true":"false"); });
+    if(sec.every(function(z){return z.length===2;})) sonuc();
+  }); }); });
+  function sonuc(){
+    var kat = 0; sec.forEach(function(s,i){ if(s.indexOf(L[i][3][0])>=0 && s.indexOf(L[i][3][1])>=0) kat++; });
+    var s = q(ic,".sonuc"); s.hidden=false;
+    s.innerHTML = '<p>Dört satırın <b>'+kat+'</b> tanesinde kategoriye (ikisi de hayvan, ikisi de meslek), <b>'+(4-kat)+'</b> tanesinde ilişkiye (inek otu yer, öğretmen ödev verir) baktın.</p><p class="ufak">Bu dört soru seni tasnif etmez ve tercihinin nereden geldiğini göstermez. \"Doğal\" gelen eşleştirme de kültürle ve alışkanlıkla ilişkili olabilir. Araştırmalarda ilişkiye bakma, ortak çalışmanın şart olduğu toplumlarda daha sık görüldü.</p>';
+  }
+};
+
+/* 12 · Parçalarının yaşı */
+X.parcalarYasi = function(k){
+  var ic = bas(k,"Parçalarının yaşı","1 dk","Yaşını yaz, bedenindeki bazı parçaların ne hızla yenilendiğini görelim. Değerler bazı hücrelerin yaşam süresini, bazılarının yenilenme hızını anlatır; senin hücrelerinin ölçülmüş yaşı değildir.");
+  ic.innerHTML = '<label for="pyY">Yaşın</label> <input type="number" id="pyY" min="1" max="110" value="'+(oku("yas","")||"")+'" inputmode="numeric" style="width:5em"><div class="sonuc" aria-live="polite"></div>';
+  var P = [["Bağırsağının iç yüzeyi",4/365,"birkaç gün"],["Derinin en üst tabakası",30/365,"birkaç hafta"],["Kırmızı kan hücreleri",120/365,"ömrü yaklaşık 120 gün"],["İskeletin",10,"yaklaşık on yıl"],["Yağ hücrelerin",10,"ortalama yaşı ~10 yıl, yarısı ~8 yılda yenilenir"],["Kalp kası hücrelerin",null,"çoğu seninle yaşıt; 25 yaşta yılda ~%1, 75 yaşta ~%0,45 yenilenir"],["Beyin kabuğundaki nöronların",null,"seninle yaşıt"],["Göz merceğinin çekirdeği",null,"seninle yaşıt"]];
+  function ciz(){
+    var y = +q(ic,"#pyY").value; if(!y){ q(ic,".sonuc").innerHTML=""; return; } yaz("yas", y);
+    q(ic,".sonuc").innerHTML = '<table><tr><th>Parça</th><th>Yenilenme / ömür</th><th style="width:35%"></th></tr>'+P.map(function(p){ var a = p[1]==null ? y : Math.min(y,p[1]); return '<tr><td>'+p[0]+'</td><td>'+p[2]+'</td><td><div class="bar"><i style="width:'+Math.max(1.5,a/y*100).toFixed(1)+'%;'+(p[1]==null?'background:var(--kiremit)':'')+'"></i></div></td></tr>'; }).join("")+'</table>'+
+     '<p>Gemin hem yenileniyor hem de aynı tahtaları taşıyor. Yine de sen kendine \"ben\" demeye devam ediyorsun. Demek ki ben dediğin şey hücrelerin toplamından fazlası.</p><p class="ufak">Süreler yaklaşık ortalamalardır (Spalding ve ark. 2005, 2008; Bergmann ve ark. 2009; Bhardwaj ve ark. 2006; Lynnerup ve ark. 2008).</p>';
+  }
+  q(ic,"#pyY").addEventListener("input", ciz); ciz();
+};
+
+/* 13 · Uyku listesi (DRM) */
+X.uykuListesi = function(k){
+  var ic = bas(k,"On beş kelime","1 dk","Ekranda on beş kelime tek tek görünecek. Aklında tutmaya çalış. Not alma.");
+  var W = ["yatak","dinlenme","uyanık","yorgun","rüya","uyanmak","şekerleme","battaniye","uyuklama","horlama","kestirme","huzur","esneme","uyuşukluk","yastık"];
+  var T = [["rüya",1],["masa",0],["uyku",2],["yastık",1],["elma",0],["horlama",1],["kapı",0],["esneme",1]];
+  ic.innerHTML = '<div class="alan"><span class="buyuk" aria-live="polite">Hazırsan başla</span></div><p style="text-align:center;margin-top:10px"><button type="button" class="dugme dolu">Başla</button></p><div class="test" hidden></div><div class="sonuc" hidden aria-live="polite"></div>';
+  var w = q(ic,".buyuk");
+  q(ic,".dugme").addEventListener("click", function(){
+    this.hidden = true; var i = 0;
+    (function sonraki(){ if(i<W.length){ w.textContent = W[i++]; setTimeout(sonraki, 1100); } else { w.textContent = "…"; geri(10); } })();
+  });
+  function geri(n){ if(n>0){ w.textContent = "Şimdi 10'dan geri say: "+n; setTimeout(function(){ geri(n-1); }, 700); } else { w.textContent = "Listede hangileri vardı?"; test(); } }
+  function test(){
+    var t = q(ic,".test"); t.hidden=false;
+    t.innerHTML = '<div class="secenek" style="justify-content:center;margin-top:12px">'+T.map(function(x){ return '<button type="button" data-w="'+x[0]+'" aria-pressed="false">'+x[0]+'</button>'; }).join("")+'</div><p style="text-align:center;margin-top:10px"><button type="button" class="dugme kucuk bitir">Bu kadar</button></p>';
+    qa(t,"[data-w]").forEach(function(b){ b.addEventListener("click", function(){ b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")==="true"?"false":"true"); }); });
+    q(t,".bitir").addEventListener("click", function(){
+      var uyku = q(t,'[data-w="uyku"]').getAttribute("aria-pressed")==="true";
+      yaz("r_uyku",{tuzak:uyku});
+      var s = q(ic,".sonuc"); s.hidden=false;
+      s.innerHTML = uyku ? '<p><span class="yanlis">\"Uyku\" listede yoktu.</span> Ama listedeki her kelime onu çağırdı ve hafızan boşluğu kendi doldurdu. Üstelik bunu çoğu insan \"gördüm\" diye hatırlar, \"tahmin ettim\" diye değil.</p>' : '<p><span class="dogru">\"Uyku\" listede yoktu ve sen tuzağa düşmedin.</span> Benzer listelerle yapılan araştırmalarda bu kelime sık hatırlandı. Hafızan bugün dikkatliydi.</p>';
+      s.innerHTML += '<p class="ufak">Roediger ve McDermott 1995\'te benzer listelerle çalıştı; listede olmayan anahtar kelime sık sık \"hatırlandı\". Bu Türkçe gösterimde oran aynı çıkmak zorunda değil. Hafıza boşlukları anlamla doldurur.</p>';
+    });
+  }
+};
+
+/* 14 · Soru hafızayı değiştirir mi? */
+X.soruMudahale = function(k){
+  var ic = bas(k,"Bir bardak çay","1 dk","Kısa bir sahne izleyeceksin. Dikkatle bak.");
+  var kosul = oku("soruKosul", Math.random()<.5?"devril":"parcala"); yaz("soruKosul", kosul);
+  ic.innerHTML = '<div class="alan" style="min-height:0;padding:6px"><svg viewBox="0 0 340 160" style="width:100%;max-width:480px" role="img" aria-label="Masada bir çay bardağı devriliyor">'+
+   '<rect x="20" y="118" width="300" height="10" rx="3" fill="var(--kiremit)"/>'+
+   '<ellipse class="leke" cx="210" cy="118" rx="0" ry="4" fill="#B3542F" opacity=".75"/>'+
+   '<g class="bardak" style="transform-origin:190px 118px;transition:transform .9s cubic-bezier(.6,0,.4,1)"><path d="M175 70 Q170 95 180 118 L200 118 Q210 95 205 70 Z" fill="#E7B48A" stroke="var(--murekkep)" stroke-width="2.5"/><path d="M178 82 Q175 100 182 116 L198 116 Q205 100 202 82 Z" fill="#B3542F"/></g></svg></div>'+
+   '<p style="text-align:center;margin-top:10px"><button type="button" class="dugme dolu oynat">Sahneyi oynat</button></p><div class="soru" hidden></div><div class="sonuc" hidden aria-live="polite"></div>';
+  q(ic,".oynat").addEventListener("click", function(){
+    var b = this; b.hidden = true;
+    setTimeout(function(){ q(ic,".bardak").style.transform = "rotate(80deg)"; }, 300);
+    var t0 = null; setTimeout(function(){ (function ak(t){ if(!t0) t0=t; var p=Math.min(1,(t-t0)/900); q(ic,".leke").setAttribute("rx", 70*p); if(p<1) requestAnimationFrame(ak); })(performance.now()); }, 1100);
+    setTimeout(soru, 2600);
+  });
+  function soru(){
+    var s = q(ic,".soru"); s.hidden=false;
+    var cumle = kosul==="devril" ? "Bardak masaya devrildiğinde masaya ne kadar çay döküldü?" : "Bardak masaya çarpıp parçalandığında masaya ne kadar çay döküldü?";
+    s.innerHTML = '<p><b>'+cumle+'</b></p>'+secenek("Miktar",[["az","Birkaç damla"],["orta","Yarım bardak"],["cok","Neredeyse hepsi"]])+'<p style="margin-top:12px"><b>Masada cam kırığı gördün mü?</b></p>'+secenek("Cam kırığı",[["evet","Evet"],["hayir","Hayır"]]);
+    var gr = qa(s,".secenek");
+    basildi(gr[0], function(){}); basildi(gr[1], function(v){
+      var r = q(ic,".sonuc"); r.hidden=false;
+      r.innerHTML = '<p>Sahnede bardak devrildi ama kırılmadı. Cam kırığı yoktu. '+(v==="evet"?'<span class="yanlis">Sen kırık gördüğünü söyledin.</span>':'<span class="dogru">Sen kırık görmediğini söyledin.</span>')+'</p>'+
+        '<p>Sana sorulan soruda \"'+(kosul==="devril"?"devrildiğinde":"çarpıp parçalandığında")+'\" kelimesi vardı. Okurların yarısına öbür kelime soruluyor. Loftus ve Palmer\'ın deneyinde \"girdiğinde\" kelimesini duyanlar bir hafta sonra filmde olmayan kırık camları iki kat sıklıkla hatırladı.</p>';
+    });
+  }
+};
+
+/* 15 · Seçim körlüğü */
+X.secimKorlugu = function(k){
+  var ic = bas(k,"Hangisi daha güzel?","2 dk","Dört kere iki kilim motifi göreceksin. Hangisini daha çok beğendiğini seç. Sonra seçimini sana gösterip neden seçtiğini soracağız.");
+  function motif(seed){
+    var r = function(){ seed = (seed*9301+49297)%233280; return seed/233280; };
+    var renk = ["var(--kiremit)","var(--civit)","var(--fistik)"], s = '<svg viewBox="0 0 120 150" style="width:100%;height:auto;display:block" aria-hidden="true"><rect width="120" height="150" fill="var(--kagit)"/>';
+    var a = renk[Math.floor(r()*3)], b = renk[Math.floor(r()*3)], c = renk[Math.floor(r()*3)], n = 2+Math.floor(r()*3);
+    for(var i=0;i<n;i++){ var y = 20+i*(110/n)+10, w = 18+r()*28, h = 10+r()*14;
+      s += '<path d="M60 '+(y-h)+' L'+(60+w)+' '+y+' L60 '+(y+h)+' L'+(60-w)+' '+y+' Z" fill="'+(i%2?a:b)+'" stroke="var(--murekkep)" stroke-width="2"/>';
+      if(r()>.4) s += '<path d="M60 '+(y-h/2)+' L'+(60+w/2)+' '+y+' L60 '+(y+h/2)+' L'+(60-w/2)+' '+y+' Z" fill="'+c+'"/>'; }
+    s += '<path d="M8 8 h104 v134 h-104 Z" fill="none" stroke="var(--murekkep)" stroke-width="3" stroke-dasharray="'+(4+Math.floor(r()*6))+' 4"/></svg>';
+    return s;
+  }
+  var tur = 0, cift = [[11,77],[23,91],[37,58],[45,82]], degis = [1,3], fark = 0, gerekce = [];
+  ic.innerHTML = '<div class="alanS"></div><div class="sonuc" hidden aria-live="polite"></div>';
+  var A = q(ic,".alanS");
+  function goster(){
+    if(tur>=cift.length){ bitir(); return; }
+    var c = cift[tur];
+    A.innerHTML = '<p class="ufak">'+(tur+1)+' / 4</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:420px">'+c.map(function(s,i){ return '<button type="button" class="kart" data-i="'+i+'" style="border:3px solid var(--murekkep);border-radius:10px;padding:0;background:none;cursor:pointer;overflow:hidden" aria-label="Motif '+(i+1)+'">'+motif(s)+'</button>'; }).join("")+'</div>';
+    qa(A,".kart").forEach(function(b){ b.addEventListener("click", function(){ sec(+b.getAttribute("data-i")); }); });
+  }
+  function sec(i){
+    var c = cift[tur], degisti = degis.indexOf(tur)>=0, gosterilen = degisti ? c[1-i] : c[i];
+    A.innerHTML = '<p class="ufak">Kartlar karıştırılıyor…</p>';
+    setTimeout(function(){
+      A.innerHTML = '<p>Bunu seçtin. Neden bunu beğendin?</p><div style="max-width:200px;border:3px solid var(--murekkep);border-radius:10px;overflow:hidden">'+motif(gosterilen)+'</div>'+
+        '<textarea rows="2" style="width:100%;max-width:420px;margin-top:8px" placeholder="Çünkü…"></textarea><div class="secenek" style="margin-top:8px"><button type="button" data-c="tamam">Gerekçem bu</button><button type="button" data-c="itiraz">Dur, ben bunu seçmedim!</button></div>';
+      qa(A,"[data-c]").forEach(function(b){ b.addEventListener("click", function(){
+        if(degisti){ if(b.getAttribute("data-c")==="itiraz") fark++; else gerekce.push(q(A,"textarea").value); }
+        tur++; goster(); }); });
+    }, 900);
+  }
+  function bitir(){
+    A.innerHTML = ""; yaz("r_secim",{fark:fark, top:degis.length});
+    var s = q(ic,".sonuc"); s.hidden=false;
+    var g = gerekce.filter(function(x){return x && x.trim();});
+    s.innerHTML = '<p>İtiraf edelim: 2. ve 4. turda sana seçmediğin motifi gösterdik. Bu iki değişiklikten <span class="olcum">'+fark+'</span> tanesini fark ettin.</p>'+
+      (g.length ? '<p>Seçmediğin motif için şu gerekçeyi yazdın: <q>'+esc(g[0])+'</q> İçindeki sözcü hiç tereddüt etmedi.</p>' : '')+
+      '<p>Asıl deneyde fotoğraflardaki yüzler değiştirildi. Değiştirilen seçimlerin yaklaşık dörtte üçü fark edilmedi. Üstelik bazı katılımcılar, ilk seçtikleri yüzde bulunmayan ama sonradan gösterilen yüzde bulunan bir özelliği, mesela küpeyi, seçimlerinin gerekçesi olarak anlattı.</p>';
+  }
+  goster();
+};
+
+/* 16 · Ortalamanın üstü */
+X.ortalamadanIyi = function(k){
+  var ic = bas(k,"Ortalamanın üstü","1 dk","Kendini çevrendeki insanlarla karşılaştır. 50, grubun tam ortası demek. 80 dersen yüz kişiden seksenini geçiyorsun demektir.");
+  var L = ["Trafikte dikkatli olmak","Adil davranmak","Karşımdakini dinlemek","Espri anlayışı","Söz verdiğimi tutmak"];
+  ic.innerHTML = L.map(function(a,i){ return kaydir("oi"+i, a, 1, 99, 50); }).join("")+'<button type="button" class="dugme kucuk" style="margin-top:10px">Bitti</button><div class="sonuc" hidden aria-live="polite"></div>';
+  baglaKaydir(ic);
+  q(ic,".dugme").addEventListener("click", function(){
+    var v = L.map(function(a,i){ return +q(ic,"#oi"+i).value; }), ust = v.filter(function(x){return x>50;}).length, o = Math.round(ort(v));
+    var s = q(ic,".sonuc"); s.hidden=false;
+    s.innerHTML = '<p>Beş özelliğin <b>'+ust+'</b> tanesinde kendini ortalamanın üstüne koydun. Ortalaman <span class="olcum">'+o+'</span>.</p><p>'+(ust>=3 ? 'Çok tanıdık bir tablo. İnsanların büyük çoğunluğu aynısını yapıyor. Herkes ortalamanın üstünde olamaz; birileri yanılıyor. Belki biz.' : 'Kendine karşı cömert değilsin. Bu da bazen başka bir yanılgıdır: insanlar zor işlerde kendini ortalamanın altında görmeye meyillidir.')+'</p>';
+  });
+};
+
+/* 17 · Sana özel kişilik yorumu (Forer) */
+X.sanaOzel = function(k){
+  var ic = bas(k,"Sana özel yorum","2 dk","Üç soruya cevap ver, sana özel bir kişilik yorumu hazırlayalım.");
+  ic.innerHTML = '<p>Sabah insanı mısın, gece mi?</p>'+secenek("1",[["s","Sabah"],["g","Gece"]])+'<p style="margin-top:8px">Kalabalık mı, küçük grup mu?</p>'+secenek("2",[["k","Kalabalık"],["u","Küçük grup"]])+'<p style="margin-top:8px">Bir karar verirken önce?</p>'+secenek("3",[["a","Aklıma bakarım"],["h","Hissime bakarım"]])+
+   '<button type="button" class="dugme dolu" style="margin-top:12px" disabled>Yorumumu hazırla</button><div class="sonuc" hidden aria-live="polite"></div>';
+  var c = 0; qa(ic,".secenek").forEach(function(g){ basildi(g, function(){ c = qa(ic,'.secenek [aria-pressed="true"]').length; q(ic,".dugme").disabled = c<3; }); });
+  q(ic,".dugme").addEventListener("click", function(){
+    var s = q(ic,".sonuc"); s.hidden=false; this.disabled = true;
+    s.innerHTML = '<p class="ufak">Cevapların değerlendiriliyor…</p>';
+    setTimeout(function(){
+      s.innerHTML = '<blockquote style="border-left:4px solid var(--civit);padding-left:12px;margin:0 0 10px">Başkalarının seni sevmesine ve takdir etmesine ihtiyaç duyuyorsun, ama kendine karşı eleştirel olabiliyorsun. Bazı zayıf yönlerin olsa da genelde bunları telafi edebiliyorsun. Kullanmadığın epey bir kabiliyetin var. Dışarıdan disiplinli ve kendine hâkim görünsen de içten içe endişeli ve emin olmadığın zamanlar oluyor. Bazen doğru kararı verip vermediğinden ciddi şüphe duyuyorsun. Belli bir değişiklik ve çeşitlilik hoşuna gidiyor, sınırlandırılınca huzursuz oluyorsun. Bazen dışa dönük, cana yakın ve sosyal; bazen de içe dönük, temkinli ve çekingensin.</blockquote>'+
+        kaydir("soP","Bu yorum beni ne kadar doğru anlatıyor? (0–5)",0,5,3)+'<button type="button" class="dugme kucuk" style="margin-top:8px">Puanım bu</button><div class="ac" hidden></div>';
+      baglaKaydir(s);
+      q(s,".dugme").addEventListener("click", function(){ var v=+q(s,"#soP").value, a=q(s,".ac"); a.hidden=false;
+        a.innerHTML = '<p>Sen <span class="olcum">'+v+'</span> verdin. Şimdi itiraf: Cevapların hiçbir şeyi değiştirmedi. Bu yorumu sayfayı açan herkes aynen görüyor. Bertram Forer 1948\'de öğrencilerine \"kişiye özel\" diyerek bu yorumun aslını verdi. Öğrenciler beş üzerinden ortalama 4,26 puan verdi. Metin herkese uyacak kadar geniş, kişiye özel olacak kadar sıcak yazılmıştı.</p><p>Bir test ya da yorum sana \"tam beni anlatıyor\" hissi veriyorsa, önce şunu sor: Bu cümle başka birine uymaz mıydı?</p>'; });
+    }, 1300);
+  });
+};
+
+/* 18 · Aynı sen mi? (Fleeson dağılımı) */
+X.ayniSen = function(k){
+  var ic = bas(k,"Aynı sen mi?","1 dk","Son bir haftayı düşün. Bu durumların her birinde ne kadar konuşkandın? 1 hiç konuşmadım, 7 susmak bilmedim.");
+  var L = ["Ailemle sofrada","İş ya da okul toplantısında","Yeni tanıştığım biriyle","Yakın bir dostla","Çok yorgun bir akşam"];
+  ic.innerHTML = L.map(function(a,i){ return kaydir("as"+i, a, 1, 7, 4); }).join("")+'<div class="alan" style="min-height:0;padding:8px;margin-top:10px"><svg class="dag" viewBox="0 0 340 70" style="width:100%;max-width:560px" role="img" aria-label="Konuşkanlık dağılımın"></svg></div><div class="sonuc" aria-live="polite"></div>';
+  baglaKaydir(ic);
+  function ciz(){
+    var v = L.map(function(a,i){ return +q(ic,"#as"+i).value; }), m = ort(v), mn = Math.min.apply(null,v), mx = Math.max.apply(null,v), X2 = function(x){ return 20+(x-1)/6*300; };
+    var s = '<line x1="20" y1="40" x2="320" y2="40" stroke="var(--cizgi)" stroke-width="2"/><rect x="'+X2(mn)+'" y="32" width="'+(X2(mx)-X2(mn))+'" height="16" rx="8" fill="var(--fistik)" opacity=".45"/>';
+    v.forEach(function(x,i){ s += '<circle cx="'+X2(x)+'" cy="'+(40+(i-2)*4)+'" r="6" fill="var(--civit)" opacity=".85"/>'; });
+    s += '<line x1="'+X2(m)+'" y1="18" x2="'+X2(m)+'" y2="62" stroke="var(--kiremit)" stroke-width="3"/><g font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--soluk)"><text x="20" y="68">sessiz</text><text x="320" y="68" text-anchor="end">konuşkan</text><text x="'+X2(m)+'" y="13" text-anchor="middle" fill="var(--kiremit)">huyun</text></g>';
+    q(ic,".dag").innerHTML = s;
+    q(ic,".sonuc").innerHTML = '<p>Kırmızı çizgi bu beş puanın ortalaması, yeşil bant senin dağılımın. Bu bir kişilik testi değil, bir haftanın resmi. '+(mx-mn>=3 ? 'Aynı hafta içinde neredeyse iki ayrı insan gibisin.' : mx-mn>=1 ? 'Dar ama yine de bir bant.' : 'Her yerde aynı konuşkanlıktasın. Bu nadirdir; kaydırıcılara bir daha bak.')+' Bir sıfat seni anlatır, ama hangi durumda olduğunu söylemez.</p>';
+  }
+  qa(ic,"input[type=range]").forEach(function(i){ i.addEventListener("input", ciz); }); ciz();
+};
+
+/* 19 · Mizaç modeli (NöroTerbiye) */
+X.mizacModel = function(k){
+  var ic = bas(k,"Mizaç ve kimya: dokuz nefs modeli","2 dk","NöroTerbiye'de dopamin ve serotoninin az, orta ve çok olmasından dokuz nefs modeli kurmuştuk. İki soruya cevap ver, haritada nereye düştüğüne bak.");
+  k.querySelector(".etiket span").insertAdjacentHTML("afterend", BK.muhur("model"));
+  var DA = ["sakin bir tempoyu seçer, fazla hareket etmeyi pek sevmez","yeni şeyi de sever, alıştığını da","enerjiktir, yenilik ve hareket arar"],
+      SE = ["dünyaya biraz tedirgin bakar, güvence ve onay arar","çoğu zaman kendinden emindir, ara sıra tereddüt eder","özgüvenlidir, sıkıntıdan kurtulacağına güvenir"],
+      SV = ["az","orta","yüksek"];
+  ic.innerHTML = kaydir("mzD","Yeni bir şey, hareket, macera beni ne kadar çeker?",0,10,5)+kaydir("mzS","Kalabalık bir ortamda kendimden ne kadar eminim?",0,10,5)+
+   '<div class="harita" style="display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px;margin-top:12px;font-size:.8rem;max-width:520px"></div><div class="sonuc" aria-live="polite"></div>';
+  baglaKaydir(ic);
+  function ciz(){
+    var d = Math.min(2, Math.floor(+q(ic,"#mzD").value/3.67)), s = Math.min(2, Math.floor(+q(ic,"#mzS").value/3.67)), h = '<span></span>';
+    for(var c=0;c<3;c++) h += '<span class="etiket" style="text-align:center">serotonin '+SV[c]+'</span>';
+    for(var r=2;r>=0;r--){ h += '<span class="etiket" style="align-self:center">dopamin '+SV[r]+'</span>';
+      for(c=0;c<3;c++) h += '<span style="aspect-ratio:1.6;border:2px solid var(--murekkep);border-radius:8px;'+(r===d&&c===s?'background:var(--civit)':'background:var(--kagit)')+'"></span>'; }
+    q(ic,".harita").innerHTML = h;
+    q(ic,".sonuc").innerHTML = '<p>Cevaplarını modelin diline çevirirsek: Dopamini '+SV[d]+' bir nefs '+DA[d]+'; serotonini '+SV[s]+' bir nefs '+SE[s]+'.</p><p class="ufak">Bu, kanındaki bir ölçüm değil; iki cevabının modeldeki karşılığı.</p>'+
+     '<p>Kitapta bu modeli Enneagram\'a benzettik ama iki yerde ayırdık. Biri sebep: \"şu tip şunu yapar\" demek yerine \"şu kimyasal yüzünden şunu ister\" diyoruz. Öbürü niyet: Doğuştan gelen iyi bir huy bile niyet düzeltilmezse nefsanî olabilir. Çalışkanlık da, yardımseverlik de.</p>'+
+     '<p class="ufak">İki soruluk bu harita bir oyun. Kendini daha uzun tanımak istersen NöroTerbiye\'nin <a href="/noroterbiye/testler/mizac-kimya/">Mizaç ve Kimya</a> aracına bak.</p>';
+  }
+  qa(ic,"input[type=range]").forEach(function(i){ i.addEventListener("input", ciz); }); ciz();
+};
+
+/* 20 · Şekerliler ve şekersizler (minimal grup) */
+X.sekerliler = function(k){
+  var ic = bas(k,"Şekerliler ve şekersizler","1 dk","Önce basit bir soru.");
+  ic.innerHTML = '<p>Çayı nasıl içersin?</p>'+secenek("Çay",[["s","Şekerli"],["z","Şekersiz"]])+'<div class="tur" hidden></div><div class="sonuc" hidden aria-live="polite"></div>';
+  var T = [[[19,25],[13,13],[7,1]],[[17,21],[11,11],[9,3]],[[15,19],[12,12],[8,2]]], sec = [];
+  basildi(q(ic,".secenek"), function(v){
+    var biz = v==="s"?"Şekerliler":"Şekersizler", onlar = v==="s"?"Şekersizler":"Şekerliler", o = q(ic,".tur");
+    qa(q(ic,".secenek"),"button").forEach(function(b){b.disabled=true;});
+    o.hidden=false;
+    o.innerHTML = '<p style="margin-top:12px">Sen artık <b>'+biz+'</b> grubundasın. Bu sayfayı açan öbür okurlar da gruplara ayrıldı. Şimdi üç tur puan dağıtacaksın. Puanlar kendine değil, iki gruptan tanımadığın birer kişiye gidiyor. Her turda bir seçenek seç.</p><div class="turlar"></div>';
+    T.forEach(function(t,i){
+      q(o,".turlar").insertAdjacentHTML("beforeend",'<div style="margin:10px 0"><span class="etiket">'+(i+1)+'. tur</span>'+secenek("Tur "+(i+1), t.map(function(x,j){ return [j, biz+' '+x[0]+' · '+onlar+' '+x[1]]; }))+'</div>');
+    });
+    qa(o,".turlar .secenek").forEach(function(g,i){ basildi(g, function(j){ sec[i]=+j; if(sec.filter(function(x){return x!=null;}).length===3) son(biz,onlar); }); });
+  });
+  function son(biz,onlar){
+    var md = sec.filter(function(x){return x===2;}).length, es = sec.filter(function(x){return x===1;}).length, ma = sec.filter(function(x){return x===0;}).length;
+    var s = q(ic,".sonuc"); s.hidden=false;
+    s.innerHTML = '<p>Üç turda '+ma+' kez toplamın en büyük olduğu seçeneği, '+es+' kez eşitliği, '+md+' kez farkın en büyük olduğu seçeneği seçtin.</p><p>'+
+     (md ? 'Farkı büyütmek için kendi grubuna bile daha az puan gitmesine razı oldun. Tajfel\'in gençlerinin bir kısmı da tam bunu yaptı. Grup bir dakika önce çay şekeriyle kuruldu; içinde tanıdığın tek kişi yok.' : ma===3 ? 'Her turda iki grubun toplamını büyüttün. Öbür gruba daha çok gitse bile. Kendi grubunu kayırma çekimine direndin.' : 'Eşitliği seçtin. Tajfel\'in deneyinde birçok seçim adil davranmakla kendi grubunu kayırmak arasında kaldı.')+'</p>';
+  }
+};
+
+/* 21 · Kaba mı? (temel yükleme hatası) */
+X.kabaMi = function(k){
+  var ic = bas(k,"Otobüste","1 dk","Bir sahne okuyacaksın. Hızlıca karar ver.");
+  ic.innerHTML = '<p>Kalabalık bir otobüs. Yaşlı bir teyze ayakta, poşetleri elinde. Önündeki koltukta otuz yaşlarında bir adam oturuyor, gözü telefonda, hiç kalkmıyor.</p>'+kaydir("kmA","Bu adam ne kadar kaba biri?",0,10,5)+'<button type="button" class="dugme kucuk" style="margin-top:8px">Karar verdim</button><div class="ac" hidden></div>';
+  baglaKaydir(ic);
+  q(ic,".dugme").addEventListener("click", function(){
+    var v = +q(ic,"#kmA").value, a = q(ic,".ac"); a.hidden=false; this.disabled=true;
+    a.innerHTML = '<p style="margin-top:12px">Otobüs durağa yaklaştı, adam kalkmaya çalıştı. Sağ bacağı dizine kadar alçıdaydı. Telefonda da hastaneye kaç durak kaldığına bakıyordu.</p><p>Bir de şunu düşün: Geçen ay sen de bir yerde oturuyordun ve kalkmadın. Neden?</p>'+secenek("Sebep",[["y","Çok yorgundum"],["g","Görmemiştim"],["b","Benim kabalığım"]])+'<div class="ac2" hidden></div>';
+    basildi(q(a,".secenek"), function(r){ var b = q(a,".ac2"); b.hidden=false;
+      b.innerHTML = '<p>Adama '+v+' kabalık puanı verdin, kendi oturuşunu ise '+(r==="b"?'karakterine bağladın. Dürüstlüğün takdire değer, çoğu insan bunu yapmaz.':'şartlara bağladın.')+' Başkalarının davranışını açıklarken şartların payını küçümseyip karakterine fazla ağırlık verebiliriz. Psikolojide buna temel yükleme hatası denir (Ross 1977; Jones & Harris 1967). Kendi davranışımızla aradaki ayrım ise her durumda aynı yönde değil (Malle 2006). Gruplar arasında bu hata daha da büyür: \"Bizimkiler\" yaptığında şartlar, \"onlar\" yaptığında karakter.</p>'; });
+  });
+};
+
+/* 22 · Son sürüm (tarihin sonu yanılgısı) */
+X.sonSurum = function(k){
+  var ic = bas(k,"Son sürüm","1 dk","Her soru için iki kaydırıcı var. Soldaki geçen on yıl, sağdaki önümüzdeki on yıl. Yirmi yaşından küçüksen ikisini de beş yıl düşün. 0 hiç değişmedi, 10 tamamen değişti.");
+  var L = ["Huyum, mizacım","Değer verdiğim şeyler","Sevdiğim yemekler, müzik, hobiler","Arkadaşlarım"];
+  ic.innerHTML = L.map(function(a,i){ return '<div style="padding:6px 0;border-bottom:1px solid var(--cizgi)"><b style="font-family:var(--f-bas)">'+a+'</b>'+kaydir("ssG"+i,"Geçen 10 yılda",0,10,5)+kaydir("ssI"+i,"Önümüzdeki 10 yılda",0,10,5)+'</div>'; }).join("")+'<button type="button" class="dugme dolu" style="margin-top:10px">Makası göster</button><div class="sonuc" hidden aria-live="polite"></div>';
+  baglaKaydir(ic);
+  q(ic,".dugme").addEventListener("click", function(){
+    var g = ort(L.map(function(a,i){return +q(ic,"#ssG"+i).value;})), f = ort(L.map(function(a,i){return +q(ic,"#ssI"+i).value;}));
+    var G = g.toFixed(1).replace(".",","), F = f.toFixed(1).replace(".",",");
+    yaz("r_sonsurum",{gecmis:G, gelecek:F});
+    var s = q(ic,".sonuc"); s.hidden=false;
+    s.innerHTML = '<svg viewBox="0 0 340 90" style="width:100%;max-width:520px" role="img" aria-label="Geçmiş ve gelecek değişim"><line x1="170" y1="10" x2="170" y2="80" stroke="var(--murekkep)" stroke-width="2"/><line x1="170" y1="45" x2="'+(170-g*15)+'" y2="'+(45-g*3)+'" stroke="var(--civit)" stroke-width="5" stroke-linecap="round"/><line x1="170" y1="45" x2="'+(170+f*15)+'" y2="'+(45-f*3)+'" stroke="var(--kiremit)" stroke-width="5" stroke-linecap="round"/><g font-family="IBM Plex Mono,monospace" font-size="10" fill="var(--murekkep)"><text x="10" y="86">geçen 10 yıl: '+G+'</text><text x="330" y="86" text-anchor="end">gelecek 10 yıl: '+F+'</text><text x="170" y="8" text-anchor="middle">bugün</text></g></svg>'+
+     '<p>'+(g-f>=1 ? 'Geçmişte çok değiştiğini, gelecekte daha az değişeceğini düşünüyorsun. Bugünkü sen kendini son sürüm sanıyor.' : f-g>=1 ? 'Gelecekte geçmişten fazla değişeceğini düşünüyorsun. Çoğu insanın tersine. Belki bir dönüm noktasındasın; on yıl sonra bu sayfaya dönüp bakmak ilginç olurdu.' : 'İki kol neredeyse eşit. Çoğu insanda bu makas açılır; seninki kapalı.')+'</p>';
+  });
+};
+
+/* 23 · Hangisi giderse? */
+X.hangisiGiderse = function(k){
+  var ic = bas(k,"Hangisi giderse?","1 dk","Yakın bir arkadaşın bir kazadan sonra aşağıdakilerden birini kaybetti. Her biri için seç: Hâlâ o mu?");
+  var L = [["Çocukluk hatıraları","h"],["Matematik kabiliyeti","b"],["Sevdiği yemekler","z"],["Merhameti","a"],["Müzik zevki","z"],["Dürüstlüğü","a"],["Yön bulma becerisi","b"],["Vicdanı","a"]];
+  ic.innerHTML = L.map(function(x,i){ return '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:5px 0;border-bottom:1px solid var(--cizgi)"><span style="flex:1 1 10em">'+x[0]+'</span>'+secenek(x[0],[[2,"Aynı kişi"],[1,"Biraz değişir"],[0,"Artık başkası"]])+'</div>'; }).join("")+'<div class="sonuc" hidden aria-live="polite"></div>';
+  var v = [];
+  qa(ic,".secenek").forEach(function(g,i){ basildi(g, function(x){ v[i]=+x; if(v.filter(function(z){return z!=null;}).length===L.length) son(); }); });
+  function son(){
+    var gr = {a:[],h:[],b:[],z:[]}; L.forEach(function(x,i){ gr[x[1]].push(v[i]); });
+    var ad = {a:"Ahlak (merhamet, dürüstlük, vicdan)",h:"Hatıralar",b:"Beceriler",z:"Zevkler"};
+    var s = q(ic,".sonuc"); s.hidden=false;
+    s.innerHTML = '<table><tr><th>Kaybedilen</th><th>Senin için \"hâlâ o\" ölçüsü</th></tr>'+["z","b","h","a"].map(function(key){ var o = ort(gr[key])/2; return '<tr><td>'+ad[key]+'</td><td><div class="bar"><i style="width:'+Math.max(3,o*100)+'%;'+(key==="a"?'background:var(--kiremit)':'')+'"></i></div></td></tr>'; }).join("")+'</table>'+
+     '<p>'+(ort(gr.a) < Math.min(ort(gr.b),ort(gr.z)) ? 'Sende de aynısı çıktı: Ahlakını kaybeden arkadaşın, beceri ya da zevk kaybedenden daha çok \"başkası\" oluyor.' : 'Senin cevapların araştırmadaki çoğunluktan biraz farklı. Yine de aşağıdaki bulguya bak.')+'</p>';
+  }
+};
+
+/* 24 · Tadı değişen (nefs mertebeleri, model) */
+X.tadiDegisen = function(k){
+  var ic = bas(k,"Tadı değişen","2 dk","Kitaptaki düşünce deneyi. Bir iş seç, sonra mertebeler arasında gez. İki ibre var: işin verdiği lezzet ve külfeti.");
+  k.querySelector(".etiket span").insertAdjacentHTML("afterend", BK.muhur("model"));
+  var M = ["Emmâre","Levvâme","Mülheme","Mutmainne"];
+  var V = {
+    giybet:{ad:"Gıybet", d:[[9,1,"Gıybet emmâre nefs için bol lezzet kaynağıdır. Başkasını küçültmek insana kendini kıymetli hissettirir, merak edilen şeyler öğrenilir, beraber konuşulan kişiyle bağ kurulur."],[6,4,"Pişmanlık başladı. Statü o kadar da artmıyor, anlatılanlara merak azalıyor. Günahın ahirette hesabı aklına gelince biraz huzursuzluk da geliyor. Ama hâlâ engel olmuyor."],[3,7,"Gıybetin rahatsızlığı lezzetini geçti. Başkalarının kötü taraflarını konuşma isteği azalıyor."],[0,10,"Gıybette hiç lezzet kalmadı. Gıybet edilen ortamdan bile kaçıyor."]]},
+    zekat:{ad:"Zekât", d:[[1,10,"Emmâre nefs zekâta malının elinden zorla alınması gözüyle bakar. Tam bir külfettir."],[4,7,"Kırkta birini vermekle malın pek eksilmediğini fark ediyor. Vermenin de almak gibi lezzetli olabileceğini sezmeye başlıyor. Ama kaybetme üzüntüsü hâlâ fazla."],[7,3,"Vermenin lezzeti almanınkini geçti. Verdikçe malının eksilmediğini hissediyor."],[10,0,"Vermek bir zevk oldu. Ona \"zekât bana zor geliyor\" desen, sana bu zevkten mahrum kaldığın için acır."]]}
+  };
+  ic.innerHTML = secenek("İş",[["giybet","Gıybet"],["zekat","Zekât"]])+'<div class="secenek mrt" style="margin-top:8px">'+M.map(function(m,i){ return '<button type="button" data-m="'+i+'" aria-pressed="'+(i?'false':'true')+'">'+m+'</button>'; }).join("")+'</div>'+
+   '<div class="izgara" style="margin-top:12px;max-width:520px"><div class="kaydir" style="grid-template-columns:6em 1fr 2.6em"><span>Lezzet</span><div class="bar"><i class="lz" style="background:var(--fistik)"></i></div><output class="lzo"></output></div><div class="kaydir" style="grid-template-columns:6em 1fr 2.6em"><span>Külfet</span><div class="bar"><i class="kl" style="background:var(--kiremit)"></i></div><output class="klo"></output></div></div><p class="ac" aria-live="polite" style="margin-top:10px"></p>';
+  var is = "giybet", m = 0;
+  function ciz(){ var x = V[is].d[m]; q(ic,".lz").style.width = x[0]*10+"%"; q(ic,".kl").style.width = x[1]*10+"%"; q(ic,".lzo").textContent=x[0]; q(ic,".klo").textContent=x[1]; q(ic,".ac").textContent = M[m]+": "+x[2]; }
+  basildi(q(ic,".secenek"), function(v){ is = v; ciz(); });
+  q(ic,".secenek button").setAttribute("aria-pressed","true");
+  qa(ic,".mrt button").forEach(function(b){ b.addEventListener("click", function(){ m = +b.getAttribute("data-m"); qa(ic,".mrt button").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); }); ciz(); }); });
+  ciz();
+};
+
+/* 25 · Niyete randevu (eğer, o zaman) */
+X.niyetRandevu = function(k){
+  var ic = bas(k,"Niyete randevu","2 dk","Tek bir cümle kur. “Eğer” kısmına somut bir an, “o zaman” kısmına yapacağın küçük bir hareket yaz. İstersen bir örnekten başla.");
+  var O = [
+    ["tepsi ikinci kez uzatılırsa","“Elinize sağlık, çayımı alayım” diyeceğim"],
+    ["gruba sert bir cevap yazarsam","göndermeden taslakta bırakıp sabah bir daha okuyacağım"],
+    ["saat on bir buçuğu geçerse","telefonu mutfakta şarja takıp yatağa kitapla gideceğim"]
+  ];
+  var n = oku("niyetParca",{});
+  ic.innerHTML = '<div class="secenek ornekler" role="group" aria-label="Örnekler">'+O.map(function(o,i){ return '<button type="button" data-i="'+i+'" aria-pressed="false">'+esc("Eğer "+o[0]+"…")+'</button>'; }).join("")+'</div>'+
+   '<div class="izgara" style="margin-top:10px"><label style="display:grid;gap:3px"><span class="etiket">Eğer</span><input type="text" class="ne" maxlength="90" value="'+esc(n.e||"")+'"></label><label style="display:grid;gap:3px"><span class="etiket">O zaman</span><input type="text" class="nz" maxlength="110" value="'+esc(n.z||"")+'"></label></div>'+
+   '<button type="button" class="dugme dolu kaydet" style="margin-top:10px">Cümlemi grup bilgisine yaz</button><div class="sonuc" aria-live="polite"></div>';
+  qa(ic,".ornekler button").forEach(function(b){ b.addEventListener("click", function(){ var o = O[+b.getAttribute("data-i")]; q(ic,".ne").value=o[0]; q(ic,".nz").value=o[1]; qa(ic,".ornekler button").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); }); }); });
+  q(ic,".kaydet").addEventListener("click", function(){
+    var e = q(ic,".ne").value.trim(), z = q(ic,".nz").value.trim(), s = q(ic,".sonuc");
+    if(!e||!z){ s.innerHTML='<p class="yanlis">İki kutuyu da doldur.</p>'; return; }
+    yaz("niyetParca",{e:e,z:z}); var c = "Eğer "+e+", o zaman "+z+"."; yaz("niyet", c); yaz("ky_adim", c); yaz("niyetTarih", Date.now()); yaz("donusCevap", null);
+    var ky = D.getElementById("kyadim"); if(ky) ky.value = c;
+    s.innerHTML = '<p class="dogru">Yazıldı.</p><p>'+esc(c)+'</p><p class="ufak">Bu cümle grup bilgisindeki “Adımım” satırına geçti. Yedi gün sonra bu sayfayı aynı cihazda açarsan Vicdanın ne olduğunu soracak.</p>';
+  });
+};
+
+/* Efsane Defteri: çok kez iletilenler */
+X.efsaneDefteri = function(k){
+  var L = BK.efsaneler || [];
+  var ic = bas(k,"Efsane Defteri","2 dk","Bunlar gruplarda çok dolaşan cümleler. Her birine dokun, araştırmada ne bulunduğunu gör.");
+  ic.innerHTML = '<div class="defter" style="display:grid;gap:8px">'+L.map(function(e,i){ return '<button type="button" class="efsane" data-i="'+i+'" aria-expanded="false" style="text-align:left;display:block;width:100%;border:0;border-radius:14px;padding:12px 14px;background:#F4F7F5;box-shadow:inset 0 0 0 1.5px var(--cizgi);font:inherit;color:inherit;cursor:pointer"><span style="display:block;font:700 .68rem var(--f-etiket);letter-spacing:.08em;text-transform:uppercase;color:var(--soluk)">⟳⟳ Çok kez iletildi</span><b style="display:block;margin-top:3px">“'+esc(e.b)+'”</b><span class="ac" hidden style="display:block;margin-top:8px"><span style="display:block">'+esc(e.t)+'</span><small class="kaynak" style="display:block;margin-top:6px;color:var(--soluk)">'+esc(e.k)+'</small></span></button>'; }).join("")+'</div><p class="sonuc ufak" aria-live="polite" style="margin-top:10px">0 / '+L.length+' açıldı</p>';
+  var acik = {};
+  qa(ic,".efsane").forEach(function(b){ b.addEventListener("click", function(){ var a = q(b,".ac"), x = a.hidden; a.hidden = !x; b.setAttribute("aria-expanded", x?"true":"false"); if(x) acik[b.getAttribute("data-i")] = 1;
+    var n = Object.keys(acik).length; q(ic,".sonuc").textContent = n+" / "+L.length+" açıldı"+(n===L.length ? ". Defter tamam. Bir dahaki iletmeden önce bir saniye dur." : ""); }); });
+};
+})();
+
+/* Ben Kimim? · sohbet motoru */
+(function(){
+"use strict";
+var BK = window.BK, D = document, S = BK.sohbet;
+var hiz = 1, ff = false, kuyruk = [], p = 0, bekliyor = false, calisiyor = false, sonKim = null, sonBolum = null;
+
+/* ---------- yardımcılar ---------- */
+function el(t, a, h){ var e = D.createElement(t); if(a) for(var k in a) e.setAttribute(k, a[k]); if(h!=null) e.innerHTML = h; return e; }
+function kacis(s){ return BK.kacis(s); }
+function bicim(s){
+  return kacis(s).replace(/\*([^*]+)\*/g,"<b>$1</b>").replace(/_([^_]+)_/g,"<i>$1</i>")
+    .replace(/\{(\w+)\}/g, function(m,k){ var v = BK.oku("s_"+k, null); return v ? "<b>"+kacis(v.t)+"</b>" : "…"; });
+}
+function uye(id){ return S.uyeler[id] || {ad:id, renk:"#16211B", img:""}; }
+function av(id){ var u = uye(id); return '<img class="av" src="'+u.img+'" alt="" onerror="this.style.visibility=\'hidden\'">'; }
+function bekle(ms){ return new Promise(function(r){ setTimeout(r, ff ? 0 : ms/hiz); }); }
+var akis, yanit, secimlerEl, ustAlt, cip;
+
+/* ---------- satır çözümleme ---------- */
+var TIPLER = /^(kart|not|anket|tepki|yaziyor|kitap|mercek|yetki|sira|oyun|ses|cik|sil|duz|ilet|f|yaz):\s*([\s\S]*)$/;
+function coz(sat){
+  var o = {kosul:0}, m;
+  if((m = /^(\d)>\s*([\s\S]*)$/.exec(sat))){ o.kosul = +m[1]; sat = m[2]; }
+  if(sat.charAt(0)==="#"){ o.tip="sistem"; o.t = sat.replace(/^#:?\s*/,""); return o; }
+  if(sat.charAt(0)==="?"){ m = /^\?(\w*)\s+([\s\S]*)$/.exec(sat); o.tip="secim"; o.anahtar=m[1]; o.sec=m[2].split(" | "); return o; }
+  if((m = TIPLER.exec(sat))){ o.tip=m[1]; o.p = m[2].split(" | "); return o; }
+  if((m = /^(\w+):\s*([\s\S]*)$/.exec(sat))){ o.tip = m[1]==="sen" ? "ben" : "mesaj"; o.kim=m[1]; o.t=m[2]; return o; }
+  o.tip="sistem"; o.t=sat; return o;
+}
+
+/* ---------- kuyruk ---------- */
+function kuyrukKur(yol){
+  var q = [];
+  S.bolumler.forEach(function(b){
+    if(yol==="kisa" && !b.kisa) return;
+    q.push({b:b, tip:"bolum"});
+    (b.s||[]).forEach(function(sat, i){ var o = coz(sat); o.id = b.id+"."+i; o.b = b; q.push(o); });
+  });
+  return q;
+}
+function kosulTutar(o){
+  if(!o.kosul) return true;
+  for(var i = kuyruk.indexOf(o)-1; i>=0; i--){ var x = kuyruk[i]; if(x.tip==="secim"||x.tip==="anket"){ var s = BK.oku("secim",{})[x.id]; return s===o.kosul; } if(x.tip==="bolum") break; }
+  return false;
+}
+
+/* ---------- çizim ---------- */
+function ekle(n){
+  var altta = (D.documentElement.scrollHeight - (window.scrollY + window.innerHeight)) < 420;
+  akis.appendChild(n);
+  if((altta || calisiyor) && !n.classList.contains("sessiz-ekle")){
+    var buyuk = n.offsetHeight > window.innerHeight*0.6;
+    n.scrollIntoView({block: buyuk ? "start" : "end", behavior: (ff||hiz>1) ? "auto" : "smooth"});
+  }
+  return n;
+}
+function bolumCiz(b){
+  sonKim = null; sonBolum = b;
+  if(b.tip==="perde"){ var pe = el("div",{class:"perde", id:"b-"+b.id}, '<div class="no">'+kacis(b.no)+'</div><h2>'+kacis(b.ad)+'</h2><p>'+kacis(b.alt)+'</p>'); ekle(pe); return; }
+  if(b.tip==="fitrat"){ ekle(fitratCiz(b)); zamanGuncelle(); return; }
+  if(b.tip==="bilgi"){ ekle(bilgiCiz(b)); zamanGuncelle(); return; }
+  var d = el("div",{class:"bolum", id:"b-"+b.id}, '<span>'+(b.ikon?'<i>'+b.ikon+'</i> ':'')+kacis(b.etiket)+'</span>');
+  ekle(d); zamanGuncelle();
+}
+function mesajCiz(o, kim, html, ek){
+  var ayni = sonKim===kim;
+  var u = uye(kim), m = el("div",{class:"m"+(ayni?" ayni":"")+(ek||"")});
+  m.innerHTML = av(kim)+'<div class="balon"><span class="kim" style="color:'+u.renk+'">'+kacis(u.ad)+'</span>'+html+(o && o.b && o.b.saat ? '<span class="saat">'+o.b.saat+'</span>' : '')+'</div>';
+  sonKim = kim; return ekle(m);
+}
+function satirCiz(o){
+  var P = o.p || [];
+  switch(o.tip){
+    case "mesaj": return mesajCiz(o, o.kim, '<p>'+bicim(o.t)+'</p>');
+    case "ben": sonKim = "ben"; return ekle(el("div",{class:"ben"}, bicim(o.t)+'<span class="tik">✓✓</span>'));
+    case "sistem": sonKim = null; return ekle(el("div",{class:"sistem"}, bicim(o.t)));
+    case "sil": return mesajCiz(o, P[0], '<p class="silindi">⊘ Bu mesaj silindi</p>');
+    case "duz": return mesajCiz(o, P[0], '<p>'+bicim(P[1])+'<span class="duz">düzenlendi</span></p>');
+    case "cik": return mesajCiz(o, P[0], '<img class="cikartma" src="img/s/'+P[1]+'.jpg" alt="'+kacis(uye(P[0]).ad)+' çıkartması">', " cik");
+    case "ses": return sesCiz(o, P);
+    case "ilet": sonKim = null; return ekle(el("div",{class:"kart ilet2"}, '<span class="cok">⟳⟳ Çok kez iletildi</span><div class="ic"><p>'+bicim(P[1])+'</p><div class="kaynak">'+kacis(uye(P[0]).ad)+' iletti</div></div>'));
+    case "kart": sonKim = null; return ekle(el("div",{class:"kart bilim"}, '<div class="ilet bilimne">🔬 Bilim ne diyor</div><div class="ic"><span class="rozet">Sağlam bulgu</span><h4>'+bicim(P[0])+'</h4><p>'+bicim(P[1])+'</p>'+(P[2]?'<div class="kaynak">'+kacis(P[2])+'</div>':'')+'</div>'));
+    case "not": sonKim = null; return ekle(el("div",{class:"kart bilim not"}, '<div class="ilet">İletildi</div><div class="ic"><h4>'+bicim(P[0])+'</h4><p>'+bicim(P[1])+'</p>'+(P[2]?'<div class="kaynak">'+kacis(P[2])+'</div>':'')+'</div>'));
+    case "kitap": sonKim = null; return ekle(el("div",{class:"kart kitap"}, '<div class="ilet">NöroTerbiye\'den iletildi</div><div class="ic"><blockquote>'+bicim(P[0])+'</blockquote><div class="kaynak">'+kacis(P[1]||"")+'</div></div>'));
+    case "mercek": sonKim = null; return ekle(el("details",{class:"kart mercek"}, '<summary>'+(P[0]==="Gelenek"?"Gelenek merceği":"NöroTerbiye merceği")+'</summary><div class="ic">'+P.slice(1).join(" | ").split("\n").map(function(x){return '<p>'+bicim(x)+'</p>';}).join("")+'</div>'));
+    case "yetki": sonKim = null; var v = +P[0];
+      return ekle(el("div",{class:"kart yetki"}, '<div class="ilet">Yönetici payın</div><div class="ic"><div class="olcek">'+[0,1,2,3,4].map(function(i){return '<i class="'+(i<=v?'d':'')+'"></i>';}).join("")+'</div><div class="olcek-ad"><span>Yok denecek kadar</span><span>'+S.olcek[v]+'</span><span>En çok senin</span></div><p style="margin-top:8px">'+bicim(P[1])+'</p></div>'));
+    case "sira": sonKim = null; return ekle(el("div",{class:"kart sira"}, '<div class="ilet">Sıra sende</div><div class="ic"><p>'+bicim(P[0])+'</p></div>'));
+    case "oyun": sonKim = null; var k = el("div",{class:"oyun", "data-oyun":P[0]});
+      ekle(k); try{ BK.deneyler[P[0]](k); }catch(e){ k.innerHTML = '<p class="ufak">Bu oyun açılamadı.</p>'; if(window.console) console.error(e); }
+      return k;
+    case "tepki": return tepkiKoy(P[0]);
+    case "anket": return anketCiz(o, BK.oku("secim",{})[o.id]||0);
+    case "f": var r = S.f[P[0]] ? S.f[P[0]]() : null; if(r) return mesajCiz(o, r.kim, r.html); return null;
+  }
+}
+function sesCiz(o, P){
+  var n = 34, dal = ""; for(var i=0;i<n;i++){ dal += '<i style="height:'+(25+Math.round(70*Math.abs(Math.sin(i*1.7)*Math.cos(i*.6))))+'%"></i>'; }
+  var m = mesajCiz(o, P[0], '<div class="ses"><button type="button" aria-label="Sesli mesajı oynat">▶</button><div class="dalga">'+dal+'</div><small>'+kacis(P[1])+'</small></div><div class="dokum" hidden>'+bicim(P[2])+'</div>');
+  var b = m.querySelector(".ses button"), cub = m.querySelectorAll(".dalga i"), dk = m.querySelector(".dokum");
+  b.addEventListener("click", function(){
+    dk.hidden = false; b.textContent = "❚❚"; var i = 0;
+    (function ilerle(){ if(i<cub.length){ cub[i++].classList.add("c"); setTimeout(ilerle, 60); } else { b.textContent = "▶"; } })();
+  });
+  return m;
+}
+
+/* ---------- tepki ---------- */
+function tepkiKoy(t){
+  var son = null, c = akis.children;
+  for(var i=c.length-1;i>=0;i--){ if(c[i].classList.contains("ben")){ son = c[i]; break; } if(c[i].classList.contains("m") && !c[i].classList.contains("yaziyor")){ son = c[i].querySelector(".balon"); break; } }
+  if(!son) return null;
+  var eski = son.querySelector(".tepki"); if(eski) eski.remove();
+  son.classList.add("tepkili"); son.insertAdjacentHTML("beforeend", '<span class="tepki">'+kacis(t)+'</span>');
+  return son;
+}
+
+/* ---------- anket ---------- */
+function anketSecenek(P){ return P.slice(3).map(function(x){ var mm = /^(.*?)\s*=([\w,]+)\s*$/.exec(x); return mm ? {t:mm[1], oy:mm[2].split(",")} : {t:x, oy:[]}; }); }
+function anketCiz(o, secilen){
+  var P = o.p, kim = P[0], sec = anketSecenek(P);
+  var html = '<div class="anket"><div class="a-bas">📊 Anket</div><b class="a-soru">'+bicim(P[2])+'</b><small class="a-ip">Bir seçenek seç</small>'+
+    sec.map(function(s,i){ return '<button type="button" class="a-sec" data-i="'+i+'"><span class="a-yuv" aria-hidden="true"></span><span class="a-t">'+kacis(s.t)+'</span><span class="a-kim"></span><span class="a-say">0</span><span class="a-cubuk"><i></i></span></button>'; }).join("")+
+    '<div class="a-alt">Oyları gör</div></div>';
+  var m = mesajCiz(o, kim, html, " anketm");
+  if(secilen) anketOyla(m, sec, secilen-1, true);
+  return m;
+}
+function anketOyla(m, sec, i, hemen){
+  var ank = m.querySelector(".anket"), say = sec.map(function(s,j){ return s.oy.length + (j===i?1:0); }), top = say.reduce(function(a,b){return a+b;},0) || 1;
+  ank.classList.add("oylandi"); ank.querySelector(".a-ip").textContent = top+" kişi oy verdi";
+  [].forEach.call(ank.querySelectorAll(".a-sec"), function(b,j){
+    b.disabled = true; if(j===i){ b.classList.add("secili"); b.setAttribute("aria-pressed","true"); }
+    b.querySelector(".a-say").textContent = say[j];
+    var kimler = sec[j].oy.slice(0,3).map(function(id){ return '<img src="'+uye(id).img+'" alt="'+kacis(uye(id).ad)+'" title="'+kacis(uye(id).ad)+'">'; }).join("") + (j===i ? '<b class="a-sen" title="Sen">S</b>' : "");
+    b.querySelector(".a-kim").innerHTML = kimler;
+    var cub = b.querySelector(".a-cubuk i"), w = Math.round(100*say[j]/top)+"%";
+    if(hemen) cub.style.width = w; else setTimeout(function(){ cub.style.width = w; }, 30);
+  });
+}
+async function anketOynat(o){
+  var kim = o.p[0];
+  if(!ff){ yaziyor(kim, true); var y = el("div",{class:"m yaziyor"+(sonKim===kim?" ayni":"")}, av(kim)+'<div class="balon"><i></i><i></i><i></i></div>'); ekle(y); await bekle(900); y.remove(); yaziyor(kim, false); }
+  var m = anketCiz(o, 0), sec = anketSecenek(o.p);
+  bekliyor = true; secimlerEl.innerHTML = '<div class="a-ipucu">☝️ Ankete oy ver</div>';
+  var i = await new Promise(function(r){ [].forEach.call(m.querySelectorAll(".a-sec"), function(b){ b.addEventListener("click", function(){ r(+b.getAttribute("data-i")); }); }); });
+  secimlerEl.innerHTML = ""; bekliyor = false;
+  anketOyla(m, sec, i, false);
+  return i;
+}
+
+/* ---------- yazıyor ---------- */
+function yaziyor(kim, acik){
+  var u = uye(kim);
+  ustAlt.textContent = acik ? u.ad+" yazıyor…" : S.altBaslik; ustAlt.classList.toggle("yaziyor", !!acik);
+  var li = D.querySelector('.uye[data-id="'+kim+'"]'); if(li){ li.classList.toggle("yaziyor", !!acik); var sm = li.querySelector("small"); sm.textContent = acik ? "yazıyor…" : u.durum; }
+}
+async function mesajOynat(o){
+  if(o.tip==="mesaj" || (o.tip==="ses") || o.tip==="cik" || o.tip==="duz" || o.tip==="sil"){
+    var kim = o.tip==="mesaj" ? o.kim : o.p[0];
+    if(!ff){
+      yaziyor(kim, true);
+      var ayni = sonKim===kim, y = el("div",{class:"m yaziyor"+(ayni?" ayni":"")}, av(kim)+'<div class="balon"><i></i><i></i><i></i></div>');
+      ekle(y);
+      var uz = o.tip==="mesaj" ? o.t.length : 40;
+      await bekle(Math.min(1500, 380 + uz*16));
+      y.remove(); yaziyor(kim, false);
+    }
+    satirCiz(o); await bekle(260);
+  } else if(o.tip==="yaziyor"){
+    if(!ff){ var k2 = o.p[0]; yaziyor(k2, true); var y2 = el("div",{class:"m yaziyor"+(sonKim===k2?" ayni":"")}, av(k2)+'<div class="balon"><i></i><i></i><i></i></div>'); ekle(y2); await bekle(1900); y2.remove(); yaziyor(k2, false); await bekle(300); }
+  } else if(o.tip==="tepki"){ await bekle(450); satirCiz(o); await bekle(250);
+  } else if(o.tip==="ben"){ await bekle(400); satirCiz(o); await bekle(300); }
+  else { await bekle(o.tip==="sistem" ? 500 : 700); satirCiz(o); await bekle(o.tip==="oyun"?200:500); }
+}
+
+/* ---------- seçim ve yazma ---------- */
+function secimGoster(dugmeler){
+  return new Promise(function(r){
+    bekliyor = true; secimlerEl.innerHTML = "";
+    dugmeler.forEach(function(d, i){
+      var b = el("button",{type:"button", class: d.ana ? "ana" : ""}, kacis(d.t));
+      b.addEventListener("click", function(){ secimlerEl.innerHTML = ""; bekliyor = false; r(i); });
+      secimlerEl.appendChild(b);
+    });
+    if(!ff) return; // ff modunda da kullanıcıyı bekle
+  });
+}
+function yazGoster(ph){
+  return new Promise(function(r){
+    bekliyor = true; secimlerEl.innerHTML = "";
+    var f = el("form",{class:"secimler", style:"width:100%;justify-content:stretch"}, '<input type="text" maxlength="120" style="flex:1;min-width:0;border:0;border-radius:999px;padding:12px 16px;box-shadow:inset 0 0 0 1.5px #BFE6CF;background:#fff" placeholder="'+kacis(ph)+'"><button type="submit" class="ana">Gönder</button><button type="button" class="gec">Geç</button>');
+    secimlerEl.appendChild(f); var inp = f.querySelector("input"); setTimeout(function(){ inp.focus({preventScroll:true}); }, 50);
+    f.addEventListener("submit", function(e){ e.preventDefault(); var v = inp.value.trim(); if(!v) return; secimlerEl.innerHTML=""; bekliyor=false; r(v); });
+    f.querySelector(".gec").addEventListener("click", function(){ secimlerEl.innerHTML=""; bekliyor=false; r(""); });
+  });
+}
+
+/* ---------- akış ---------- */
+async function oynat(){
+  if(calisiyor) return; calisiyor = true;
+  while(p < kuyruk.length){
+    var o = kuyruk[p];
+    if(o.tip==="bolum"){ bolumCiz(o.b); if(!ff) await bekle(500); p++; BK.yaz("ilerleme", p); continue; }
+    if(!kosulTutar(o)){ p++; continue; }
+    if(o.tip==="secim"){
+      var i = await secimGoster(o.sec.map(function(t,j){ return {t:t, ana:j===0}; }));
+      var s = BK.oku("secim",{}); s[o.id] = i+1; BK.yaz("secim", s);
+      if(o.anahtar) BK.yaz("s_"+o.anahtar, {i:i+1, t:o.sec[i]});
+      satirCiz({tip:"ben", t:o.sec[i]});
+      p++; BK.yaz("ilerleme", p); ff = false; continue;
+    }
+    if(o.tip==="anket"){
+      var ai = await anketOynat(o);
+      var sa = BK.oku("secim",{}); sa[o.id] = ai+1; BK.yaz("secim", sa);
+      BK.yaz("s_"+o.p[1], {i:ai+1, t:anketSecenek(o.p)[ai].t});
+      p++; BK.yaz("ilerleme", p); ff = false; await bekle(700); continue;
+    }
+    if(o.tip==="yaz"){
+      var v = await yazGoster(o.p[1]||"Bir şey yaz…");
+      BK.yaz("s_"+o.p[0], v ? {t:v} : null);
+      if(v) satirCiz({tip:"ben", t:v}); else satirCiz({tip:"sistem", t:"Yönetici bu soruyu geçti."});
+      p++; BK.yaz("ilerleme", p); ff = false; continue;
+    }
+    await mesajOynat(o);
+    p++; BK.yaz("ilerleme", p);
+    if(o.tip==="oyun"){ await secimGoster([{t:"✅ Oynadım, devam", ana:true}]); ff = false; }
+  }
+  calisiyor = false; zamanGuncelle();
+}
+/* kayıttan anında yeniden kur */
+function yenidenKur(n){
+  var eskiFF = ff; ff = true;
+  for(var i=0;i<n && i<kuyruk.length;i++){
+    var o = kuyruk[i];
+    if(o.tip==="bolum"){ bolumCiz(o.b); continue; }
+    if(!kosulTutar(o)) continue;
+    if(o.tip==="yaziyor") continue;
+    if(o.tip==="secim"){ var s = BK.oku("secim",{})[o.id]; if(s) satirCiz({tip:"ben", t:o.sec[s-1]}); continue; }
+    if(o.tip==="yaz"){ var v = BK.oku("s_"+o.p[0], null); satirCiz(v ? {tip:"ben", t:v.t} : {tip:"sistem", t:"Yönetici bu soruyu geçti."}); continue; }
+    satirCiz(o);
+  }
+  ff = eskiFF;
+}
+
+/* ---------- fıtrat ve grup bilgisi ---------- */
+function fitratCiz(b){
+  var f = S.fitrat, s = el("section",{class:"sessiz", id:"b-"+b.id});
+  s.innerHTML = '<div class="rakam">∞</div><h3>Fıtrat</h3>'+f.metin+f.alinti.map(function(a){ return '<blockquote>'+kacis(a.t)+'<cite>'+kacis(a.k)+'</cite></blockquote>'; }).join("")+f.son;
+  return s;
+}
+function bilgiCiz(b){
+  var s = el("section",{class:"bilgi", id:"b-"+b.id}), alanlar = S.kunyeAlan;
+  s.innerHTML = '<div class="kapak"><h2>Grup bilgisi</h2><p>Grubun üyelerini sen seçmedin. Açıklamasını sen yazarsın. Burada yazdıkların yalnız bu cihazda kalır.</p></div>'+
+   '<div class="govde">'+alanlar.map(function(a){ return '<label><span>'+kacis(a[1])+'</span><input type="text" id="ky'+a[0]+'" data-ky="'+a[0]+'" maxlength="200" placeholder="'+kacis(a[2])+'" value="'+kacis(BK.oku("ky_"+a[0], a[0]==="adim" ? BK.oku("niyet","") : ""))+'"></label>'; }).join("")+
+   '<div class="profil" id="profil" aria-live="polite"></div>'+
+   '<div class="yollar" style="margin-top:14px"><button type="button" class="dugme kucuk" id="kopya">Metni kopyala</button><button type="button" class="dugme kucuk" id="indir" hidden>Resim olarak indir</button><button type="button" class="dugme kucuk" id="sil">Bu cihazdaki cevaplarımı sil</button></div></div>';
+  setTimeout(function(){
+    s.querySelectorAll("[data-ky]").forEach(function(i){ i.addEventListener("input", function(){ BK.yaz("ky_"+i.getAttribute("data-ky"), i.value); profilYaz(); }); });
+    if(window.top===window.self) s.querySelector("#indir").hidden = false;
+    s.querySelector("#kopya").addEventListener("click", function(){ var t = profilMetni(), bt = this; try{ navigator.clipboard.writeText(t).then(function(){ bt.textContent="Kopyalandı"; }, function(){ bt.textContent="Kopyalanamadı"; }); }catch(e){ bt.textContent="Kopyalanamadı"; } });
+    s.querySelector("#indir").addEventListener("click", profilResim);
+    var sil = s.querySelector("#sil"), onay = false;
+    sil.addEventListener("click", function(){ if(!onay){ onay = true; sil.textContent = "Emin misin? Bir daha bas"; return; } try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(S.onek)===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+    profilYaz();
+  }, 0);
+  var kd = el("details",{class:"baglantilar"}, '<summary>Bağlantılar · '+S.kaynaklar.length+' kaynak</summary><p class="ufak">Sohbetteki oyunlar, asıl araştırmaların kısa ve gündelik uyarlamalarıdır; seni ölçmez, sana bir şey sezdirir. Beklenen etki sende görülmezse bu da normaldir.</p><ol>'+S.kaynaklar.map(function(k){ return '<li>'+kacis(k)+'</li>'; }).join("")+'</ol>');
+  var kap = el("div"); kap.appendChild(s); kap.appendChild(kd);
+  kap.appendChild(el("p",{class:"alt-bilgi"}, 'Ben Kimim? · Rauf Enç, <a href="/noroterbiye/">NöroTerbiye</a>. Grup üyeleri benzetmedir; midende kimse oturup mesaj yazmaz.'));
+  return kap;
+}
+function bul(k){ var v = BK.oku("s_"+k, null); return v ? v.t : ""; }
+function profilMetni(){
+  var a = S.kunyeAlan.map(function(x){ return x[3]+": "+(BK.oku("ky_"+x[0], x[0]==="adim"?BK.oku("niyet",""):"")||"…"); });
+  return ["Ben Kimim? · Grup bilgisi", "Başta: "+(bul("ilk")||"…"), "Sonda: "+(bul("son")||"…")].concat(a).concat(["", "\""+S.kapanis.t+"\" ("+S.kapanis.k+")"]).join("\n");
+}
+function profilYaz(){
+  var pr = D.getElementById("profil"); if(!pr) return;
+  pr.innerHTML = '<div class="ust2"><div class="grup">B</div><div><b style="font:800 1.2rem var(--f-bas)">Ben</b><div class="ufak">'+Object.keys(S.uyeler).length+' üye · yönetici: sen · '+new Date().toLocaleDateString("tr-TR")+'</div></div></div>'+
+   '<dl><dt>Başta dedin ki</dt><dd>'+(kacis(bul("ilk"))||'<span class="ufak">yazmadın</span>')+'</dd><dt>Sonda dedin ki</dt><dd>'+(kacis(bul("son"))||'<span class="ufak">yazmadın</span>')+'</dd>'+
+   S.kunyeAlan.map(function(x){ var v = BK.oku("ky_"+x[0], x[0]==="adim"?BK.oku("niyet",""):""); return '<dt>'+kacis(x[3])+'</dt><dd>'+(v?kacis(v):'<span class="ufak">…</span>')+'</dd>'; }).join("")+'</dl>'+
+   '<div class="soz">'+kacis(S.kapanis.t)+'<div class="ufak" style="font-family:var(--f-etiket);font-style:normal;margin-top:4px">'+kacis(S.kapanis.k)+'</div></div>';
+}
+function profilResim(){
+  var W = 1080, H = 1350, c = el("canvas"); c.width = W; c.height = H; var x = c.getContext("2d");
+  x.fillStyle = "#EEF4F0"; x.fillRect(0,0,W,H);
+  var g = x.createLinearGradient(0,0,W,260); g.addColorStop(0,"#14A05C"); g.addColorStop(1,"#0E6B8F"); x.fillStyle = g; x.fillRect(0,0,W,260);
+  x.fillStyle = "#fff"; x.font = "800 84px 'Bricolage Grotesque', sans-serif"; x.fillText("Ben Kimim?", 72, 150);
+  x.font = "600 30px 'Nunito', sans-serif"; x.fillText("Grup bilgisi · "+new Date().toLocaleDateString("tr-TR"), 74, 205);
+  var y = 330;
+  function sar(t, font, gen, sat){ x.font = font; var k = String(t).split(" "), s = ""; k.forEach(function(w){ var d = s ? s+" "+w : w; if(x.measureText(d).width > gen){ x.fillText(s, 72, y); y += sat; s = w; } else s = d; }); if(s){ x.fillText(s, 72, y); y += sat; } }
+  var sat = [["Başta", bul("ilk")], ["Sonda", bul("son")]].concat(S.kunyeAlan.map(function(a){ return [a[3], BK.oku("ky_"+a[0], a[0]==="adim"?BK.oku("niyet",""):"")]; }));
+  sat.forEach(function(r){ x.fillStyle = "#5F6F66"; x.font = "800 24px 'IBM Plex Mono', monospace"; x.fillText(r[0].toLocaleUpperCase("tr-TR"), 72, y); y += 40; x.fillStyle = "#16211B"; sar(r[1]||"…", "600 34px 'Nunito', sans-serif", 930, 44); y += 18; });
+  y = Math.max(y+10, H-230); x.fillStyle = "#14A05C"; x.fillRect(72, y, 936, 4); y += 56; x.fillStyle = "#16211B";
+  sar("“"+S.kapanis.t+"”", "italic 400 32px 'Literata', serif", 930, 44);
+  x.fillStyle = "#5F6F66"; x.font = "500 22px 'IBM Plex Mono', monospace"; x.fillText(S.kapanis.k+" · raufenc.com/noroterbiye/ben-kimim", 72, H-50);
+  var a = el("a",{download:"ben-kimim-grup-bilgisi.png", href:c.toDataURL("image/png")}); D.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------- zaman şeridi ---------- */
+var zamanDugme = [];
+function zamanKur(z){
+  var ser = z.querySelector(".serit");
+  S.bolumler.forEach(function(b){ if(!b.zaman) return; var d = el("button",{type:"button", "data-b":b.id, disabled:""}, kacis(b.zaman)); d.addEventListener("click", function(){ var h = D.getElementById("b-"+b.id); if(h) h.scrollIntoView({behavior:"smooth", block:"start"}); }); ser.appendChild(d); zamanDugme.push(d); });
+}
+function zamanGuncelle(){
+  var aktif = null;
+  zamanDugme.forEach(function(d){ var h = D.getElementById("b-"+d.getAttribute("data-b")); if(h){ d.disabled = false; d.classList.add("gecildi"); if(h.getBoundingClientRect().top < window.innerHeight*0.45) aktif = d; } });
+  zamanDugme.forEach(function(d){ d.classList.toggle("simdi", d===aktif); });
+  if(cip){ var b = aktif ? S.bolumler.filter(function(x){return x.id===aktif.getAttribute("data-b");})[0] : null; cip.textContent = b ? (b.ikon?b.ikon+" ":"")+(b.etiket||b.zaman) : "Ben Kimim?"; cip.hidden = !b; }
+}
+
+/* ---------- 7 gün sonra ---------- */
+function donusKontrol(){
+  var n = BK.oku("niyet",""), t = BK.oku("niyetTarih",0), c = BK.oku("donusCevap",null);
+  if(!n || !t || c || Date.now()-t < 7*864e5) return;
+  var k = el("div",{class:"kart sira", style:"margin-left:0"}, '<div class="ilet">Vicdanım · bir hafta sonra</div><div class="ic"><p>Bir hafta önce şu cümleyi kurmuştun: "'+kacis(n)+'" Denedin mi?</p><div class="secenek" style="margin-top:10px"><button type="button" data-v="1">Denedim, işe yaradı</button><button type="button" data-v="2">Denedim, zorlandım</button><button type="button" data-v="3">Fırsat olmadı</button></div><p class="donus-c" style="margin-top:8px"></p></div>');
+  akis.insertBefore(k, akis.firstChild);
+  k.querySelectorAll("[data-v]").forEach(function(b){ b.addEventListener("click", function(){ var v = b.getAttribute("data-v"); BK.yaz("donusCevap", v);
+    k.querySelector(".donus-c").textContent = {"1":"Güzel. Cümle bir kez çalıştıysa yol açıldı demektir. İkinci sefer daha kolay olacak.","2":"Zorlanmak normal. Cümleyi biraz daha küçült: \"o zaman\" kısmını iki saniyede yapılacak bir şeye indir.","3":"Olur. Cümle takvimde bekliyor. Tepsi nasılsa yine gelecek."}[v]; }); });
+}
+
+/* ---------- kur ---------- */
+function kur(){
+  var kok = D.getElementById("uygulama-kok");
+  var gr = el("section",{class:"giris sar"});
+  var devam = BK.oku("ilerleme",0) > 0;
+  gr.innerHTML = '<div class="ic"><div><h1>Ben <i>Kimim?</i></h1><p class="alt">'+kacis(S.giris.alt)+'</p>'+
+    '<div class="yollar">'+(devam ? '<button type="button" class="dugme dolu" data-yol="devam">Kaldığın yerden devam</button><button type="button" class="dugme" data-yol="bastan">Baştan başla</button>' :
+      '<button type="button" class="dugme dolu" data-yol="uzun">Sohbeti aç · 40 dk</button><button type="button" class="dugme" data-yol="kisa">Acelem var · 5 dk</button>')+'</div>'+
+    '<p class="not">'+kacis(S.giris.not)+'</p></div>'+
+    '<div class="telefon" aria-hidden="true"><div class="ekran"><div class="saat">21:47</div><div class="tarih">'+new Date().toLocaleDateString("tr-TR",{weekday:"long", day:"numeric", month:"long"})+'</div>'+
+    S.giris.bildirim.map(function(b,i){ var u = uye(b[0]); return '<div class="bildirim" style="animation-delay:'+(0.4+i*0.55)+'s"><img src="'+u.img+'" alt=""><div><b>Ben · '+kacis(u.ad)+'</b><span>'+kacis(b[1])+'</span></div></div>'; }).join("")+'</div></div></div>';
+  kok.appendChild(gr);
+
+  var ap = el("div",{class:"uygulama", id:"uygulama"});
+  var uy = el("aside",{class:"uyeler", "aria-label":"Grup üyeleri"}, '<h2>Üyeler <small>'+Object.keys(S.uyeler).length+' üye</small></h2>'+
+    Object.keys(S.uyeler).map(function(id){ var u = S.uyeler[id]; return '<div class="uye" data-id="'+id+'"><img src="'+u.img+'" alt=""><div><b style="color:'+u.renk+'">'+kacis(u.ad)+'</b><small>'+kacis(u.durum)+'</small></div></div>'; }).join("")+
+    '<div class="uye"><div class="av" style="display:grid;place-items:center;background:var(--yesil);color:#fff;font-weight:800">S</div><div><b>Sen</b><small>grup yöneticisi</small></div></div>');
+  var so = el("main",{class:"sohbet", id:"sohbet"});
+  so.innerHTML = '<header class="ust"><div class="grup">B</div><div class="ad"><b>Ben</b><small>'+kacis(S.altBaslik)+'</small></div>'+
+    '<div class="yigin">'+Object.keys(S.uyeler).slice(0,6).map(function(id){ return '<img src="'+S.uyeler[id].img+'" alt="">'; }).join("")+'</div>'+
+    '<div class="arac"><button type="button" class="hiz" aria-pressed="false" title="Mesajlar daha hızlı gelsin">Hızlı</button><button type="button" class="atla" title="Bir sonraki soruya kadar atla">Atla ⏭</button></div></header>'+
+    '<div class="cip" hidden></div><div class="akis" id="akis" aria-live="polite"></div>'+
+    '<div class="yanit"><div class="ic"><div class="secimler"></div><div class="kutu"><div class="yazi">Yönetici sensin. Söz sırası gelince seçenekler burada çıkacak.</div><div class="gonder" aria-hidden="true">➤</div></div></div></div>';
+  var zm = el("nav",{class:"zaman", "aria-label":"Zaman şeridi"}, '<div class="bas">Zaman</div><div class="serit"></div>');
+  ap.appendChild(uy); ap.appendChild(so); ap.appendChild(zm); kok.appendChild(ap);
+  akis = so.querySelector("#akis"); secimlerEl = so.querySelector(".secimler"); ustAlt = so.querySelector(".ust .ad small"); cip = so.querySelector(".cip");
+  zamanKur(zm);
+  window.addEventListener("scroll", function(){ zamanGuncelle(); }, {passive:true});
+  so.querySelector(".hiz").addEventListener("click", function(){ hiz = hiz>1 ? 1 : 3; this.setAttribute("aria-pressed", hiz>1 ? "true":"false"); });
+  so.querySelector(".atla").addEventListener("click", function(){ ff = true; });
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) hiz = 4;
+
+  function basla(yol, sifirla){
+    if(sifirla){ ["ilerleme","secim"].forEach(function(k){ BK.yaz(k, k==="secim"?{}:0); }); }
+    BK.yaz("yol", yol); kuyruk = kuyrukKur(yol); akis.innerHTML = ""; p = BK.oku("ilerleme",0);
+    yenidenKur(p); donusKontrol();
+    ap.scrollIntoView({behavior: p ? "auto" : "smooth"});
+    setTimeout(oynat, p ? 300 : 700);
+  }
+  gr.querySelectorAll("[data-yol]").forEach(function(b){ b.addEventListener("click", function(){
+    var y = b.getAttribute("data-yol");
+    if(y==="devam") basla(BK.oku("yol","uzun"), false);
+    else if(y==="bastan") basla("uzun", true);
+    else basla(y, true);
+    gr.querySelectorAll("[data-yol]").forEach(function(x){ x.disabled = true; });
+  }); });
+  if(location.hash==="#sohbet" || location.hash==="#bilgi"){ basla(BK.oku("yol","uzun"), false); }
+}
+if(D.readyState==="loading") D.addEventListener("DOMContentLoaded", kur); else kur();
+})();
+</script>
+</body>
+</html>
