@@ -295,14 +295,15 @@ async function token() {
   const j = await r.json(); if (!j.idToken) throw new Error('giriş');
   fbTok = {t: j.idToken, son: Date.now() + 50 * 60000}; return fbTok.t;
 }
-function uzakYaz(hemen) { clearTimeout(uzakSaat); uzakSaat = setTimeout(uzakGonder, hemen ? 0 : 1500); }
-async function uzakGonder() {
+function uzakYaz(hemen) { clearTimeout(uzakSaat); uzakSaat = setTimeout(uzakGonder, hemen ? 0 : 800); durum.bekliyor = true; }
+async function uzakGonder(kapanis) {
+  clearTimeout(uzakSaat); if (!durum.cihaz) return;
   try {
     const t = await token();
-    const r = await fetch(`${FB.db}/do-odalar/${FB.oda}/kisiler/${durum.cihaz}-ozet.json?auth=${t}`, {method: 'PUT',
+    const r = await fetch(`${FB.db}/do-odalar/${FB.oda}/kisiler/${durum.cihaz}-ozet.json?auth=${t}`, {method: 'PUT', keepalive: !!kapanis,
       body: JSON.stringify({m: JSON.stringify({ad: durum.ad || '', sayfalar: durum.benim, t: Date.now()})})});
     if (!r.ok) throw new Error(r.status);
-    durum.uzakTamam = true;
+    durum.uzakTamam = true; durum.bekliyor = false;
   } catch (e) { durum.uzakTamam = false; uzakSaat = setTimeout(uzakGonder, 10000); }
 }
 function yerelBasla() {
@@ -311,6 +312,11 @@ function yerelBasla() {
   ad.addEventListener('input', () => { durum.ad = ad.value.trim().slice(0, 80); yerelYaz(); });
   $('#gonder').onclick = gonder; $('#kopyala').onclick = kopyala; $('#indir').onclick = indir;
   kararlariGoster(); ilerleme(); cevaplarCiz();
+  if (Object.keys(durum.benim).length) uzakYaz(true);   // her açılışta son hâl yeniden gider
+  token().catch(() => {});                              // girişi önceden al: kapanışta beklemesin
+  const kapanis = () => { if (durum.bekliyor && fbTok) uzakGonder(true); };
+  addEventListener('pagehide', kapanis);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') kapanis(); });
 }
 function kararVer(id, k) {
   const m = durum.benim[id] = {...(durum.benim[id] || {})};
