@@ -2086,7 +2086,7 @@ function cikartmalar(){
   var s = el("section", {class:"cikartmalar"});
   s.innerHTML = '<h3>Grubun çıkartmaları</h3><p>Birine dokun, resim olarak gönder. Telefonunda paylaş menüsü açılır.</p>'+
     '<div class="c-izgara">'+CIKARTMA.map(function(n){ return '<button type="button" data-c="'+n+'" aria-label="Çıkartmayı gönder"><img src="img/c/'+n+'.webp" alt="" loading="lazy"></button>'; }).join("")+'</div>'+
-    '<p><a class="dugme kucuk" href="img/c/ben-kimim-cikartmalar.zip" download data-sayac="cikartma-paket">📦 25 çıkartmalık paketi indir · WhatsApp\'a eklemek için çıkartma uygulaması gerekir</a></p>';
+    '<p><a class="dugme kucuk" href="https://raw.githubusercontent.com/raufenc/raufenc.com/main/noroterbiye/ben-kimim/img/c/ben-kimim-cikartmalar.zip" download data-sayac="cikartma-paket">📦 25 çıkartmalık paketi indir · WhatsApp\'a eklemek için çıkartma uygulaması gerekir</a></p>';
   s.querySelectorAll("[data-c]").forEach(function(b){ b.addEventListener("click", function(){
     var n = b.getAttribute("data-c");
     fetch("img/c/"+n+".webp").then(function(r){ return r.blob(); }).then(function(bl){ return paylas(bl, "ben-"+n+".webp", ""); }).catch(function(){});
