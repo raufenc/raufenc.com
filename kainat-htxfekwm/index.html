@@ -193,7 +193,7 @@ function ciltDugmeleri() {
 }
 function sayfaKutu(p) {
   const d = el('div', {class: 'sayfa'});
-  d.append(el('img', {src: `img/${p.degisti ? 'yeni' : 'eski'}/${p.ad}.jpg?v=202612061651`, alt: `${ROMA[p.cilt]}. cilt sayfa ${p.sayfa}`, loading: 'lazy'}));
+  d.append(el('img', {src: `img/${p.degisti ? 'yeni' : 'eski'}/${p.ad}.jpg?v=202612062033`, alt: `${ROMA[p.cilt]}. cilt sayfa ${p.sayfa}`, loading: 'lazy'}));
   if (p.degisti) {
     const a = el('a', {class: 'etiket', href: '#karsilastir', text: 'Yeni resim'});
     a.addEventListener('click', e => { e.preventDefault(); git(durum.sayfaIs[p.ad]); });
@@ -234,7 +234,7 @@ function suz() { for (const i of durum.isler) { const k = document.getElementByI
 function ciftResim(i, hangi, buyuk) {
   const iki = el('div', {class: 'iki'});
   iki.style.gridTemplateColumns = `repeat(${i.sayfalar.length},1fr)`;
-  for (const p of i.sayfalar) iki.append(el('img', {src: `img/${hangi}${(buyuk || hangi === 'eski') ? '_b' : ''}/${sayfaAd(i.cilt, p)}.jpg?v=202612061651`, alt: `${hangi === 'eski' ? 'Basılı' : 'Yeni'} sayfa ${p}`, loading: 'lazy'}));
+  for (const p of i.sayfalar) iki.append(el('img', {src: `img/${hangi}${(buyuk || hangi === 'eski') ? '_b' : ''}/${sayfaAd(i.cilt, p)}.jpg?v=202612062033`, alt: `${hangi === 'eski' ? 'Basılı' : 'Yeni'} sayfa ${p}`, loading: 'lazy'}));
   return iki;
 }
 function kartlarCiz() {
@@ -402,7 +402,7 @@ function buyukCiz() {
   $('#b-baslik').textContent = isBaslik(i);
   $('#b-eski').setAttribute('aria-pressed', String(h === 'eski')); $('#b-yeni').setAttribute('aria-pressed', String(h === 'yeni'));
   const r = $('#b-resim'); r.textContent = '';
-  for (const p of i.sayfalar) r.append(el('img', {src: `img/${h}_b/${sayfaAd(i.cilt, p)}.jpg?v=202612061651`, alt: `${h === 'eski' ? 'Basılı' : 'Yeni'} sayfa ${p}`}));
+  for (const p of i.sayfalar) r.append(el('img', {src: `img/${h}_b/${sayfaAd(i.cilt, p)}.jpg?v=202612062033`, alt: `${h === 'eski' ? 'Basılı' : 'Yeni'} sayfa ${p}`}));
 }
 function buyukKapat() { $('#buyutec').hidden = true; const k = durum.buyuk && document.getElementById('k-' + durum.buyuk.id); durum.buyuk = null; if (k) k.querySelector('.buyut').focus(); }
 function buyukGec(d) { const g = durum.isler.filter(uyar); const n = g.findIndex(x => x.id === durum.buyuk.id); const y = g[(n + d + g.length) % g.length]; durum.buyuk.id = y.id; buyukCiz(); }
