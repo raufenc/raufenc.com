@@ -66,6 +66,7 @@ main{padding-block:22px 60px}
 .cip.temiz{background:var(--turkuaz-acik);color:var(--turkuaz)}
 .cip.yeniden{background:var(--kehribar-acik);color:var(--uyari)}
 .cip.uslup{background:var(--kagit);color:var(--murekkep);box-shadow:inset 0 0 0 1px var(--cizgi)}
+.cip.kusak{background:var(--kehribar-acik);color:var(--murekkep)}
 .neden{margin:0;max-width:75ch;color:var(--soluk)}
 .ciftler{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:820px){.ciftler{grid-template-columns:1fr}}
@@ -164,7 +165,7 @@ td a{color:var(--turkuaz)}
 </div>
 
 <script>
-const TUR_AD = {temiz: 'Cilt temizliği', yeniden: 'Yeniden çizim', uslup: 'Üslup uyumu'};
+const TUR_AD = {temiz: 'Cilt temizliği', yeniden: 'Yeniden çizim', uslup: 'Üslup uyumu', kusak: 'Kâbe kuşağı'};
 const ROMA = {1:'I', 2:'II', 3:'III'};
 const KARARLAR = [['uygun','Yeni uygun'],['duzelt','Düzeltme gerekli'],['eski','Basılısı kalsın']];
 const durum = {sayfalar: [], isler: [], cilt: 1, suz: 'hepsi', benim: {}, herkes: {}, uid: null, db: null, user: null, buyuk: null};
@@ -193,7 +194,7 @@ function ciltDugmeleri() {
 }
 function sayfaKutu(p) {
   const d = el('div', {class: 'sayfa'});
-  d.append(el('img', {src: `img/${p.degisti ? 'yeni' : 'eski'}/${p.ad}.jpg?v=202612062055`, alt: `${ROMA[p.cilt]}. cilt sayfa ${p.sayfa}`, loading: 'lazy'}));
+  d.append(el('img', {src: `img/${p.degisti ? 'yeni' : 'eski'}/${p.ad}.jpg?v=202612062319`, alt: `${ROMA[p.cilt]}. cilt sayfa ${p.sayfa}`, loading: 'lazy'}));
   if (p.degisti) {
     const a = el('a', {class: 'etiket', href: '#karsilastir', text: 'Yeni resim'});
     a.addEventListener('click', e => { e.preventDefault(); git(durum.sayfaIs[p.ad]); });
@@ -220,21 +221,21 @@ function kitapCiz() {
 /* ---------- Karşılaştır ---------- */
 function suzgecDugmeleri() {
   const k = $('#suzgec'); k.textContent = '';
-  const sec = [['hepsi', 'Hepsi'], ['bos', 'Karar vermediklerim'], ['temiz', 'Cilt temizliği'], ['yeniden', 'Yeniden çizim'], ['uslup', 'Üslup uyumu'], ['c1', 'I. cilt'], ['c2', 'II. cilt'], ['c3', 'III. cilt']];
+  const sec = [['hepsi', 'Hepsi'], ['bos', 'Karar vermediklerim'], ['temiz', 'Cilt temizliği'], ['yeniden', 'Yeniden çizim'], ['uslup', 'Üslup uyumu'], ['kusak', 'Kâbe kuşağı'], ['c1', 'I. cilt'], ['c2', 'II. cilt'], ['c3', 'III. cilt']];
   for (const [v, ad] of sec) k.append(el('button', {'aria-pressed': String(durum.suz === v), onclick: () => { durum.suz = v; suzgecDugmeleri(); suz(); }, text: ad}));
 }
 function uyar(i) {
   const s = durum.suz;
   if (s === 'hepsi') return true;
   if (s === 'bos') return !durum.benim[i.id]?.karar;
-  if (s === 'temiz' || s === 'yeniden' || s === 'uslup') return i.tur === s;
+  if (s === 'temiz' || s === 'yeniden' || s === 'uslup' || s === 'kusak') return i.tur === s;
   return i.cilt === +s.slice(1);
 }
 function suz() { for (const i of durum.isler) { const k = document.getElementById('k-' + i.id); if (k) k.hidden = !uyar(i); } }
 function ciftResim(i, hangi, buyuk) {
   const iki = el('div', {class: 'iki'});
   iki.style.gridTemplateColumns = `repeat(${i.sayfalar.length},1fr)`;
-  for (const p of i.sayfalar) iki.append(el('img', {src: `img/${hangi}${(buyuk || hangi === 'eski') ? '_b' : ''}/${sayfaAd(i.cilt, p)}.jpg?v=202612062055`, alt: `${hangi === 'eski' ? 'Basılı' : 'Yeni'} sayfa ${p}`, loading: 'lazy'}));
+  for (const p of i.sayfalar) iki.append(el('img', {src: `img/${hangi}${(buyuk || hangi === 'eski') ? '_b' : ''}/${sayfaAd(i.cilt, p)}.jpg?v=202612062319`, alt: `${hangi === 'eski' ? 'Basılı' : 'Yeni'} sayfa ${p}`, loading: 'lazy'}));
   return iki;
 }
 function kartlarCiz() {
@@ -402,7 +403,7 @@ function buyukCiz() {
   $('#b-baslik').textContent = isBaslik(i);
   $('#b-eski').setAttribute('aria-pressed', String(h === 'eski')); $('#b-yeni').setAttribute('aria-pressed', String(h === 'yeni'));
   const r = $('#b-resim'); r.textContent = '';
-  for (const p of i.sayfalar) r.append(el('img', {src: `img/${h}_b/${sayfaAd(i.cilt, p)}.jpg?v=202612062055`, alt: `${h === 'eski' ? 'Basılı' : 'Yeni'} sayfa ${p}`}));
+  for (const p of i.sayfalar) r.append(el('img', {src: `img/${h}_b/${sayfaAd(i.cilt, p)}.jpg?v=202612062319`, alt: `${h === 'eski' ? 'Basılı' : 'Yeni'} sayfa ${p}`}));
 }
 function buyukKapat() { $('#buyutec').hidden = true; const k = durum.buyuk && document.getElementById('k-' + durum.buyuk.id); durum.buyuk = null; if (k) k.querySelector('.buyut').focus(); }
 function buyukGec(d) { const g = durum.isler.filter(uyar); const n = g.findIndex(x => x.id === durum.buyuk.id); const y = g[(n + d + g.length) % g.length]; durum.buyuk.id = y.id; buyukCiz(); }
