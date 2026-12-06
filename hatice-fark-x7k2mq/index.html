@@ -55,7 +55,9 @@ textarea{width:100%;min-height:70px;font:inherit;font-size:14px;padding:6px 8px;
 .giris img{max-width:100%;border:1px solid var(--cizgi)}
 .yok{color:var(--soluk);font-style:italic}
 .kes{border-collapse:collapse;margin-top:6px}.kes td,.kes th{padding:6px 12px;border-bottom:1px solid var(--cizgi);font-size:13px;color:var(--soluk);text-align:left;vertical-align:middle}.kes img{height:44px;width:auto;border:0;background:#fff}
-@media (max-width:760px){.duzen{grid-template-columns:1fr}nav{position:static;max-height:220px;border-right:0;border-bottom:1px solid var(--cizgi)}.syf{width:min(92vw,var(--gen,440px))}.yer{margin-left:0}}
+@media (max-width:1100px){.duzen{grid-template-columns:1fr}nav{position:static;max-height:none;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--cizgi);-webkit-overflow-scrolling:touch}
+ nav a{flex:0 0 auto;border-bottom:0;border-right:1px solid var(--cizgi);padding:6px 12px}nav a small{font-size:11px}main{padding:12px}.sayfalar{gap:10px}.yer{margin-left:0}}
+@media (max-width:600px){.syf{width:min(92vw,var(--gen,440px))}}
 </style>
 </head>
 <body>
@@ -63,7 +65,7 @@ textarea{width:100%;min-height:70px;font:inherit;font-size:14px;padding:6px 8px;
   <h1>Hazreti Hatice · işaretli 45 → yeni 46</h1>
   <div class="lej"><span><i style="background:var(--sil);outline:1px solid var(--silc)"></i>45'ten çıkan</span><span><i style="background:var(--gir);outline:1px solid var(--girc)"></i>46'ya giren</span><span><i style="outline:2px dashed var(--isaret)"></i>sizin işaretiniz</span></div>
   <div class="fil"><button data-f="hepsi" class="on">Hepsi</button> <button data-f="notlu">Notlu sayfalar</button> <button data-f="notsuz">Notsuz değişiklikler</button> <button data-f="bakilacak">Tekrar bakılacak</button></div>
-  <div class="yer"><label>Büyüklük <input type="range" id="gen" min="300" max="900" value="440"></label><button class="btn" id="geri">←</button><button class="btn" id="ileri">→</button><button class="btn" id="kopya">Notlarımı kopyala</button></div>
+  <div class="yer"><button class="btn" id="sig">İki sayfa sığsın</button><label>Büyüklük <input type="range" id="gen" min="300" max="900" value="440"></label><button class="btn" id="geri">←</button><button class="btn" id="ileri">→</button><button class="btn" id="kopya">Notlarımı kopyala</button></div>
 </header>
 <div class="duzen"><nav id="liste"></nav><main id="ana"></main></div>
 <script src="veri.js"></script>
@@ -85,7 +87,7 @@ function uygun(v){const k=al()[v.id]||{};
 function liste(){const k=al();document.getElementById('liste').innerHTML=L.map((v,i)=>{if(!uygun(v))return'';
   const d=k[v.id]?.d;const isr=d==='t'?'<span class="d" style="color:var(--girc)">✓</span>':d==='r'?'<span class="d" style="color:var(--silc)">●</span>':'';
   const alt=v.id==='giris'?'kısa açıklama':v.id==='takdim'?'s. 9–11 · tamamen yeni':`→ 46'da s.${v.b.map(b=>b.p).join(', ')} · ${v.notlar.length?v.notlar.length+' işaret · ':''}${v.deg.length} değişiklik`;
-  return `<a href="#${v.id}" data-i="${i}" class="${i===cur?'on':''}">${isr}${esc(v.baslik)}<small>${alt}</small></a>`}).join('')}
+  return `<a href="#${v.id}" data-i="${i}" class="${i===cur?'on':''}">${isr}${esc(v.baslik)}<small>${alt}</small></a>`}).join('');const on=document.querySelector('nav a.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}
 function kutu(b,c){return `<div class="kut ${c}" style="left:${b[0]/W*100}%;top:${b[1]/H*100}%;width:${(b[2]-b[0])/W*100}%;height:${(b[3]-b[1])/H*100}%"></div>`}
 function sayfa(baslik,img,ks,c,ns){return `<div class="syf"><h3>${baslik}</h3><div class="kap"><img src="${img}" alt="" loading="lazy">${(ks||[]).map(b=>kutu(b,c)).join('')}${(ns||[]).map(b=>kutu(b,'n')).join('')}</div></div>`}
 function goster(i){cur=i;const v=L[i];location.hash=v.id;liste();const m=document.getElementById('ana');
@@ -113,8 +115,10 @@ document.getElementById('liste').onclick=e=>{const a=e.target.closest('a');if(a)
 document.querySelectorAll('.fil button').forEach(b=>b.onclick=()=>{fil=b.dataset.f;document.querySelectorAll('.fil button').forEach(x=>x.classList.toggle('on',x===b));liste()});
 document.getElementById('geri').onclick=()=>adim(-1);document.getElementById('ileri').onclick=()=>adim(1);
 document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowRight')adim(1);if(e.key==='ArrowLeft')adim(-1)});
-const gen=document.getElementById('gen');try{gen.value=localStorage.getItem('hh4546-gen')||440}catch(e){}
-const ug=()=>{document.documentElement.style.setProperty('--gen',gen.value+'px');try{localStorage.setItem('hh4546-gen',gen.value)}catch(e){}};gen.oninput=ug;ug();
+const gen=document.getElementById('gen');
+const sigan=()=>{const m=document.getElementById('ana');return Math.max(300,Math.min(600,Math.floor((m.clientWidth-34)/2)))};
+let kay=null;try{kay=localStorage.getItem('hh4546-gen')}catch(e){}gen.value=kay||(innerWidth<=1100?sigan():440);
+const ug=()=>{document.documentElement.style.setProperty('--gen',gen.value+'px');try{localStorage.setItem('hh4546-gen',gen.value)}catch(e){}};gen.oninput=ug;ug();document.getElementById('sig').onclick=()=>{gen.value=sigan();ug()};
 document.getElementById('kopya').onclick=()=>{const o=al();const s=L.filter(v=>o[v.id]&&(o[v.id].d||o[v.id].n)).map(v=>`${v.baslik}${v.b&&v.b.length?' (46: s.'+v.b.map(b=>b.p).join(',')+')':''} — ${o[v.id].d==='t'?'Tamam':o[v.id].d==='r'?'TEKRAR BAK':''}${o[v.id].n?': '+o[v.id].n:''}`).join('\n');
   navigator.clipboard.writeText(s||'(henüz not yok)').then(()=>alert('Kopyalandı. Bana yapıştırabilirsiniz.'),()=>prompt('Kopyalayın:',s))};
 const h=location.hash.slice(1);const bi=L.findIndex(v=>v.id===h);goster(bi>=0?bi:0);
