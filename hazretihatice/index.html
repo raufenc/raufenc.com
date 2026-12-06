@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hazreti Hatice · Okuma Atlası</title>
+<meta name="description" content="Hazreti Hatice kitabının okuma atlası: kitapta geçen yerler, sayfa numaralarıyla harita, gerdanlığın yolu, Hacûn, kaside ve okuma halkası.">
+<meta property="og:title" content="Hazreti Hatice · Okuma Atlası">
+<meta property="og:description" content="Kitapta geçen yerler, sayfa numaralarıyla: Mekke, Hira, Şam diyarı, Habeşistan, Hacûn… Gerdanlığın yolu ve 57 beyitlik kaside.">
+<meta property="og:image" content="https://raufenc.com/hazretihatice/img/paylas.jpg">
+<meta property="og:url" content="https://raufenc.com/hazretihatice/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f2e8">
+<link rel="icon" href="img/simge.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Roboto+Condensed:wght@300;400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css?v=2">
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="#basa"><span class="marka-k">Okuma Atlası</span><span class="marka-a">Hazreti Hatice</span></a>
+  <button class="menu-dugme" aria-label="Bölümler" aria-expanded="false" id="menuDugme"><span></span><span></span></button>
+</header>
+<nav class="menu" id="menu" hidden>
+  <a href="#atlas"><i>1</i>Harita</a>
+  <a href="#hacun"><i>2</i>Hacûn: Aynı Tepe, İki Gün</a>
+  <a href="#gerdanlik"><i>3</i>Gerdanlığın Yolu</a>
+  <a href="#ev"><i>4</i>Bu Evde Büyüyenler</a>
+  <a href="#tahkik"><i>5</i>Tahkik Terazisi</a>
+  <a href="#kaside"><i>6</i>Kaside</a>
+  <a href="#halka"><i>7</i>Okuma Halkası</a>
+  <a href="#sayfa"><i>8</i>Kaçıncı Sayfadasın?</a>
+  <a href="#kitap"><i>9</i>Kitap</a>
+</nav>
+
+<main>
+<section class="kapak" id="basa">
+  <p class="kicker">Kitabın son açılımındaki haritanın canlısı</p>
+  <h1>Hazreti Hatice</h1>
+  <p class="altbaslik">Müminlerin Annesi ve Bu Ümmetin İlk Mümini</p>
+  <div class="ayrac"><span></span><b></b><span></span></div>
+  <p class="giris">Mekke’deki bir evden Hira’ya, Şam diyarına, Habeşistan’a ve Hacûn’a… Kitapta geçen her yer, kitabın kendi cümleleri ve <em>sayfa numaralarıyla</em> burada. Okurken telefonunuz yanınızda dursun; site kitabın yerine geçmez, sizi ona geri yollar.</p>
+  <div class="kapak-dugmeler">
+    <a class="dugme ana" href="#atlas">Haritayı aç</a>
+    <a class="dugme" href="#yolculuk" id="yolculukBasla">Baştan sona gez</a>
+    <a class="dugme" href="#sayfa">Kaçıncı sayfadasın?</a>
+  </div>
+</section>
+
+<section id="atlas" class="bolum atlas">
+  <header class="bolum-bas"><p class="kicker">1 · Harita</p><h2>Hazreti Hatice’nin İzinde</h2>
+  <p class="aciklama">Bir yere dokunun: kitaptan o yere dair cümleler ve sayfaları açılır. Yerler ve yollar temsilîdir.</p></header>
+  <div class="sekmeler" role="tablist">
+    <button role="tab" class="sekme etkin" data-olcek="bolge" aria-selected="true">Bölge</button>
+    <button role="tab" class="sekme" data-olcek="mekke" aria-selected="false">Mekke yakın plan</button>
+  </div>
+  <div class="harita-kutu" id="haritaKutu">
+    <div class="harita" id="h-bolge" data-olcek="bolge"></div>
+    <div class="harita" id="h-mekke" data-olcek="mekke" hidden></div>
+    <div class="yolculuk-cubuk" id="yolculuk" hidden>
+      <button class="yc-geri" aria-label="Önceki durak">‹</button>
+      <div class="yc-orta"><span class="yc-sayac"></span><b class="yc-ad"></b></div>
+      <button class="yc-ileri" aria-label="Sonraki durak">›</button>
+      <button class="yc-kapat" aria-label="Geziyi kapat">×</button>
+    </div>
+  </div>
+  <div class="durak-liste" id="durakListe"></div>
+</section>
+
+<section id="hacun" class="bolum hacun">
+  <header class="bolum-bas"><p class="kicker">2 · Hacûn</p><h2>Aynı Tepe, İki Gün</h2>
+  <p class="aciklama">Hacûn kitapta iki kez geçer: önce bir vedada, sonra bir zaferde.</p></header>
+  <div class="hacun-ikili">
+    <article class="hacun-kart" id="hacunDefin"></article>
+    <div class="hacun-tepe" id="hacunTepe" aria-hidden="true"></div>
+    <article class="hacun-kart" id="hacunSonuc"></article>
+  </div>
+  <p class="hacun-not" id="hacunNot"></p>
+</section>
+
+<section id="gerdanlik" class="bolum gerdanlik">
+  <header class="bolum-bas"><p class="kicker">3 · Bir eşyanın hikâyesi</p><h2>Gerdanlığın Yolu</h2>
+  <p class="aciklama">Bir annenin kızına düğün armağanı, yıllar sonra Medine’de bir hatırayı canlandırır.</p></header>
+  <div class="gerd-ic">
+    <div class="gerd-harita" id="gerdHarita" aria-hidden="true"></div>
+    <ol class="gerd-adimlar" id="gerdAdimlar"></ol>
+  </div>
+</section>
+
+<section id="ev" class="bolum ev">
+  <header class="bolum-bas"><p class="kicker">4 · Hane</p><h2>Bu Evde Büyüyenler</h2>
+  <p class="aciklama">Kitabın ikinci bölümü bir evin içini anlatır. Bir isme dokunun.</p></header>
+  <div class="ev-sema" id="evSema"></div>
+  <div class="ev-kart" id="evKart" aria-live="polite"></div>
+</section>
+
+<section id="tahkik" class="bolum tahkik">
+  <header class="bolum-bas"><p class="kicker">5 · Tahkik</p><h2>Tahkik Terazisi</h2>
+  <p class="aciklama">Kitap rivayetleri tek tek tartar. Solda bir rivayet ya da görüş, sağda kitabın değerlendirmesi.</p></header>
+  <div class="tahkik-liste" id="tahkikListe"></div>
+</section>
+
+<section id="kaside" class="bolum kaside">
+  <header class="bolum-bas"><p class="kicker">6 · Kaside</p><h2>Müminlerin Annesi Hazreti Hatice</h2>
+  <p class="aciklama">Şeyh Muhammed Bedreddin’in kasidesi, 57 beyit, kitaptaki manzum Türkçesiyle (7+7 hece).</p></header>
+  <div class="gunun-beyti" id="gununBeyti"></div>
+  <div class="kaside-arac"><label class="anahtar"><input type="checkbox" id="arapcaGoster"> <span>Arapça aslını da göster</span></label></div>
+  <ol class="beyitler" id="beyitler"></ol>
+</section>
+
+<section id="halka" class="bolum halka">
+  <header class="bolum-bas"><p class="kicker">7 · Birlikte okumak için</p><h2>Okuma Halkası</h2>
+  <p class="aciklama">Beş haftada beş bölüm. Her hafta bir alıntı ve cevabı kitapta bulunan üç soru.</p></header>
+  <div class="halka-liste" id="halkaListe"></div>
+</section>
+
+<section id="sayfa" class="bolum sayfa">
+  <header class="bolum-bas"><p class="kicker">8 · Kitapla yan yana</p><h2>Kaçıncı Sayfadasın?</h2>
+  <p class="aciklama">Elinizdeki kitabın sayfa numarasını yazın: o sayfanın konusu, dipnotları ve haritadaki yeri açılsın.</p></header>
+  <form class="sayfa-form" id="sayfaForm"><input type="number" inputmode="numeric" min="7" max="137" id="sayfaNo" placeholder="66" aria-label="Sayfa numarası"><button class="dugme ana" type="submit">Göster</button></form>
+  <div class="sayfa-sonuc" id="sayfaSonuc" aria-live="polite"></div>
+</section>
+
+<section id="kitap" class="bolum kitap">
+  <header class="bolum-bas"><p class="kicker">9 · Kitap</p><h2>Hazreti Hatice</h2></header>
+  <div class="kitap-ic">
+    <img src="img/kapak.jpg" alt="Hazreti Hatice kitabının kapağı" class="kitap-kapak" loading="lazy" width="565" height="927">
+    <div>
+      <p class="kitap-alinti">“Bu eserle İslâm’da kadına verilen değer de daha iyi anlaşılacaktır.”<span>Prof. Dr. Ahmet Şimşirgil, takrizden (s. 8)</span></p>
+      <dl class="kunye">
+        <dt>Müellif</dt><dd>Abdülhamid Mahmûd Tahmaz</dd>
+        <dt>Tercüme</dt><dd>Rauf Enç</dd>
+        <dt>Yayınevi</dt><dd>Misvâk Neşriyat, İstanbul</dd>
+        <dt>ISBN</dt><dd>978-605-4791-76-7</dd>
+      </dl>
+      <a class="dugme ana" href="https://www.misvakkitap.com" target="_blank" rel="noopener">Misvâk Neşriyat</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="alt">
+  <p>Bu sayfadaki bütün nakiller <em>Hazreti Hatice</em> kitabından, kitaptaki hâliyle alınmıştır; sayfa numaraları basılı kitaba aittir.</p>
+  <p>Haritadaki yerler ve yollar temsilîdir. Kıyı: Natural Earth · Yükselti: SRTM (AWS Terrain Tiles).</p>
+</footer>
+
+<div class="perde" id="perde" hidden></div>
+<aside class="kart" id="kart" role="dialog" aria-modal="true" aria-labelledby="kartBaslik" hidden>
+  <button class="kart-kapat" id="kartKapat" aria-label="Kapat">×</button>
+  <div class="kart-ic" id="kartIc"></div>
+</aside>
+<div class="bildirim" id="bildirim" role="status" hidden></div>
+
+<script src="veri.js?v=1"></script>
+<script src="uygulama.js?v=2"></script>
+</body>
+</html>
