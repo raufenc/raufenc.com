@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe8d8">
+<title>Kervan · Hazreti Hatice Okuma Atlası</title>
+<meta name="description" content="Hazreti Hatice kitabından nakillerle, kitabın yer ve eşyalarının katıldığı bir okuma sohbeti.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Kervan · Hazreti Hatice Okuma Atlası">
+<meta property="og:description" content="Hazreti Hatice kitabından nakillerle, kitabın yer ve eşyalarının katıldığı bir okuma sohbeti.">
+<meta property="og:image" content="../img/paylas.jpg">
+<meta property="og:url" content="https://raufenc.com/hazretihatice/kervan/">
+<link rel="canonical" href="https://raufenc.com/hazretihatice/kervan/">
+<link rel="icon" href="../img/simge.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;family=Roboto+Condensed:wght@400;600&amp;family=Amiri:wght@400;700&amp;display=swap">
+<style>
+:root {
+  --kagit: #f3eee2;
+  --kagit2: #ebe4d3;
+  --murekkep: #1d1b17;
+  --soluk: #5f594d;
+  --cizgi: #cfc6b2;
+  --kirmizi: #8e2a1c;
+  --kirmizi-acik: #a76b59;
+  --beyaz: #fcf9f1;
+  --sepya: #e8dbc2;
+  --golge: 0 3px 12px rgb(63 44 23 / 7%);
+  --serif: "EB Garamond", "Amiri", Garamond, Georgia, serif;
+  --kondanse: "Roboto Condensed", "Arial Narrow", sans-serif;
+  --arap: "Amiri", "Traditional Arabic", serif;
+  --ust-yukseklik: calc(64px + env(safe-area-inset-top));
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--kagit); color: var(--murekkep); font: 18px/1.45 var(--serif); }
+:lang(ar) { font-family: var(--arap); }
+h1, h2, h3 { font-weight: 600; line-height: 1.1; }
+a { color: var(--kirmizi); text-underline-offset: .18em; }
+button, input { color: inherit; font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--kirmizi); outline-offset: 3px; }
+
+.dugme, .arac button, .secimler button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--cizgi);
+  border-radius: 7px;
+  background: var(--beyaz);
+  color: var(--kirmizi);
+  font: 600 15px/1.2 var(--kondanse);
+  text-align: center;
+  text-decoration: none;
+}
+.dugme:hover, .arac button:hover, .secimler button:hover { border-color: var(--kirmizi); }
+.dugme.ana, .secimler .ana, .arac button[aria-pressed="true"] {
+  background: var(--kirmizi);
+  border-color: var(--kirmizi);
+  color: var(--beyaz);
+}
+.yollar { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Giriş ve kilit ekranı */
+.giris { display: grid; min-height: 100svh; align-content: center; padding: 28px 20px 36px; }
+.giris-ic { width: min(100%, 920px); margin: auto; display: grid; gap: 30px; align-items: center; }
+.giris-metin { max-width: 30rem; }
+.atlas-bag { font: 600 13px/1.3 var(--kondanse); letter-spacing: .075em; text-transform: uppercase; color: var(--soluk); }
+.giris h1 { margin: 9px 0 10px; font-size: clamp(60px, 10vw, 108px); line-height: .95; letter-spacing: -.045em; }
+.giris .alt { margin: 0 0 8px; font-size: clamp(22px, 4vw, 29px); line-height: 1.2; }
+.giris .aciklama { margin: 0 0 18px; color: var(--soluk); }
+.giris-not { margin: 12px 0 0; font: 400 14px/1.4 var(--kondanse); color: var(--soluk); }
+.telefon {
+  justify-self: center;
+  width: min(100%, 310px);
+  border: 1px solid #705b43;
+  padding: 8px;
+  border-radius: 32px;
+  background: #30241b;
+  box-shadow: 0 16px 32px rgb(58 37 18 / 18%);
+}
+.ekran {
+  min-height: 294px;
+  border-radius: 24px;
+  padding: 20px 10px 16px;
+  background: radial-gradient(ellipse at 36% 8%, #fbf6e7, transparent 66%), var(--sepya);
+}
+.ekran .saat { text-align: center; font: 400 54px/1 var(--kondanse); letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.tarih { margin: 3px 0 16px; color: var(--soluk); text-align: center; font: 400 14px/1.3 var(--kondanse); }
+.bildirim {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--cizgi);
+  border-radius: 10px;
+  margin-top: 6px;
+  padding: 7px 9px;
+  background: var(--beyaz);
+  animation: gel .32s ease-out both;
+}
+.bildirim .grup, .bildirim .av { width: 32px; height: 32px; }
+.bildirim b { display: block; font: 600 13px/1.2 var(--kondanse); color: var(--kirmizi); }
+.bildirim div > span { display: block; font-size: 16px; line-height: 1.2; overflow-wrap: anywhere; }
+@media (min-width: 720px) {
+  .giris { padding: 48px 32px; }
+  .giris-ic { grid-template-columns: 1.15fr 1fr; gap: clamp(40px, 8vw, 96px); }
+  .ekran { min-height: 470px; padding-top: 48px; }
+  .ekran .saat { font-size: 70px; }
+  .tarih { margin-bottom: 24px; }
+}
+
+/* Yerleşim, üyeler ve zaman şeridi */
+.uygulama { max-width: 1280px; min-height: 100svh; margin: auto; }
+.sohbet {
+  min-width: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--kagit);
+  background-image: radial-gradient(rgb(76 51 24 / 4%) .65px, transparent .8px), radial-gradient(rgb(76 51 24 / 3%) .55px, transparent .75px);
+  background-size: 7px 9px, 13px 11px;
+  background-position: 0 0, 4px 3px;
+}
+.uyeler, .zaman { display: none; }
+.ust {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: var(--ust-yukseklik);
+  padding: calc(9px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 9px max(10px, env(safe-area-inset-left));
+  background: rgb(243 238 226 / 96%);
+  border-bottom: 1px solid var(--cizgi);
+}
+.ust:focus { outline-offset: -3px; }
+.grup, .av {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--cizgi);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--kagit2);
+}
+.rumuz { display: grid; place-items: center; color: var(--kirmizi); font: 600 16px/1 var(--kondanse); }
+.ad { flex: 1; min-width: 0; }
+.ad b { display: block; font-size: 24px; font-weight: 600; line-height: 1; }
+.ad small { display: block; color: var(--soluk); font: 400 13px/1.2 var(--kondanse); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad .yaziyor, .uye.yaziyor small { color: var(--kirmizi); }
+.arac { display: flex; gap: 5px; }
+.arac button { min-width: 44px; min-height: 44px; padding-inline: 9px; font-size: 14px; }
+.cip {
+  position: sticky;
+  top: calc(var(--ust-yukseklik) + 5px);
+  z-index: 1;
+  align-self: center;
+  max-width: 90%;
+  margin: 4px 0 0;
+  padding: 3px 10px;
+  border: 1px solid var(--cizgi);
+  border-radius: 5px;
+  background: var(--beyaz);
+  color: var(--soluk);
+  font: 400 13px/1.2 var(--kondanse);
+}
+.uye-listesi { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.uye { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 5px; }
+.uye div { min-width: 0; }
+.uye .av { width: 34px; height: 34px; }
+.uye b { display: block; font-weight: 600; line-height: 1.1; }
+.uye small { display: block; margin-top: 2px; color: var(--soluk); font: 400 13px/1.2 var(--kondanse); overflow-wrap: anywhere; }
+.uye.yaziyor { border-radius: 6px; background: var(--sepya); }
+@media (min-width: 820px) {
+  .uygulama { display: grid; grid-template-columns: 190px minmax(0, 1fr); align-items: start; }
+  .uyeler, .zaman {
+    position: sticky;
+    top: 0;
+    max-height: 100svh;
+    overflow: auto;
+    padding: 22px 16px;
+    background: var(--kagit);
+  }
+  .uyeler { display: block; border-right: 1px solid var(--cizgi); min-height: 100svh; }
+  .uyeler h2 { margin: 0 0 14px; font-size: 24px; }
+  .uyeler h2 small { margin-left: 5px; color: var(--soluk); font: 400 13px var(--kondanse); }
+  .ust { padding-inline: 16px; }
+}
+@media (min-width: 1020px) {
+  .uygulama { grid-template-columns: 195px minmax(0, 1fr) 158px; }
+  .uygulama.zamansiz { grid-template-columns: 195px minmax(0, 1fr); }
+  .zaman { display: block; border-left: 1px solid var(--cizgi); min-height: 100svh; }
+  .zaman .bas { margin-bottom: 13px; color: var(--soluk); font: 600 13px var(--kondanse); letter-spacing: .08em; text-transform: uppercase; }
+  .serit { display: grid; gap: 4px; border-left: 1px solid var(--cizgi); margin-left: 4px; padding-left: 12px; }
+  .serit button {
+    position: relative;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: var(--murekkep);
+    font: 400 14px/1.2 var(--kondanse);
+    text-align: left;
+  }
+  .serit button::before {
+    position: absolute;
+    top: 10px;
+    left: -17px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--cizgi);
+    border-radius: 50%;
+    background: var(--kagit);
+    content: "";
+  }
+  .serit button:disabled { color: var(--soluk); }
+  .serit button.gecildi::before { border-color: var(--kirmizi); }
+  .serit button.simdi { color: var(--kirmizi); font-weight: 600; }
+  .serit button.simdi::before { background: var(--kirmizi); }
+  .cip { display: none; }
+}
+
+/* Akış ve balonlar */
+.akis {
+  width: min(100%, 740px);
+  margin: 0 auto;
+  padding: 14px max(12px, env(safe-area-inset-right)) 36px max(12px, env(safe-area-inset-left));
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+.akis > * { scroll-margin-top: calc(var(--ust-yukseklik) + 34px); scroll-margin-bottom: 18px; }
+.bolum, .okunmamis {
+  align-self: center;
+  margin: 10px 0;
+  text-align: center;
+  color: var(--kirmizi);
+  font: 600 14px/1.3 var(--kondanse);
+}
+.bolum span, .okunmamis span { display: inline-block; border-block: 1px solid var(--cizgi); padding: 5px 10px; }
+.perde { text-align: center; margin: 26px 0 14px; }
+.perde h2 { margin: 5px 0; font-size: clamp(31px, 6vw, 44px); }
+.perde p { margin: 0 auto; max-width: 38ch; color: var(--soluk); }
+.perde .no { color: var(--kirmizi); font: 600 14px/1.3 var(--kondanse); }
+.sistem {
+  align-self: center;
+  max-width: 94%;
+  margin: 4px 0;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: var(--kagit2);
+  color: var(--soluk);
+  text-align: center;
+  font: 400 14px/1.3 var(--kondanse);
+}
+.m { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: end; gap: 7px; align-self: flex-start; max-width: min(96%, 570px); }
+.m .av { width: 32px; height: 32px; }
+.m.ayni .av { visibility: hidden; }
+.balon, .sen {
+  position: relative;
+  border: 1px solid var(--cizgi);
+  border-radius: 12px 12px 12px 4px;
+  padding: 7px 11px;
+  background: var(--beyaz);
+  box-shadow: var(--golge);
+  overflow-wrap: anywhere;
+}
+.balon p { margin: 0; white-space: pre-wrap; }
+.balon .kim { display: block; margin-bottom: 2px; color: var(--kirmizi); font: 600 14px/1.2 var(--kondanse); }
+.m.ayni .kim { display: none; }
+.balon .saat { display: block; margin-top: 2px; color: var(--soluk); font: 400 12px/1.1 var(--kondanse); text-align: right; }
+.balon .duz { margin-left: 6px; color: var(--soluk); font: 400 12px var(--kondanse); }
+.balon .silindi { color: var(--soluk); font-style: italic; }
+.sen { align-self: flex-end; max-width: 88%; border-radius: 12px 12px 4px 12px; background: var(--sepya); white-space: pre-wrap; }
+.tik { margin-left: 8px; color: var(--kirmizi); font: 600 12px var(--kondanse); white-space: nowrap; }
+.yaziyor .balon { display: flex; gap: 4px; padding: 12px; }
+.yaziyor .balon i { width: 6px; height: 6px; border-radius: 50%; background: var(--soluk); animation: nokta 1s infinite; }
+.yaziyor .balon i:nth-child(2) { animation-delay: .15s; }
+.yaziyor .balon i:nth-child(3) { animation-delay: .3s; }
+@keyframes nokta { 0%, 60%, 100% { opacity: .45; } 30% { opacity: 1; transform: translateY(-3px); } }
+@keyframes gel { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.tepkili { margin-bottom: 15px; }
+.tepki { position: absolute; right: 6px; bottom: -14px; padding: 1px 6px; border: 1px solid var(--cizgi); border-radius: 999px; background: var(--beyaz); font-size: 14px; line-height: 1.2; }
+
+/* İletiler ve kitap nakli */
+.kart {
+  position: relative;
+  width: min(100%, 570px);
+  align-self: center;
+  margin: 5px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  background: var(--beyaz);
+  box-shadow: var(--golge);
+  overflow-wrap: anywhere;
+}
+.kart.tepkili { margin-bottom: 18px; }
+.kart h3 { margin: 5px 0; font-size: 23px; }
+.kart p { margin: 0; white-space: pre-wrap; }
+.kart .ilet, .kart .kaynak { color: var(--soluk); font: 400 13px/1.3 var(--kondanse); }
+.kart .ilet { margin-bottom: 6px; color: var(--kirmizi); font-weight: 600; letter-spacing: .04em; }
+.kart .kaynak { margin-top: 9px; white-space: pre-wrap; }
+.kart.sira { background: var(--kagit2); }
+.kart.kitap {
+  padding: clamp(17px, 4vw, 28px);
+  border: 1px solid var(--kirmizi-acik);
+  border-radius: 3px;
+  background: linear-gradient(145deg, #fffaf0, #f5eddd);
+  box-shadow: 0 5px 16px rgb(81 45 27 / 10%);
+}
+.kitap .ilet { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+.kitap .ilet::before { content: "↪"; font-size: 16px; }
+.kitap blockquote { margin: 0; font: italic 400 clamp(22px, 5vw, 27px)/1.35 var(--serif); white-space: pre-wrap; }
+.kitap .kaynak { margin-top: 14px; padding-top: 9px; border-top: 1px solid #ded1ba; color: var(--kirmizi); }
+
+/* Anket ve yanıtlar */
+.anketm { width: min(100%, 480px); }
+.anket .a-bas, .anket .a-ip { display: block; color: var(--soluk); font: 400 13px/1.2 var(--kondanse); }
+.anket .a-soru { display: block; line-height: 1.25; margin: 4px 0; }
+.anket .a-ip { margin-bottom: 7px; }
+.a-sec {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 4px 7px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px;
+  margin: 4px 0;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  background: var(--beyaz);
+  text-align: left;
+  line-height: 1.1;
+}
+.a-sec:not(:disabled):hover, .a-sec.secili { border-color: var(--kirmizi); }
+.a-yuv { width: 13px; height: 13px; border: 1px solid var(--soluk); border-radius: 50%; }
+.a-sec.secili .a-yuv { border: 4px solid var(--kirmizi); }
+.a-say { font: 600 13px var(--kondanse); }
+.a-kim { display: flex; }
+.a-kim .av, .a-sen { width: 19px; height: 19px; border: 1px solid var(--beyaz); margin-left: -3px; }
+.a-sen { display: grid; place-items: center; border-radius: 50%; background: var(--sepya); color: var(--kirmizi); font: 600 11px var(--kondanse); }
+.a-cubuk { display: none; grid-column: 2/-1; height: 4px; border-radius: 3px; background: var(--kagit2); overflow: hidden; }
+.oylandi .a-cubuk { display: block; }
+.a-cubuk i { display: block; height: 100%; width: 0; background: var(--kirmizi); transition: width .25s; }
+.yanit {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--kagit2);
+  box-shadow: 0 -3px 12px rgb(63 44 23 / 8%);
+}
+.secimler { width: min(100%, 740px); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; margin: auto; }
+.secimler:not(:empty) { padding: 9px max(12px, env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+.secim-soru { flex-basis: 100%; margin: 0; font-weight: 600; }
+.yaz-formu { display: flex; width: 100%; gap: 6px; }
+.yaz-formu input { flex: 1; min-width: 0; width: 100%; border: 1px solid var(--cizgi); border-radius: 6px; background: var(--beyaz); padding: 6px 9px; }
+.yaz-formu button { padding-inline: 10px; }
+
+/* Sohbet sonu */
+.bilgi {
+  margin-top: 24px;
+  padding: clamp(16px, 4vw, 30px);
+  border: 1px solid var(--cizgi);
+  border-top: 2px solid var(--kirmizi);
+  border-radius: 4px;
+  background: var(--beyaz);
+  box-shadow: var(--golge);
+}
+.bilgi-ust { display: flex; align-items: center; gap: 12px; }
+.bilgi-ust .grup { width: 58px; height: 58px; }
+.bilgi-ust h2 { margin: 0; font-size: 39px; }
+.bilgi-aciklama { margin: 12px 0; overflow-wrap: anywhere; }
+.bilgi-aciklama p { margin: 0 0 .5em; }
+.bilgi .uye-listesi { grid-template-columns: repeat(auto-fit, minmax(min(100%, 142px), 1fr)); gap: 3px 10px; margin-top: 12px; }
+.kitap-tanitim {
+  display: grid;
+  grid-template-columns: clamp(76px, 24vw, 125px) minmax(0, 1fr);
+  gap: 13px;
+  margin: 18px 0;
+  padding: 16px 0;
+  border-block: 1px solid var(--cizgi);
+}
+.kitap-tanitim img { width: 100%; height: auto; box-shadow: var(--golge); }
+.kitap-tanitim h3 { margin: 0; font-size: clamp(24px, 5vw, 31px); }
+.kitap-tanitim p { margin: 4px 0; overflow-wrap: anywhere; }
+.kitap-kim { color: var(--soluk); font: 400 14px/1.35 var(--kondanse); white-space: pre-line; }
+.kitap-tanitim .dugme { margin-top: 6px; }
+.kapanis { margin: 16px 0 22px; color: var(--murekkep); font: italic 400 23px/1.3 var(--serif); white-space: pre-wrap; }
+.kapanis cite { display: block; margin-top: 5px; color: var(--soluk); font: 400 14px/1.3 var(--kondanse); }
+.kayit-sil { min-height: 44px; margin-top: 5px; padding: 0; border: 0; background: none; color: var(--kirmizi); text-decoration: underline; text-underline-offset: .18em; font: 400 14px var(--kondanse); }
+.alt-bilgi { margin-top: 10px; padding-top: 11px; border-top: 1px solid var(--cizgi); color: var(--soluk); font: 400 14px/1.45 var(--kondanse); }
+.alt-bilgi p { margin: 0 0 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="uygulama-kok"></div>
+<noscript>Kervan sohbetini açmak için JavaScript’i etkinleştir.</noscript>
+<script>
+/* Kervan · Hazreti Hatice Okuma Atlası grup sohbeti senaryosu
+   Bütün "kitap:" satırları Hazreti Hatice kitabından, kitaptaki hâliyle (denetim: kervan_is/denetle_kervan.py).
+   Satır dili: uye: metin | sen: metin | #: sistem | ?anahtar A | B | C | 1> (koşul)
+   kitap: metin | kaynak   kart: başlık | metin | kaynak   sira: metin   tepki: emoji sayı   yaziyor: uye
+   anket: uye | anahtar | soru | seçenek =oy,oy | … */
+window.BK = window.BK || {};
+(function(){
+var ON = "hhkervan:";
+BK.oku = function(k, v){ try{ var s = localStorage.getItem(ON+k); return s==null ? v : JSON.parse(s); }catch(e){ return v; } };
+BK.yaz = function(k, v){ try{ localStorage.setItem(ON+k, JSON.stringify(v)); }catch(e){} };
+BK.kacis = function(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); };
+
+var U = function(ad, renk, durum){ return {ad:ad, renk:renk, durum:durum}; };
+var uyeler = {
+  car:U("Mekke Çarşısı","#9a5b12","kalabalık"),
+  krv:U("Şam Kervanı","#7a5230","yolda"),
+  ev: U("Ev","#2f5d3a","kapısı açık"),
+  hir:U("Hira","#3d4a5c","sessiz, yukarıda"),
+  azk:U("Azık Kabı","#8e2a1c","Hira yolunda"),
+  vad:U("Vadi","#5f594d","iki dağın arasında"),
+  grd:U("Gerdanlık","#a3324a","Mekke → Medine"),
+  hac:U("Hacûn","#1f5f6b","son görülme: yıllar önce")
+};
+Object.keys(uyeler).forEach(function(k){ uyeler[k].img = "img/a/"+k+".jpg"; });
+
+var K = function(s){ return "Hazreti Hatice, s. "+s; };
+
+BK.sohbet = {
+onek: ON,
+grupAd: "Kervan",
+grupImg: "img/a/kitap.jpg",
+altBaslik: "8 üye · yönetici: sen",
+uyeler: uyeler,
+kitapEtiket: "Kitaptan iletildi",
+giris: {
+  baslik: "Kervan",
+  alt: "Hatice validemizin hayatını görmüş yerler ve eşyalar bir grupta buluştu: çarşı, kervan, ev, Hira, bir azık kabı, bir gerdanlık… Grubun yöneticisi sensin.",
+  aciklama: "WhatsApp görünümlü, yaklaşık 15 dakikalık etkileşimli bir hikâye. Ara verirsen kaldığın yerden sürer.",
+  not: "Gruptaki bütün nakiller Hazreti Hatice kitabından, kitaptaki hâliyle ve sayfa numarasıyla alınmıştır. Konuşanlar insanlar değil, yerler ve eşyalardır. Cevapların yalnız bu cihazda kalır.",
+  saat: "05:40",
+  bildirim: [["krv","Yükümü sardılar. Şam yolu uzun."],["ev","Kapım açık, bekliyorum."],["azk","Hira yolundayız."],["grd","Ben bir annenin hediyesiyim."],["hac","Ben hiç yazmadım. Henüz."]]
+},
+bilgi: {
+  aciklama: "<p>Bu gruptaki her nakil <em>Hazreti Hatice</em> kitabından, kitaptaki hâliyle alındı; sayfa numaraları basılı kitaba aittir. Hikâyenin tamamı, dipnotları ve tahkik notlarıyla kitapta.</p>",
+  kitap: {ad:"Hazreti Hatice", alt:"Müminlerin Annesi ve Bu Ümmetin İlk Mümini", kim:"Abdülhamid Mahmûd Tahmaz · Tercüme: Rauf Enç · Misvâk Neşriyat", kapak:"../img/kapak.jpg", satin:"https://www.misvakkitap.com/arama?q=hazreti+hatice"},
+  haritaUrl: "../",
+  kapanis: {t:"Kendisi ona huzur olduğu gibi, evi de onun meskeni oldu.", k:K(53)}
+},
+f: {},
+bolumler: [
+
+{id:"carsi", zaman:"Çarşı", etiket:"Mekke çarşısı · kuşluk vakti", ikon:"🏪", s:[
+"#: Mekke Çarşısı grubu kurdu.",
+"#: Mekke Çarşısı; Şam Kervanı, Ev, Hira, Azık Kabı, Vadi, Gerdanlık ve Hacûn'u ekledi.",
+"#: Mekke Çarşısı seni yönetici yaptı.",
+"car: Hoş geldiniz. Bu grupta insanlar konuşmayacak. Biz konuşacağız, onları görmüş olan yerler ve eşyalar.",
+"car: Bir de kural koyalım. Kimse kendi kafasından rivayet uydurmayacak. Ne anlatacaksak kitapta yazdığı gibi, sayfasıyla.",
+"tepki: 👍 7",
+"krv: Kabul. Benim hafızam zaten develerin adımı kadar 🐪",
+"car: Önce iki isim. Tezgâhlarımın arasında en çok bu ikisi anılırdı.",
+"kitap: Süheylî şöyle der: “Hatice bint Huveylid (radıyallahu anhâ), Câhiliye’de de İslâm döneminde de ‘et-Tâhire’ diye anılırdı.” | "+K(24),
+"kitap: İbn Sa‘d, İbnü’s-Seken ve Ebû Nuaym’ın Nefîse bint Münye’den (radıyallahu anhâ) naklettikleri rivayetlerde o şöyle anlatır: “Resûlullah (sallallahu aleyhi ve sellem) yirmi beş yaşına geldiğinde, bütün güzel hasletler kendisinde kemale erdiği için Mekke’de ‘el-Emîn’den başka bir adla anılmazdı.” | "+K(27),
+"ev: et-Tâhire ve el-Emîn. Birinin kapısı bendim.",
+"car: Hatice validemiz (radıyallahu anhâ) tüccardı. Malı vardı, kervanları vardı. Ama bir derdi vardı.",
+"anket: car | tuccar | Malını kervanla uzak diyara gönderecek bir tüccar, malı kime teslim eder? | 💰 En çok kâr vaat edene =krv | 🤝 Dürüst ve emin olana =ev,hir,azk,hac | 👪 Akrabasına =vad",
+"kitap: Hatice validemiz, Peygamber Efendimiz’in doğruluğunu, güvenilirliğini ve üstün ahlâkını işitmişti. Kendisi bir tüccardı; malını teslim edebileceği dürüst ve emin bir adama ihtiyaç duyuyordu. | "+K(25),
+"krv: Kârı ben taşırım ama emaneti insan taşır. Bunu yollarda çok gördüm.",
+"kitap: el-Emîn diye tanınan Peygamber Efendimiz (sallallahu aleyhi ve sellem) ile et-Tâhire Hatice validemizi birbirine yaklaştıran, her ikisinde de bulunan yüce ahlâktı. | "+K(25)
+]},
+
+{id:"sam", zaman:"Şam yolu", etiket:"Şam diyarına giden yol", ikon:"🐪", s:[
+"krv: Sıra bende. O yolculuğu anlatayım.",
+"kitap: Peygamber Efendimiz (sallallahu aleyhi ve sellem), Hatice validemizin kölesi Meysere ile yola çıktı. | "+K(28),
+"krv: O yolları ilk defa görmüyordu. Çocukken de geçmişti.",
+"kitap: On iki yaşındayken amcası Ebû Tâlib’le Şam diyarına çıktı. Busrâ yakınındaki bir manastırda yaşayan Bahîrâ adlı râhip onu gördü; kendisinde nübüvvet alâmetleri sezdi. | "+K(26),
+"car: Kervan dönünce çarşı bir şey konuştu. Kazançtan da çok Meysere'nin anlattıklarını.",
+"kitap: Allahü teâlâ, Peygamber Efendimiz ile Meysere’nin ticaretini kolaylaştırdı; bol kazanç elde ettiler. Meysere, Hatice validemizin yanına dönünce Peygamber Efendimiz’de gördüğü hayret verici hâlleri, güzel ahlâkını ve yüksek hasletlerini anlattı. | "+K(29),
+"tepki: ✨ 5",
+"krv: Ben develerin yükünü bilirim. Meysere ise yol arkadaşının ahlâkını taşıdı eve. O yük benimkinden ağırdı."
+]},
+
+{id:"teklif", zaman:"Teklif", etiket:"Şam kervanı döndükten sonra", ikon:"💌", s:[
+"ev: Bu kısmı ben anlatayım. Önce içimde konuşuldu çünkü.",
+"kitap: Hatice validemiz, yakınındaki hanımlardan kız kardeşi Hazreti Hâle bint Huveylid ile dostu Hazreti Nefîse bint Münye’ye arzusunu açtı. | "+K(32),
+"car: Nefîse Hanım gizlice gitti. Konuşmayı kendisi anlatıyor.",
+"kitap: Yanına giderek: “Ey Muhammed! Evlenmene engel olan nedir?” dedim. “Evlenmek için elimde bir şey yok,” diye karşılık verdi. | "+K(32),
+"kitap: Ben: “Bu husustaki ihtiyacın karşılansa; servet, güzellik, şeref ve denklik sahibi bir hanımla evlenmen teklif edilse kabul etmez misin?” dedim. “O kim?” diye sordu. “Hatice,” dedim. “Bu benim için nasıl mümkün olabilir?” buyurunca, “Onu bana bırak,” dedim. “Öyleyse kabul ederim,” buyurdu. | "+K(32),
+"tepki: ❤️ 8",
+"ev: Yönetici, şimdi kitabın tahkikinden iki soru. Herkes cevabı bildiğini sanır.",
+"anket: ev | nikah | Hatice validemizi nikâhla kim evlendirdi? | 👤 Babası Huveylid =car,krv | 👤 Amcası Amr b. Esed =ev,hac",
+"kitap: Bu habere göre Hatice validemizi Resûlullah ile evlendiren, Amr b. Esed’dir; Huveylid ise Ficâr’dan önce vefat etmiştir. | "+K(35),
+"anket: ev | yas | Evlendiğinde Hatice validemiz kaç yaşındaydı? | 28 =car | 40 =ev,hac,hir",
+"kitap: Hatice validemizin yaşına gelince, görüşlerin en sahihi kırk yaşında olduğudur. el-Gurer’de de bu görüş sahih kabul edilmiştir. | "+K(39),
+"car: Bende yirmi sekiz de denirdi. Kitap rivayetleri tek tek tartıyor, en sahihini söylüyor."
+]},
+
+{id:"ev", zaman:"Ev", etiket:"Peygamber Efendimiz’in meskeni", ikon:"🏠", s:[
+"ev: Artık benim zamanım.",
+"kitap: Hatice validemiz, Allahü teâlâ’nın gözetimi, rahmeti ve koruması altında Peygamber Efendimiz (sallallahu aleyhi ve sellem) ile birlikte evinde yaşadı. Kendisi ona huzur olduğu gibi, evi de onun meskeni oldu. | "+K(53),
+"ev: Kalabalığı severim. İçimde kimler büyüdü, bir bakın.",
+"kitap: Bu ev yalnız Hatice validemizin Peygamber Efendimiz’den olan çocuklarını değil; önceki evliliğinden oğlu ve Peygamber Efendimiz’in üvey oğlu Hazreti Hind b. Ebî Hâle’yi, Hazreti Ali b. Ebî Tâlib’i, Hazreti Zeyd b. Hârise’yi ve Peygamber Efendimiz’in dadısı Hazreti Ümmü Eymen’i de içine aldı. | "+K(53),
+"ev: Zeyd'in hikâyesi ayrıca güzel. Ona bir tercih hakkı verildi.",
+"kitap: Peygamber Efendimiz, Hazreti Zeyd’e babasıyla ailesinin yanına dönmekle kendi yanında kalmak arasında tercih hakkı verdi. Hazreti Zeyd, Peygamber Efendimiz’in yanında kalmayı seçti. | "+K(57),
+"tepki: 🤍 6",
+"?oda Sen bu evde olsan nerede dururdun? | Kapının yanında, geleni karşılardım | Mutfakta, azık hazırlardım | Bir köşede, dinlerdim",
+"1> ev: Kapının yanı benim en sevdiğim yer. Bu kapıdan az sonra çok önemli biri girecek.",
+"2> azk: Mutfak benim yerim. Az sonra çok işim olacak.",
+"3> ev: Dinleyen kazanır. İçimde çok şey konuşuldu."
+]},
+
+{id:"hira", zaman:"Hira", etiket:"Mekke’nin dışında, bir dağın başında", ikon:"⛰️", s:[
+"hir: Ben az konuşurum.",
+"hir: Bir zaman geldi, Peygamber Efendimiz (sallallahu aleyhi ve sellem) bana çıkmaya başladı.",
+"kitap: Peygamber Efendimiz Hira Mağarası’na çekiliyor, orada sayılı geceler ibadet ediyordu. | "+K(66),
+"azk: Ben de buradayım. Evden her seferinde yola ben çıkardım.",
+"kitap: Peygamber Efendimiz (sallallahu aleyhi ve sellem) ibadet etmek üzere Hira Mağarası’na çıktı. Hatice validemiz de kendisine, ihtiyaç duyacağı yiyecek ve suyu verdi. | "+K(68),
+"hir: Bazen yalnız gelmezdi.",
+"kitap: Bazı defalar da onunla birlikte Hira Mağarası’na gitmiş, yalnızlığına ve uzletine orada eşlik etmişti. | "+K(67)
+]},
+
+{id:"donus", zaman:"Beni örtün", etiket:"İlk vahiyden sonra", ikon:"🌙", s:[
+"yaziyor: hir",
+"hir: O geceyi ben anlatamam. Kitabın o sayfalarını kendiniz okuyun.",
+"ev: Sonra kapım açıldı. Hira'dan eve döndü.",
+"?donus Sevdiğin biri sarsılmış bir hâlde eve gelse, ilk ne yaparsın? | “Ne oldu? Anlat!” derim | Önce örter, yanında otururum | Hemen birini çağırırım",
+"1> ev: Çoğumuz böyle yapardık. Hatice validemiz başka türlü yaptı.",
+"2> ev: Tam da öyle oldu.",
+"3> ev: O da biraz sonra birine götürecek. Ama önce başka bir şey yaptı.",
+"kitap: Hatice validemiz onu örttü; ilgisi, şefkati ve merhametiyle kuşattı. Başına ne geldiğini hemen sormadı. Bu, Hatice validemizin inceliğinden, güzel edebinden ve düşüncesinin isabetindendi. | "+K(70),
+"kitap: Hatice validemiz, kendisine verilmiş bütün güven ve kararlılıkla şöyle karşılık verdi: “Hayır! Vallahi Allahü teâlâ seni hiçbir zaman utandırmaz.” | "+K(70),
+"tepki: 🤲 8",
+"ev: Duvarlarım bu cümleyi hiç unutmadı.",
+"ev: Sonra onu amcasının oğluna götürdü.",
+"kitap: Hatice validemiz bununla yetinmedi. Peygamber Efendimiz (sallallahu aleyhi ve sellem) ile birlikte amcasının oğlu Varaka b. Nevfel’e gitti. | "+K(72),
+"kitap: Hatice validemiz ona, ‘Amcamın oğlu, kardeşinin oğlunu dinle,’ dedi. | "+K(73),
+"sira: Sarsılmış birine ilk sözün soru olmasın. Önce yanında ol, sonra dinle. Bu hafta bunu bir kez dene."
+]},
+
+{id:"iman", zaman:"İlk mümin", etiket:"Herkesten önce", ikon:"☀️", s:[
+"car: Bütün Mekke'de herkesten önce o iman etti. Ben bunu sonra öğrendim.",
+"kitap: Müminlerin annesi Hatice validemiz, Peygamber Efendimiz’in (sallallahu aleyhi ve sellem) getirdiğine iman etmekte ve nübüvvetini tasdik etmekte herkesten önce davrandı. Böylece insanlar arasında iman ve İslâm’a en önce koşan oldu. | "+K(77),
+"ev: Sonra benden kırgın çıkılıp bana kırgın dönülen günler başladı.",
+"kitap: Peygamber Efendimiz, kendisini üzen bir karşı çıkış yahut yalanlama işittiğinde Hatice validemizin yanına döner; Allahü teâlâ, Hatice validemiz vasıtasıyla onu ferahlatırdı. | "+K(78),
+"car: O sözleri ben duydum. Teselliyi Ev duydu. Aynı şehirde iki ayrı dünyaydık.",
+"ev: İlk abdestler içimde alındı, ilk namazlar içimde kılındı.",
+"kitap: Hatice validemiz İslâm’a girdikten sonra Peygamber Efendimiz, Cebrâil’in (aleyhisselâm) kendisine öğrettiği üzere ona abdest almayı ve namaz kılmayı öğretti. | "+K(79)
+]},
+
+{id:"selam", zaman:"Selâm", etiket:"Hira yolunda", ikon:"🕊️", s:[
+"azk: Şimdi benim en güzel günüm.",
+"azk: Yine Hira yolundaydık. Hatice validemiz beni taşıyordu.",
+"kitap: “Cebrâil (aleyhisselâm), Peygamber Efendimiz’e geldi ve ‘Yâ Resûlallah! İşte Hatice geliyor. Yanında, içinde katık, yemek yahut içecek bulunan bir kap var. Yanına geldiğinde kendisine Rabbinden ve benden selâm söyle; onu cennette, içinde ne gürültü ne de yorgunluk bulunan, kasabdan bir evle müjdele,’ dedi.” | "+K(94),
+"azk: “Yanında bir kap var.” O kap bendim. Bir müjdenin içinde anıldım.",
+"hir: Ben de oradaydım. O selâmın geldiği yer bendim.",
+"kitap: Taberânî’nin bu rivayetinde Hatice validemizin şu cevabı da yer alır: “O, Selâm’dır; selâm O’ndandır. Cebrâil’e (aleyhisselâm) de selâm olsun.” | "+K(94),
+"tepki: 🤲 8",
+"?selam Bu cevapta seni en çok ne düşündürdü? | Önce Allahü teâlâ’yı anması | Selâmı getireni de unutmaması | Hiç şaşırmaması",
+"1> hir: Selâmı alınca önce Allahü teâlâ’yı andı. Edebin ölçüsü buydu.",
+"2> azk: Kimseyi unutmadı. Selâmı getireni de andı.",
+"3> ev: Şaşırmadı. Bu yola herkesten önce o girmişti."
+]},
+
+{id:"vadi", zaman:"Vadi", etiket:"Boykot yılları", ikon:"🏜️", s:[
+"vad: Ben iki dağın arasıyım. Bir gün Mekke bir belge yazdı.",
+"kitap: Sonra bu boykot belgesini, birbirlerine verdikleri sözü pekiştirmek üzere Kâbe’nin içine astılar. | "+K(88),
+"kitap: Ebû Tâlib, Mekke’de kendisine ait, iki dağ arasındaki bir vadiye çekildi. Kardeşi Ebû Leheb dışında Benî Hâşim ve Benî Muttalib de onun yanına sığındı. | "+K(89),
+"vad: Mekke'nin en varlıklı hanımlarından biri de buradaydı. Açlığı paylaştı.",
+"kitap: Hatice validemiz, Peygamber Efendimiz’in (sallallahu aleyhi ve sellem) yanında durdu; Ebû Tâlib’in vadisinde ona katıldı. Onunla birlikte meşakkate, sıkıntıya ve açlığa katlandı. Boykot yıllarında Müslümanlara gücü yettiğince yiyecek sağlayabilmek için malını harcadı. Bu işte, o sırada henüz Müslüman olmamış bulunan yeğeni Hakîm b. Hizâm’dan yardım aldı. | "+K(89),
+"krv: Bir zamanlar benim taşıdığım mal, şimdi o vadiye ekmek oluyordu.",
+"tepki: 🤍 6"
+]},
+
+{id:"hacun", zaman:"Hacûn", etiket:"Nübüvvetin onuncu yılı", ikon:"🌘", s:[
+"yaziyor: hac",
+"hac: Ben şimdiye kadar hiç yazmadım. Sıram geldi.",
+"kitap: Hazreti Hakîm b. Hizâm’dan nakledildiğine göre nübüvvetin onuncu yılında, Benî Hâşim’in vadiden çıkışından sonra vefat etti; Hacûn’a defnedildi. Peygamber Efendimiz kabrine indi. O sırada cenaze namazı henüz meşrû kılınmamıştı. | "+K(93),
+"ev: O günden sonra kapım başka açıldı.",
+"kitap: Peygamber Efendimiz, müşriklerin sayısız eziyeti ve tuzakları yüzünden kederli, sıkıntılı bir hâlde eve döndüğünde artık kendisini aydınlık yüzü, duruluğu ve tebessümüyle karşılayan Hatice validemizi göremiyordu. | "+K(93),
+"#: Grupta bir süre kimse yazmadı."
+]},
+
+{id:"gerdanlik", zaman:"Gerdanlık", etiket:"Bedir’den sonra", ikon:"💠", s:[
+"grd: Ben bir annenin hediyesiyim.",
+"kitap: Hazreti Zeyneb gelin giderken annesi Hatice validemiz ona düğün armağanı olarak bir gerdanlık hediye etti. | "+K(110),
+"grd: Yıllar geçti. Bedir oldu.",
+"kitap: Allahü teâlâ’nın takdiriyle Bedir Gazvesi’nde Ebü’l-Âs müşriklerin safında esir düştü. | "+K(110),
+"kitap: Hazreti Zeyneb kocasının fidyesi için, annesi Hatice validemizin düğün gününde verdiği gerdanlığı gönderdi. | "+K("110–111"),
+"grd: Medine'de bir ele konuldum. Beni görünce…",
+"kitap: Peygamber Efendimiz gerdanlığı görünce çok duygulandı. Gerdanlık sevgili eşi Hatice validemizin hatırasını canlandırmış, gönlündeki duyguları harekete geçirmişti. | "+K(111),
+"kitap: Eshâb-ı kirâmına: “Zeyneb’in esirini serbest bırakmayı ve malını kendisine geri vermeyi uygun görürseniz bunu yapın,” buyurdu. Onlar da, “Evet, yâ Resûlallah,” dediler. | "+K(111),
+"grd: Fidye olarak gitmiştim, hatıra olarak döndüm.",
+"tepki: 🤍 7",
+"car: Tezgâhlarımda nice gerdanlık el değiştirdi. Hiçbiri böyle bir yol gitmedi."
+]},
+
+{id:"vefa", zaman:"Vefa", etiket:"Medine, yıllar sonra", ikon:"🤍", s:[
+"grd: Medine'de bir gün daha oldu. Bir ses, başka bir sesi hatırlattı.",
+"kitap: “Hatice’nin kız kardeşi Hâle bint Huveylid, Peygamber Efendimiz’in yanına girmek için izin istedi. Peygamber Efendimiz onun izin isteyişinde Hatice’nin izin isteyişini tanıdı ve bunun üzerine irkildi. ‘Allah’ım, (gelen) Hâle olsun!’ buyurdu. | "+K(104),
+"grd: Unutmamıştı. Âişe validemiz de bunu anlatır.",
+"kitap: Fakat Resûlullah onu çok anardı. Bazen bir koyun keser, sonra onu parçalara ayırır ve Hatice’nin kadın dostlarına gönderirdi. | "+K(102),
+"car: Bir dostun dostlarına ikram. Benim terazim bunu tartamaz.",
+"kitap: Nevevî (rahmetullahi aleyh) şöyle der: “Bu Hadis-i Şeriflerde ahde vefa, sevgiyi koruma, hayatta veya ölmüş bulunan dostun ve birlikte yaşanan kimsenin hürmetini gözetme ve o dostun tanıdıklarına ikram etme vardır.” | "+K(105),
+"sira: Artık aranızda olmayan birinin bir dostunu bu hafta ara. Bir selâm, bir tabak yemek. Vefa böyle küçük başlar."
+]},
+
+{id:"fetih", zaman:"Fetih", etiket:"Mekke, fetih günü", ikon:"🚩", s:[
+"hac: Yıllar sonra Mekke'ye bir alay geldi.",
+"kitap: Peygamber Efendimiz (sallallahu aleyhi ve sellem) Mekke’ye bir fatih olarak, zaferle girdi. Etrafındaki mümin ordusu, İslâm tarihinin en büyük günlerinden birinde tekbir ve tehlil getiriyordu. | "+K(129),
+"hac: Alay bana yaklaşınca durdu.",
+"kitap: Fetih alayı Hacûn’a yaklaşınca Peygamber Efendimiz, fetih sancağının kaldırılmasını ve tepenin üzerine dikilmesini emretti. Sanki eşi Hatice validemizin fetih ve zafer sevincine ortak olmasını istiyordu. | "+K(129),
+"hac: Sancak benim üstüme dikildi. O gün ben de sevindim.",
+"tepki: 🤲 8",
+"car: Grubu kapatmıyoruz. Yönetici, bu hikâyenin tamamı bir kitapta.",
+"#: Mekke Çarşısı grup açıklamasını değiştirdi: “Müminlerin annesi ve bu ümmetin ilk mümini.”"
+]}
+
+]
+};
+})();
+;
+/* Kervan · sohbet motoru */
+(function(){
+"use strict";
+var BK = window.BK, D = document, S = BK.sohbet;
+var hiz = 1, ff = false, kuyruk = [], p = 0, calisiyor = false, sonKim = null, kuruluyor = false;
+var giris, uygulama, akis, secimlerEl, ustAlt, cip;
+var bellek = new Map();
+
+function el(t, a, h){
+  var e = D.createElement(t);
+  if(a) for(var k in a) e.setAttribute(k, a[k]);
+  if(h != null) e.innerHTML = h;
+  return e;
+}
+function kacis(s){
+  var karakterler = {"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"};
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(k){ return karakterler[k]; });
+}
+function oku(k, varsayilan){
+  if(bellek.has(k)) return bellek.get(k);
+  try {
+    var deger = localStorage.getItem(S.onek+k);
+    return deger === null ? varsayilan : JSON.parse(deger);
+  } catch(e) { return varsayilan; }
+}
+function yaz(k, deger){
+  bellek.set(k, deger);
+  try { localStorage.setItem(S.onek+k, JSON.stringify(deger)); } catch(e) {}
+}
+function kaydiSil(){
+  bellek.clear();
+  try {
+    Object.keys(localStorage).forEach(function(k){
+      if(k.startsWith(S.onek)) localStorage.removeItem(k);
+    });
+  } catch(e) {}
+}
+BK.kacis = kacis;
+BK.oku = oku;
+BK.yaz = yaz;
+
+function bicim(s){
+  return kacis(s).replace(/\*([^*]+)\*/g, "<b>$1</b>").replace(/_([^_]+)_/g, "<i>$1</i>")
+    .replace(/\{(\w+)\}/g, function(m, k){
+      var v = oku("s_"+k, null);
+      return v ? "<b>"+kacis(v.t)+"</b>" : "…";
+    });
+}
+function uye(id){ return S.uyeler[id] || {ad:id}; }
+function resim(yol, sinif, ad){
+  if(yol) return '<img class="'+sinif+'" src="'+kacis(yol)+'" alt="">';
+  return '<span class="'+sinif+' rumuz" aria-hidden="true">'+kacis(ad.slice(0,1).toLocaleUpperCase("tr-TR"))+'</span>';
+}
+function av(id){ var u = uye(id); return resim(u.img, "av", u.ad); }
+function grupResmi(){ return resim(S.grupImg, "grup", S.grupAd); }
+function bekle(ms){ return new Promise(function(r){ setTimeout(r, ff ? 0 : ms/hiz); }); }
+
+/* Satır dili ve kuyruk */
+var TIPLER = /^(kart|not|kitap|ilet|sira|anket|tepki|yaziyor|sil|duz|yaz|f):\s*([\s\S]*)$/;
+function coz(sat){
+  var o = {kosul:0}, m;
+  if((m = /^(\d)>\s*([\s\S]*)$/.exec(sat))){ o.kosul = +m[1]; sat = m[2]; }
+  if(sat.charAt(0)==="#"){ o.tip = "sistem"; o.t = sat.replace(/^#:?\s*/, ""); return o; }
+  if((m = /^\?(\w*)\s+([\s\S]*)$/.exec(sat))){
+    o.tip = "secim"; o.anahtar = m[1]; o.sec = m[2].split(" | ");
+    if(o.sec.length>2 && o.sec[0].endsWith("?")) o.soru = o.sec.shift();
+    return o;
+  }
+  if((m = TIPLER.exec(sat))){ o.tip = m[1]; o.p = m[2].split(" | "); return o; }
+  if((m = /^(\w+):\s*([\s\S]*)$/.exec(sat))){
+    o.tip = m[1]==="sen" ? "sen" : "mesaj";
+    o.kim = m[1]; o.t = m[2]; return o;
+  }
+  o.tip = "sistem"; o.t = sat; return o;
+}
+function kuyrukKur(){
+  var q = [], bilgi = {id:"bilgi", tip:"bilgi"};
+  S.bolumler.forEach(function(b){
+    if(b.tip==="bilgi") bilgi = b;
+    else q.push({b:b, tip:"bolum"});
+    (b.s || []).forEach(function(sat, i){
+      var o = coz(sat);
+      o.id = b.id+"."+i; o.b = b; q.push(o);
+    });
+  });
+  q.push({b:bilgi, tip:"bolum"});
+  return q;
+}
+function kosulTutar(o){
+  if(!o.kosul) return true;
+  for(var i = kuyruk.indexOf(o)-1; i>=0; i--){
+    var x = kuyruk[i];
+    if(x.tip==="secim" || x.tip==="anket") return oku("secim", {})[x.id]===o.kosul;
+    if(x.tip==="bolum") break;
+  }
+  return false;
+}
+
+/* Mesajlar ve kartlar */
+function ekle(n){
+  var altta = D.documentElement.scrollHeight - (window.scrollY + window.innerHeight) < 420;
+  akis.appendChild(n);
+  if(!kuruluyor && (altta || calisiyor)){
+    var buyuk = n.offsetHeight > window.innerHeight*0.6;
+    n.scrollIntoView({block:buyuk ? "start" : "end", behavior:(ff || hiz>1) ? "auto" : "smooth"});
+  }
+  return n;
+}
+function bolumCiz(b){
+  sonKim = null;
+  if(b.tip==="bilgi") ekle(bilgiCiz(b));
+  else if(b.tip==="perde"){
+    ekle(el("section", {class:"perde", id:"b-"+b.id},
+      (b.no ? '<div class="no">'+kacis(b.no)+'</div>' : "")+'<h2>'+kacis(b.ad)+'</h2><p>'+kacis(b.alt)+'</p>'));
+  } else {
+    ekle(el("div", {class:"bolum", id:"b-"+b.id}, '<span>'+(b.ikon ? kacis(b.ikon)+" " : "")+kacis(b.etiket)+'</span>'));
+  }
+  if(!kuruluyor) zamanGuncelle();
+}
+function mesajCiz(o, kim, html, ek){
+  var ayni = sonKim===kim, u = uye(kim);
+  var m = el("div", {class:"m"+(ayni ? " ayni" : "")+(ek || "")});
+  m.innerHTML = av(kim)+'<div class="balon"><span class="kim">'+kacis(u.ad)+'</span>'+html+
+    (o.b && o.b.saat ? '<span class="saat">'+kacis(o.b.saat)+'</span>' : "")+'</div>';
+  if(u.renk) m.querySelector(".kim").style.color = u.renk;
+  sonKim = kim;
+  return ekle(m);
+}
+function kartCiz(tip, etiket, govde, kaynak){
+  sonKim = null;
+  return ekle(el("div", {class:"kart "+tip}, '<div class="ilet">'+kacis(etiket)+'</div><div class="ic">'+govde+
+    (kaynak ? '<div class="kaynak">'+kacis(kaynak)+'</div>' : "")+'</div>'));
+}
+function satirCiz(o){
+  var P = o.p || [];
+  switch(o.tip){
+    case "mesaj": return mesajCiz(o, o.kim, '<p>'+bicim(o.t)+'</p>');
+    case "sen":
+      sonKim = "sen";
+      return ekle(el("div", {class:"sen"}, (o.duzMetin ? kacis(o.t) : bicim(o.t))+'<span class="tik" aria-hidden="true">✓✓</span>'));
+    case "sistem": sonKim = null; return ekle(el("div", {class:"sistem"}, bicim(o.t)));
+    case "sil": return mesajCiz(o, P[0], '<p class="silindi">⊘ Bu mesaj silindi</p>');
+    case "duz": return mesajCiz(o, P[0], '<p>'+bicim(P[1])+'<span class="duz">düzenlendi</span></p>');
+    case "ilet": return kartCiz("ilet2", "Çok kez iletildi", '<p>'+bicim(P[1])+'</p>', uye(P[0]).ad+" iletti");
+    case "kart":
+    case "not":
+      return kartCiz(o.tip, o.tip==="kart" ? "Bilgi" : "İletildi", '<h3>'+bicim(P[0])+'</h3><p>'+bicim(P[1])+'</p>', P[2]);
+    case "kitap": return kartCiz("kitap", S.kitapEtiket, '<blockquote>'+bicim(P[0])+'</blockquote>', P[1]);
+    case "sira": return kartCiz("sira", "Sıra sende", '<p>'+bicim(P[0])+'</p>');
+    case "tepki": return tepkiKoy(P[0]);
+    case "anket": return anketCiz(o, oku("secim", {})[o.id] || 0);
+    case "f":
+      var r = S.f && typeof S.f[P[0]]==="function" ? S.f[P[0]]() : null;
+      if(r) return mesajCiz(o, r.kim, r.html);
+      return null;
+  }
+}
+function tepkiKoy(t){
+  var son = null, c = akis.children;
+  for(var i=c.length-1; i>=0; i--){
+    if(c[i].classList.contains("sen") || c[i].classList.contains("kart")){ son = c[i]; break; }
+    if(c[i].classList.contains("m") && !c[i].classList.contains("yaziyor")){ son = c[i].querySelector(".balon"); break; }
+  }
+  if(!son) return null;
+  var eski = son.querySelector(".tepki");
+  if(eski) eski.remove();
+  son.classList.add("tepkili");
+  son.insertAdjacentHTML("beforeend", '<span class="tepki">'+kacis(t)+'</span>');
+  return son;
+}
+
+/* Anket */
+function anketSecenek(P){
+  return P.slice(3).map(function(x){
+    var m = /^(.*?)\s*=([\w,]+)\s*$/.exec(x);
+    return m ? {t:m[1], oy:m[2].split(",")} : {t:x, oy:[]};
+  });
+}
+function anketCiz(o, secilen){
+  var P = o.p, sec = anketSecenek(P);
+  var html = '<div class="anket"><div class="a-bas">Anket</div><b class="a-soru">'+bicim(P[2])+'</b><small class="a-ip">Bir seçenek seç</small>'+
+    sec.map(function(s,i){
+      return '<button type="button" class="a-sec" aria-pressed="false" data-i="'+i+'"><span class="a-yuv" aria-hidden="true"></span><span class="a-t">'+kacis(s.t)+
+        '</span><span class="a-kim"></span><span class="a-say"></span><span class="a-cubuk"><i></i></span></button>';
+    }).join("")+'</div>';
+  var m = mesajCiz(o, P[0], html, " anketm");
+  m.setAttribute("data-anket", P[1]);
+  if(secilen) anketOyla(m, sec, secilen-1, true);
+  return m;
+}
+function anketOyla(m, sec, i, hemen){
+  var ank = m.querySelector(".anket"), say = sec.map(function(s,j){ return s.oy.length + (j===i ? 1 : 0); });
+  var top = say.reduce(function(a,b){ return a+b; }, 0) || 1;
+  ank.classList.add("oylandi");
+  ank.querySelector(".a-ip").textContent = top+" kişi oy verdi";
+  ank.querySelectorAll(".a-sec").forEach(function(b,j){
+    b.disabled = true;
+    if(j===i){ b.classList.add("secili"); b.setAttribute("aria-pressed", "true"); }
+    b.querySelector(".a-say").textContent = say[j];
+    var kimler = sec[j].oy.slice(0,3).map(function(id){
+      return '<span title="'+kacis(uye(id).ad)+'">'+av(id)+'</span>';
+    }).join("")+(j===i ? '<b class="a-sen" title="Sen">S</b>' : "");
+    b.querySelector(".a-kim").innerHTML = kimler;
+    var cub = b.querySelector(".a-cubuk i"), w = Math.round(100*say[j]/top)+"%";
+    if(hemen) cub.style.width = w;
+    else setTimeout(function(){ cub.style.width = w; }, 30);
+  });
+}
+async function anketOynat(o){
+  await yaziyor(o.p[0], 900);
+  var m = anketCiz(o, 0), sec = anketSecenek(o.p);
+  if(!sec.length) return;
+  var i = await new Promise(function(r){
+    m.querySelectorAll(".a-sec").forEach(function(b){
+      b.addEventListener("click", function(){ r(+b.getAttribute("data-i")); }, {once:true});
+    });
+  });
+  anketOyla(m, sec, i, false);
+  return i;
+}
+
+/* Oynatma ve yanıtlar */
+async function yaziyor(kim, sure){
+  if(ff) return;
+  var u = uye(kim);
+  ustAlt.textContent = u.ad+" yazıyor…";
+  ustAlt.classList.add("yaziyor");
+  var li = D.getElementById("uye-"+kim), sm = li && li.querySelector("small");
+  if(li){ li.classList.add("yaziyor"); sm.textContent = "yazıyor…"; }
+  var y = ekle(el("div", {class:"m yaziyor"+(sonKim===kim ? " ayni" : ""), "aria-hidden":"true"},
+    av(kim)+'<div class="balon"><i></i><i></i><i></i></div>'));
+  await bekle(sure);
+  y.remove();
+  if(li){ li.classList.remove("yaziyor"); sm.textContent = u.durum || ""; }
+  ustAlt.textContent = S.altBaslik;
+  ustAlt.classList.remove("yaziyor");
+}
+async function mesajOynat(o){
+  if(o.tip==="mesaj" || o.tip==="duz" || o.tip==="sil"){
+    var kim = o.tip==="mesaj" ? o.kim : o.p[0];
+    var uz = o.tip==="mesaj" ? o.t.length : 40;
+    await yaziyor(kim, Math.min(1500, 380 + uz*16));
+    satirCiz(o); await bekle(260);
+  } else if(o.tip==="yaziyor"){
+    await yaziyor(o.p[0], 1900);
+    await bekle(300);
+  } else {
+    await bekle({tepki:450, sen:400, sistem:500}[o.tip] || 700);
+    satirCiz(o);
+    await bekle({tepki:250, sen:300}[o.tip] || 500);
+  }
+}
+function secimGoster(o){
+  return new Promise(function(r){
+    if(o.soru) secimlerEl.appendChild(el("p", {class:"secim-soru"}, bicim(o.soru)));
+    o.sec.forEach(function(t, i){
+      var b = el("button", {type:"button", class:i===0 ? "ana" : ""}, kacis(t));
+      b.addEventListener("click", function(){ secimlerEl.replaceChildren(); r(i); });
+      secimlerEl.appendChild(b);
+    });
+    secimlerEl.scrollIntoView({block:"nearest"});
+  });
+}
+function yazGoster(ph){
+  return new Promise(function(r){
+    var f = el("form", {class:"yaz-formu"}, '<input type="text" maxlength="120" aria-label="'+kacis(ph)+'" placeholder="'+kacis(ph)+
+      '"><button type="submit" class="ana">Gönder</button><button type="button" class="gec">Geç</button>');
+    secimlerEl.appendChild(f);
+    secimlerEl.scrollIntoView({block:"nearest"});
+    var inp = f.querySelector("input");
+    function tamam(v){ secimlerEl.replaceChildren(); r(v); }
+    f.addEventListener("submit", function(e){
+      e.preventDefault();
+      var v = inp.value.trim();
+      if(v) tamam(v);
+    });
+    f.querySelector(".gec").addEventListener("click", function(){ tamam(""); });
+  });
+}
+function yaziCiz(v){
+  satirCiz(v ? {tip:"sen", t:v, duzMetin:true} : {tip:"sistem", t:"Bu soruyu geçtin."});
+}
+function secimiKaydet(o, i, anahtar, metin){
+  var s = oku("secim", {});
+  s[o.id] = i+1;
+  yaz("secim", s);
+  if(anahtar) yaz("s_"+anahtar, {i:i+1, t:metin});
+}
+async function oynat(){
+  if(calisiyor) return;
+  calisiyor = true;
+  while(p < kuyruk.length){
+    var o = kuyruk[p];
+    if(o.tip==="bolum"){
+      bolumCiz(o.b);
+      if(!ff && o.b.tip!=="bilgi") await bekle(500);
+    } else if(kosulTutar(o)){
+      if(o.tip==="secim"){
+        var i = await secimGoster(o);
+        secimiKaydet(o, i, o.anahtar, o.sec[i]);
+        satirCiz({tip:"sen", t:o.sec[i]});
+        ff = false;
+      } else if(o.tip==="anket"){
+        var ai = await anketOynat(o);
+        if(ai!=null) secimiKaydet(o, ai, o.p[1], anketSecenek(o.p)[ai].t);
+        ff = false;
+        await bekle(700);
+      } else if(o.tip==="yaz"){
+        var v = await yazGoster(o.p[1] || "Bir şey yaz…");
+        yaz("y_"+o.id, v);
+        yaz("s_"+o.p[0], v ? {t:v} : null);
+        yaziCiz(v);
+        ff = false;
+      } else {
+        await mesajOynat(o);
+      }
+    }
+    p++;
+    yaz("ilerleme", p);
+  }
+  calisiyor = false;
+  zamanGuncelle();
+}
+function yenidenKur(n){
+  kuruluyor = true;
+  var secimler = oku("secim", {});
+  for(var i=0; i<n; i++){
+    var o = kuyruk[i];
+    if(o.tip==="bolum"){ bolumCiz(o.b); continue; }
+    if(!kosulTutar(o) || o.tip==="yaziyor") continue;
+    if(o.tip==="secim"){
+      if(secimler[o.id]) satirCiz({tip:"sen", t:o.sec[secimler[o.id]-1]});
+    } else if(o.tip==="yaz"){
+      var eski = oku("s_"+o.p[0], null);
+      yaziCiz(oku("y_"+o.id, eski && eski.t));
+    } else {
+      satirCiz(o);
+    }
+  }
+  kuruluyor = false;
+}
+
+/* Grup ve kitap */
+function uyeListesi(kenar){
+  return Object.keys(S.uyeler).map(function(id){
+    var u = uye(id);
+    return '<li class="uye"'+(kenar ? ' id="uye-'+kacis(id)+'"' : "")+'>'+av(id)+'<div><b>'+kacis(u.ad)+
+      '</b><small>'+kacis(u.durum)+'</small></div></li>';
+  }).join("");
+}
+function bilgiCiz(b){
+  var bilgi = S.bilgi, kitap = bilgi.kitap, kapanis = bilgi.kapanis;
+  var s = el("section", {class:"bilgi", id:"b-"+b.id, "aria-labelledby":"bilgi-baslik"});
+  s.innerHTML = '<header class="bilgi-ust">'+grupResmi()+'<h2 id="bilgi-baslik" tabindex="-1">'+kacis(S.grupAd)+'</h2></header>'+
+    '<ul class="uye-listesi" aria-label="Grup üyeleri">'+uyeListesi(false)+'</ul><div class="bilgi-aciklama">'+bilgi.aciklama+'</div>'+
+    '<div class="kitap-tanitim"><img src="'+kacis(kitap.kapak)+'" width="565" height="927" alt="'+kacis(kitap.ad)+' kitabının kapağı">'+
+    '<div><h3>'+kacis(kitap.ad)+'</h3><p>'+kacis(kitap.alt)+'</p><p class="kitap-kim">'+kacis(kitap.kim)+'</p>'+
+    '<a class="dugme" href="'+kacis(kitap.satin)+'">Kitabı incele</a></div></div>'+
+    '<blockquote class="kapanis">'+kacis(kapanis.t)+'<cite>'+kacis(kapanis.k)+'</cite></blockquote>'+
+    '<div class="yollar"><a class="dugme ana" href="'+kacis(bilgi.haritaUrl)+'">Haritaya dön</a>'+
+    '<button type="button" class="dugme" data-bastan>Sohbeti baştan oku</button></div>'+
+    '<button class="kayit-sil" type="button" data-sil>Bu cihazdaki kaydı sil</button>'+
+    '<footer class="alt-bilgi"><p>Bu sohbetteki bütün nakiller Hazreti Hatice kitabından, kitaptaki hâliyle alınmıştır. Grup üyeleri birer benzetmedir; konuşan eşyalar ve yerlerdir.</p>'+
+    '<a href="'+kacis(bilgi.haritaUrl)+'">Okuma Atlası</a></footer>';
+  s.querySelector("[data-bastan]").addEventListener("click", function(){ basla(true); });
+  s.querySelector("[data-sil]").addEventListener("click", function(){
+    if(!window.confirm("Bu cihazdaki sohbet kaydı silinsin mi?")) return;
+    kaydiSil();
+    if(location.hash) history.replaceState(null, "", location.pathname+location.search);
+    location.reload();
+  });
+  return s;
+}
+
+/* Zaman şeridi ve okunmamışlar */
+var zamanDugme = [];
+function zamanKur(z){
+  var ser = z.querySelector(".serit");
+  z.hidden = !S.bolumler.some(function(b){ return b.zaman; });
+  if(z.hidden) uygulama.classList.add("zamansiz");
+  S.bolumler.forEach(function(b){
+    if(!b.zaman) return;
+    var d = el("button", {type:"button", disabled:""}, kacis(b.zaman));
+    d.addEventListener("click", function(){
+      var h = D.getElementById("b-"+b.id);
+      if(h) h.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    ser.appendChild(d);
+    zamanDugme.push({dugme:d, bolum:b});
+  });
+}
+function zamanGuncelle(){
+  var aktif = null;
+  zamanDugme.forEach(function(x){
+    var h = D.getElementById("b-"+x.bolum.id);
+    x.dugme.disabled = !h;
+    x.dugme.classList.toggle("gecildi", !!h);
+    if(h && h.getBoundingClientRect().top < window.innerHeight*0.45) aktif = x;
+  });
+  zamanDugme.forEach(function(x){
+    x.dugme.classList.toggle("simdi", x===aktif);
+    if(x===aktif) x.dugme.setAttribute("aria-current", "step");
+    else x.dugme.removeAttribute("aria-current");
+  });
+  var b = aktif && aktif.bolum;
+  cip.textContent = b ? (b.ikon ? b.ikon+" " : "")+(b.etiket || b.zaman) : "";
+  cip.hidden = !b;
+}
+function okunmamis(q, n){
+  var c = 0;
+  for(var i=n; i<q.length; i++){
+    var o = q[i];
+    if(o.tip!=="bolum" && o.tip!=="tepki" && o.tip!=="yaziyor" && !o.kosul) c++;
+  }
+  return c;
+}
+
+/* Giriş ve devam */
+function basla(sifirla){
+  if(calisiyor) return;
+  if(sifirla) kaydiSil();
+  ff = false; sonKim = null;
+  akis.replaceChildren();
+  secimlerEl.replaceChildren();
+  p = Math.min(oku("ilerleme", 0), kuyruk.length);
+  giris.hidden = true;
+  uygulama.hidden = false;
+  yenidenKur(p);
+  var hedef = uygulama;
+  if(p){
+    var ok = okunmamis(kuyruk, p);
+    hedef = ok ? el("div", {class:"okunmamis"}, '<span>'+ok+' okunmamış mesaj</span>') : akis.lastElementChild;
+    if(ok) akis.appendChild(hedef);
+  }
+  uygulama.querySelector(".ust").focus({preventScroll:true});
+  hedef.scrollIntoView({block:p && p<kuyruk.length ? "end" : "start"});
+  zamanGuncelle();
+  oynat();
+}
+function kur(){
+  var kok = D.getElementById("uygulama-kok"), g = S.giris;
+  kuyruk = kuyrukKur();
+  var ilerleme = oku("ilerleme", 0), devam = ilerleme>0, ok = okunmamis(kuyruk, ilerleme);
+  giris = el("main", {class:"giris"});
+  giris.innerHTML = '<div class="giris-ic"><div class="giris-metin"><a class="atlas-bag" href="'+kacis(S.bilgi.haritaUrl)+'">Hazreti Hatice · Okuma Atlası</a>'+
+    '<h1>'+kacis(g.baslik)+'</h1><p class="alt">'+kacis(g.alt)+'</p><p class="aciklama">'+kacis(g.aciklama)+'</p>'+
+    '<div class="yollar">'+(devam ? '<button type="button" class="dugme ana" data-basla="devam">Kaldığın yerden devam · '+ok+' okunmamış</button>'+
+      '<button type="button" class="dugme" data-basla="bastan">Baştan başla</button>' :
+      '<button type="button" class="dugme ana" data-basla="yeni">Sohbete katıl</button>')+'</div>'+
+    (g.not ? '<p class="giris-not">'+kacis(g.not)+'</p>' : "")+'</div>'+
+    '<div class="telefon" aria-hidden="true"><div class="ekran"><div class="saat">'+kacis(g.saat)+'</div><div class="tarih">'+
+    new Date().toLocaleDateString("tr-TR", {weekday:"long", day:"numeric", month:"long"})+'</div>'+
+    (devam && ok ? '<div class="bildirim ozet">'+grupResmi()+'<div><b>'+kacis(S.grupAd)+'</b><span>'+ok+' okunmamış mesaj</span></div></div>' : "")+
+    g.bildirim.map(function(b,i){
+      return '<div class="bildirim" style="animation-delay:'+(0.25+i*0.25)+'s">'+av(b[0])+'<div><b>'+kacis(S.grupAd)+' · '+kacis(uye(b[0]).ad)+
+        '</b><span>'+kacis(b[1])+'</span></div></div>';
+    }).join("")+'</div></div></div>';
+  kok.appendChild(giris);
+
+  uygulama = el("div", {class:"uygulama", id:"uygulama", hidden:""});
+  var uy = el("aside", {class:"uyeler"}, '<h2>Üyeler <small>'+Object.keys(S.uyeler).length+' üye</small></h2>'+
+    '<ul class="uye-listesi">'+uyeListesi(true)+'</ul>');
+  var so = el("main", {class:"sohbet", id:"sohbet"});
+  so.innerHTML = '<header class="ust" tabindex="-1">'+grupResmi()+'<div class="ad"><b>'+kacis(S.grupAd)+'</b><small>'+kacis(S.altBaslik)+'</small></div>'+
+    '<div class="arac"><button type="button" class="hiz" aria-pressed="false" title="Mesajlar daha hızlı gelsin">Hızlı</button>'+
+    '<button type="button" class="atla" title="Bir sonraki yanıta veya sohbetin sonuna kadar atla">Atla</button></div></header>'+
+    '<div class="cip" hidden></div><div class="akis" id="akis" aria-live="polite"></div>'+
+    '<div class="yanit"><div class="secimler"></div></div>';
+  var zm = el("nav", {class:"zaman", "aria-label":"Zaman şeridi"}, '<div class="bas">Zaman</div><div class="serit"></div>');
+  uygulama.append(uy, so, zm);
+  kok.appendChild(uygulama);
+  akis = so.querySelector("#akis");
+  secimlerEl = so.querySelector(".secimler");
+  ustAlt = so.querySelector(".ust .ad small");
+  cip = so.querySelector(".cip");
+  zamanKur(zm);
+  window.addEventListener("scroll", zamanGuncelle, {passive:true});
+  var hizDugmesi = so.querySelector(".hiz");
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    hiz = 3;
+    hizDugmesi.setAttribute("aria-pressed", "true");
+  }
+  hizDugmesi.addEventListener("click", function(){
+    hiz = hiz>1 ? 1 : 3;
+    this.setAttribute("aria-pressed", String(hiz>1));
+  });
+  so.querySelector(".atla").addEventListener("click", function(){ ff = true; });
+  giris.querySelectorAll("[data-basla]").forEach(function(b){
+    b.addEventListener("click", function(){ basla(b.getAttribute("data-basla")==="bastan"); });
+  });
+  if(location.hash==="#sohbet" || location.hash==="#bilgi") basla(false);
+}
+if(D.readyState==="loading") D.addEventListener("DOMContentLoaded", kur);
+else kur();
+})();
+</script>
+</body>
+</html>

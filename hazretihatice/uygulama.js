@@ -195,7 +195,7 @@ adimKutu.innerHTML = ADIM.map((A, i) => {
       <p>Bu yolculuk kitabın yalnız bir kısmına dokundu. Rivayetlerin tartılışı, Hatice validemizin hatırası ve kaside kitapta, bütünüyle.</p>
       <div class="kart-alt"><a class="dugme ana" href="#kitabin-ici">Kitabın 144 sayfası ↓</a><a class="dugme" href="${SATIN}" target="_blank" rel="noopener">Misvâk Neşriyat</a></div>
     </div></div>
-    <div class="kart-alt"><button class="dugme" data-serbest>Haritayı kendin gez</button></div>
+    <div class="kart-alt"><a class="dugme ana" href="kervan/">Kervan grubuna katıl</a><button class="dugme" data-serbest>Haritayı kendin gez</button></div>
   </div></article>`;
   const d = DURAK[A.d], liste = A.a || d.alintilar.map((_, j) => j);
   const ol = d.olcek === 'mekke' ? 'Mekke' : 'Bölge';
@@ -221,6 +221,43 @@ adimKutu.innerHTML = ADIM.map((A, i) => {
 
 let S = null, aktif = -1, serbestAcik = false;
 if (new URLSearchParams(location.search).has('bolum')) $('#yolculuk').style.display = 'none'; // deneme: harita olmadan bölümler
+
+// ---------- sinematik açılış: kâğıt perde açılır, kamera Mekke'den bölgeye yükselir ----------
+const ACILIS = (() => {
+  const q = new URLSearchParams(location.search);
+  let gordu = false; try { gordu = sessionStorage.getItem('hh-acilis') === '1'; } catch (e) {}
+  if (q.has('acilis')) gordu = false;
+  const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (azHareket || gordu || location.hash || q.has('adim') || q.has('bolum') || scrollY > 40) return null;
+  try { sessionStorage.setItem('hh-acilis', '1'); } catch (e) {}
+  const p = document.createElement('div');
+  p.className = 'acilis'; p.setAttribute('aria-hidden', 'true');
+  p.innerHTML = `<div class="ac-yaprak ac-sol"></div><div class="ac-yaprak ac-sag"></div>
+    <div class="ac-yazi"><p class="ac-ust">Okuma Atlası</p><h2 class="ac-ad">${[...'Hazreti Hatice'].map((h, i) => `<span style="--i:${i}">${h === ' ' ? '&nbsp;' : h}</span>`).join('')}</h2>
+    <i class="ac-cizgi"></i><p class="ac-alt">Müminlerin Annesi ve Bu Ümmetin İlk Mümini</p><p class="ac-not">Mekke’deki bir evden başlıyoruz…</p></div>
+    <button type="button" class="ac-gec">Geç ›</button>`;
+  document.body.appendChild(p); document.body.classList.add('acilista');
+  const t0 = performance.now(); let bitti = false, acildi = false, zaman = [];
+  const YAKIN = {lon: 39.832, lat: 21.428, d: 7, egim: 22, yon: 40, mekke: 1};
+  const DON = {lon: 39.836, lat: 21.432, d: 11, egim: 30, yon: 95, mekke: 1};
+  function temizle(){ zaman.forEach(clearTimeout); zaman = []; ['wheel', 'touchmove', 'keydown'].forEach(o => removeEventListener(o, gec)); }
+  function son(){ document.body.classList.remove('acilista'); p.classList.add('kapandi'); setTimeout(() => p.remove(), 900); }
+  function gec(){ if (bitti) return; bitti = true; temizle(); if (S && aktif <= 0) S.git(KARE.giris, {sure: acildi ? 1.2 : 0}); son(); }
+  p.querySelector('.ac-gec').addEventListener('click', gec);
+  ['wheel', 'touchmove', 'keydown'].forEach(o => addEventListener(o, gec, {passive: true}));
+  return {
+    hazir(s){ // sahne geldi: yakın plana koy, perdeyi aç, yükselerek bölgeye çık
+      if (bitti) return;
+      if (s) s.git(YAKIN, {sure: 0});
+      const bekle = Math.max(300, 2900 - (performance.now() - t0));
+      zaman.push(setTimeout(() => { acildi = true; p.classList.add('acik'); if (s) s.git(DON, {sure: 3.2}); }, bekle));
+      zaman.push(setTimeout(() => { if (s) s.git(KARE.giris, {sure: 6.5}); }, bekle + 3200));
+      zaman.push(setTimeout(() => { bitti = true; temizle(); son(); }, bekle + 7400));
+    },
+    aktif: () => !bitti
+  };
+})();
+if (ACILIS) setTimeout(() => { if (!S && ACILIS.aktif()) ACILIS.hazir(null); }, 9000); // sahne gelmezse perde yine açılsın
 const kutu = $('#sahneKutu');
 function adimaGit(i){
   if (i === aktif || !S) { aktif = i; isaretle(i); return; }
@@ -275,14 +312,15 @@ function durakAc(id){
 
 import('./uc/sahne.js?v=3').then(m => m.kur({tuval: $('#tuval'), katman: $('#etiketler'), onYerSec: id => durakAc(id)})).then(s => {
   $('#yukleniyor').remove();
-  if (!s) { kutu.classList.add('webgl-yok'); return; }
+  if (!s) { kutu.classList.add('webgl-yok'); if (ACILIS && ACILIS.aktif()) ACILIS.hazir(null); return; }
   S = s;
   for (const [ad, y] of Object.entries(YOLLAR)) S.yolKur(ad, y.n, {mekke: !!y.mekke, kesik: y.kesik});
   for (const e of ETIKET) { const [lon, lat] = e.yer ? YER[e.yer] : [e.lon, e.lat]; S.etiket({...e, lon, lat}); }
   const i = aktif < 0 ? 0 : aktif; aktif = -1; adimaGit(i);
+  if (ACILIS && ACILIS.aktif() && i === 0) ACILIS.hazir(S);
   if (pendingDurak) { durakAc(pendingDurak); pendingDurak = null; }
   const qa = new URLSearchParams(location.search).get('adim'); if (qa) { gozcu.disconnect(); document.querySelectorAll('.adim').forEach((x, j) => { if (j !== +qa) x.remove(); }); aktif = -1; adimaGit(+qa); S.git(KARE[ADIM[+qa].k], {sure: 0}); setTimeout(() => Object.values(S._yollar).forEach(y => { y.gor = y.gorHedef; y.simdi = y.hedef; S.kirlet(); }), 300); document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); setTimeout(() => scrollTo(0, 0), 500); document.querySelector('.adim')?.classList.add('etkin'); }
-}).catch(err => { console.error(err); const y = $('#yukleniyor'); if (y) y.textContent = 'Harita bu cihazda açılamadı.'; kutu.classList.add('webgl-yok'); });
+}).catch(err => { console.error(err); if (ACILIS && ACILIS.aktif()) ACILIS.hazir(null); const y = $('#yukleniyor'); if (y) y.textContent = 'Harita bu cihazda açılamadı.'; kutu.classList.add('webgl-yok'); });
 let pendingDurak = null;
 const ust = $('#ust'), ycl = $('#yolculuk');
 addEventListener('scroll', () => { ust.classList.toggle('dolu', scrollY > ycl.offsetHeight - innerHeight * .6); cubukGuncelle(); }, {passive: true});

@@ -356,3 +356,53 @@ a.dn-dugme{text-decoration:none;display:inline-block}
   .sayfa-form input{font-size:28px}
   footer.alt{padding-bottom:90px}
 }
+
+/* ---------- sinematik açılış ---------- */
+.acilis{position:fixed;inset:0;z-index:60;pointer-events:auto;perspective:1600px;overflow:hidden}
+.ac-yaprak{position:absolute;top:0;bottom:0;width:50.5%;background:
+  radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(110,85,45,.16) 100%),
+  repeating-linear-gradient(0deg,rgba(90,70,40,.025) 0 1px,transparent 1px 3px),var(--kagit);
+  transition:transform 1.9s cubic-bezier(.7,0,.2,1),filter 1.9s,opacity 1.5s .25s;will-change:transform,opacity}
+.ac-sol{left:0;transform-origin:left center;box-shadow:inset -18px 0 30px -22px rgba(60,40,10,.35)}
+.ac-sag{right:0;transform-origin:right center;box-shadow:inset 18px 0 30px -22px rgba(60,40,10,.35)}
+.acilis.acik .ac-sol{transform:rotateY(78deg) translateX(-8%);filter:brightness(.9);opacity:0}
+.acilis.acik .ac-sag{transform:rotateY(-78deg) translateX(8%);filter:brightness(.9);opacity:0}
+.ac-yazi{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;transition:opacity .7s,transform 1.2s}
+.acilis.acik .ac-yazi{opacity:0;transform:scale(1.06)}
+.ac-ust{font:400 12px var(--kondanse);letter-spacing:.42em;text-transform:uppercase;color:var(--soluk);margin:0 0 14px;opacity:0;animation:ac-gel .9s .2s forwards}
+.ac-ad{font:500 clamp(44px,11vw,104px)/1 var(--serif);margin:0;letter-spacing:.01em;white-space:nowrap}
+.ac-ad span{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(10px);animation:ac-harf .9s calc(.45s + var(--i) * .07s) forwards}
+.ac-cizgi{display:block;height:1.5px;width:min(320px,60vw);margin:22px auto 18px;background:var(--kirmizi);transform:scaleX(0);animation:ac-ciz 1.1s 1.35s cubic-bezier(.6,0,.2,1) forwards}
+.ac-alt{font-style:italic;font-size:clamp(18px,3.6vw,24px);color:var(--soluk);margin:0;opacity:0;animation:ac-gel 1s 1.7s forwards}
+.ac-not{font:400 12px var(--kondanse);letter-spacing:.2em;text-transform:uppercase;color:var(--kirmizi);margin:26px 0 0;opacity:0;animation:ac-gel 1s 2.2s forwards}
+.ac-gec{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));border:1px solid var(--cizgi);background:rgba(243,238,226,.8);border-radius:999px;padding:8px 16px;font:400 13px var(--kondanse);letter-spacing:.12em;color:var(--soluk);cursor:pointer;transition:opacity .5s}
+.acilis.acik{pointer-events:none}
+.acilis.acik .ac-gec{pointer-events:auto}
+.acilis.kapandi{opacity:0;transition:opacity .8s}
+.acilis.kapandi .ac-gec{opacity:0}
+body.acilista .adim-giris .adim-kart{opacity:0;transform:translateY(24px)}
+.adim-giris .adim-kart{transition:opacity 1.2s .2s,transform 1.4s .2s cubic-bezier(.2,.7,.2,1)}
+body.acilista .ust,body.acilista .tel-cubuk,body.acilista .zaman{opacity:0}
+.ust,.tel-cubuk{transition:opacity .8s}
+@keyframes ac-harf{to{opacity:1;filter:none;transform:none}}
+@keyframes ac-gel{to{opacity:1}}
+@keyframes ac-ciz{to{transform:scaleX(1)}}
+
+/* ---------- Kervan tanıtımı ---------- */
+.kervan-tanit .kv-ic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(24px,5vw,56px);align-items:center;max-width:860px;margin:0 auto}
+.kv-yazi h2{margin-bottom:10px}
+.kv-yazi .aciklama{margin:0 0 18px}
+.kv-not{font:400 12px var(--kondanse);letter-spacing:.14em;text-transform:uppercase;color:var(--soluk);margin:12px 0 0}
+.kv-tel{display:grid;gap:10px;text-decoration:none;background:var(--kagit2);border:1px solid var(--cizgi);border-radius:28px;padding:14px 12px 18px;box-shadow:var(--golge);transition:transform .4s}
+.kv-tel:hover{transform:translateY(-3px) rotate(-.4deg)}
+.kv-bas{display:grid;grid-template-columns:40px 1fr;column-gap:10px;align-items:center;padding:0 4px 10px;border-bottom:1px solid var(--cizgi)}
+.kv-bas img{grid-row:span 2;width:40px;height:40px;border-radius:50%;object-fit:cover}
+.kv-bas b{font-weight:600;font-size:18px;line-height:1.1}
+.kv-bas small{font:400 12px var(--kondanse);color:var(--soluk)}
+.kv-m{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:end;opacity:0;transform:translateY(8px);animation:kv-gel .6s forwards}
+.kv-m:nth-of-type(2){animation-delay:.2s}.kv-m:nth-of-type(3){animation-delay:.9s}.kv-m:nth-of-type(4){animation-delay:1.6s}.kv-m:nth-of-type(5){animation-delay:2.3s}
+.kv-m img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.kv-m>span{background:#fbf8f1;border:1px solid var(--cizgi);border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:16px;line-height:1.35}
+.kv-m b{display:block;font:600 12px var(--kondanse);letter-spacing:.04em;color:var(--kirmizi)}
+@keyframes kv-gel{to{opacity:1;transform:none}}
+@media (max-width:700px){.kervan-tanit .kv-ic{grid-template-columns:1fr}.kv-tel{max-width:360px;justify-self:center;width:100%}}
