@@ -1,25 +1,81 @@
 (() => {
 'use strict';
 const V = window.V;
-const tema = new URLSearchParams(location.search).get('tema'); if (tema) document.documentElement.dataset.theme = tema === 'koyu' ? 'dark' : 'light';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ADRES = 'raufenc.com/hazretihatice';
 
 // ---------- veri eşlemeleri ----------
 const DURAK = {}; V.duraklar.forEach(d => DURAK[d.id] = d);
-const YER2DURAK = {
-  bolge: {mekke:'mekke', medine:'medine', bedir:'bedir', busra:'sam-busra', sam:'sam-busra', sana:'yemen', yemen:'yemen', habesistan:'habesistan'},
-  mekke: {kabe:'kabe-mescit', ev:'mekke-ev', vadi:'boykot', hacun:'hacun', hira:'hira', mina:'mina'}
+const YER = {
+  mekke: [39.826, 21.423], medine: [39.611, 24.468], bedir: [38.79, 23.73], busra: [36.48, 32.52], sana: [44.21, 15.35],
+  kabe: [39.8262, 21.4225], ev: [39.8272, 21.4237], vadi: [39.8302, 21.4246], hacun: [39.8288, 21.4327], hira: [39.8611, 21.4578], mina: [39.8933, 21.4133],
 };
-const DURAK2YER = {};
-for (const ol of ['bolge','mekke']) for (const [y, d] of Object.entries(YER2DURAK[ol])) if (!DURAK2YER[d] || (d==='sam-busra' && y==='busra') || (d==='yemen' && y==='sana')) DURAK2YER[d] = [ol, y];
-const GEZI = ['mekke','sam-busra','mekke-ev','hira','habesistan','boykot','hacun','bedir','medine'];
+const ETIKET = [
+  {ad: 'Mekke', yer: 'mekke', tur: 'merkez', olcek: 'bolge', durak: 'mekke', ana: true},
+  {ad: 'Medine', yer: 'medine', tur: 'sehir', olcek: 'bolge', durak: 'medine', ana: true, sayfa: '87, 111'},
+  {ad: 'Bedir', yer: 'bedir', tur: 'sehir', olcek: 'bolge', durak: 'bedir', ana: true, sayfa: '110', yon: 'sol'},
+  {ad: 'Busrâ', yer: 'busra', tur: 'sehir', olcek: 'bolge', durak: 'sam-busra', ana: true, sayfa: '26'},
+  {ad: 'San‘a', yer: 'sana', tur: 'sehir', olcek: 'bolge', durak: 'yemen', ana: true, sayfa: '22'},
+  {ad: 'Şam diyarı', lon: 37.6, lat: 31.2, tur: 'bolge', olcek: 'bolge', durak: 'sam-busra'},
+  {ad: 'Yemen', lon: 45.0, lat: 16.6, tur: 'bolge', olcek: 'bolge', durak: 'yemen'},
+  {ad: 'Habeşistan', lon: 38.5, lat: 14.4, tur: 'bolge', olcek: 'bolge', durak: 'habesistan'},
+  {ad: 'Hicaz', lon: 38.3, lat: 25.6, tur: 'bolge', olcek: 'bolge'},
+  {ad: 'Kızıldeniz', lon: 38.05, lat: 21.0, tur: 'deniz', olcek: 'bolge'},
+  {ad: 'Kâbe', yer: 'kabe', tur: 'kabe', olcek: 'mekke', durak: 'kabe-mescit', ana: true, yon: 'sol'},
+  {ad: 'Hazreti Hatice’nin evi', yer: 'ev', tur: 'nokta', olcek: 'mekke', durak: 'mekke-ev', ana: true, sayfa: '53', max: 9},
+  {ad: 'Ebû Tâlib’in vadisi', yer: 'vadi', tur: 'nokta', olcek: 'mekke', durak: 'boykot', ana: true, sayfa: '88–89', max: 9},
+  {ad: 'Hacûn', yer: 'hacun', tur: 'tepe', olcek: 'mekke', durak: 'hacun', ana: true, sayfa: '93, 129', yon: 'sol'},
+  {ad: 'Hira', yer: 'hira', tur: 'tepe', olcek: 'mekke', durak: 'hira', ana: true, sayfa: '66–68'},
+  {ad: 'Mina', yer: 'mina', tur: 'nokta', olcek: 'mekke', durak: 'mina', ana: true, sayfa: '66'},
+];
+const YOLLAR = {
+  sam: {n: [[39.826, 21.423], [39.55, 22.6], [39.611, 24.468], [38.9, 25.9], [37.9, 26.9], [36.6, 28.4], [36.2, 30.0], [36.48, 32.52]], kesik: 26},
+  yemen: {n: [[39.826, 21.423], [40.6, 20.2], [41.7, 18.6], [42.9, 17.0], [44.21, 15.35]], kesik: 26},
+  habes: {n: [[39.826, 21.423], [39.2, 20.9], [38.4, 18.6], [38.6, 16.2], [38.7, 14.6]], kesik: 9},
+  gerd: {n: [[39.826, 21.423], [39.55, 22.6], [39.4, 23.6], [39.611, 24.468]], kesik: 0},
+  hira: {n: [[39.8272, 21.4237], [39.833, 21.434], [39.845, 21.446], [39.8611, 21.4578]], kesik: 0.09, mekke: true},
+};
+const KARE = {
+  giris: {lon: 39.3, lat: 22.4, d: 2350, egim: 50, yon: -6},
+  mekke: {lon: 39.83, lat: 21.5, d: 560, egim: 46, yon: 8},
+  yemen: {lon: 42.2, lat: 18.4, d: 1300, egim: 46, yon: 20},
+  'sam-busra': {lon: 38.0, lat: 27.0, d: 2150, egim: 44, yon: -10},
+  'mekke-ev': {lon: 39.8272, lat: 21.4237, d: 5.5, egim: 40, yon: 15, mekke: 1},
+  'kabe-mescit': {lon: 39.8262, lat: 21.4225, d: 3.0, egim: 46, yon: -35, mekke: 1},
+  mina: {lon: 39.862, lat: 21.43, d: 16, egim: 42, yon: 62, mekke: 1},
+  hira: {lon: 39.855, lat: 21.452, d: 7, egim: 27, yon: 215, mekke: 1},
+  habesistan: {lon: 38.7, lat: 17.7, d: 1500, egim: 46, yon: 10},
+  boykot: {lon: 39.8302, lat: 21.4246, d: 3.0, egim: 38, yon: 95, mekke: 1},
+  'hacun-defin': {lon: 39.8288, lat: 21.4327, d: 3.6, egim: 30, yon: 160, mekke: 1},
+  bedir: {lon: 39.0, lat: 23.55, d: 430, egim: 44, yon: -25},
+  medine: {lon: 39.35, lat: 23.1, d: 850, egim: 46, yon: -12},
+  'hacun-fetih': {lon: 39.8288, lat: 21.429, d: 4.8, egim: 24, yon: 2, mekke: 1},
+  son: {lon: 39.4, lat: 22.9, d: 2050, egim: 50, yon: 0},
+};
+const ADIM = [
+  {k: 'giris'},
+  {k: 'mekke', d: 'mekke'},
+  {k: 'yemen', d: 'yemen', yol: 'yemen'},
+  {k: 'sam-busra', d: 'sam-busra', yol: 'sam'},
+  {k: 'mekke-ev', d: 'mekke-ev'},
+  {k: 'kabe-mescit', d: 'kabe-mescit'},
+  {k: 'mina', d: 'mina'},
+  {k: 'hira', d: 'hira', yol: 'hira'},
+  {k: 'habesistan', d: 'habesistan', yol: 'habes'},
+  {k: 'boykot', d: 'boykot'},
+  {k: 'hacun-defin', d: 'hacun', a: [0], ad: 'Hacûn', b: 'Bir veda'},
+  {k: 'bedir', d: 'bedir'},
+  {k: 'medine', d: 'medine', yol: 'gerd'},
+  {k: 'hacun-fetih', d: 'hacun', a: [1], ad: 'Hacûn', b: 'Aynı tepe, bir sancak'},
+  {k: 'son'},
+];
+const DURAK_ADIM = {}; ADIM.forEach((a, i) => { if (a.d && !(a.d in DURAK_ADIM)) DURAK_ADIM[a.d] = i; });
 
 // ---------- yardımcılar ----------
 const bildir = (m) => { const b = $('#bildirim'); b.textContent = m; b.hidden = false; clearTimeout(bildir.t); bildir.t = setTimeout(() => b.hidden = true, 2200); };
 const sf = n => n ? `<span class="rozet">s. ${esc(n)}</span>` : '';
-function sayfalar(d){ const s=[...new Set(d.alintilar.map(a=>a.sayfa))].sort((a,b)=>a-b); return s.join(', '); }
+function sayfalar(d, liste){ const s=[...new Set((liste || d.alintilar).map(a=>a.sayfa))].sort((a,b)=>a-b); return s.join(', '); }
 function dnDugmeleri(liste){
   return (liste||[]).filter(n => V.dipnot[n]).map(n => `<button class="dn-dugme" data-dn="${n}" aria-expanded="false">dipnot ${n}</button>`).join('');
 }
@@ -29,199 +85,140 @@ function dnKutusu(n){
   return `<div class="dn-kutu"><b>DİPNOT ${n}${s ? ' · s. ' + s : ''}</b>${esc(m)}${t ? `<div class="tn"><b>TAHKİK NOTU</b>${esc(t)}</div>` : ''}</div>`;
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('.dn-dugme'); if (!b) return;
+  const b = e.target.closest('.dn-dugme:not(.paylas-alinti)'); if (!b) return;
   const acik = b.getAttribute('aria-expanded') === 'true';
-  const kap = b.closest('.alinti, .kart-ic, .terazi, .sayfa-sonuc, .ev-kart') || b.parentElement;
+  const kap = b.closest('.alinti, .kart-ic, .terazi, .sayfa-sonuc, .ev-kart, .adim-kart') || b.parentElement;
   kap.querySelectorAll('.dn-kutu[data-dn="' + b.dataset.dn + '"]').forEach(x => x.remove());
-  if (!acik) { const w = document.createElement('div'); w.innerHTML = dnKutusu(+b.dataset.dn); const k = w.firstChild; k.dataset.dn = b.dataset.dn; (b.closest('footer') || b).insertAdjacentElement('afterend', k); }
+  if (!acik) { const w = document.createElement('div'); w.innerHTML = dnKutusu(+b.dataset.dn); const k = w.firstChild; k.dataset.dn = b.dataset.dn; (b.closest('footer') || b.parentElement).insertAdjacentElement('afterend', k); }
   b.setAttribute('aria-expanded', String(!acik));
 });
+document.addEventListener('click', e => {
+  const p = e.target.closest('.paylas-alinti'); if (!p) return;
+  const d = DURAK[p.dataset.durak || kart.dataset.durak]; const a = d.alintilar[+p.dataset.i];
+  paylasKarti({ust: d.ad.toLocaleUpperCase('tr'), metin: a.metin, sayfa: a.sayfa});
+});
 
-// ---------- kart (çekmece) ----------
+// ---------- kart (çekmece; serbest gezintide) ----------
 const kart = $('#kart'), kartIc = $('#kartIc'), perde = $('#perde');
-let geziSira = -1, sonOdak = null;
-function kartAc(html, {yarim=false} = {}){
+let sonOdak = null;
+function kartAc(html){
   sonOdak = document.activeElement;
-  kartIc.innerHTML = html; kart.hidden = false; kart.classList.toggle('yarim', yarim); perde.hidden = yarim;
+  kartIc.innerHTML = html; kart.hidden = false; perde.hidden = false;
   kart.scrollTop = 0; $('#kartKapat').focus({preventScroll:true});
 }
 function kartKapat(){
-  kart.hidden = true; perde.hidden = true; geziSira = -1;
-  document.querySelectorAll('.yer.secili').forEach(x => x.classList.remove('secili'));
-  if (location.hash.startsWith('#durak-')) history.replaceState(null, '', location.pathname + '#atlas');
+  kart.hidden = true; perde.hidden = true;
   if (sonOdak) sonOdak.focus({preventScroll:true});
 }
 $('#kartKapat').onclick = kartKapat; perde.onclick = kartKapat;
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !kart.hidden) kartKapat(); });
-
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!kart.hidden) kartKapat(); else if (serbestAcik) serbestKapa(); } });
+function alintiHTML(d, i){
+  const a = d.alintilar[i];
+  return `<blockquote class="alinti"><p>${esc(a.metin)}</p><footer>${sf(a.sayfa)}<button class="dn-dugme paylas-alinti" data-durak="${d.id}" data-i="${i}">paylaş</button></footer></blockquote>`;
+}
 function durakHTML(d){
-  const ol = d.olcek === 'mekke' ? 'Mekke yakın plan' : 'Bölge haritası';
-  let h = '';
-  if (geziSira >= 0) h += `<div class="gezi-nav"><button data-gezi="-1" ${geziSira===0?'disabled':''}>‹ Önceki</button><span>${geziSira+1} / ${GEZI.length}</span><button data-gezi="1">${geziSira===GEZI.length-1?'Bitir':'Sonraki ›'}</button></div>`;
-  h += `<p class="kicker">${ol} · s. ${esc(sayfalar(d))}</p><h3 id="kartBaslik">${esc(d.ad)}</h3><p class="kart-b">${esc(d.baslik)}</p>`;
-  d.alintilar.forEach((a, i) => {
-    h += `<blockquote class="alinti"><p>${esc(a.metin)}</p><footer>${sf(a.sayfa)}<button class="dn-dugme paylas-alinti" data-i="${i}" style="border-style:solid">paylaş</button></footer></blockquote>`;
-  });
-  if (d.id === 'mina' || (d.dipnotlar||[]).length) h += `<p class="kicker" style="margin-top:6px">Dipnotlar</p><div class="kart-alt" style="margin-top:4px">${dnDugmeleri(d.dipnotlar)}</div>`;
+  const ol = d.olcek === 'mekke' ? 'Mekke' : 'Bölge';
+  let h = `<p class="kicker">${ol} · s. ${esc(sayfalar(d))}</p><h3 id="kartBaslik">${esc(d.ad)}</h3><p class="kart-b">${esc(d.baslik)}</p>`;
+  d.alintilar.forEach((a, i) => h += alintiHTML(d, i));
+  if ((d.dipnotlar||[]).length) h += `<p class="kicker" style="margin-top:6px">Dipnotlar</p><div class="kart-alt" style="margin-top:4px">${dnDugmeleri(d.dipnotlar)}</div>`;
   h += `<div class="kart-alt"><button class="dugme" data-kopya="#durak-${d.id}">Bağlantıyı kopyala</button></div>`;
   return h;
 }
-function durakAc(id, {gezi=false} = {}){
-  const d = DURAK[id]; if (!d) return;
-  const [ol, yer] = DURAK2YER[id] || [d.olcek, null];
-  olcekSec(ol).then(() => {
-    document.querySelectorAll('.yer.secili').forEach(x => x.classList.remove('secili'));
-    const g = document.querySelector(`#h-${ol} #y-${yer}`); if (g) g.classList.add('secili');
-  });
-  kartAc(durakHTML(d), {yarim: gezi});
-  kart.dataset.durak = id;
-  history.replaceState(null, '', '#durak-' + id);
-}
 kartIc.addEventListener('click', e => {
-  const g = e.target.closest('[data-gezi]');
-  if (g) { const n = geziSira + (+g.dataset.gezi); if (n >= GEZI.length) { kartKapat(); bildir('Gezi bitti. Kitabın Sonuç bölümü s. 129'); return; } geziGit(n); return; }
   const k = e.target.closest('[data-kopya]');
   if (k) { const u = location.origin + location.pathname + k.dataset.kopya; (navigator.clipboard?.writeText(u) || Promise.reject()).then(() => bildir('Bağlantı kopyalandı'), () => prompt('Bağlantı:', u)); return; }
-  const p = e.target.closest('.paylas-alinti');
-  if (p) { const d = DURAK[kart.dataset.durak]; const a = d.alintilar[+p.dataset.i]; paylasKarti({ust: d.ad.toLocaleUpperCase('tr'), metin: a.metin, sayfa: a.sayfa}); return; }
   const b = e.target.closest('.paylas-beyit');
   if (b) { const k2 = V.kaside[+b.dataset.n - 1]; paylasKarti({ust: 'KASİDE · ' + k2.n + '. BEYİT', metin: k2.tr[0] + '\n' + k2.tr[1], sayfa: k2.s, siir: true}); }
 });
-function geziGit(n){
-  geziSira = n; const id = GEZI[n];
-  durakAc(id, {gezi: true});
-  const kutu = $('#haritaKutu'); const r = kutu.getBoundingClientRect();
-  if (r.top < 60 || r.top > innerHeight * .3) window.scrollTo({top: scrollY + r.top - 70, behavior: 'smooth'});
-}
-$('#yolculukBasla').addEventListener('click', e => { e.preventDefault(); geziGit(0); });
 
-// ---------- haritalar ----------
-const svgMetin = {};
-async function svgAl(ol){ if (!svgMetin[ol]) svgMetin[ol] = fetch('harita/' + ol + '.svg').then(r => r.text()); return svgMetin[ol]; }
-const yuklu = {};
-async function haritaYukle(ol){
-  if (yuklu[ol]) return yuklu[ol];
-  yuklu[ol] = (async () => {
-    const kutu = document.getElementById('h-' + ol);
-    kutu.innerHTML = await svgAl(ol);
-    const svg = kutu.querySelector('svg'); svg.removeAttribute('width'); svg.removeAttribute('height');
-    svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', ol === 'bolge' ? 'Bölge haritası: Mekke, Medine, Bedir, Busrâ, Şam diyarı, Yemen, Habeşistan' : 'Mekke yakın plan: Kâbe, Hazreti Hatice’nin evi, Ebû Tâlib’in vadisi, Hacûn, Hira, Mina');
-    const vb = svg.viewBox.baseVal;
-    const mk = ol === 'bolge' ? V.yerler.bolge.mekke : V.yerler.mekke.kabe;
-    kutu.style.setProperty('--mx', ((mk.x - vb.x) / vb.width * 100) + '%');
-    kutu.style.setProperty('--my', ((mk.y - vb.y) / vb.height * 100) + '%');
-    const NS = 'http://www.w3.org/2000/svg';
-    svg.querySelectorAll('.yer').forEach(g => {
-      const id = g.dataset.id, d = YER2DURAK[ol][id];
-      if (!d) return;
-      let x, y; const p = V.yerler[ol][id];
-      if (p) { x = p.x; y = p.y; } else { const t = g.querySelector('text'); x = +t.getAttribute('x'); y = +t.getAttribute('y') - 1; }
-      const v = document.createElementNS(NS, 'circle'); v.setAttribute('class', 'vurgu'); v.setAttribute('cx', x); v.setAttribute('cy', y); v.setAttribute('r', 2.2); g.prepend(v);
-      const hit = document.createElementNS(NS, 'circle'); hit.setAttribute('cx', x); hit.setAttribute('cy', y); hit.setAttribute('r', p ? 5 : 7); hit.setAttribute('fill', 'transparent'); g.append(hit);
-      g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', DURAK[d].ad);
-      g.addEventListener('click', () => { geziSira = -1; durakAc(d); });
-      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); geziSira = -1; durakAc(d); } });
-    });
-    if (ol === 'bolge') { // Mekke'ye yaklaş ipucu
-      const ip = document.createElement('button'); ip.className = 'dugme ana mekke-ipucu'; ip.textContent = 'Mekke’ye yaklaş ›'; ip.onclick = () => olcekSec('mekke'); kutu.append(ip);
-    }
-    return svg;
-  })();
-  return yuklu[ol];
+// ---------- haritada yolculuk ----------
+const adimKutu = $('#adimlar'), N = ADIM.length - 2;
+adimKutu.innerHTML = ADIM.map((A, i) => {
+  if (A.k === 'giris') return `<article class="adim adim-giris" id="adim-giris" data-i="${i}"><div class="adim-kart">
+    <p class="kicker">Kitabın 136–137. sayfalarındaki haritanın canlısı</p>
+    <h1>Hazreti Hatice</h1><p class="altbaslik">Müminlerin Annesi ve Bu Ümmetin İlk Mümini</p>
+    <div class="ayrac"><span></span><b></b><span></span></div>
+    <p class="giris">Mekke’deki bir evden Hira’ya, Şam diyarına, Habeşistan’a ve Hacûn’a… Kitapta geçen yerleri, kitabın kendi cümleleri ve sayfa numaralarıyla gezin.</p>
+    <p class="kaydir"><span>Kaydırın, yolculuk başlasın</span><i aria-hidden="true"></i></p>
+  </div></article>`;
+  if (A.k === 'son') return `<article class="adim adim-son" id="adim-son" data-i="${i}"><div class="adim-kart">
+    <p class="kicker">Yolculuğun sonu</p><h2>Aynı tepe, iki gün</h2>
+    <p class="ozet">Hatice validemizin defnedildiği Hacûn, yıllar sonra fetih sancağının dikildiği tepe oldu. Kitabın Sonuç bölümü bu sahneyle açılır (s. 129).</p>
+    <div class="kart-alt"><button class="dugme ana" data-serbest>Haritayı kendin gez</button><a class="dugme" href="#gerdanlik">Gerdanlığın yolu ↓</a></div>
+  </div></article>`;
+  const d = DURAK[A.d], liste = A.a || d.alintilar.map((_, j) => j);
+  const ol = d.olcek === 'mekke' ? 'Mekke' : 'Bölge';
+  const not = A.k === 'hacun-fetih' ? `<p class="ozet not">${esc(V.hacun.not)}</p>` : '';
+  return `<article class="adim" id="adim-${A.k}" data-i="${i}"><div class="adim-kart">
+    <p class="kicker"><b>${i} / ${N}</b> · ${ol} · s. ${esc(sayfalar(d, liste.map(j => d.alintilar[j])))}</p>
+    <h2>${esc(A.ad || d.ad)}</h2><p class="adim-b">${esc(A.b || d.baslik)}</p>
+    ${A.a ? '' : `<p class="ozet">${esc(d.ozet)}</p>`}
+    ${liste.map(j => alintiHTML(d, j)).join('')}${not}
+    ${!A.a && (d.dipnotlar || []).length ? `<div class="kart-alt dn-satir">${dnDugmeleri(d.dipnotlar)}</div>` : ''}
+  </div></article>`;
+}).join('');
+$('#ilerleme').innerHTML = ADIM.map((A, i) => `<li data-i="${i}" class="${A.d && DURAK[A.d].olcek === 'mekke' ? 'm' : ''}"></li>`).join('');
+
+let S = null, aktif = -1, serbestAcik = false;
+const kutu = $('#sahneKutu');
+function adimaGit(i){
+  if (i === aktif || !S) { aktif = i; return; }
+  aktif = i; const A = ADIM[i];
+  S.git(KARE[A.k]);
+  S.yollariGizle();
+  if (A.yol) S.yol(A.yol, {goster: true, ilerle: 1});
+  if (A.k === 'son') ['sam', 'yemen', 'habes', 'gerd'].forEach(y => S.yol(y, {goster: true, ilerle: 1}));
+  S.sec(A.d || null);
+  document.querySelectorAll('#ilerleme li').forEach((li, j) => { li.classList.toggle('on', j === i); li.classList.toggle('gecti', j < i); });
+  document.querySelectorAll('.adim').forEach((x, j) => x.classList.toggle('etkin', j === i));
 }
-let olcek = 'bolge';
-async function olcekSec(ol){
-  await haritaYukle(ol);
-  if (olcek !== ol) {
-    olcek = ol;
-    document.querySelectorAll('.sekme').forEach(b => { const e = b.dataset.olcek === ol; b.classList.toggle('etkin', e); b.setAttribute('aria-selected', e); });
-    for (const o of ['bolge','mekke']) document.getElementById('h-' + o).hidden = o !== ol;
-    ciz(ol);
+const gozcu = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) adimaGit(+e.target.dataset.i); }), {rootMargin: '-48% 0px -48% 0px'});
+document.querySelectorAll('.adim').forEach(a => gozcu.observe(a));
+
+function serbestAc(){
+  if (!S) return; serbestAcik = true;
+  kutu.classList.add('serbest'); document.body.classList.add('kilit'); $('#serbestCubuk').hidden = false;
+  S.serbest(true); S.yollariGizle(); ['sam', 'yemen', 'habes', 'gerd', 'hira'].forEach(y => S.yol(y, {goster: true, ilerle: 1}));
+  S.boyutla();
+}
+function serbestKapa(){
+  serbestAcik = false; kutu.classList.remove('serbest'); document.body.classList.remove('kilit'); $('#serbestCubuk').hidden = true;
+  S.serbest(false); S.boyutla(); const i = aktif; aktif = -1; adimaGit(i < 0 ? 0 : i);
+}
+$('#serbestDugme').onclick = serbestAc; $('#serbestKapat').onclick = serbestKapa;
+document.addEventListener('click', e => { if (e.target.closest('[data-serbest]')) serbestAc(); });
+$('#bolgeDugme').onclick = () => S && S.git({...KARE.giris, d: 1900});
+$('#mekkeDugme').onclick = () => S && S.git({lon: 39.84, lat: 21.432, d: 14, egim: 42, yon: 20, mekke: 1});
+
+function durakAc(id){
+  const d = DURAK[id]; if (!d) return;
+  if (serbestAcik) {
+    const A = ADIM.find(a => a.d === id); if (A && S) S.git(KARE[A.k]); if (S) S.sec(id);
+    kartAc(durakHTML(d)); kart.dataset.durak = id; return;
   }
-}
-document.querySelectorAll('.sekme').forEach(b => b.onclick = () => olcekSec(b.dataset.olcek));
-const cizildi = {};
-function ciz(ol){
-  if (cizildi[ol]) return; cizildi[ol] = true;
-  const k = document.getElementById('h-' + ol), svg = k.querySelector('svg'); if (!svg) return;
-  const mx = k.style.getPropertyValue('--mx'), my = k.style.getPropertyValue('--my');
-  const yazi = svg.querySelectorAll('.k-yazi, .k-yol');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  yazi.forEach(y => y.style.opacity = 0);
-  const T = 2600, t0 = performance.now();
-  const kare = now => {
-    const t = Math.min(1, (now - t0) / T), e = 1 - Math.pow(1 - t, 3);
-    svg.style.clipPath = `circle(${(e * 150).toFixed(2)}% at ${mx} ${my})`;
-    yazi.forEach(y => y.style.opacity = Math.max(0, Math.min(1, (t - .55) / .35)));
-    if (t < 1) requestAnimationFrame(kare); else { svg.style.clipPath = ''; yazi.forEach(y => y.style.opacity = ''); }
-  };
-  requestAnimationFrame(kare);
-  setTimeout(() => { svg.style.clipPath = ''; yazi.forEach(y => y.style.opacity = ''); }, T + 400);
-}
-haritaYukle('bolge').then(() => {
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { ciz(olcek); io.disconnect(); } }, {threshold: .25});
-  io.observe($('#haritaKutu'));
-});
-// durak listesi
-(function(){
-  let h = '';
-  for (const [ol, bas] of [['bolge','Bölge'],['mekke','Mekke yakın plan']]) {
-    h += `<p class="liste-baslik">${bas}</p>`;
-    V.duraklar.filter(d => d.olcek === ol).forEach(d => h += `<button class="durak-satir" data-durak="${d.id}"><span class="ds-ad">${esc(d.ad)}</span><span class="ds-b">${esc(d.baslik)}</span><span class="ds-s">s. ${esc(sayfalar(d))}</span></button>`);
-  }
-  const L = $('#durakListe'); L.innerHTML = h;
-  L.addEventListener('click', e => { const b = e.target.closest('[data-durak]'); if (b) { geziSira = -1; durakAc(b.dataset.durak); } });
-})();
-
-// ---------- kırpılmış harita kopyası ----------
-async function kirpik(ol, kutu, x0, y0, w, h){
-  kutu.innerHTML = await svgAl(ol);
-  const svg = kutu.querySelector('svg'); svg.removeAttribute('width'); svg.removeAttribute('height'); svg.removeAttribute('id');
-  svg.setAttribute('viewBox', `${x0} ${y0} ${w} ${h}`);
-  svg.querySelectorAll('[id]').forEach(n => { if (n.id.startsWith('kirp-')) { const yeni = n.id + '-' + kutu.id; svg.querySelectorAll(`[clip-path="url(#${n.id})"]`).forEach(c => c.setAttribute('clip-path', `url(#${yeni})`)); n.id = yeni; } else n.removeAttribute('id'); });
-  svg.querySelectorAll('.pusula-g, .cerceve').forEach(n => n.remove());
-  return svg;
+  const el = document.getElementById('adim-' + ADIM[DURAK_ADIM[id]].k);
+  if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 
-// ---------- Hacûn ----------
-(function(){
-  const H = V.hacun;
-  $('#hacunDefin').innerHTML = `<p class="kicker">Hüzün Yılı · s. ${H.defin.sayfa}</p><h3>Bir veda</h3><blockquote>${esc(H.defin.metin)}</blockquote>`;
-  $('#hacunSonuc').innerHTML = `<p class="kicker">Fetih günü · s. ${H.sonuc.sayfa}</p><h3>Bir sancak</h3><blockquote>${esc(H.sonuc.metin)}</blockquote>`;
-  $('#hacunNot').textContent = 'Kitabın Sonuç bölümü bu sahneyle açılır. Haritada Hacûn, Kâbe’nin kuzeyindedir.';
-  const p = V.yerler.mekke.hacun;
-  kirpik('mekke', $('#hacunTepe'), p.x - 11, p.y - 11, 22, 22).then(svg => { svg.querySelectorAll('.yer').forEach(y => { if (y.dataset.id !== 'hacun' && y.dataset.id !== 'kabe') y.remove(); }); svg.querySelectorAll('text').forEach(t => t.remove()); });
-})();
+import('./uc/sahne.js?v=2').then(m => m.kur({tuval: $('#tuval'), katman: $('#etiketler'), onYerSec: id => durakAc(id)})).then(s => {
+  $('#yukleniyor').remove();
+  if (!s) { kutu.classList.add('webgl-yok'); return; }
+  S = s;
+  for (const [ad, y] of Object.entries(YOLLAR)) S.yolKur(ad, y.n, {mekke: !!y.mekke, kesik: y.kesik});
+  for (const e of ETIKET) { const [lon, lat] = e.yer ? YER[e.yer] : [e.lon, e.lat]; S.etiket({...e, lon, lat}); }
+  const i = aktif < 0 ? 0 : aktif; aktif = -1; adimaGit(i);
+  if (pendingDurak) { durakAc(pendingDurak); pendingDurak = null; }
+  const qa = new URLSearchParams(location.search).get('adim'); if (qa) { gozcu.disconnect(); document.querySelectorAll('.adim').forEach((x, j) => { if (j !== +qa) x.remove(); }); aktif = -1; adimaGit(+qa); S.git(KARE[ADIM[+qa].k], {sure: 0}); setTimeout(() => Object.values(S._yollar).forEach(y => { y.gor = y.gorHedef; y.simdi = y.hedef; S.kirlet(); }), 300); document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); setTimeout(() => scrollTo(0, 0), 500); document.querySelector('.adim')?.classList.add('etkin'); }
+}).catch(err => { console.error(err); const y = $('#yukleniyor'); if (y) y.textContent = 'Harita bu cihazda açılamadı.'; kutu.classList.add('webgl-yok'); });
+let pendingDurak = null;
+const ust = $('#ust'), ycl = $('#yolculuk');
+addEventListener('scroll', () => ust.classList.toggle('dolu', scrollY > ycl.offsetHeight - innerHeight * .6), {passive: true});
 
 // ---------- Gerdanlık ----------
 (function(){
   const A = V.gerdanlik; const ol = $('#gerdAdimlar');
   ol.innerHTML = A.map(a => `<li class="gerd-adim" data-yer="${esc(a.yer)}"><span class="yer-ad">${esc(a.yer)}</span><h3>${esc(a.baslik)}</h3><p>${esc(a.metin)}</p>${sf(a.sayfa)}</li>`).join('');
-  const B = V.yerler.bolge, mk = B.mekke, md = B.medine, bd = B.bedir;
-  const x0 = Math.min(bd.x, mk.x, md.x) - 17, x1 = Math.max(mk.x, md.x) + 17, y0 = md.y - 10, y1 = mk.y + 10;
-  let svg, boncuk, yol;
-  kirpik('bolge', $('#gerdHarita'), x0, y0, x1 - x0, y1 - y0).then(s => {
-    svg = s; const NS = 'http://www.w3.org/2000/svg';
-    svg.querySelectorAll('.k-yol path').forEach(p => p.style.opacity = .25);
-    svg.querySelectorAll('.yer').forEach(y => { if (!['mekke','medine','bedir'].includes(y.dataset.id)) y.remove(); });
-    yol = document.createElementNS(NS, 'path');
-    yol.setAttribute('d', `M${mk.x} ${mk.y} C${mk.x - 1.5} ${mk.y - 8} ${md.x + 2.5} ${md.y + 8} ${md.x} ${md.y}`);
-    yol.setAttribute('fill', 'none'); yol.setAttribute('stroke', '#8e2a1c'); yol.setAttribute('stroke-width', .45); yol.setAttribute('stroke-dasharray', '1 .8');
-    boncuk = document.createElementNS(NS, 'g');
-    for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2, c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', Math.cos(a) * 1.1); c.setAttribute('cy', Math.sin(a) * 1.1); c.setAttribute('r', .32); c.setAttribute('fill', '#8e2a1c'); boncuk.append(c); }
-    svg.append(yol, boncuk); konum(0);
-  });
-  function konum(t){ if (!yol) return; const L = yol.getTotalLength(), p = yol.getPointAtLength(L * t); boncuk.setAttribute('transform', `translate(${p.x} ${p.y})`); }
-  let simdi = 0, hedef = 0, raf;
-  function git(t){ hedef = t; cancelAnimationFrame(raf); const adim = () => { simdi += (hedef - simdi) * .06; konum(simdi); if (Math.abs(hedef - simdi) > .002) raf = requestAnimationFrame(adim); }; adim(); }
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    ol.querySelectorAll('.gerd-adim').forEach(x => x.classList.toggle('etkin', x === e.target));
-    const i = [...ol.children].indexOf(e.target);
-    const yer = e.target.dataset.yer || '';
-    git(/Medine/.test(yer) && i >= 2 ? 1 : (i >= 3 ? 1 : 0));
-    if (svg) svg.querySelectorAll('.yer').forEach(y => y.classList.toggle('secili', y.dataset.id === (/Bedir/.test(yer) ? 'bedir' : /Medine/.test(yer) && i >= 3 ? 'medine' : '')));
-  }), {rootMargin: '-45% 0px -45% 0px'});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) ol.querySelectorAll('.gerd-adim').forEach(x => x.classList.toggle('etkin', x === e.target)); }), {rootMargin: '-40% 0px -40% 0px'});
   ol.querySelectorAll('.gerd-adim').forEach(x => io.observe(x));
 })();
 
@@ -280,7 +277,7 @@ $('#halkaListe').addEventListener('click', e => { const b = e.target.closest('[d
 // ---------- Kaçıncı sayfadasın ----------
 $('#sayfaForm').addEventListener('submit', e => {
   e.preventDefault(); const n = +$('#sayfaNo').value; const S = $('#sayfaSonuc');
-  if (n === 136 || n === 137) { S.innerHTML = `<p class="yol-yazi">s. ${n}</p><h3>Kitaptaki harita açılımı</h3><p>Bu sitenin kâğıttaki hâli. <a href="#atlas">Haritanın canlısına gidin.</a></p>`; return; }
+  if (n === 136 || n === 137) { S.innerHTML = `<p class="yol-yazi">s. ${n}</p><h3>Kitaptaki harita açılımı</h3><p>Bu sitenin kâğıttaki hâli. <a href="#yolculuk">Haritada yolculuğa gidin.</a></p>`; return; }
   const d = V.dizin.find(x => x.bas <= n && n <= x.son);
   if (!d) { S.innerHTML = `<p class="aciklama" style="text-align:center">Bu sayfa için kayıt yok. 7 ile 137 arasında bir sayı deneyin.</p>`; return; }
   const dn = Object.entries(V.dipnot).filter(([k, v]) => v[1] === n).map(([k]) => +k);
@@ -292,7 +289,7 @@ $('#sayfaForm').addEventListener('submit', e => {
   if (n >= 131 && n <= 135) h += `<div class="kart-alt"><a class="dugme" href="#kaside">Kasideye git</a></div>`;
   S.innerHTML = h;
 });
-$('#sayfaSonuc').addEventListener('click', e => { const b = e.target.closest('[data-durak-ac]'); if (b) { geziSira = -1; durakAc(b.dataset.durakAc); } });
+$('#sayfaSonuc').addEventListener('click', e => { const b = e.target.closest('[data-durak-ac]'); if (b) durakAc(b.dataset.durakAc); });
 
 // ---------- paylaşım kartı (görsel) ----------
 async function paylasKarti({ust, metin, sayfa, siir}){
@@ -329,7 +326,7 @@ mn.addEventListener('click', e => { if (e.target.closest('a')) { md.setAttribute
 function hashIsle(){
   const h = decodeURIComponent(location.hash);
   let m;
-  if ((m = h.match(/^#durak-(.+)$/)) && DURAK[m[1]]) { $('#atlas').scrollIntoView(); durakAc(m[1]); }
+  if ((m = h.match(/^#durak-(.+)$/)) && DURAK[m[1]]) { const el = document.getElementById('adim-' + ADIM[DURAK_ADIM[m[1]]].k); if (el) el.scrollIntoView(); }
   else if ((m = h.match(/^#beyit-(\d+)$/))) { $('#kaside').scrollIntoView(); window.__beyitAc(+m[1]); }
   else if ((m = h.match(/^#s(\d+)$/))) { $('#sayfaNo').value = m[1]; $('#sayfa').scrollIntoView(); $('#sayfaForm').requestSubmit(); }
 }
