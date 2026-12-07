@@ -96,7 +96,7 @@ V.gerdanlik.forEach(g => SITEDE.add(g.sayfa)); V.ev.forEach(e => SITEDE.add(e.sa
 V.tahkik.forEach(t => { SITEDE.add(t.yaygin_sayfa); SITEDE.add(t.kitap_sayfa); });
 V.halka.forEach(h => SITEDE.add(h.alinti.sayfa)); V.kaside.forEach(b => b.s && SITEDE.add(b.s));
 SITEDE.add(136); SITEDE.add(137);
-const EK_SAYFA = {1: 'Besmele', 2: 'Künye', 3: 'İç kapak', 4: 'Boş sayfa', 5: 'İçindekiler', 6: 'İçindekiler', 136: 'Harita açılımı', 137: 'Harita açılımı', 138: 'Kaynaklar', 139: 'Kaynaklar', 140: 'Bu Kitabı Okuyanlara', 141: 'Misvâk Kitaplığı', 142: 'Misvâk Kitaplığı', 143: 'Misvâk Kitaplığı', 144: 'Boş sayfa'};
+const EK_SAYFA = {1: 'Besmele', 2: 'Künye', 3: 'İç kapak', 4: 'Boş sayfa', 5: 'İçindekiler', 6: 'İçindekiler', 136: 'Harita: Bir Bakışta, Hazreti Hatice’nin İzinde', 137: 'Harita: Yakın Plan, Mekke-i Mükerreme', 138: 'Kaynaklar', 139: 'Kaynaklar', 140: 'Bu Kitabı Okuyanlara', 141: 'Misvâk Kitaplığı', 142: 'Misvâk Kitaplığı', 143: 'Misvâk Kitaplığı', 144: 'Boş sayfa'};
 const BOLUM = [[1, 18, 'Ön sayfalar'], [19, 42, 'Birinci Bölüm'], [43, 60, 'İkinci Bölüm'], [61, 82, 'Üçüncü Bölüm'], [83, 98, 'Dördüncü Bölüm'], [99, 128, 'Beşinci Bölüm'], [129, 137, 'Sonuç, Kaside, Harita'], [138, 144, 'Kaynaklar']];
 function basliklar(n){
   if (EK_SAYFA[n]) return [EK_SAYFA[n]];
@@ -180,11 +180,13 @@ adimKutu.innerHTML = ADIM.map((A, i) => {
     <h1>Hazreti Hatice</h1><p class="altbaslik">Müminlerin Annesi ve Bu Ümmetin İlk Mümini</p>
     <div class="ayrac"><span></span><b></b><span></span></div>
     <p class="giris">Mekke’deki bir evden Hira’ya, Şam diyarına, Habeşistan’a ve Hacûn’a… ${N} durakta, sayfa numaralarıyla.</p>
+    <button class="dugme ana yol-basla tel" type="button" data-git="1">Yolculuğa başla ↓</button>
     <div class="iki-kapi">
       <form class="kapi kapi-sayfa" id="girisSayfa"><label for="girisNo">Kitap elinizde mi?</label><span class="kapi-satir">s. <input type="number" inputmode="numeric" min="1" max="${TOPLAM}" id="girisNo" placeholder="70" aria-label="Sayfa numarası"><button class="dugme ana" type="submit">Aç</button></span></form>
       <a class="kapi kapi-tani" href="#kitabin-ici"><span>Kitabı tanımak istiyorum</span><b>144 sayfaya bir bakış ↓</b></a>
     </div>
-    <p class="kaydir"><span>Ya da kaydırın, yolculuk başlasın</span><i aria-hidden="true"></i></p>
+    <button class="dugme ana yol-basla" type="button" data-git="1">Yolculuğa başla</button>
+    <p class="kaydir"><span>ya da kaydırın</span><i aria-hidden="true"></i></p>
   </div></article>`;
   if (A.k === 'son') return `<article class="adim adim-son" id="adim-son" data-i="${i}"><div class="adim-kart">
     <p class="kicker">Yolculuğun sonu</p><h2>Aynı tepe, iki gün</h2>
@@ -230,8 +232,13 @@ function adimaGit(i){
   S.sec(A.sec === false ? null : (A.sec || A.d || null));
   isaretle(i);
 }
+function adimaKay(i){ const el = document.getElementById('adim-' + ADIM[Math.max(0, Math.min(ADIM.length - 1, i))].k); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-git]'); if (b) adimaKay(+b.dataset.git); });
 function isaretle(i){
   const A = ADIM[i];
+  $('#tcNo').textContent = A.d ? `${i}/${N}` : ''; $('#tcBaslik').textContent = A.d ? (A.ad || DURAK[A.d].ad) : (A.k === 'son' ? 'Yolculuğun sonu' : '');
+  $('#tcGeri').disabled = i <= 1; $('#tcIleri').disabled = i >= ADIM.length - 1;
+  cubukGuncelle();
   document.querySelectorAll('#zaman button[data-i]').forEach(b => { const j = +b.dataset.i; b.classList.toggle('on', j === i); b.classList.toggle('gecti', j < i); });
   document.querySelectorAll('#zaman .z-devir').forEach(d => d.classList.toggle('on', A.z !== undefined && +d.dataset.e === A.z));
   $('#zaman').classList.toggle('gizli', A.z === undefined);
@@ -245,7 +252,7 @@ function serbestAc(){
   if (!S) return; serbestAcik = true;
   kutu.classList.add('serbest'); document.body.classList.add('kilit'); $('#serbestCubuk').hidden = false;
   S.serbest(true); S.yollariGizle(); ['busra', 'sam', 'yemen', 'habes', 'gerd', 'hira'].forEach(y => S.yol(y, {goster: true, ilerle: 1}));
-  S.boyutla();
+  S.boyutla(); cubukGuncelle();
 }
 function serbestKapa(){
   serbestAcik = false; kutu.classList.remove('serbest'); document.body.classList.remove('kilit'); $('#serbestCubuk').hidden = true;
@@ -266,7 +273,7 @@ function durakAc(id){
   if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 
-import('./uc/sahne.js?v=2').then(m => m.kur({tuval: $('#tuval'), katman: $('#etiketler'), onYerSec: id => durakAc(id)})).then(s => {
+import('./uc/sahne.js?v=3').then(m => m.kur({tuval: $('#tuval'), katman: $('#etiketler'), onYerSec: id => durakAc(id)})).then(s => {
   $('#yukleniyor').remove();
   if (!s) { kutu.classList.add('webgl-yok'); return; }
   S = s;
@@ -278,7 +285,18 @@ import('./uc/sahne.js?v=2').then(m => m.kur({tuval: $('#tuval'), katman: $('#eti
 }).catch(err => { console.error(err); const y = $('#yukleniyor'); if (y) y.textContent = 'Harita bu cihazda açılamadı.'; kutu.classList.add('webgl-yok'); });
 let pendingDurak = null;
 const ust = $('#ust'), ycl = $('#yolculuk');
-addEventListener('scroll', () => ust.classList.toggle('dolu', scrollY > ycl.offsetHeight - innerHeight * .6), {passive: true});
+addEventListener('scroll', () => { ust.classList.toggle('dolu', scrollY > ycl.offsetHeight - innerHeight * .6); cubukGuncelle(); }, {passive: true});
+// telefon alt çubuğu: yolculukta durak geçişi, aşağıda kitap ve sayfa
+function cubukGuncelle(){
+  const c = $('#telCubuk'); if (!c) return;
+  const yolda = ycl.getBoundingClientRect().bottom > innerHeight * .55;
+  const kip = serbestAcik ? '' : yolda ? (aktif > 0 ? 'yol' : '') : 'alt';
+  if (c.dataset.kip !== kip) c.dataset.kip = kip;
+}
+$('#tcGeri').onclick = () => adimaKay(aktif - 1);
+$('#tcIleri').onclick = () => adimaKay(aktif + 1);
+$('#tcGez').onclick = () => serbestAc();
+$('#tcSayfa').onclick = e => { e.preventDefault(); $('#kitabin-ici').scrollIntoView({behavior: 'smooth'}); setTimeout(() => $('#sayfaNo').focus({preventScroll: true}), 700); };
 
 // ---------- Gerdanlık ----------
 (function(){

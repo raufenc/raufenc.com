@@ -36,7 +36,7 @@ export async function kur({ tuval, katman, onYerSec }) {
     t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, cizici.capabilities.getMaxAnisotropy());
     t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; ok(t);
   }, undefined, red));
-  const [TB, TM] = await Promise.all([doku('bolge'), doku('mekke')]);
+  const [TB, TM] = await Promise.all([doku(dar() ? 'bolge_k' : 'bolge'), doku('mekke')]);   // telefonda yarı boyutlu doku
 
   // JS tarafında yükseklik okumak için pikseller
   function pikseller(t) {
