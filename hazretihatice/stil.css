@@ -382,7 +382,7 @@ a.dn-dugme{text-decoration:none;display:inline-block}
 .acilis.kapandi .ac-gec{opacity:0}
 body.acilista .adim-giris .adim-kart{opacity:0;transform:translateY(24px)}
 .adim-giris .adim-kart{transition:opacity 1.2s .2s,transform 1.4s .2s cubic-bezier(.2,.7,.2,1)}
-body.acilista .ust,body.acilista .tel-cubuk,body.acilista .zaman{opacity:0}
+body.acilista .ust,body.acilista .tel-cubuk,body.acilista .zaman,body.acilista #serbestDugme{opacity:0;pointer-events:none}
 .ust,.tel-cubuk{transition:opacity .8s}
 @keyframes ac-harf{to{opacity:1;filter:none;transform:none}}
 @keyframes ac-gel{to{opacity:1}}
