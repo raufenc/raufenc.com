@@ -405,6 +405,34 @@ button:disabled { cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Okuma payı ve geri okuma */
+.kart.kitap { cursor: default; }
+.kart.okunuyor { cursor: pointer; }
+.kart.okunuyor::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
+  background: var(--kirmizi); opacity: .55; transform-origin: left; transform: scaleX(0);
+  animation: okuPay var(--ok, 4s) linear forwards;
+}
+@keyframes okuPay { to { transform: scaleX(1); } }
+.okur-tepki { display: flex; gap: 6px; margin-top: 10px; }
+.okur-tepki button {
+  min-width: 40px; min-height: 34px; padding: 2px 8px; border: 1px solid var(--cizgi); border-radius: 999px;
+  background: transparent; font-size: 16px; line-height: 1; cursor: pointer; opacity: .55; transition: opacity .2s, background .2s;
+}
+.okur-tepki button:hover, .okur-tepki button[aria-pressed="true"] { opacity: 1; }
+.okur-tepki button[aria-pressed="true"] { background: var(--sepya); border-color: var(--kirmizi); }
+.durak-not { flex-basis: 100%; margin: 0; font-size: 14px; color: var(--soluk); text-align: right; }
+.secimler .durak { font-weight: 600; }
+.yanit .don {
+  position: absolute; right: max(14px, env(safe-area-inset-right)); bottom: calc(100% + 12px);
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 8px 15px; border: 1px solid var(--kirmizi); border-radius: 999px; background: var(--beyaz);
+  color: var(--kirmizi); font: 600 14px var(--kondanse); box-shadow: var(--golge); cursor: pointer; animation: gel .25s;
+}
+.yanit .don small { font-weight: 400; font-size: 11px; color: var(--soluk); letter-spacing: .03em; }
+.yanit .don[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .kart.okunuyor::after { animation: none; } }
 </style>
 </head>
 <body>
@@ -729,12 +757,65 @@ function kosulTutar(o){
   return false;
 }
 
+/* Geri okuma: okur yukarı kaydırınca akış durur */
+var geride = false, serbestR = null, progZaman = 0, donDugme = null, simdiR = null;
+function mesafe(){ return D.documentElement.scrollHeight - (window.scrollY + window.innerHeight); }
+var elZaman = 0;
+function elIle(e){
+  if(e.type==="wheel" && e.deltaY >= 0) return;
+  if(e.type==="keydown" && !/^(PageUp|ArrowUp|Home)$/.test(e.key)) return;
+  elZaman = Date.now();
+}
+function kaydirmaIzle(){
+  if(kuruluyor) return;
+  var m = mesafe(), simdi = Date.now();
+  var okurKaydirdi = simdi-elZaman < 1500 || simdi-progZaman > 900;
+  if(!geride && calisiyor && okurKaydirdi && m > 240){ geride = true; if(donDugme) donDugme.hidden = false; }
+  else if(geride && m < 90) serbestBirak();
+}
+function serbestBirak(){
+  geride = false;
+  if(donDugme) donDugme.hidden = true;
+  if(serbestR){ var r = serbestR; serbestR = null; r(); }
+}
+function serbest(){
+  if(!geride || ff) return Promise.resolve();
+  return new Promise(function(r){ serbestR = r; });
+}
+function asagiIn(){
+  progZaman = Date.now();
+  window.scrollTo({top:D.documentElement.scrollHeight, behavior:"smooth"});
+  serbestBirak();
+}
+/* Okuma beklemesi: süre dolunca ya da okur dokununca geçer */
+function okuBekle(ms, kart){
+  if(ff) return Promise.resolve();
+  ms = Math.min(9000, ms)/hiz;
+  return new Promise(function(r){
+    var bitti = false;
+    function son(){
+      if(bitti) return;
+      bitti = true; simdiR = null; clearTimeout(z);
+      if(kart){ kart.classList.remove("okunuyor"); kart.removeEventListener("click", son); }
+      r();
+    }
+    var z = setTimeout(son, ms);
+    simdiR = son;
+    if(kart){
+      kart.style.setProperty("--ok", ms+"ms");
+      kart.classList.add("okunuyor");
+      kart.addEventListener("click", son);
+    }
+  });
+}
+
 /* Mesajlar ve kartlar */
 function ekle(n){
-  var altta = D.documentElement.scrollHeight - (window.scrollY + window.innerHeight) < 420;
+  var altta = mesafe() < 420;
   akis.appendChild(n);
-  if(!kuruluyor && (altta || calisiyor)){
+  if(!kuruluyor && !geride && (altta || calisiyor)){
     var buyuk = n.offsetHeight > window.innerHeight*0.6;
+    progZaman = Date.now();
     n.scrollIntoView({block:buyuk ? "start" : "end", behavior:(ff || hiz>1) ? "auto" : "smooth"});
   }
   return n;
@@ -778,7 +859,10 @@ function satirCiz(o){
     case "kart":
     case "not":
       return kartCiz(o.tip, o.tip==="kart" ? "Bilgi" : "İletildi", '<h3>'+bicim(P[0])+'</h3><p>'+bicim(P[1])+'</p>', P[2]);
-    case "kitap": return kartCiz("kitap", S.kitapEtiket, '<blockquote>'+bicim(P[0])+'</blockquote>', P[1]);
+    case "kitap":
+      var kk = kartCiz("kitap", S.kitapEtiket, '<blockquote>'+bicim(P[0])+'</blockquote>', P[1]);
+      okurTepkisi(kk, o.id);
+      return kk;
     case "sira": return kartCiz("sira", "Sıra sende", '<p>'+bicim(P[0])+'</p>');
     case "tepki": return tepkiKoy(P[0]);
     case "anket": return anketCiz(o, oku("secim", {})[o.id] || 0);
@@ -787,6 +871,24 @@ function satirCiz(o){
       if(r) return mesajCiz(o, r.kim, r.html);
       return null;
   }
+}
+/* Okur nakle kendi tepkisini bırakır; dokunmak akışı da sürdürür */
+var OKUR_TEPKI = ["🤲", "❤️", "😢"];
+function okurTepkisi(kart, id){
+  if(!kart || !id) return;
+  var secili = oku("r_"+id, "");
+  var s = el("div", {class:"okur-tepki", role:"group", "aria-label":"Bu nakle tepkin"},
+    OKUR_TEPKI.map(function(t){
+      return '<button type="button" aria-pressed="'+(t===secili)+'">'+t+'</button>';
+    }).join(""));
+  s.addEventListener("click", function(e){
+    var b = e.target.closest("button");
+    if(!b) return;
+    var yeni = b.getAttribute("aria-pressed")==="true" ? "" : b.textContent;
+    s.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b && !!yeni)); });
+    yaz("r_"+id, yeni);
+  });
+  kart.querySelector(".ic").appendChild(s);
 }
 function tepkiKoy(t){
   var son = null, c = akis.children;
@@ -873,10 +975,14 @@ async function mesajOynat(o){
     var kim = o.tip==="mesaj" ? o.kim : o.p[0];
     var uz = o.tip==="mesaj" ? o.t.length : 40;
     await yaziyor(kim, Math.min(1500, 380 + uz*16));
-    satirCiz(o); await bekle(260);
+    satirCiz(o); await bekle(Math.min(1800, 200 + uz*18));
   } else if(o.tip==="yaziyor"){
     await yaziyor(o.p[0], 1900);
     await bekle(300);
+  } else if(o.tip==="kitap" || o.tip==="sira"){
+    await bekle(600);
+    var k = satirCiz(o);
+    await okuBekle(700 + (o.p[0] || "").length*40, k);
   } else {
     await bekle({tepki:450, sen:400, sistem:500}[o.tip] || 700);
     satirCiz(o);
@@ -910,6 +1016,18 @@ function yazGoster(ph){
     f.querySelector(".gec").addEventListener("click", function(){ tamam(""); });
   });
 }
+/* Bölüm sonu durağı: okur nefes alır, isterse geri okur */
+function bolumDuragi(b){
+  ff = false;
+  return new Promise(function(r){
+    var ad = b.tip==="bilgi" ? "Grup bilgisi ve kitap" : (b.ikon ? b.ikon+" " : "")+(b.zaman || b.etiket || "");
+    secimlerEl.appendChild(el("p", {class:"durak-not"}, "Bu bölüm burada bitti. İstersen yukarı kaydırıp yeniden oku."));
+    var d = el("button", {type:"button", class:"ana durak"}, "Sıradaki: "+kacis(ad)+" ›");
+    d.addEventListener("click", function(){ secimlerEl.replaceChildren(); r(); });
+    secimlerEl.appendChild(d);
+    if(!geride){ progZaman = Date.now(); secimlerEl.scrollIntoView({block:"nearest"}); }
+  });
+}
 function yaziCiz(v){
   satirCiz(v ? {tip:"sen", t:v, duzMetin:true} : {tip:"sistem", t:"Bu soruyu geçtin."});
 }
@@ -923,8 +1041,10 @@ async function oynat(){
   if(calisiyor) return;
   calisiyor = true;
   while(p < kuyruk.length){
+    await serbest();
     var o = kuyruk[p];
     if(o.tip==="bolum"){
+      if(p>0) await bolumDuragi(o.b);
       bolumCiz(o.b);
       if(!ff && o.b.tip!=="bilgi") await bekle(500);
     } else if(kosulTutar(o)){
@@ -1053,6 +1173,7 @@ function basla(sifirla){
   if(calisiyor) return;
   if(sifirla) kaydiSil();
   ff = false; sonKim = null;
+  geride = false; serbestR = null; if(donDugme) donDugme.hidden = true;
   akis.replaceChildren();
   secimlerEl.replaceChildren();
   p = Math.min(oku("ilerleme", 0), kuyruk.length);
@@ -1098,7 +1219,7 @@ function kur(){
     '<div class="arac"><button type="button" class="hiz" aria-pressed="false" title="Mesajlar daha hızlı gelsin">Hızlı</button>'+
     '<button type="button" class="atla" title="Bir sonraki yanıta veya sohbetin sonuna kadar atla">Atla</button></div></header>'+
     '<div class="cip" hidden></div><div class="akis" id="akis" aria-live="polite"></div>'+
-    '<div class="yanit"><div class="secimler"></div></div>';
+    '<div class="yanit"><button type="button" class="don" hidden>↓ Sohbete dön <small>akış seni bekliyor</small></button><div class="secimler"></div></div>';
   var zm = el("nav", {class:"zaman", "aria-label":"Zaman şeridi"}, '<div class="bas">Zaman</div><div class="serit"></div>');
   uygulama.append(uy, so, zm);
   kok.appendChild(uygulama);
@@ -1108,6 +1229,10 @@ function kur(){
   cip = so.querySelector(".cip");
   zamanKur(zm);
   window.addEventListener("scroll", zamanGuncelle, {passive:true});
+  window.addEventListener("scroll", kaydirmaIzle, {passive:true});
+  ["wheel", "touchmove", "keydown"].forEach(function(o){ window.addEventListener(o, elIle, {passive:true}); });
+  donDugme = so.querySelector(".don");
+  donDugme.addEventListener("click", asagiIn);
   var hizDugmesi = so.querySelector(".hiz");
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     hiz = 3;
@@ -1117,7 +1242,11 @@ function kur(){
     hiz = hiz>1 ? 1 : 3;
     this.setAttribute("aria-pressed", String(hiz>1));
   });
-  so.querySelector(".atla").addEventListener("click", function(){ ff = true; });
+  so.querySelector(".atla").addEventListener("click", function(){
+    ff = true;
+    if(simdiR) simdiR();
+    if(geride) asagiIn();
+  });
   giris.querySelectorAll("[data-basla]").forEach(function(b){
     b.addEventListener("click", function(){ basla(b.getAttribute("data-basla")==="bastan"); });
   });
