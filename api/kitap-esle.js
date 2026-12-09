@@ -35,8 +35,10 @@ Her karekod için elinde: kitap sayfası (basılı sayfa numarası), karekodun y
 Dosyalar klasör yoluyla verilir. Klasör ve dosya adları öğretmenden öğretmene değişir: sayfa numarası "s12", "S012", "Syf27", "sy87", "sayfa 12" gibi; etkinlik numarası "e3", "E3", "etkinlik 3"; ses numarası "SES01"; ünite "U1", "unite_01", "1.Unite" gibi yazılabilir. Aynı içeriğin birden çok sürümü olabilir ("_revize19032026", "_e", "eskiler" klasörü): en yeni/asıl sürümü seç, "eskiler/eski/old" içindekini seçme.
 
 Kurallar:
-- Bir dosya yalnız bir karekoda verilir; emin değilsen boş bırak. Yanlış bağlantı, bağlantı olmamasından kötüdür.
-- dosya alanına <dosyalar> listesindeki satırı AYNEN yaz (sonundaki / dahil, kısaltmadan). Eşleşme yoksa boş bırak ve guven "dusuk" yaz.
+- Öğretmen her öneriyi tek tek kontrol edecek. Makul bir aday varsa öner ve güvenini belirt; boş bırakmak yalnız hiçbir dosya uymuyorsa. Karekodun sayfa numarası dosya ya da klasör adında geçiyorsa ve tür uyuyorsa o dosya çoğu zaman doğrudur.
+- "aday:" ile verilen yollar sayfanın kendi kurallarıyla bulduğu en yakın dosyalardır; uyuyorsa birini seçebilirsin.
+- Aynı dosya iki karekoda verilebilir (aynı içerik kitapta iki yerde). Başka bir karekoda daha iyi uyan dosyayı ise verme.
+- dosya alanına <dosyalar> listesindeki satırı AYNEN yaz (sonundaki / dahil, kısaltmadan). Eşleşme yoksa boş bırak, guven "dusuk" yaz ve nedende neyi aradığını söyle.
 - Etiket türü dosya türüyle uyuşmalı (ses → mp3/wav/m4a; video → mp4/webm; etkinlik/oyun/sunu → zip, html klasörü ya da pdf; liste/ölçek/değerlendirme → pdf/docx/resim).
 - Sayfa numarası dosya adındakiyle tutmalı; tutmuyorsa ancak başka güçlü kanıt varsa bağla.
 - guven: "yuksek" (sayfa + tür + numara tutuyor), "orta" (ikisi tutuyor), "dusuk" (tahmin).
@@ -151,12 +153,27 @@ export async function POST(req) {
         else {
           const metin = m.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
           const v = JSON.parse(metin);
-          sonuc = { eslesmeler: v.eslesmeler, jeton: { girdi: m.usage.input_tokens, cikti: m.usage.output_tokens }, model };
+          // Claude'un yazdığı yolu listedeki tam satıra çevir (Türkçe harfin iki yazılışı, sondaki /, büyük-küçük harf)
+          const nrm = (y) => String(y || '').normalize('NFC').trim().replace(/\/+$/, '').toLocaleLowerCase('tr');
+          const tam = new Map(dosyalar.map((d) => [nrm(d), d]));
+          const eslesmeler = (v.eslesmeler || []).map((e) => ({ ...e, dosya: e.dosya ? (tam.get(nrm(e.dosya)) || e.dosya) : '' }));
+          sonuc = { eslesmeler, jeton: { girdi: m.usage.input_tokens, cikti: m.usage.output_tokens }, model };
         }
       } catch (e) {
         sonuc = { hata: 'claude', durum: e && e.status ? e.status : 0 };
       }
       clearInterval(nabiz);
+      // kayıt: ne soruldu, ne bulundu (Vercel günlüğü; şifre yazılmaz)
+      try {
+        console.log('KITAP_ESLE ' + JSON.stringify({
+          zaman: new Date().toISOString(), ip: ip.replace(/\.\d+$/, '.x'), kitap: kirp(g.kitap, 120), oturum: kirp(g.oturum, 40),
+          karekod: karekodlar.length, dosya: dosyalar.length,
+          bulunan: (sonuc.eslesmeler || []).filter((e) => e.dosya).length, hata: sonuc.hata || null, jeton: sonuc.jeton || null,
+          soru: karekodlar.map((q) => [q.id, q.sayfa, kirp(q.etiket, 60), kirp(q.aday, 200)]),
+          yanit: (sonuc.eslesmeler || []).map((e) => [e.karekod, e.dosya, e.guven, e.neden]),
+          dosyalar: dosyalar.slice(0, 600),
+        }).slice(0, 60000));
+      } catch (_) {}
       c.enqueue(yaz.encode(JSON.stringify(sonuc)));
       c.close();
     },
