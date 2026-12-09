@@ -14,10 +14,11 @@
    Maliyet sınırları: şifre, izinli kökenler, dakikada 4 istek / IP, gövde 400 KB,
    en çok 400 karekod ve 4000 dosya yolu, yanıt en çok 16K jeton.
    Tek istek en kötü durumda ~0,5 $; olağan bir kitap birkaç sent.
-   Edge 25 sn içinde yanıt başlatmak zorunda: Claude düşünürken boşluk akıtılır,
-   sonunda JSON yazılır (baştaki boşluklar JSON.parse'ı bozmaz).
+   Node çalışma ortamı (Edge değil): Anthropic SDK'sı Edge'de desteklenmeyen
+   @opentelemetry/api'ye başvuruyor. Süre sınırı vercel.json'da 120 sn.
+   Claude düşünürken boşluk akıtılır (bağlantı açık kalır), sonunda JSON yazılır;
+   baştaki boşluklar JSON.parse'ı bozmaz.
    ============================================================ */
-export const config = { runtime: 'edge' };
 
 import Anthropic from '@anthropic-ai/sdk';
 import { kokenIzinli, istekKokeni, istekHostu, corsKokeni } from '../lib/guvenlik.js';
@@ -97,11 +98,14 @@ function esit(a, b) {
 }
 const kirp = (s, n) => String(s ?? '').replace(/[\u0000-\u001f]/g, ' ').slice(0, n);
 
-export default async function handler(req) {
+export function OPTIONS(req) {
+  const origin = req.headers.get('origin') || '';
+  return new Response(null, { status: 204, headers: basliklar(origin, izinliMi(req)) });
+}
+
+export async function POST(req) {
   const origin = req.headers.get('origin') || '';
   const izinli = izinliMi(req);
-  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: basliklar(origin, izinli) });
-  if (req.method !== 'POST') return json({ hata: 'yalniz_post' }, 405, origin, izinli);
   if (!izinli) return json({ hata: 'koken' }, 403, origin, izinli);
 
   const anahtar = process.env.KITAP_CLAUDE_ANAHTAR || '';
