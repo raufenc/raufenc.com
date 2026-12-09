@@ -36,6 +36,7 @@ Dosyalar klasör yoluyla verilir. Klasör ve dosya adları öğretmenden öğret
 
 Kurallar:
 - Bir dosya yalnız bir karekoda verilir; emin değilsen boş bırak. Yanlış bağlantı, bağlantı olmamasından kötüdür.
+- dosya alanına <dosyalar> listesindeki satırı AYNEN yaz (sonundaki / dahil, kısaltmadan). Eşleşme yoksa boş bırak ve guven "dusuk" yaz.
 - Etiket türü dosya türüyle uyuşmalı (ses → mp3/wav/m4a; video → mp4/webm; etkinlik/oyun/sunu → zip, html klasörü ya da pdf; liste/ölçek/değerlendirme → pdf/docx/resim).
 - Sayfa numarası dosya adındakiyle tutmalı; tutmuyorsa ancak başka güçlü kanıt varsa bağla.
 - guven: "yuksek" (sayfa + tür + numara tutuyor), "orta" (ikisi tutuyor), "dusuk" (tahmin).
