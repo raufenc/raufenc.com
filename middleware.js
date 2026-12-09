@@ -11,6 +11,7 @@ const API_METHODS = {
   '/api/kelime-ac': ['POST', 'OPTIONS'],
   '/api/arge-feed': ['GET', 'OPTIONS'],
   '/api/arge-asistan': ['POST', 'OPTIONS'],
+  '/api/kitap-esle': ['POST', 'OPTIONS'],
   '/api/arge-bildirim': ['POST', 'OPTIONS'],
   '/api/iletisim': ['POST', 'OPTIONS'],
   '/api/surum': ['GET', 'HEAD'],
