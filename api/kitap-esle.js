@@ -22,6 +22,7 @@
 
 import Anthropic from '@anthropic-ai/sdk';
 import { kokenIzinli, istekKokeni, istekHostu, corsKokeni } from '../lib/guvenlik.js';
+import { kayitYaz } from '../lib/kitap-kayit.js';
 
 const IZINLI = ['https://raufenc.github.io', 'https://raufenc.com', 'https://www.raufenc.com'];
 const MAX_GOVDE = 400_000;
@@ -122,7 +123,10 @@ export async function POST(req) {
   if (ham.length > MAX_GOVDE) return json({ hata: 'cok_buyuk' }, 413, origin, izinli);
   let g;
   try { g = JSON.parse(ham); } catch (_) { return json({ hata: 'bozuk' }, 400, origin, izinli); }
-  if (!esit(g.sifre || '', sifre)) return json({ hata: 'sifre' }, 401, origin, izinli);
+  if (!esit(g.sifre || '', sifre)) {
+    await kayitYaz('claude', { cihaz: kirp(g.cihaz, 40), oturum: kirp(g.oturum, 40), kitap: kirp(g.kitap, 120), hata: 'sifre', sifreBoy: String(g.sifre || '').length }).catch(() => {});
+    return json({ hata: 'sifre' }, 401, origin, izinli);
+  }
 
   const karekodlar = Array.isArray(g.karekodlar) ? g.karekodlar.slice(0, MAX_KAREKOD) : [];
   const dosyalar = Array.isArray(g.dosyalar) ? g.dosyalar.slice(0, MAX_DOSYA) : [];
@@ -174,6 +178,14 @@ export async function POST(req) {
           dosyalar: dosyalar.slice(0, 600),
         }).slice(0, 60000));
       } catch (_) {}
+      await kayitYaz('claude', {
+        cihaz: kirp(g.cihaz, 40), oturum: kirp(g.oturum, 40), kitap: kirp(g.kitap, 120), ip: ip.replace(/\.\d+$/, '.x'), model,
+        karekod: karekodlar.length, dosya: dosyalar.length, bulunan: (sonuc.eslesmeler || []).filter((e) => e.dosya).length,
+        hata: sonuc.hata || null, durum: sonuc.durum || null, jeton: sonuc.jeton || null,
+        soru: karekodlar.map((q) => [q.id, q.sayfa, kirp(q.etiket, 60), kirp(q.aday, 200)]),
+        yanit: (sonuc.eslesmeler || []).map((e) => [e.karekod, e.dosya, e.guven, e.neden]),
+        dosyalar: dosyalar.slice(0, 1500).map((d) => kirp(d, 200)),
+      }).catch(() => {});
       c.enqueue(yaz.encode(JSON.stringify(sonuc)));
       c.close();
     },

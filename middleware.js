@@ -12,6 +12,7 @@ const API_METHODS = {
   '/api/arge-feed': ['GET', 'OPTIONS'],
   '/api/arge-asistan': ['POST', 'OPTIONS'],
   '/api/kitap-esle': ['POST', 'OPTIONS'],
+  '/api/kitap-kayit': ['GET', 'POST', 'OPTIONS'],
   '/api/arge-bildirim': ['POST', 'OPTIONS'],
   '/api/iletisim': ['POST', 'OPTIONS'],
   '/api/surum': ['GET', 'HEAD'],
@@ -116,7 +117,7 @@ function apiPolicy(pathname) {
 
 // Başka siteden çağrılması gereken uçlar: kendi içinde köken listesiyle denetlenir
 // (kitap-esle: raufenc.github.io/dijital-kitap → Claude eşleştirme; köken + şifre + hız sınırı api/kitap-esle.js'te).
-const CAPRAZ_IZINLI = new Set(['/api/kitap-esle']);
+const CAPRAZ_IZINLI = new Set(['/api/kitap-esle', '/api/kitap-kayit']);
 
 function fetchMetadataBlocked(req, pathname) {
   if (req.method !== 'POST' && req.method !== 'OPTIONS') return false;
