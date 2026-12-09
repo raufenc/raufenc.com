@@ -114,8 +114,13 @@ function apiPolicy(pathname) {
   return API_METHODS[apiYolu(pathname)] || [];
 }
 
+// Başka siteden çağrılması gereken uçlar: kendi içinde köken listesiyle denetlenir
+// (kitap-esle: raufenc.github.io/dijital-kitap → Claude eşleştirme; köken + şifre + hız sınırı api/kitap-esle.js'te).
+const CAPRAZ_IZINLI = new Set(['/api/kitap-esle']);
+
 function fetchMetadataBlocked(req, pathname) {
   if (req.method !== 'POST' && req.method !== 'OPTIONS') return false;
+  if (CAPRAZ_IZINLI.has(apiYolu(pathname))) return false;
   const site = req.headers.get('sec-fetch-site');
   return Boolean(site && !['same-origin', 'same-site', 'none'].includes(site));
 }
