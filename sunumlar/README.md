@@ -55,3 +55,9 @@ ayrı GitHub Pages depolarına taşındı: `raufenc/sunum-medya-<sunum-id>` → 
 `project.json`, `index.html`, `v2-projects.js`, `room.js` ve `web/deste.js` bu adresleri kullanır; eski `/sunumlar/<id>/media/...`
 adresleri `vercel.json` içinde oraya yönlendirilir. Yeni videolu sunum eklerken büyük dosyaları bu depoya koymayın; aynı yolla
 yeni bir `sunum-medya-*` deposu açın (tek dosya 100 MB'ı, depo 1 GB'ı geçmesin).
+
+## Sunum kasası (10 Ara 2026)
+
+`/sunumlar/genel/` (açık) ve `/sunumlar/gizli/` (şifreli) başka bir Vercel projesinden (`sunum-kasasi`, kapalı depo `raufenc/sunum-kasasi`) gelir; `vercel.json` rewrite'ları aktarır.
+Sen Konuşmadan Önce, Allah Hakkında Şüphe mi Var?, El-Emîn ve Benim ve Ashâbımın Yolu buradan kaldırılıp kasanın gizli bölümüne taşındı; oynatıcıları yine bu klasördeki `player.js` / `room.css`.
+Bu dosyaları değiştirirken kasadaki seminerlerin de bunları kullandığını unutmayın.
