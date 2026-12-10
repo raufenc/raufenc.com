@@ -159,7 +159,8 @@ export default async function middleware(req) {
     if (!apiMethods.length) return notFound();
     if (!apiMethods.includes(req.method)) return methodNotAllowed(true);
     if (fetchMetadataBlocked(req, pathname)) return jsonError('forbidden', 403);
-  } else if (!PUBLIC_METHODS.includes(req.method)) {
+  } else if (!PUBLIC_METHODS.includes(req.method) && !(req.method === 'POST' && pathname === '/sunumlar/gizli/giris/')) {
+    // Sunum kasasının şifre formu (sunum-kasasi projesine aktarılır) tek istisna.
     return methodNotAllowed(false);
   } else if (req.method !== 'OPTIONS') {
     const sade = sadeSayfaYolu(pathname);

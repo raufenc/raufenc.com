@@ -685,6 +685,8 @@
     {"source": "/sunumlar/bu-salonda-28-girisim-var/web/video/:f(.*\\.mp4)", "destination": "https://raufenc.github.io/sunum-medya-bu-salonda-28-girisim-var/video/:f", "permanent": false}
   ],
   "rewrites": [
+    { "source": "/sunumlar/genel/:path(.*)", "destination": "https://sunum-kasasi.vercel.app/sunumlar/genel/:path" },
+    { "source": "/sunumlar/gizli/:path(.*)", "destination": "https://sunum-kasasi.vercel.app/sunumlar/gizli/:path" },
     {
       "source": "/api/:fn([a-z0-9-]+)/",
       "destination": "/api/:fn"
