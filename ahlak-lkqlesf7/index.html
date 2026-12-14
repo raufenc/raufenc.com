@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>İslâm Ahlâkı kitapçıkları: danışma sayfası</title>
+<style>
+:root{--kagit:#faf6ee;--kart:#fffdf8;--murekkep:#23201b;--soluk:#6b6257;--cizgi:#e3dac8;--yesil:#2e6a57;--yesil-acik:#e7f1ea;--krem:#f3ecdc;--kiremit:#a4553b;--kiremit-acik:#f7e8e1;--mavi-acik:#e6eef5;--gul-acik:#f6e7e2;--sari-acik:#fbf1cf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kagit);color:var(--murekkep);font:18px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
+.ui,button,input,textarea,nav,.etiket,.cip{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.sutun{max-width:780px;margin:0 auto;padding:0 18px}
+header.ust{padding:38px 0 8px}
+.ustluk{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--yesil);font-weight:600}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.14;margin:.25em 0 .4em;font-weight:600;letter-spacing:-.01em}
+h2{font-size:27px;line-height:1.2;margin:2.2em 0 .5em;font-weight:600}
+h3{font-size:21px;line-height:1.3;margin:0 0 .5em;font-weight:600}
+p{margin:.6em 0}
+.giris{font-size:19px}
+.nasil{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:16px 20px;margin:22px 0}
+.nasil ol{margin:.3em 0 .2em;padding-left:1.25em}
+.nasil li{margin:.3em 0}
+.ad-satir{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.ad-satir label{font-size:15px;color:var(--soluk)}
+input[type=text]{font-size:17px;padding:10px 12px;border:1px solid #cfc4ad;border-radius:10px;background:#fff;min-width:230px;flex:1;color:inherit}
+/* örnek sayfalar */
+.ornekler{display:flex;gap:14px;overflow-x:auto;padding:6px 18px 16px;margin:0 -18px;scroll-snap-type:x proximity}
+.ornek{flex:0 0 auto;width:min(78vw,330px);scroll-snap-align:start;margin:0;cursor:zoom-in}
+.ornek .cerceve{height:232px;border-radius:12px;border:1px solid var(--cizgi);overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+.ornek img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+.ornek figcaption{font-size:15px;line-height:1.4;margin-top:8px}
+.ornek b{display:block;font-size:16.5px}
+.ornek span{color:var(--soluk)}
+#buyut{position:fixed;inset:0;background:rgba(20,16,10,.9);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:10px}
+#buyut img{max-width:100%;max-height:100%;border-radius:6px}
+/* gezinme */
+nav.cubuk{position:sticky;top:0;z-index:20;background:rgba(250,246,238,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--cizgi)}
+nav.cubuk .sutun{display:flex;align-items:center;gap:8px;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+nav a,nav button.suz{font-size:14.5px;text-decoration:none;color:var(--murekkep);padding:7px 12px;border-radius:999px;border:1px solid var(--cizgi);background:var(--kart);cursor:pointer;white-space:nowrap}
+nav button.suz.on{background:var(--yesil);border-color:var(--yesil);color:#fff}
+#sayac{margin-left:auto;font-size:14px;color:var(--soluk)}
+/* soru kartı */
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:20px 22px 18px;margin:18px 0;scroll-margin-top:70px}
+.kart.gizli{display:none}
+.no{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--yesil)}
+.etiket{display:block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--soluk);margin:16px 0 4px}
+blockquote{margin:6px 0;padding:10px 14px;background:var(--krem);border-left:3px solid #c9b88f;border-radius:0 10px 10px 0;font-size:17px}
+blockquote cite{display:block;font-style:normal;font-size:14px;color:var(--soluk);margin-top:3px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.bulgu{font-size:17px;color:#3d372f}
+.soru{font-size:19.5px;font-weight:600;line-height:1.45}
+.teklif{background:var(--yesil-acik);border-radius:12px;padding:12px 16px;margin-top:6px}
+.teklif .etiket{margin-top:0;color:var(--yesil)}
+/* üçlü şerit */
+.uclu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}
+.uc{border-radius:12px;padding:10px 10px 9px;text-align:center;border:1.5px solid transparent;min-width:0}
+.uc small{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--soluk)}
+.uc b{display:block;font-size:17.5px;line-height:1.25;margin:3px 0;overflow-wrap:anywhere}
+.uc i{display:block;font-size:13.5px;color:var(--soluk);line-height:1.3;font-style:normal;overflow-wrap:anywhere}
+.uc.az{background:var(--mavi-acik)}.uc.orta{background:var(--yesil-acik)}.uc.cok{background:var(--gul-acik)}
+.uc.eksik{border-style:dashed;border-color:#b9a77f;background:#fff}
+.uc.yok{border-style:dashed;border-color:var(--kiremit);background:#fff}
+.cip{display:inline-block;font-size:12px;line-height:1.2;padding:3px 8px;border-radius:999px;margin-top:5px;background:rgba(255,255,255,.75);color:#4a4338;border:1px solid rgba(0,0,0,.08)}
+.uc.eksik .cip{background:var(--sari-acik)}.uc.yok .cip{background:var(--kiremit-acik);color:var(--kiremit)}
+/* cevap alanı */
+.cevap{margin-top:16px;padding-top:14px;border-top:1px dashed var(--cizgi)}
+.secenek{display:flex;gap:8px;flex-wrap:wrap}
+.secenek button{font-size:15.5px;font-weight:600;padding:11px 16px;min-height:46px;border-radius:12px;border:1.5px solid #cfc4ad;background:#fff;color:var(--murekkep);cursor:pointer}
+.secenek button[data-k=uygun].on{background:var(--yesil);border-color:var(--yesil);color:#fff}
+.secenek button[data-k=degil].on{background:var(--kiremit);border-color:var(--kiremit);color:#fff}
+.secenek button[data-k=tablo].on{background:#5b5346;border-color:#5b5346;color:#fff}
+textarea{display:block;width:100%;margin-top:10px;min-height:92px;font-size:17px;line-height:1.5;padding:11px 13px;border:1px solid #cfc4ad;border-radius:12px;background:#fff;color:inherit;resize:vertical}
+textarea:focus,input:focus,button:focus-visible,a:focus-visible{outline:3px solid rgba(46,106,87,.35);outline-offset:1px}
+.durum{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:13.5px;color:var(--soluk);min-height:1.3em;margin-top:5px}
+.durum.ok{color:var(--yesil)}.durum.hata{color:var(--kiremit)}
+/* başkalarının görüşleri */
+.gorusler{margin-top:10px}
+.gorus{border-left:3px solid var(--cizgi);padding:6px 0 6px 12px;margin:10px 0;font-size:16.5px}
+.gorus .kim{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:13.5px;color:var(--soluk)}
+.gorus .kim b{color:var(--murekkep)}
+.gorus .secim{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;color:#fff;background:#5b5346}
+.gorus .secim.uygun{background:var(--yesil)}.gorus .secim.degil{background:var(--kiremit)}
+.gorus p{margin:.25em 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.gorus .islendi{margin-top:6px;background:var(--yesil-acik);border-radius:8px;padding:6px 10px;font-size:15.5px}
+.gorus .islendi b{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--yesil)}
+/* son */
+.son{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:22px;margin:30px 0}
+.dugmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.dugme{font-size:16px;font-weight:600;padding:12px 18px;min-height:48px;border-radius:12px;border:1.5px solid var(--yesil);background:var(--yesil);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.dugme.ikinci{background:#fff;color:var(--yesil)}
+footer{color:var(--soluk);font-size:15px;padding:10px 0 60px}
+@media (max-width:520px){body{font-size:17px}.kart{padding:16px 15px 14px;border-radius:14px}.uc b{font-size:15.5px}.uc{padding:8px 5px}.secenek button{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="ust"><div class="sutun">
+  <div class="ustluk ui">Resimlerle İslâm Ahlâkı · danışma sayfası</div>
+  <h1>Çocuklara beş kitapçık hazırlıyoruz. Yanlış bir şey yazmak istemiyoruz.</h1>
+  <p class="giris">Kitapçıklardaki bilgilerin hepsini yalnız Hakîkat Kitâbevi’nin <b>İslâm Ahlâkı</b> kitabından alıyoruz (135. baskı, Temmuz 2017; sayfa numaraları bu baskıya göredir). Her huyu “azı · kararında olanı · fazlası” diye üçlü hâlinde anlatmak istiyoruz. Emin olamadığımız yerleri aşağıda tek tek soruyoruz.</p>
+  <div class="nasil">
+    <b>Nasıl cevap verilir?</b>
+    <ol>
+      <li>Her soruda kitaptan alıntı, sorumuz ve <b>bizim teklifimiz</b> var.</li>
+      <li>Teklif uygunsa düğmeye dokunmanız yeter. Değilse istediğinizi, istediğiniz kadar yazın.</li>
+      <li>Hepsini cevaplamak şart değil. Yazdıklarınız kendiliğinden kaydedilir; bu sayfayı açan herkes görür.</li>
+    </ol>
+    <div class="ad-satir"><label for="ad">Adınız (isterseniz):</label><input type="text" id="ad" maxlength="60" autocomplete="name" placeholder="Görüşünüzün yanında görünür"></div>
+  </div>
+</div></header>
+
+<nav class="cubuk"><div class="sutun">
+  <a href="#kitapciklar">Kitapçıklar</a><a href="#genel">Genel sorular</a><a href="#setler">Setler</a><a href="#son">Bitir</a>
+  <button class="suz on" data-s="hepsi">Hepsi</button><button class="suz" data-s="bos">Yazmadıklarım</button>
+  <span id="sayac"></span>
+</div></nav>
+
+<main class="sutun">
+  <h2 id="kitapciklar">Beş kitapçık</h2>
+  <p>Hepsi aynı kitaba dayanıyor; her biri başka bir yaşa, başka bir anlatımla sesleniyor. Resimler taslaktır; büyütmek için dokunun.</p>
+  <div class="ornekler" id="ornekler"></div>
+
+  <h2 id="genel">A. Genel sorular</h2>
+  <div id="liste-a"></div>
+
+  <h2 id="setler">B. Set set sorular</h2>
+  <p>Elimizde 37 huyluk bir tablo vardı. Tabloyu kitapla tek tek karşılaştırdık. İki sette üçlüyü kitap kendisi veriyor (Tezellül · Tevâzu · Kibir ve Cübn · Şecâat · Tehevvür); onları sormuyoruz. Kitap şöyle diyor:</p>
+  <blockquote id="ilke"></blockquote>
+  <p>Buna dayanarak her huyu üçlü anlatmak istedik. Ama adını ya da bağını kitapta bulamadığımız uçlara kendimiz ad koymak istemiyoruz. Aşağıda her sette o uçlar kesik çizgiyle işaretlidir:</p>
+  <div class="uclu" aria-hidden="true">
+    <div class="uc az"><small>az</small><b>Kitapta var</b><span class="cip">adı da bağı da kitapta</span></div>
+    <div class="uc orta eksik"><small>kararında</small><b>Eksiği var</b><span class="cip">adı ya da bağı bizden</span></div>
+    <div class="uc cok yok"><small>fazla</small><b>Bulamadık</b><span class="cip">kitapta bulamadık</span></div>
+  </div>
+  <div id="liste-b"></div>
+
+  <section class="son" id="son">
+    <h3>Eklemek istedikleriniz</h3>
+    <p>Sormadığımız ama görmemiz gereken bir şey varsa buraya yazın: kitapçıkların adı, resimler, yaş, başka bir sakınca.</p>
+    <div id="genel-kutu"></div>
+    <p style="margin-top:18px">Yazdıklarınız kaydedildi; ayrıca göndermenize gerek yok. İsterseniz haber verebilir ya da görüşlerinizin bir kopyasını alabilirsiniz.</p>
+    <div class="dugmeler"><a class="dugme" id="haber" target="_blank" rel="noopener">WhatsApp’tan haber ver</a><button class="dugme ikinci" id="kopyala">Görüşlerimi kopyala</button></div>
+    <div class="durum" id="son-durum"></div>
+  </section>
+</main>
+<footer><div class="sutun">Hazırlayan: Rauf Enç. Görüşler okunur, kitapçıklara işlenir; işlenen görüşün altına ne yapıldığı yazılır.</div></footer>
+<div id="buyut"><img alt=""></div>
+
+<script>
+const SORULAR = [{"id": "A1", "b": "A", "no": 1, "baslik": "Tezellül hangi tarafta?", "kitapta": [{"m": "Tevâdu’un aşırı mikdârına (Tezellül), bayağılık, kendini aşağı tutmak denir.", "s": 67}, {"m": "Tevâdu’ böyledir. İnsanda kibrin bulunmaması demekdir. Bunun noksan olması tezellüldür.", "s": 158}], "soru": "Çocuğa bu huyu “kendini çok küçük görmek · kararında · kendini çok büyük görmek” diye anlatıyoruz. Tezellülü başa, kibri sona koyduk. Doğru mudur?", "teklif": "Sıra böyle kalsın. İki cümleyi şöyle anladık: tezellül, kibirsizliğin haddini aşmasıdır; yani kendini olduğundan aşağı tutmaktır. Yanlış anladıysak sırayı değiştiririz."}, {"id": "A2", "b": "A", "no": 2, "baslik": "Hadîs-i şerîflerde yazım", "kitapta": [{"m": "(Tevâdu’ edene müjdeler olsun)", "s": 48}], "soru": "Hadîs-i şerîfleri kitaptaki sözleriyle alıyoruz. “Tevâdu’” gibi kelimeleri bugünkü yazımla “tevâzu” yazabilir miyiz?", "teklif": "Kelimeye dokunmadan yalnız yazımı değiştirelim: “tevâzu”. Çocuk aynı kelimeyi her sayfada tek biçimde görsün. Uygun görmezseniz kitaptaki yazımı aynen koruruz."}, {"id": "A3", "b": "A", "no": 3, "baslik": "Hadîs-i şerîf seçimi", "kitapta": [], "soru": "Bir bahisteki hadîs-i şerîf küçük çocuğa ağır gelecekse ne yapalım?", "teklif": "Aynı bahisten başka bir hadîs-i şerîf alalım; o da yoksa o sayfaya hadîs koymayalım. Başka bahisten hadîs taşımayalım, bir hadîsi ortasından da bölmeyelim."}, {"id": "A4", "b": "A", "no": 4, "baslik": "Sadeleştirme ölçüsü", "kitapta": [{"m": "Tevâdu’ kendini başkaları ile bir görmekdir. Başkalarından dahâ üstün ve dahâ aşağı görmemekdir.", "s": 48}], "soru": "Tarifleri çocuk diliyle yazıyoruz. Yukarıdaki cümle bizde şöyle oldu: “Kendini herkesle bir görmek: ne üstün, ne aşağı.” Bu ölçü uygun mudur?", "teklif": "Bu ölçüyle devam edelim: kitabın cümlesinden bir şey eksiltmeden, bir şey de eklemeden kısaltmak. Her sade cümlenin kitaptaki aslını ve sayfasını ayrı bir listede tutuyoruz; isterseniz o listeyi de sunarız."}, {"id": "A5", "b": "A", "no": 5, "baslik": "Hekim benzetmesi", "kitapta": [{"m": "Ahlâk ilmi, kalb ve rûh temizliği bilgisi demekdir. Tıb ilminin, beden sağlığı bilgisi olmasına benzer. Çünki, fenâ huylar, kalbin ve rûhun hastalıkları ve zararlı işler, bu hastalıkların alâmetleri, ârızalarıdır.", "s": 126}, {"m": "Kendinde kötü huy bulunan kimse, buna yakalanmanın sebebini araşdırmalı, bu sebebi yok etmeğe, bunun zıddını yapmağa çalışmalıdır.", "s": 16}], "soru": "Kitapçıklardan biri bu benzetmeyi bir muayenehane hikâyesiyle anlatıyor: hayvanlar hekime gelir; şikâyet, teşhis, ilaç. Uygun mudur?", "teklif": "Uygun buluyoruz, çünkü benzetme kitabın kendisinde var. İki şarta uyduk. İlaç olarak yalnız kitabın o huy için söylediği çare yazılıyor. Kitap bir huya ayrı çare söylememişse bütün kötü huylar için saydığı genel çare veriliyor ve genel olduğu belli ediliyor."}, {"id": "A6", "b": "A", "no": 6, "baslik": "Hayvan kahramanlar", "kitapta": [], "soru": "Beş kitapçığın dördünde kahramanlar konuşan hayvanlardır; birinde (çizgi roman) çocuklar var. Bir mahzuru var mıdır?", "teklif": "Hayvanlı anlatım kalsın. Şuna dikkat ediyoruz: hayvanlar âyet, hadîs ve dinî hüküm söylemez; bunlar sayfada ayrı bir çerçevede, kitaptan alıntı olarak durur. Hayvanı namaz kılarken ya da el açıp dua ederken de çizmeyelim."}, {"id": "A7", "b": "A", "no": 7, "baslik": "Kaynağın anılması", "kitapta": [], "soru": "Kitapçıklarda kaynağı nasıl analım? Yayınevinin adını yazmak için kimden izin almalıyız?", "teklif": "İzin alınana kadar yayınevinin adını yazmayalım. İç kapakta yalnız “Bu kitapçıktaki bilgiler İslâm Ahlâkı kitabından alınmıştır” diyelim, alıntıların yanında sayfa numarası verelim. İzin çıkarsa yayınevinin adını da ekleriz."}, {"id": "A8", "b": "A", "no": 8, "baslik": "Kitapta bulamadığımız uçlar", "kitapta": [], "soru": "Altı sette bir ucun dayanağını kitapta bulamadık (aşağıda “kitapta bulamadık” diye işaretli). Bu setleri ne yapalım?", "teklif": "Kitapta olmayan ucu biz uydurmayalım. Bu setler ya iki taraflı anlatılsın (fazîlet ve zıddı) ya da bu baskıya hiç girmesin. Kitapta üçüncü ucu gösterirseniz üçlü yaparız."}, {"id": "A9", "b": "A", "no": 9, "baslik": "Başka bahisten hadîs-i şerîf", "kitapta": [{"m": "Hadîs-i şerîfde, (Sadaka vermekle mâl azalmaz. Allahü teâlâ, afv edenleri azîz eder. Allah rızâsı için afv edeni, Allahü teâlâ yükseltir) buyuruldu. Gülâbâdî diyor ki, bu hadîs-i şerîfde bildirilen sadaka, farz olan sadaka demekdir. Ya’nî zekât demekdir.", "s": 78}], "soru": "Kitabın sehâvet bahsinde çocuğa uygun bir hadîs-i şerîf bulamadık. Cömertlik sayfasına, af bahsindeki bu hadîsin yalnız ilk cümlesini koyduk. Uygun mudur?", "teklif": "Çıkaralım. Kitap bu sadakanın zekât olduğunu bildiriyor; biz ise cümleyi harçlığını paylaşan çocuğun yanına koymuşuz. Cömertlik sayfası hadîssiz kalsın ya da siz o bahse uygun bir hadîs-i şerîf gösterin."}, {"id": "A10", "b": "A", "no": 10, "baslik": "Adâlet üçlü anlatılır mı?", "kitapta": [{"m": "Adâletin azı çoğu olmaz.", "s": 14}, {"m": "Zulmdür. Adâletin sınırını aşmakdır. Başkasının hakkına tecâvüz etmekdir.", "s": 157}, {"m": "Haysiyyetsizlikdir. Kendisine karşı yapılan zulm, işkence ve hakâretleri kabûl eder. Adâletin noksan olmasıdır.", "s": 157}], "soru": "Adâleti çocuklara “haysiyyetsizlik · adâlet · zulm” diye üçlü hâlinde anlatabilir miyiz?", "teklif": "157. sayfaya dayanarak üçlü anlatmayı düşünüyoruz: sırasını hep başkasına kaptıran, sırasını bekleyen, herkesin sırasına giren. “Azı çoğu olmaz” sözüne aykırı düşüyorsa adâleti yalnız zulümle karşılaştırırız."}, {"id": "A11", "b": "A", "no": 11, "baslik": "Yaşa göre ağır olabilecek nakiller", "kitapta": [{"m": "(Münâfıklık alâmeti üçdür: Yalan söylemek, va’dini îfâ etmemek, emânete hıyânet etmek)", "s": 91}, {"m": "(Kalbinde zerre kadar kibr bulunan kimse Cennete girmez)", "s": 48}, {"m": "(Bahîl olanlar, her ne kadar zâhid olsalar da Cennete giremezler.)", "s": 509}], "soru": "Kitabın bazı bahislerindeki hadîs-i şerîfler küçük çocuğa ağır gelebilir. Yukarıdakiler birer örnek. Bunları hangi yaşta kullanalım?", "teklif": "İhtar bildiren nakilleri 3–8 yaş kitapçıklarına koymayalım; o yaşta müjde ve teşvik bildirenleri seçelim. İhtar bildirenler yalnız 8–12 yaş çizgi romanında ve büyüklere ayrılan sayfalarda yer alsın."}, {"id": "B1", "b": "B", "no": 1, "renk": "SARI", "uclu": [{"ad": "Cehâlet", "kitap": "Cehl / Cehâlet", "d": "tam"}, {"ad": "İlim", "kitap": "İlm", "d": "tam"}, {"ad": "Ukalâlık", "kitap": "Cerbeze (ukalâlık)", "d": "bag"}], "bulgu": "Öğrenmek cehlin ilacıdır (s. 19). Kitabın üçlüsü Belâdet · Hikmet · Cerbezedir (s. 14). Ukalâlık, Cerbezenin karşılığıdır (s. 14). Bilmediğini bilgi sanmak Cehl-i mürekkeb tarifinde geçer (s. 19).", "soru": "İlim için Cehâleti karşı uç alıp Ukalâlığı Hikmet bahsine mi bırakalım?", "teklif": "Üçlü kalsın. Ukalâlık kitapta Hikmetin fazlası olarak geçiyor; ilim de hikmet de aklın işi olduğu için İlim sayfasında fazla uç olarak kullandık. Uygun değilse İlim sayfasını yalnız cehâlet ve ilacı olan öğrenmekle anlatırız."}, {"id": "B2", "b": "B", "no": 2, "renk": "SARI", "uclu": [{"ad": "Atâlet", "kitap": "Temennî", "d": "ad"}, {"ad": "Kanaat", "kitap": "Kanâ’at", "d": "tam"}, {"ad": "Hırs", "kitap": "Mal ve mevkı’ hırsı", "d": "tam"}], "bulgu": "Çalışmadan beklemek Temennîdir (s. 31). Kitap çalışmayı kanaatle bir arada anar, doymazlığı kanaatsizliğe bağlar (s. 68–69). Verileni almamaya Taktîr der (s. 150–151).", "soru": "Kanaatin az ucunda Temennî yerine kitabın burada andığı Taktîri mi kullanalım?", "teklif": "Az uca Taktîri koyalım; kitap onu kanaat bahsinde kendisi anıyor (verileni de almamak). “Atâlet” adını kullanmayalım; Temennî, Recâ sayfasında kalsın."}, {"id": "B3", "b": "B", "no": 3, "renk": "SARI", "uclu": [{"ad": "Ayıplanmaktan Korkmak", "kitap": "Ayblanmak korkusu", "d": "bag"}, {"ad": "Cesaret", "kitap": "Şecâ’at (cesâret)", "d": "tam"}, {"ad": "Pervasız Cüret", "kitap": "Tehevvür", "d": "ad"}], "bulgu": "Kitap Cübn · Şecâ’at (cesâret) · Tehevvür üçlüsünü verir (s. 14). Ayblanmak korkusunu ayrı bir huy olarak işler (s. 28).", "soru": "Üçlüyü Cübn, Cesaret ve Tehevvür adlarıyla mı kuralım?", "teklif": "Üçlüyü kitabın verdiği adlarla kuralım: Cübn · Şecâat · Tehevvür. Ayıplanma korkusu ayrı bir huy olarak kalsın."}, {"id": "B4", "b": "B", "no": 4, "renk": "SARI", "uclu": [{"ad": "Mahviyet", "kitap": "", "d": "ad"}, {"ad": "İhlâs", "kitap": "", "d": "tam"}, {"ad": "Övülmeyi Sevmek", "kitap": "", "d": "bag"}], "bulgu": "Kitap riyâ korkusuyla ibadeti bırakmayı ele alır ve çekinmeden ihlâsla yapmayı söyler (s. 37, 39). İhlâsın zıddı Riyâdır (s. 37). Övülmeyi Sevmek ayrı bir huydur (s. 29).", "soru": "İhlâsın karşısına Riyâyı koyup ibadetten çekinmeyi hangi ifadeyle verelim?", "teklif": "Fazla uca Riyâyı koyalım; kitap onu ihlâsın zıddı sayıyor. Az uca ad koymayalım, tarifle yazalım: “riyâ olur korkusuyla ibâdeti bırakmak”. “Mahviyet” kelimesini kullanmayalım."}, {"id": "B5", "b": "B", "no": 5, "renk": "SARI", "uclu": [{"ad": "Lakayt İnanç", "kitap": "", "d": "ad"}, {"ad": "Sahih Akîde", "kitap": "Ehl-i sünnet vel-cemâ’at i’tikâdı", "d": "ad"}, {"ad": "Bid‘at Îtikâdı", "kitap": "Bid’at i’tikâdı", "d": "tam"}], "bulgu": "Din bilgilerini öğrenmeye önem vermemek anlatılır (s. 19). Kitap Ehl-i sünnet itikadı ile Bid’at itikadını karşı karşıya koyar (s. 36).", "soru": "Bu ikiliye din bilgilerini öğrenmeye önem vermemeyi üçüncü uç olarak ekleyelim mi?", "teklif": "Üçüncü uç eklemeyelim; kitaptaki gibi iki tarafla anlatalım. Öğrenmeye önem vermemek zaten İlim sayfasında geçiyor. Bu konu yalnız 8–12 yaş kitabında yer alsın."}, {"id": "B6", "b": "B", "no": 6, "renk": "SARI", "uclu": [{"ad": "Ruhbâniyet", "kitap": "Humûd (miskinlik)", "d": "ad"}, {"ad": "Takvâ", "kitap": "", "d": "tam"}, {"ad": "Hevâ-yı Nefs", "kitap": "Hevây-i nefs", "d": "tam"}], "bulgu": "Kitap nefsin arzularına uymamayı takvâ ile açıklar (s. 32). İzin verilen arzuları bırakmaya Humûd der ve bunu İffetin azı sayar (s. 157).", "soru": "Helâl arzuları bırakma örneğini İffet bahsine alıp Takvâyı nefsin arzularına uymakla mı karşılaştıralım?", "teklif": "Takvâyı nefsin arzularına uymakla karşılaştıralım. Helâl arzuları da bırakmak (Humûd) İffet sayfasında anlatılsın. “Ruhbâniyet” kelimesini kullanmayalım."}, {"id": "B7", "b": "B", "no": 7, "renk": "SARI", "uclu": [{"ad": "Taklîd ile Îman", "kitap": "Taklîd ile îmân / Îmân-ı taklîdî", "d": "tam"}, {"ad": "Tahkik", "kitap": "Îmân-ı istidlâlî", "d": "ad"}, {"ad": "Şekk", "kitap": "Şek (şübhe)", "d": "bag"}], "bulgu": "Kitap taklidî, istidlâlî ve hakikî imanı ayırır (s. 187). Delil üzerinde düşünmeyen doğru taklidin imanını sahih sayar (s. 34). Şekkin gelmemesini hakikî imanla açıklar (s. 187).", "soru": "Burada Şekk yerine kitabın sıraladığı hakikî imanı mı anlatalım?", "teklif": "Şekki çıkaralım. Kitabın sıraladığı üç dereceyi (taklîdî, istidlâlî, hakîkî îmân) “az · kararında · fazla” diye değil, üç basamak olarak anlatalım. Yalnız 8–12 yaş kitabında yer alsın."}, {"id": "B8", "b": "B", "no": 8, "renk": "SARI", "uclu": [{"ad": "Gaflet", "kitap": "", "d": "bag"}, {"ad": "İhlâs", "kitap": "", "d": "tam"}, {"ad": "Riyâ", "kitap": "", "d": "tam"}], "bulgu": "İhlâs ile Riyâ birbirinin zıddıdır (s. 37). Gaflet, kalbin Allahü teâlâyı ve âhireti hatırlamaması olarak ayrı bir yerde anlatılır (s. 177).", "soru": "İhlâsı Riyâ ile birlikte verip Gafleti ayrı bir konu olarak mı işleyelim?", "teklif": "İhlâs ile Riyâ birlikte anlatılsın, Gaflet ayrı bir konu olsun. İhlâs kitapçıklarda bir kez geçsin; bu seti 4. setle birleştirelim."}, {"id": "B9", "b": "B", "no": 9, "renk": "SARI", "uclu": [{"ad": "Ye’s", "kitap": "Ümmîdi kesmek", "d": "ad"}, {"ad": "Recâ", "kitap": "", "d": "tam"}, {"ad": "Tûl-i Emel", "kitap": "", "d": "bag"}], "bulgu": "Recâ, Allahü teâlânın rahmetinden ümit kesmemektir (s. 188). Kitap sebeplere sarılıp beklemeyi Temennî ile karşılaştırır (s. 31) ve korkusuz recâyı emîn olmak diye açıklar (s. 40). Tûl-i Emel ayrı bir huydur (s. 41). Kitap “Korkusuz recâ ve recâsız korku câiz değildir. Birincisi emîn olmak, ikincisi ümmîdsiz olmakdır” diyor (s. 40). Biz çocuğa daha kolay anlatılır diye fazla uca Temennîyi koyduk: tohumu ekmeden çiçek bekleyen bir hayvan.", "soru": "Recânın fazla ucu olarak Temennîyi kullanabilir miyiz, yoksa kitaptaki gibi “emîn olmak” mı demeliyiz?", "teklif": "Resimde Temennîyi anlatalım, çünkü çocuk için somut: tohumu ekmeden çiçek beklemek. Sayfadaki ad da Temennî olsun. “Emîn olmak” büyüklere ayrılan notta, kitabın kendi cümlesiyle verilsin. Ad “emîn olmak” olmalı derseniz öyle değiştiririz."}, {"id": "B10", "b": "B", "no": 10, "renk": "SARI", "uclu": [{"ad": "Cimrilik", "kitap": "", "d": "bag"}, {"ad": "Kanaat", "kitap": "Kanâ’at", "d": "bag"}, {"ad": "Tamâ‘", "kitap": "Tama’", "d": "bag"}], "bulgu": "Cimrilik, Sehâvetin azıdır (s. 158, 159). Kitap Tama’ın zıddını Tefvîz diye verir (s. 42). Kanaatle birlikte verileni almamak anlamındaki Taktîri anar (s. 150–151).", "soru": "Kanaati bu iki huydan ayırıp Cimrilik · Cömertlik · İsraf üçlüsünü mü kullanalım?", "teklif": "Ayıralım. Cimrilik · Cömertlik · İsraf kitabın kendi üçlüsü; ayrı sayfada dursun. Kanaat de ayrı sayfada Taktîr ve Tama’ ile anlatılsın."}, {"id": "B12", "b": "B", "no": 12, "renk": "SARI", "uclu": [{"ad": "Âlimlere Kıymet-Bilmezlik", "kitap": "", "d": "ad"}, {"ad": "Hürmet", "kitap": "Âlimlere hurmet", "d": "bag"}, {"ad": "Takdis", "kitap": "Şirk", "d": "ad"}], "bulgu": "Kitap âlimlerin kıymetini bilmemeyi (s. 65), âlime hakaret ile hürmeti karşılaştırmayı (s. 65) ve ilâhlık sıfatı yakıştırmayı (s. 12) ayrı ayrı anlatır.", "soru": "Âlime hürmetin iki ucunu âlimi küçümsemek ve ona ilâhlık sıfatı yakıştırmak diye mi verelim?", "teklif": "Çocuk kitaplarında yalnız hürmet ile kıymet bilmemeyi anlatalım. Âlime ilâhlık sıfatı yakıştırmak ağır bir konu; resme girmesin, büyüklere ayrılan notta kalsın."}, {"id": "B13", "b": "B", "no": 13, "renk": "SARI", "uclu": [{"ad": "Duyarsızlık", "kitap": "", "d": "ad"}, {"ad": "Gıpta", "kitap": "Gıbta", "d": "tam"}, {"ad": "Hased", "kitap": "", "d": "tam"}], "bulgu": "Yardım etmemek ayrı bir yerde anılır (s. 76). Kitap Gıbta ile Hasedi, başkasındaki nimetin onun elinden gitmesini isteyip istememekle ayırır (s. 73).", "soru": "Gıbta ile Hasedin yanına üçüncü uç olarak hangi tutumu koyalım?", "teklif": "Üçüncü uç koymayalım. Kitap Gıbta ile Hasedi karşılaştırıyor; biz de iki tarafla anlatalım."}, {"id": "B14", "b": "B", "no": 14, "renk": "SARI", "uclu": [{"ad": "Kayıtsızlık", "kitap": "Müdâhene", "d": "ad"}, {"ad": "Hilm", "kitap": "", "d": "bag"}, {"ad": "Hıkd", "kitap": "", "d": "bag"}], "bulgu": "Gücü yeterken kötülüğe engel olmamak Müdâhenedir (s. 103). Hıkd kin beslemektir (s. 78). Kitap Hilmin karşısına Gadabı koyar (s. 88).", "soru": "Hilmi Gadabla karşılaştırıp Kayıtsızlığı ayrı bir başlıkta mı ele alalım?", "teklif": "Hilmi, kitabın yaptığı gibi Gadabla karşılaştıralım. Kin (Hıkd) ayrı sayfada dursun; “Kayıtsızlık” bu setten çıksın."}, {"id": "B15", "b": "B", "no": 15, "renk": "SARI", "uclu": [{"ad": "Duyarsızlık", "kitap": "", "d": "ad"}, {"ad": "Şefkat", "kitap": "", "d": "bag"}, {"ad": "Şemâtet", "kitap": "", "d": "bag"}], "bulgu": "Şefkat, başkasının sıkıntısına üzülüp yardım etmektir (s. 152). Kitap acımamayı ve hastanın hâlini sormamayı anar (s. 165, 459). Şemâtet belâya sevinmektir (s. 82).", "soru": "Şefkatin karşısında acımamak ile Şemâteti ayrı uçlar olarak kullanalım mı?", "teklif": "Şefkatin karşısına acımamayı koyalım. Şemâtet (başkasının derdine sevinmek) ayrı bir kötü huy olarak anlatılsın; şefkatin fazlası gibi gösterilmesin."}, {"id": "B16", "b": "B", "no": 16, "renk": "SARI", "uclu": [{"ad": "Hicr", "kitap": "", "d": "bag"}, {"ad": "Ülfet", "kitap": "", "d": "bag"}, {"ad": "Yapışkanlık", "kitap": "", "d": "ad"}], "bulgu": "Ülfet, düşünce ve inanç uyumudur (s. 152). Kitap Hicrin karşısında barışmayı öğütler (s. 82, 83). İnsanlara musallat olmayı (s. 104) ve dostunda fazla kalmayı (s. 492) ayrı yerlerde ele alır.", "soru": "Ülfet yerine barışmayı merkeze alıp dostunu bunaltacak kadar yanında kalmayı ayrı mı anlatalım?", "teklif": "Üçlü kalsın, ama üçüncü uca ad koymayalım; tarifle yazalım: “dostunu bunaltacak kadar yanında kalmak”. Kitap bunu ziyâret âdâbında anlatıyor; Ülfetin fazlası saymamız doğru mudur?"}, {"id": "B18", "b": "B", "no": 18, "renk": "KIRMIZI", "uclu": [{"ad": "Saflık", "kitap": "", "d": "yok"}, {"ad": "Vefâ", "kitap": "", "d": "bag"}, {"ad": "Gadr", "kitap": "", "d": "bag"}], "bulgu": "Vefâ sözünde durmaktır (s. 152). Gadr, karşılıklı sözü önceden haber vermeden bozmaktır (s. 89). Kitap aldatanlardan sakınmayı tavsiye eder (s. 551). Yeniden kanma davranışı bulunamadı.", "soru": "Saflığı çıkarınca Vefâ ile Gadrın yanına kitapta bir üçüncü uç var mı?", "teklif": "“Saflık” ucunu çıkaralım; Vefâ ile Gadr iki tarafıyla anlatılsın."}, {"id": "B19", "b": "B", "no": 19, "renk": "KIRMIZI", "uclu": [{"ad": "Safdillik", "kitap": "", "d": "yok"}, {"ad": "Emanet", "kitap": "Emânet", "d": "tam"}, {"ad": "Hıyânet", "kitap": "", "d": "tam"}], "bulgu": "Kitap Emânet ile Hıyâneti zıt sayar (s. 90). Malını güvenilen kimseye bırakmayı anlatır (s. 90). Güvenilirliği bilinmeyene emanet bırakma ucu bulunamadı.", "soru": "Safdilliği çıkarınca Emânet ile Hıyânetin yanına kitapta bir üçüncü uç var mı?", "teklif": "“Safdillik” ucunu çıkaralım; Emânet ile Hıyânet iki tarafıyla anlatılsın."}, {"id": "B20", "b": "B", "no": 20, "renk": "SARI", "uclu": [{"ad": "Suskunluk", "kitap": "", "d": "ad"}, {"ad": "Sadakat", "kitap": "Sadâkat", "d": "bag"}, {"ad": "Va‘dini Bozmak", "kitap": "Va’dini bozmak", "d": "bag"}], "bulgu": "Kitap hak söylenecek yerde susmamayı ister (s. 103). Sadâkat, dostunun iyiliğini istemek ve onu korumaktır (s. 152). Va’dini bozmayı ayrı işler (s. 90).", "soru": "Sadâkatin uçları için hangi iki tutumu seçelim?", "teklif": "Bu seti bu baskıya almayalım. Kitap sadâkati iki uçla vermiyor; bizim bulduğumuz iki uç da başka bahislerden. İki ucu siz gösterirseniz ekleriz."}, {"id": "B21", "b": "B", "no": 21, "renk": "SARI", "uclu": [{"ad": "Saflık", "kitap": "", "d": "ad"}, {"ad": "Hüsn-ü Zan", "kitap": "Hüsn-i zan", "d": "tam"}, {"ad": "Sû-i Zan", "kitap": "", "d": "tam"}], "bulgu": "Kitap Hüsn-i Zan ile Sû-i Zannı karşılaştırır (s. 87, 92). Açık tehlikeye tedbirsizce girmek için ayrı bir örnek verir (s. 84).", "soru": "Saflığı bu setten çıkarıp Hüsn-i Zan ile Sû-i Zannı iki tutum olarak mı verelim?", "teklif": "Hüsn-i zan ile Sû-i zan iki tarafıyla anlatılsın. Üçüncü uç kalacaksa ad koymayalım, tarifle yazalım: “her söze hemen inanmak”."}, {"id": "B22", "b": "B", "no": 22, "renk": "SARI", "uclu": [{"ad": "Uyuşukluk", "kitap": "Humûd (uyuşukluk)", "d": "bag"}, {"ad": "Kanaat", "kitap": "Kanâ’at", "d": "tam"}, {"ad": "Mala Muhabbet", "kitap": "Mâla muhabbet", "d": "tam"}], "bulgu": "Uyuşukluk (Humûd) İffetin azıdır (s. 14). Kitap ihtiyaç kadar kazanmayı Kanaat diye adlandırır (s. 95), kanaatsizliği doymazlıkla açıklar (s. 68–69) ve fazla mal toplamayı Mâla Muhabbet bahsinde ele alır (s. 94).", "soru": "Uyuşukluğu İffet bahsine alıp Kanaatin bu ucunda Taktîri mi kullanalım?", "teklif": "Uyuşukluk İffet sayfasına gitsin. Kanaat tek sayfada, Taktîr ve mal hırsıyla anlatılsın; kitapçıklarda Kanaat bir kez geçsin."}, {"id": "B23", "b": "B", "no": 23, "renk": "SARI", "uclu": [{"ad": "Tesvîf", "kitap": "", "d": "bag"}, {"ad": "Azim", "kitap": "Sebât", "d": "ad"}, {"ad": "Telaş", "kitap": "Acele ile karâr vermek", "d": "ad"}], "bulgu": "Azm karar vermek, Sebât ise çalışırken güçlüklere dayanmaktır (s. 72, 149). Kitap Tesvîfi Musâre’at ile karşılaştırır (s. 97). Düşünmeden karar vermeyi acele, karşısını teennî diye anlatır (s. 507).", "soru": "Çalışmayı sürdürme anlamı için Sebâtı mı kullanalım, yoksa seti Tesvîf ile Musâre’at üzerine mi kuralım?", "teklif": "Seti kitabın kendi karşılaştırmasına göre kuralım: işi sonraya bırakmak (Tesvîf) ve hayırlı işte çabuk davranmak (Musâre’at). Düşünmeden karar vermek (acele) ile teennî ayrı sayfada dursun."}, {"id": "B24", "b": "B", "no": 24, "renk": "SARI", "uclu": [{"ad": "Katılık", "kitap": "Sertlik", "d": "ad"}, {"ad": "Müdârâ", "kitap": "", "d": "tam"}, {"ad": "Müdâhene", "kitap": "", "d": "tam"}], "bulgu": "Kitap tatlı dille müdârâ etmeyi ve sert söylememeyi yan yana anar (s. 492). Müdârâ ile Müdâheneyi, zararı önlemek ve çıkar için dinden vermek bakımından ayırır (s. 104).", "soru": "Katılık yerine kitabın kullandığı Sertlik adını koyalım mı?", "teklif": "“Katılık” yerine kitabın kelimesi olan “Sertlik” yazalım; üçlü böyle kalsın."}, {"id": "B25", "b": "B", "no": 25, "renk": "KIRMIZI", "uclu": [{"ad": "Pasiflik", "kitap": "", "d": "yok"}, {"ad": "Islâh", "kitap": "Dargınları barışdırmak", "d": "ad"}, {"ad": "Fitne", "kitap": "Fitne çıkarmak (söz taşımada Nemîme)", "d": "bag"}], "bulgu": "Kitap dargınları barıştırmayı öğütler (s. 460, 506). Arayı açmak ve fitne çıkarmak için söz taşımaya Nemîme der (s. 76). Barıştırabilecek kişinin seyirci kalması için dayanak bulunamadı.", "soru": "Pasifliği çıkarınca barıştırmak ile ara açmanın yanına kitapta bir üçüncü uç var mı?", "teklif": "“Pasiflik” ucunu çıkaralım; dargınları barıştırmak ile ara açmak (Nemîme) iki tarafıyla anlatılsın."}, {"id": "B26", "b": "B", "no": 26, "renk": "KIRMIZI", "uclu": [{"ad": "Uysallık", "kitap": "", "d": "yok"}, {"ad": "Müzâkere", "kitap": "Meşveret (istişâre)", "d": "ad"}, {"ad": "İnad ve Mükâbere", "kitap": "İnâd ve mükâbere", "d": "bag"}], "bulgu": "Kitap meşverette doğruyu söylemeyi ister, bildiğinin tersini söylemeyi yasaklar (s. 90). Her şeye razı görünerek fikrini saklama ucu bulunamadı. İnâd ve Mükâbere, doğruyu işitip kabul etmemektir (s. 104).", "soru": "Uysallığı çıkarınca Meşveret ile İnâdın yanına kitapta bir üçüncü uç var mı?", "teklif": "Bu seti bu baskıya almayalım. “Uysallık” ucunu kitapta bulamadık; “Müzâkere” adı da kitapta geçmiyor."}, {"id": "B27", "b": "B", "no": 27, "renk": "SARI", "uclu": [{"ad": "Nifâk", "kitap": "Nifâk (dünyâ nifâkı)", "d": "bag"}, {"ad": "Sıdk", "kitap": "", "d": "bag"}, {"ad": "Patavatsızlık", "kitap": "", "d": "ad"}], "bulgu": "Nifâk içi dışına uymamak, Sıdk sözünde doğru olmaktır (s. 105, 181). Kitap gelişigüzel konuşmamayı ve sözü tartmayı ayrı yerde öğütler (s. 22, 492).", "soru": "Sıdkın karşısına Nifâkı koyup Patavatsızlığı söz âdâbında ayrı mı işleyelim?", "teklif": "Kitap Sıdk ile Nifâkı ayrı yerlerde anlatıyor; ikisini karşı karşıya koymak bizim tercihimiz. Uygunsa iki tarafla anlatalım: içi dışı bir olmak ve içi dışına uymamak. “Patavatsızlık” adını kullanmayalım; sözü tartarak söylemek söz âdâbında ayrıca anlatılsın."}, {"id": "B28", "b": "B", "no": 28, "renk": "SARI", "uclu": [{"ad": "Harâmda Israr", "kitap": "Harâm işlemekde ısrâr", "d": "tam"}, {"ad": "Tevbe", "kitap": "", "d": "tam"}, {"ad": "Vesvese", "kitap": "Allahü teâlâya sû-i zan", "d": "ad"}], "bulgu": "Kitap tevbe ile ısrarın ortadan kalktığını söyler (s. 111). Günahının bağışlanmayacağını sanmaya Allahü teâlâya sû-i zan der ve şartlarına uygun tevbenin kabulünü bildirir (s. 92, 92–93).", "soru": "Bağışlanmayacağını sanmayı Allahü teâlâya sû-i zan adıyla ayrı bir konuda mı işleyelim?", "teklif": "Tevbeyi günahta ısrarla karşılaştıralım. “Affedilmem” diye düşünmek, kitabın verdiği adla (Allahü teâlâya sû-i zan) ve yalnız büyüklere ayrılan notta anlatılsın; çocuk sayfasında “Vesvese” denmesin."}, {"id": "B29", "b": "B", "no": 29, "renk": "SARI", "uclu": [{"ad": "Müslümâna Bedduâ", "kitap": "Müslimâna beddüâ", "d": "tam"}, {"ad": "Dua", "kitap": "Düâ", "d": "tam"}, {"ad": "Aşırı Medh ü Senâ", "kitap": "", "d": "ad"}], "bulgu": "Kitap kötü dua karşısında nimetlerin artması için dua etmeyi önerir (s. 107). Uymayan övücü adları yalan sayar (s. 107).", "soru": "Asılsız övgüyü ayrı işleyip dua setini hayır duası ile beddua üzerinden mi kuralım?", "teklif": "Dua sayfası hayır duası ile beddua üzerine kurulsun; asılsız övgü ayrı bir konu olsun."}, {"id": "B30", "b": "B", "no": 30, "renk": "SARI", "uclu": [{"ad": "Gıybet", "kitap": "Gîbet", "d": "bag"}, {"ad": "Hikmetli Beyan", "kitap": "Emr-i ma’rûf", "d": "ad"}, {"ad": "Sükût-u Hakk", "kitap": "", "d": "ad"}], "bulgu": "Kitap tatlı dille nasihati Emr-i Ma’rûf diye anar (s. 194), hakkı söyleyecek yerde susmayı ele alır (s. 103) ve gıybeti ayrı tarif eder (s. 112).", "soru": "Hikmetli Beyan yerine Emr-i Ma’rûf deyip hakkı söyleyecek yerde susmayı az uca mı alalım?", "teklif": "Fazîletin adı Emr-i ma’rûf olsun; hakkı söyleyecek yerde susmak az uçta dursun. Gıybet ayrı sayfada anlatılsın."}, {"id": "B31", "b": "B", "no": 31, "renk": "SARI", "uclu": [{"ad": "Aşağılık", "kitap": "Tezellül (aşağılık)", "d": "tam"}, {"ad": "Tevâzu", "kitap": "Tevâdu’", "d": "tam"}, {"ad": "Ucb (Kendini Beğenme)", "kitap": "Ucb (kendini beğenmek)", "d": "bag"}], "bulgu": "Kitap Aşağılığı Tezellül diye anar (s. 50) ve Tevâzu ile ilişkilendirir (s. 67, 158). Tevâzunun zıddı Kibir (s. 48), Ucbun zıddı Minnettir (s. 70).", "soru": "Aşağılık için Tezellül adını ve az uçtaki yerini koruyup Ucb yerine Kibri mi koyalım?", "teklif": "Tezellül · Tevâzu · Kibir olsun; bu, kitabın kendi verdiği üçlüdür. Ucb ayrı bir huy olarak kalsın. Tevâzu kitapçıklarda bir kez geçsin."}, {"id": "B32", "b": "B", "no": 32, "renk": "SARI", "uclu": [{"ad": "Tefekkür Etmemek", "kitap": "", "d": "tam"}, {"ad": "Tefekkür", "kitap": "", "d": "tam"}, {"ad": "Vesvese", "kitap": "", "d": "bag"}], "bulgu": "Tefekkür Etmemek başlığı altında düşünmenin ne olduğu anlatılır (s. 105, 107). Vesvese ayrı bir yerde zararlı şüphe ve kuruntu diye tanımlanır (s. 403).", "soru": "Vesveseyi ayrı işleyip tefekkür konusunda kitabın verdiği iki tutumla mı kalalım?", "teklif": "Tefekkür etmek ve etmemek iki tarafıyla anlatılsın; Vesvese ayrı bir konu olsun."}, {"id": "B33", "b": "B", "no": 33, "renk": "SARI", "uclu": [{"ad": "Tövbe Etmemek", "kitap": "Tevbe etmemek", "d": "tam"}, {"ad": "Tevbe", "kitap": "", "d": "tam"}, {"ad": "Umutsuzluk", "kitap": "Ümmîdini kesmek", "d": "ad"}], "bulgu": "Kitap Tevbe Etmemek bahsinde tevbeyi tarif eder (s. 115). Ümit kesmeyi ayrı bir yerde ele alır (s. 312) ve karşısında Recâyı tanımlar (s. 188).", "soru": "Ümit kesmeyi Recâ bahsine alıp Tevbeyi iki tutum olarak mı verelim?", "teklif": "Tevbe iki tarafıyla anlatılsın; ümit kesmek Recâ sayfasında dursun. Tevbe kitapçıklarda bir kez geçsin; bu seti 28. setle birleştirelim."}, {"id": "B34", "b": "B", "no": 34, "renk": "KIRMIZI", "uclu": [{"ad": "Tecrid", "kitap": "", "d": "yok"}, {"ad": "Hubb-i Fillah ve Buğd-ı Fillah", "kitap": "", "d": "tam"}, {"ad": "Fasıkları Sevmek", "kitap": "Fâsıkları sevmek", "d": "tam"}], "bulgu": "Kitap Allah için sevmeyi ve sevmemeyi tarif eder (s. 83, 98). İyi kişilerle dostluğu öğütler (s. 99), herkesten çekilmeyi fitne şartında anlatır (s. 100). İyi dostlardan sebepsizce uzaklaşma ucu bulunamadı.", "soru": "Tecridi çıkarınca bu setin iki tutumuna kitapta bir üçüncü uç var mı?", "teklif": "“Tecrid” ucunu çıkaralım; iki tarafıyla anlatalım. Bu konu yalnız 8–12 yaş kitabında yer alsın."}, {"id": "B35", "b": "B", "no": 35, "renk": "SARI", "uclu": [{"ad": "Suskunluk", "kitap": "", "d": "ad"}, {"ad": "Hikmetli Beyan", "kitap": "", "d": "ad"}, {"ad": "Kötü Lakap Takmak", "kitap": "Müslimâna kötü ism takmak", "d": "ad"}], "bulgu": "Kitap incitici söze gıybet örneğinde sözle engel olmayı (s. 114), nasihatte tatlı dili (s. 98) ve kötü isim takmayı (s. 107) ele alır.", "soru": "Incitici söz karşısında susmak ile incitmeden uyarmak için hangi adları kullanalım?", "teklif": "Bu seti 30. setle birleştirelim; konu aynı: yerinde ve tatlı dille söylemek. Kötü lakap takmak ayrı bir kötü huy olarak anlatılsın."}, {"id": "B36", "b": "B", "no": 36, "renk": "KIRMIZI", "uclu": [{"ad": "Saflık", "kitap": "", "d": "yok"}, {"ad": "Af", "kitap": "Afv", "d": "tam"}, {"ad": "Özrü Red Etmek", "kitap": "", "d": "tam"}], "bulgu": "Kitap affetmekle özrü reddetmeyi aynı bahiste karşılaştırır (s. 108). Genel tedbir öğüdü vardır (s. 458). Affettikten sonra yine tedbirsiz davranma ucu bulunamadı.", "soru": "Saflığı çıkarınca Af ile Özrü Red Etmenin yanına kitapta bir üçüncü uç var mı?", "teklif": "“Saflık” ucunu çıkaralım; affetmek ile özrü reddetmek iki tarafıyla anlatılsın."}, {"id": "B37", "b": "B", "no": 37, "renk": "SARI", "uclu": [{"ad": "Kur’ân-ı kerîmden Uzaklık", "kitap": "", "d": "ad"}, {"ad": "Doğru Tefsir", "kitap": "Rivâyet ile tefsîr", "d": "ad"}, {"ad": "Kur’ân-ı kerîmi Yanlış Tefsir Etmek", "kitap": "Kur’ân-ı kerîmi yanlış tefsîr etmek", "d": "tam"}], "bulgu": "Kitap Kur’ân-ı kerîmi okurken emirlerini düşünmemeyi (s. 416) ve öğrendikten sonra okumayı unutmayı (s. 312) ele alır. Rivayetle tefsiri kendi görüşüyle tefsir etmekten ayırır (s. 109).", "soru": "Bu bahsi rivayetle tefsir ve yanlış tefsirle sınırlayıp Kur’ân-ı kerîme ilgisizliği ayrı mı işleyelim?", "teklif": "Bu konu çocuk kitaplarına girmesin; tefsîr bahsi bu yaşların konusu değil. Uygun görürseniz yalnız büyüklere ayrılan sayfada bir cümleyle anılsın."}];
+const ILKE = {"m": "İyi huyların hepsi vasatî [ortalama] mikdârlardır. Herbirinin aşırı veyâ az olması, birer kötü huy olur. Bu muhtelif kötü huylar için, belki her lisânda, ism bile bulunmaz.", "s": 157};
+const KITAPCIK = [
+  ['1', 'Azıcık ile Fazlacık', '5–9 yaş · hikâye', 'Hamster hep azını yapar, köpek hep fazlasını; kedi kararında olanı gösterir.'],
+  ['2', 'Kalp Hekimi Hortum', '6–10 yaş · muayenehane', 'Hayvanlar fil hekime gelir: şikâyet, teşhis, ilaç.'],
+  ['3', 'İbre Ortada!', '8–12 yaş · çizgi roman', 'Emir ile Zeynep’in başından geçenler; her bölümün sonunda bir ibre sayfası.'],
+  ['4', '30 Günde 30 Güzel Huy', '4–8 yaş · günde bir huy', 'Önce kendim, sonra çevrem, sonra Rabbim.'],
+  ['5', 'Bir Bakışta Güzel Ahlâk', '3–6 yaş · yazısız', 'Sayfada yalnız resim, huyun adı ve bardak işareti: yarım, tam, taşan.'],
+];
+const el = (ad, sinif, metin) => { const e = document.createElement(ad); if (sinif) e.className = sinif; if (metin != null) e.textContent = metin; return e; };
+const $ = s => document.querySelector(s);
+
+/* ---------- örnek sayfalar ---------- */
+KITAPCIK.forEach(([no, ad, tur, acik]) => {
+  const f = el('figure', 'ornek'), c = el('div', 'cerceve'), i = el('img');
+  i.src = 's/' + no + '.jpg?v=12141101'; i.alt = ad + ': örnek sayfa (taslak)'; i.loading = 'lazy';
+  c.append(i); const k = el('figcaption'); k.append(el('b', '', no + '. ' + ad), el('span', '', tur + '. ' + acik));
+  f.append(c, k); f.onclick = () => { $('#buyut img').src = i.src; $('#buyut').style.display = 'flex'; };
+  $('#ornekler').append(f);
+});
+$('#buyut').onclick = () => $('#buyut').style.display = 'none';
+addEventListener('keydown', e => { if (e.key === 'Escape') $('#buyut').style.display = 'none'; });
+{ const b = $('#ilke'); b.append(el('span', '', '“' + ILKE.m + '”'), el('cite', '', 'İslâm Ahlâkı, s. ' + ILKE.s)); }
+
+/* ---------- kayıt: Ders Odası Firebase, anonim giriş ----------
+   Her görüş: do-odalar/<oda>/kisiler/<kisi>-<soru>[-pN] = {m: JSON{ad, s, k, metin, t, kisi, p, n}}
+   (tek kayıt en çok 2000 harf alıyor; uzun yazı parçalara bölünür)
+   İşlendi notu: zd<kisi>-<soru> = {m: JSON{tur:'durum', id, cevap, t}}  (oku.py yazar) */
+const FB = {k: 'AIzaSyCr9eR9eEbLdc-KpTGdObr4wIE86K1eFM0', db: 'https://ders-odasi-raufenc-default-rtdb.europe-west1.firebasedatabase.app', oda: 'ahlk7q2m9x'};
+const LS = 'ahlak-danisma-v1', PARCA = 800, WA = '905056750085';
+let yerel = {}; try { yerel = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) {}
+if (!yerel.kisi) yerel.kisi = Math.random().toString(36).slice(2, 8);
+yerel.c = yerel.c || {};
+const sakla = () => { try { localStorage.setItem(LS, JSON.stringify(yerel)); return true; } catch (e) { return false; } };
+sakla();
+let tok = null, tokZ = 0;
+async function token() {
+  if (tok && Date.now() - tokZ < 45 * 60e3) return tok;
+  const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + FB.k, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{"returnSecureToken":true}'});
+  const d = await r.json(); if (!d.idToken) throw new Error('giriş'); tok = d.idToken; tokZ = Date.now(); return tok;
+}
+const adres = (yol, t) => `${FB.db}/do-odalar/${FB.oda}/kisiler${yol}.json?auth=${t}`;
+async function koy(anahtar, nesne, kapanis) {
+  const t = await token();
+  const r = await fetch(adres('/' + anahtar, t), {method: 'PUT', keepalive: !!kapanis, body: nesne === null ? 'null' : JSON.stringify({m: JSON.stringify(nesne)})});
+  if (!r.ok) throw new Error(r.status);
+}
+let HEPSI = {}, DURUM = {};
+async function cek() {
+  try {
+    const t = await token(), d = await (await fetch(adres('', t))).json() || {};
+    const H = {}, D = {};
+    for (const [k, v] of Object.entries(d)) { try { const n = JSON.parse(v.m); if (n.tur === 'durum') D[n.id] = n; else (H[n.kisi + '-' + n.s] = H[n.kisi + '-' + n.s] || []).push(n); } catch (e) {} }
+    HEPSI = {};
+    for (const [k, p] of Object.entries(H)) { p.sort((a, b) => (a.p || 0) - (b.p || 0)); HEPSI[k] = {...p[0], metin: p.map(x => x.metin || '').join('')}; }
+    DURUM = D; goruslerCiz();
+  } catch (e) {}
+}
+const bekleyen = {};
+function gonder(id, kapanis) {
+  clearTimeout(bekleyen[id]);
+  const c = yerel.c[id]; if (!c) return;
+  const anahtar = yerel.kisi + '-' + id, metin = (c.metin || '').trim(), bos = !metin && !c.k;
+  const parca = []; for (let i = 0; i < metin.length; i += PARCA) parca.push(metin.slice(i, i + PARCA));
+  if (!parca.length) parca.push('');
+  const eski = c.n || 1; c.n = bos ? 1 : parca.length;
+  const isler = bos ? [koy(anahtar, null, kapanis)] : parca.map((m, i) => koy(anahtar + (i ? '-p' + i : ''), {ad: yerel.ad || '', s: id, k: c.k || '', metin: m, t: c.t, kisi: yerel.kisi, p: i, n: parca.length}, kapanis));
+  for (let i = bos ? 1 : parca.length; i < eski; i++) isler.push(koy(anahtar + '-p' + i, null, kapanis));
+  durumYaz(id, 'Kaydediliyor…');
+  return Promise.all(isler).then(() => {
+    c.bekliyor = false; sakla(); durumYaz(id, bos ? '' : 'Kaydedildi ✓', 'ok');
+    if (bos) delete HEPSI[anahtar]; else HEPSI[anahtar] = {ad: yerel.ad || '', s: id, k: c.k || '', metin, t: c.t, kisi: yerel.kisi};
+    goruslerCiz(id); sayac();
+  }).catch(() => { c.bekliyor = true; sakla(); durumYaz(id, 'Bağlantı yok. Yazdığınız bu cihazda saklı; kendiliğinden yeniden denenecek.', 'hata'); bekleyen[id] = setTimeout(() => gonder(id), 9000); });
+}
+function degisti(id, alan, deger, hemen) {
+  const c = yerel.c[id] = yerel.c[id] || {};
+  c[alan] = deger; c.t = Date.now(); c.bekliyor = true;
+  if (!sakla()) durumYaz(id, 'Tarayıcı saklayamıyor (gizli sekme olabilir). Yazdığınızı ayrıca bir yere kopyalayın.', 'hata');
+  clearTimeout(bekleyen[id]); bekleyen[id] = setTimeout(() => gonder(id), hemen ? 0 : 900);
+  sayac(); suz();
+}
+function durumYaz(id, metin, sinif) { const d = document.getElementById('d-' + id); if (d) { d.textContent = metin; d.className = 'durum' + (sinif ? ' ' + sinif : ''); } }
+
+/* ---------- soru kartları ---------- */
+const UC_AD = ['az', 'orta', 'cok'], UC_YAZI = ['az', 'kararında', 'fazla'];
+const CIP = {tam: 'kitapta var', ad: 'adı bizden', bag: 'bağı bizden', yok: 'kitapta bulamadık'};
+const SECENEK = {A: [['uygun', 'Teklif uygun'], ['degil', 'Uygun değil']], B: [['uygun', 'Teklif uygun'], ['tablo', 'Tablodaki gibi kalsın'], ['degil', 'İkisi de değil']]};
+const SECIM_AD = {uygun: 'Teklif uygun', degil: 'Uygun değil', tablo: 'Tablodaki gibi kalsın'};
+function cevapKutusu(id, bolum, yerTutucu) {
+  const k = el('div', 'cevap'), c = yerel.c[id] || {};
+  if (bolum) {
+    const s = el('div', 'secenek');
+    SECENEK[bolum].forEach(([kod, yazi]) => { const b = el('button', c.k === kod ? 'on' : '', yazi); b.type = 'button'; b.dataset.k = kod; b.setAttribute('aria-pressed', c.k === kod);
+      b.onclick = () => { const yeni = (yerel.c[id] || {}).k === kod ? '' : kod; s.querySelectorAll('button').forEach(x => { const on = x.dataset.k === yeni; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); degisti(id, 'k', yeni, true); };
+      s.append(b); });
+    k.append(s);
+  }
+  const t = el('textarea'); t.value = c.metin || ''; t.placeholder = yerTutucu; t.setAttribute('aria-label', 'Görüşünüz'); t.maxLength = 6000;
+  t.oninput = () => degisti(id, 'metin', t.value);
+  const d = el('div', 'durum'); d.id = 'd-' + id;
+  const g = el('div', 'gorusler'); g.id = 'g-' + id;
+  k.append(t, d, g); return k;
+}
+SORULAR.forEach(s => {
+  const k = el('article', 'kart'); k.id = s.id; k.dataset.id = s.id;
+  if (s.b === 'A') {
+    k.append(el('div', 'no', 'GENEL ' + s.no), el('h3', '', s.baslik));
+    if (s.kitapta.length) { k.append(el('span', 'etiket', 'Kitapta')); s.kitapta.forEach(a => { const b = el('blockquote'); b.append(el('span', '', '“' + a.m + '”'), el('cite', '', 'İslâm Ahlâkı, s. ' + a.s)); k.append(b); }); }
+  } else {
+    k.append(el('div', 'no', 'SET ' + s.no));
+    const u = el('div', 'uclu');
+    s.uclu.forEach((x, i) => { const c = el('div', 'uc ' + UC_AD[i] + (x.d === 'yok' ? ' yok' : x.d !== 'tam' ? ' eksik' : ''));
+      c.append(el('small', '', UC_YAZI[i]), el('b', '', x.ad)); if (x.kitap) c.append(el('i', '', 'kitapta: ' + x.kitap)); c.append(el('span', 'cip', CIP[x.d])); u.append(c); });
+    k.append(u, el('span', 'etiket', 'Kitapta bulduğumuz'), el('p', 'bulgu', s.bulgu));
+  }
+  k.append(el('span', 'etiket', 'Sorumuz'), el('p', 'soru', s.soru));
+  const t = el('div', 'teklif'); t.append(el('span', 'etiket', 'Bizim teklifimiz'), el('span', '', s.teklif)); k.append(t);
+  k.append(cevapKutusu(s.id, s.b, 'İstediğinizi yazın…'));
+  $(s.b === 'A' ? '#liste-a' : '#liste-b').append(k);
+});
+$('#genel-kutu').append(cevapKutusu('genel', null, 'Buraya yazın…'));
+
+/* ---------- herkesin görüşleri ---------- */
+function goruslerCiz(yalniz) {
+  const kume = {};
+  for (const [a, n] of Object.entries(HEPSI)) (kume[n.s] = kume[n.s] || []).push([a, n]);
+  (yalniz ? [yalniz] : [...SORULAR.map(s => s.id), 'genel']).forEach(id => {
+    const g = document.getElementById('g-' + id); if (!g) return; g.textContent = '';
+    const liste = (kume[id] || []).sort((x, y) => (x[1].t || 0) - (y[1].t || 0));
+    if (!liste.length) return;
+    g.append(el('span', 'etiket', 'Yazılan görüşler'));
+    liste.forEach(([a, n]) => {
+      const d = el('div', 'gorus'), kim = el('div', 'kim');
+      kim.append(el('b', '', n.ad || 'İsimsiz'), document.createTextNode(n.kisi === yerel.kisi ? ' (siz)' : ''));
+      if (n.k) kim.append(el('span', 'secim ' + n.k, SECIM_AD[n.k] || n.k));
+      d.append(kim); if (n.metin) d.append(el('p', '', n.metin));
+      const z = DURUM[a]; if (z) { const i = el('div', 'islendi'); i.append(el('b', '', 'İşlendi ✓ '), document.createTextNode(z.cevap || '')); d.append(i); }
+      g.append(d);
+    });
+  });
+}
+function sayac() {
+  const n = SORULAR.filter(s => { const c = yerel.c[s.id]; return c && (c.k || (c.metin || '').trim()); }).length;
+  $('#sayac').textContent = n ? `${SORULAR.length} sorudan ${n}’ine yazdınız` : `${SORULAR.length} soru`;
+}
+let suzgec = 'hepsi';
+function suz() { document.querySelectorAll('.kart').forEach(k => { const c = yerel.c[k.dataset.id]; k.classList.toggle('gizli', suzgec === 'bos' && !!(c && (c.k || (c.metin || '').trim())) && document.activeElement.closest('.kart') !== k); }); }
+document.querySelectorAll('button.suz').forEach(b => b.onclick = () => { suzgec = b.dataset.s; document.querySelectorAll('button.suz').forEach(x => x.classList.toggle('on', x === b)); suz(); });
+
+/* ---------- ad, bitiş ---------- */
+const adEl = $('#ad'); adEl.value = yerel.ad || ''; let adSaat = null;
+adEl.oninput = () => { yerel.ad = adEl.value.trim().slice(0, 60); sakla(); clearTimeout(adSaat); adSaat = setTimeout(() => Object.keys(yerel.c).forEach(id => { const c = yerel.c[id]; if (c.k || (c.metin || '').trim()) gonder(id); }), 1500); };
+function dokum() {
+  const sat = ['İslâm Ahlâkı kitapçıkları: görüşlerim' + (yerel.ad ? ' (' + yerel.ad + ')' : ''), ''];
+  [...SORULAR, {id: 'genel'}].forEach(s => { const c = yerel.c[s.id]; if (!c || !(c.k || (c.metin || '').trim())) return;
+    sat.push((s.id === 'genel' ? 'Eklemek istediklerim' : s.b === 'A' ? 'Genel ' + s.no + ' (' + s.baslik + ')' : 'Set ' + s.no + ' (' + s.uclu.map(u => u.ad).join(' · ') + ')') + ': ' + [SECIM_AD[c.k], (c.metin || '').trim()].filter(Boolean).join('. ')); });
+  return sat.join('\n');
+}
+$('#haber').onclick = e => { e.currentTarget.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('İslâm Ahlâkı danışma sayfasına görüşlerimi yazdım.' + (yerel.ad ? ' ' + yerel.ad : '')); };
+$('#kopyala').onclick = async () => { const d = $('#son-durum'); try { await navigator.clipboard.writeText(dokum()); d.textContent = 'Kopyalandı.'; d.className = 'durum ok'; } catch (e) { d.textContent = 'Kopyalanamadı; metni elle seçin.'; d.className = 'durum hata'; } };
+
+/* ---------- başlangıç ---------- */
+sayac(); cek(); setInterval(() => { if (document.visibilityState === 'visible') cek(); }, 90e3);
+Object.keys(yerel.c).forEach(id => { if (yerel.c[id].bekliyor) gonder(id); });
+token().catch(() => {});
+const kapanis = () => Object.keys(bekleyen).forEach(id => { if (yerel.c[id] && yerel.c[id].bekliyor && tok) gonder(id, true); });
+addEventListener('pagehide', kapanis);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') kapanis(); });
+</script>
+</body>
+</html>
