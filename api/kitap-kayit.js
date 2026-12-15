@@ -8,7 +8,7 @@ import { kokenIzinli, istekKokeni, istekHostu, corsKokeni } from '../lib/guvenli
 import { kayitYaz, kayitOku } from '../lib/kitap-kayit.js';
 
 const IZINLI = ['https://raufenc.github.io', 'https://raufenc.com', 'https://www.raufenc.com'];
-const OLAYLAR = new Set(['acilis', 'pdf', 'malzeme', 'kur', 'eslesme', 'claude', 'paket', 'kaydet', 'hata']);
+const OLAYLAR = new Set(['acilis', 'pdf', 'malzeme', 'kur', 'bol', 'eslesme', 'claude', 'paket', 'kaydet', 'hata']);
 const VURUS = new Map();
 
 function basliklar(origin, izinli) {
