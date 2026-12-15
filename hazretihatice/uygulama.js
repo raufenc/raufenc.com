@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ADRES = 'raufenc.com/hazretihatice';
 // Kitabın Misvâk'taki ürün sayfası açılınca yalnız bu satır değişir.
-const SATIN = 'https://www.misvakkitap.com/arama?q=hazreti+hatice';
+const SATIN = 'https://www.kitapyurdu.com/kitap/islamda-kadinin-izzeti-hz-hatice-ra/778773.html?publisher_id=1723';
 const TOPLAM = 144;
 
 // ---------- veri eşlemeleri ----------
@@ -194,7 +194,7 @@ adimKutu.innerHTML = ADIM.map((A, i) => {
     <div class="son-kitap"><img src="img/kapak.jpg" alt="" width="565" height="927" loading="lazy"><div>
       <p>Bu yolculuk kitabın yalnız bir kısmına dokundu. Rivayetlerin tartılışı, Hatice validemizin hatırası ve kaside kitapta, bütünüyle.</p>
       <div class="kart-alt"><a class="dugme ana" href="#kitabin-ici">Kitabın 144 sayfası ↓</a></div>
-      <a class="son-bag" href="${SATIN}" target="_blank" rel="noopener">Misvâk Neşriyat’ta incele</a>
+      <a class="son-bag" href="${SATIN}" target="_blank" rel="noopener">Kitapyurdu’nda incele</a>
     </div></div>
     <p class="son-diger"><a class="son-bag" href="kervan/">Kervan grubuna katıl</a><button class="son-bag" type="button" data-serbest>Haritayı kendin gez</button></p>
   </div></article>`;
@@ -425,7 +425,7 @@ function sayfaGoster(n, kaydir){
   if (n >= 131 && n <= 135) h += `<div class="kart-alt"><a class="dugme" href="#kaside">Kasideye git</a></div>`;
   const dn = Object.entries(V.dipnot).filter(([k, v]) => v[1] === n).map(([k]) => +k);
   if (dn.length) h += `<p class="kicker" style="margin-top:14px">Bu sayfanın dipnotları</p><div class="kart-alt" style="margin-top:4px">${dnDugmeleri(dn)}</div>`;
-  if (!SITEDE.has(n) && !EK_SAYFA[n]) h += `<p class="kitapta">Bu sayfanın cümleleri sitede yok, kitapta. <a href="${SATIN}" target="_blank" rel="noopener">Misvâk Neşriyat →</a></p>`;
+  if (!SITEDE.has(n) && !EK_SAYFA[n]) h += `<p class="kitapta">Bu sayfanın cümleleri sitede yok, kitapta. <a href="${SATIN}" target="_blank" rel="noopener">Kitapyurdu’nda incele →</a></p>`;
   K.innerHTML = h;
   if (SITEDE.has(n)) gorduEkle([n]);
   if (kaydir) K.scrollIntoView({behavior: 'smooth', block: 'nearest'});
