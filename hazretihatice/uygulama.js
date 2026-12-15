@@ -193,9 +193,10 @@ adimKutu.innerHTML = ADIM.map((A, i) => {
     <p class="ozet">Hatice validemizin defnedildiği Hacûn, yıllar sonra fetih sancağının dikildiği tepe oldu. Kitabın Sonuç bölümü bu sahneyle açılır (s. 129).</p>
     <div class="son-kitap"><img src="img/kapak.jpg" alt="" width="565" height="927" loading="lazy"><div>
       <p>Bu yolculuk kitabın yalnız bir kısmına dokundu. Rivayetlerin tartılışı, Hatice validemizin hatırası ve kaside kitapta, bütünüyle.</p>
-      <div class="kart-alt"><a class="dugme ana" href="#kitabin-ici">Kitabın 144 sayfası ↓</a><a class="dugme" href="${SATIN}" target="_blank" rel="noopener">Misvâk Neşriyat</a></div>
+      <div class="kart-alt"><a class="dugme ana" href="#kitabin-ici">Kitabın 144 sayfası ↓</a></div>
+      <a class="son-bag" href="${SATIN}" target="_blank" rel="noopener">Misvâk Neşriyat’ta incele</a>
     </div></div>
-    <div class="kart-alt"><a class="dugme ana" href="kervan/">Kervan grubuna katıl</a><button class="dugme" data-serbest>Haritayı kendin gez</button></div>
+    <p class="son-diger"><a class="son-bag" href="kervan/">Kervan grubuna katıl</a><button class="son-bag" type="button" data-serbest>Haritayı kendin gez</button></p>
   </div></article>`;
   const d = DURAK[A.d], liste = A.a || d.alintilar.map((_, j) => j);
   const ol = d.olcek === 'mekke' ? 'Mekke' : 'Bölge';
@@ -310,7 +311,8 @@ function durakAc(id){
   if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 
-import('./uc/sahne.js?v=3').then(m => m.kur({tuval: $('#tuval'), katman: $('#etiketler'), onYerSec: id => durakAc(id)})).then(s => {
+const ustPay = () => { const z = $('#zaman'), u = $('#ust'); return innerWidth < 760 && z && !z.classList.contains('gizli') ? z.offsetTop + z.offsetHeight + 4 : (u ? u.offsetHeight : 0); };
+import('./uc/sahne.js?v=4').then(m => m.kur({tuval: $('#tuval'), katman: $('#etiketler'), onYerSec: id => durakAc(id), ustPay})).then(s => {
   $('#yukleniyor').remove();
   if (!s) { kutu.classList.add('webgl-yok'); if (ACILIS && ACILIS.aktif()) ACILIS.hazir(null); return; }
   S = s;

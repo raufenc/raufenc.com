@@ -10,7 +10,7 @@ const kolay = u => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EM = 2.1, EB = 18;   // Mekke yakın planı ve bölge için yükselti abartısı
 
-export async function kur({ tuval, katman, onYerSec }) {
+export async function kur({ tuval, katman, onYerSec, ustPay = () => 0 }) {
   const A = await fetch(new URL('arazi.json', import.meta.url)).then(r => r.json());
   const C = A.C, [MX0, MY0] = A.merkez;
   const dunya = (lon, lat) => {
@@ -306,7 +306,7 @@ export async function kur({ tuval, katman, onYerSec }) {
   function etiketGuncelle() {
     const W = katman.clientWidth, H = katman.clientHeight;
     const sirali = [...etiketler].sort((a, b) => (b.secili - a.secili) || (ONCELIK[b.tur] - ONCELIK[a.tur]));
-    const kutular = [];
+    const kutular = [], pay = serbest ? 0 : ustPay();   // üst çubuğun kapladığı şerit
     for (const e of sirali) {
       const olc = e.olcek === 'mekke' ? 'mekke' : 'bolge';
       let hedefGor = (olc === kip) ? 1 : 0;
@@ -321,6 +321,7 @@ export async function kur({ tuval, katman, onYerSec }) {
       const sx = (_v.x * .5 + .5) * W, sy = (-_v.y * .5 + .5) * H;
       e.el.style.transform = `translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`;
       let goster = ic && e.gor;
+      if (goster && !e.secili && sy - 14 < pay) goster = false;
       if (goster) {
         const gen = (e.genis ??= (e.ad.length + (e.sayfa ? e.sayfa.length + 3 : 0)) * 8.6 + 24);
         const k = e.tur === 'bolge' || e.tur === 'deniz' ? [sx - gen * .8, sy - 10, sx + gen * .8, sy + 10]

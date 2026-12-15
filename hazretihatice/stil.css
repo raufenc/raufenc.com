@@ -406,3 +406,13 @@ body.acilista .ust,body.acilista .tel-cubuk,body.acilista .zaman,body.acilista #
 .kv-m b{display:block;font:600 12px var(--kondanse);letter-spacing:.04em;color:var(--kirmizi)}
 @keyframes kv-gel{to{opacity:1;transform:none}}
 @media (max-width:700px){.kervan-tanit .kv-ic{grid-template-columns:1fr}.kv-tel{max-width:360px;justify-self:center;width:100%}}
+
+/* ---------- v10: harita üstünde üst çubuk perdesi, sade yolculuk sonu ---------- */
+.ust::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,color-mix(in srgb,var(--kagit) 94%,transparent) 0,color-mix(in srgb,var(--kagit) 76%,transparent) 55%,transparent);transition:opacity .3s}
+.ust.dolu::before{opacity:0}
+@media(max-width:759px){.ust::before{inset:0 0 -4px;background:linear-gradient(to bottom,color-mix(in srgb,var(--kagit) 94%,transparent) 0,color-mix(in srgb,var(--kagit) 82%,transparent) 70%,transparent)}}
+.adim-son h2{margin-bottom:8px}
+.son-kitap .kart-alt{margin-top:12px}
+.son-bag{display:inline-block;font:400 13.5px var(--kondanse);letter-spacing:.06em;color:var(--kirmizi);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;background:none;border:0;padding:10px 0;margin:0;cursor:pointer}
+.son-bag:hover{color:var(--murekkep)}
+.son-diger{display:flex;flex-wrap:wrap;gap:0 24px;margin:10px 0 0;padding-top:4px;border-top:1px solid var(--cizgi)}
