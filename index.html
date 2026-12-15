@@ -971,7 +971,7 @@
     .eserler-head .section-label { justify-content: center; }
     .eserler-sub { margin-top: 14px; font-size: 15px; color: var(--text-secondary); line-height: 1.75; }
     .eserler-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px; position: relative; z-index: 1;
     }
     .eser {
@@ -999,26 +999,9 @@
     .book3d:hover .bk-arka-2 { transform: translateZ(-6px) translateX(46px) rotate(7deg); }
     .book3d:hover .bk-arka-3 { transform: translateZ(-14px) translateX(88px) rotate(13deg); }
     .eser-iyilik .bk { margin-right: 50px; }
-    /* Yeni çıkan eser: tam satır, yatay */
-    .eser-yeni { grid-column: 1 / -1; flex-direction: row; border-color: var(--warm); }
-    .eser-yeni .eser-kapak { flex: 0 0 300px; display: flex; align-items: center; border-bottom: 0; border-right: 1px solid var(--border); }
-    .eser-yeni .bk { width: 180px; aspect-ratio: 240 / 342; }
-    .eser-hatice .bk { aspect-ratio: 240 / 373; }
-    .eser-yeni .eser-govde { padding: 30px 32px 30px; }
-    .eser-yeni .eser-ad a { color: inherit; text-decoration: none; }
-    .eser-yeni .eser-ad a:hover { color: var(--warm); }
-    .eser-yeni .eser-btns { margin-top: 0; }
-    .eser-yeni .eser-btns .btn { flex: 0 1 auto; }
     .eser-rozet { display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 4px; background: #a4452c; color: #fff; font-weight: 600; letter-spacing: .06em; }
     .eser-seref { margin-top: 14px; padding: 10px 14px; border-left: 3px solid var(--warm); background: var(--warm-soft); border-radius: 0 8px 8px 0; font-family: var(--font-display); font-style: italic; font-size: 16.5px; color: var(--text); }
     .eser-seref::after { content: ' — ' attr(data-imza); font-style: normal; font-size: 13px; color: var(--muted2); }
-    @media (max-width: 860px) {
-      .eser-yeni { flex-direction: column; }
-      .eser-yeni .eser-kapak { flex: none; justify-content: center; border-right: 0; border-bottom: 1px solid var(--border); }
-      .eser-yeni .bk { width: 150px; }
-      .eser-yeni .eser-govde { padding: 24px 24px 26px; }
-      .eser-yeni .eser-btns { margin-top: auto; }
-    }
     .eser-govde { display: flex; flex-direction: column; flex: 1; padding: 24px 24px 26px; }
     .eser-yayin {
       font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
@@ -1047,6 +1030,36 @@
     .eser-ciltler { margin-top: 14px; font-size: 12.5px; color: var(--muted2); }
     .eser-ciltler a { color: var(--warm); text-decoration: none; border-bottom: 1px solid transparent; }
     .eser-ciltler a:hover { border-bottom-color: var(--warm); }
+    .eser-ad a { color: inherit; text-decoration: none; }
+    .eser-ad a:hover { color: var(--warm); }
+    .eser-ad small { font-size: .68em; font-weight: 500; white-space: nowrap; }
+    .eser-hatice .bk { aspect-ratio: 240 / 373; }
+    .eser-sair .bk { aspect-ratio: 240 / 342; }
+    /* NöroTerbiye tam satır; diğer dördü yarım genişlikte 2×2, yeniden eskiye */
+    .eser-genis { grid-column: 1 / -1; border-color: var(--warm); }
+    @media (min-width: 861px) {
+      .eser-genis { flex-direction: row; }
+      .eser-genis .eser-kapak { flex: 0 0 300px; display: flex; align-items: center; border-bottom: 0; border-right: 1px solid var(--border); }
+      .eser-genis .bk { width: 180px; }
+      .eser-genis .eser-govde { padding: 30px 32px; justify-content: center; }
+      .eser-genis .eser-btns { margin-top: 0; }
+      .eser-genis .eser-btns .btn { flex: 0 1 auto; }
+    }
+    @media (min-width: 1041px) {
+      .eser:not(.eser-genis) { flex-direction: row; }
+      .eser:not(.eser-genis) .eser-kapak { flex: 0 0 196px; display: flex; align-items: center; padding: 28px 0; border-bottom: 0; border-right: 1px solid var(--border); }
+      .eser:not(.eser-genis) .bk { width: 138px; }
+      .eser:not(.eser-genis) .eser-govde { min-width: 0; padding: 22px 22px 24px; }
+      .eser:not(.eser-genis) .eser-btns { gap: 8px; }
+      .eser:not(.eser-genis) .eser-btns .btn { padding: 10px 14px; flex: 1 1 100%; }
+      .eser:not(.eser-genis) .eser-seref { font-size: 15px; margin-top: 12px; padding: 8px 12px; }
+      .eser:not(.eser-genis) .eser-seref::after { display: block; }
+      .eser-iyilik:not(.eser-genis) .bk { width: 108px; margin-right: 40px; }
+      .eser-iyilik .bk-arka-2 { transform: translateZ(-6px) translateX(22px) rotate(5deg); }
+      .eser-iyilik .bk-arka-3 { transform: translateZ(-14px) translateX(42px) rotate(10deg); }
+      .eser-iyilik .book3d:hover .bk-arka-2 { transform: translateZ(-6px) translateX(28px) rotate(6deg); }
+      .eser-iyilik .book3d:hover .bk-arka-3 { transform: translateZ(-14px) translateX(52px) rotate(12deg); }
+    }
 
     /* ── BENTO VİTRİN ── */
     .bento-section { padding: 84px 0; }
@@ -2170,61 +2183,7 @@
       <p class="eserler-sub">Beş basılı eser; her birinin ücretsiz bir dijital eşliği var. Satın almak için mağaza düğmesine basın; dijital eşliği kitabı almadan da buradan açabilirsiniz.</p>
     </div>
     <div class="eserler-grid">
-      <article class="eser eser-yeni eser-hatice">
-        <div class="eser-kapak book3d">
-          <div class="bk">
-            <div class="bk-spine" aria-hidden="true"></div>
-            <div class="bk-front">
-              <picture>
-                <img src="/images/eserler/hazreti-hatice-480.webp" srcset="/images/eserler/hazreti-hatice-240.webp 240w, /images/eserler/hazreti-hatice-480.webp 480w" sizes="180px" alt="İslâm’da Kadının İzzeti – Hazreti Hatice (radıyallahu anhâ) kitabının kapağı" width="240" height="373" loading="lazy" decoding="async" />
-              </picture>
-            </div>
-            <div class="bk-pages" aria-hidden="true"></div>
-          </div>
-        </div>
-        <div class="eser-govde">
-          <span class="eser-yayin"><b class="eser-rozet">Yeni çıktı</b> Kitap · Misvak Neşriyat</span>
-          <h3 class="eser-ad">İslâm’da Kadının İzzeti – Hazreti Hatice (radıyallahu anhâ)</h3>
-          <p class="eser-slogan">Müellif: Abdülhamid Mahmûd Tahmaz</p>
-          <p class="eser-seref" data-imza="Mütercim Rauf Enç">Türkçeye kazandırmakla şereflendiğim eser.</p>
-          <p class="eser-desc">Hatice validemizin hayatını, rivayetleri tek tek tahkik ederek anlatan bir eser: Hira’dan dönüşteki ilk teselli, ilk iman, boykot yılları ve Peygamber Efendimiz’in (sallallahü aleyhi ve sellem) ona hiç eksilmeyen vefası. Dijital eşliği olan Okuma Atlası, kitapta geçen yerleri sayfa numaralarıyla harita üzerinde gezdirir.</p>
-          <ul class="eser-olgu"><li><b>5</b> bölüm</li><li><b>144</b> sayfa</li><li><b>17</b> duraklı harita</li></ul>
-          <p class="eser-fiyat"><b>150,15 TL</b><span>kitapyurdu.com’da</span></p>
-          <div class="eser-btns">
-            <a href="https://www.kitapyurdu.com/kitap/islamda-kadinin-izzeti-hz-hatice-ra/778773.html?publisher_id=1723" class="btn btn-warm eser-al" target="_blank" rel="noopener"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.6.6-.2 1.7.7 1.7H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg> Kitapyurdu’nda Satın Al ↗</a>
-            <a href="/hazretihatice/" class="btn btn-ghost eser-dijital"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.4-2.7A1 1 0 013 16.4V5.6a1 1 0 011.4-.9L9 7m0 13l6-3m-6 3V7m6 10l4.6 2.3a1 1 0 001.4-.9V7.6a1 1 0 00-.6-.9L15 4m0 13V4m0 0L9 7"/></svg> Ücretsiz Okuma Atlası</a>
-          </div>
-          <p class="eser-ciltler">Editör: Prof. Dr. Ahmet Şimşirgil Hocamız</p>
-        </div>
-      </article>
-      <article class="eser eser-yeni">
-        <div class="eser-kapak book3d">
-          <div class="bk">
-            <div class="bk-spine" aria-hidden="true"></div>
-            <div class="bk-front">
-              <picture>
-                <img src="/images/eserler/sair-ne-demek-istedi-480.webp" srcset="/images/eserler/sair-ne-demek-istedi-240.webp 240w, /images/eserler/sair-ne-demek-istedi-480.webp 480w" sizes="180px" alt="Şair Ne Demek İstedi? · Resimlerle 52 Beyit kitabının kapağı" width="240" height="342" loading="lazy" decoding="async" />
-              </picture>
-            </div>
-            <div class="bk-pages" aria-hidden="true"></div>
-          </div>
-        </div>
-        <div class="eser-govde">
-          <span class="eser-yayin"><b class="eser-rozet">Yeni çıktı</b> Kitap · Yeni Kök Yayınları</span>
-          <h3 class="eser-ad"><a href="/sair-ne-demek-istedi/">Şair Ne Demek İstedi?</a></h3>
-          <p class="eser-slogan">Hayâtî İnanç Hocamızdan resimlerle 52 beyit</p>
-          <p class="eser-seref" data-imza="Rauf Enç">Yayına hazırlamakla şerefyâb olduğum eser.</p>
-          <p class="eser-desc">Nâbî’den Fuzûlî’ye, Nedîm’den Fıtnat Hanım’a yirmi altı şairin elli iki beyti; her biri iki sayfada, Hocamızın sade izahı ve bir tabloyla. Arka kapaktaki karekod beyitleri Hocamızın sesinden dinleyeceğiniz sayfayı açar.</p>
-          <ul class="eser-olgu"><li><b>52</b> beyit</li><li><b>52</b> tablo</li><li><b>26</b> şair</li><li><b>112</b> sayfa</li></ul>
-          <p class="eser-fiyat"><b>390 TL</b><span>hediyekitap.com’da</span></p>
-          <div class="eser-btns">
-            <a href="https://hediyekitap.com/kitap/sair-ne-demek-istedi/" class="btn btn-warm eser-al" target="_blank" rel="noopener"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.6.6-.2 1.7.7 1.7H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg> Satın Al ↗</a>
-            <a href="/52beyit/" class="btn btn-ghost eser-dijital"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2zm12-3c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2zM9 10l12-3"/></svg> Hocamızın Sesinden 52 Beyit</a>
-          </div>
-          <p class="eser-ciltler">Ayrıca: <a href="/aruz/">Fâilâtün, aruz atölyesi</a> · <a href="/sair-ne-demek-istedi/">kitabın sayfası</a></p>
-        </div>
-      </article>
-      <article class="eser eser-noro">
+      <article class="eser eser-noro eser-genis">
         <div class="eser-kapak book3d">
           <div class="bk">
             <div class="bk-spine" aria-hidden="true"></div>
@@ -2250,29 +2209,58 @@
           </div>
         </div>
       </article>
-      <article class="eser eser-osmanli">
+      <article class="eser eser-hatice">
         <div class="eser-kapak book3d">
           <div class="bk">
             <div class="bk-spine" aria-hidden="true"></div>
             <div class="bk-front">
               <picture>
-                <img src="/images/eserler/osmanli-kartlari-480.webp" srcset="/images/eserler/osmanli-kartlari-240.webp 240w, /images/eserler/osmanli-kartlari-480.webp 480w" sizes="170px" alt="Osmanlı Padişahları Kart Seti kutusu" width="240" height="360" loading="lazy" decoding="async" />
+                <img src="/images/eserler/hazreti-hatice-480.webp" srcset="/images/eserler/hazreti-hatice-240.webp 240w, /images/eserler/hazreti-hatice-480.webp 480w" sizes="180px" alt="İslâm’da Kadının İzzeti – Hazreti Hatice (radıyallahu anhâ) kitabının kapağı" width="240" height="373" loading="lazy" decoding="async" />
               </picture>
             </div>
             <div class="bk-pages" aria-hidden="true"></div>
           </div>
         </div>
         <div class="eser-govde">
-          <span class="eser-yayin">Kart Seti · Yeni Kök Yayınları</span>
-          <h3 class="eser-ad">Osmanlı Padişahları Kart Seti</h3>
-          <p class="eser-slogan">Osman Gazi’den Sultan Vahdeddin Han’a</p>
-          <p class="eser-desc">Padişahlarımızın hayatı, devri ve hizmetleri 36 çift yüzlü kartta. Evde ailece, sınıfta öğrencilerle; ecdadımızı oynayarak tanımak için.</p>
-          <ul class="eser-olgu"><li><b>36</b> padişah</li><li><b>36</b> çift yüzlü kart</li><li><b>623</b> yıllık tarih</li></ul>
-          <p class="eser-fiyat"><b>150 TL</b><span>hediyekitap.com’da</span></p>
+          <span class="eser-yayin"><b class="eser-rozet">Yeni çıktı</b> Kitap · Misvak Neşriyat</span>
+          <h3 class="eser-ad">İslâm’da Kadının İzzeti – Hazreti Hatice <small>(radıyallahu anhâ)</small></h3>
+          <p class="eser-slogan">Müellif: Abdülhamid Mahmûd Tahmaz</p>
+          <p class="eser-seref" data-imza="Mütercim Rauf Enç">Türkçeye kazandırmakla şereflendiğim eser.</p>
+          <p class="eser-desc">Hatice validemizin hayatını, rivayetleri tek tek tahkik ederek anlatan bir eser. Okuma Atlası, kitapta geçen yerleri sayfa numaralarıyla harita üzerinde gezdirir.</p>
+          <ul class="eser-olgu"><li><b>5</b> bölüm</li><li><b>144</b> sayfa</li><li><b>17</b> duraklı harita</li></ul>
+          <p class="eser-fiyat"><b>150,15 TL</b><span>kitapyurdu.com’da</span></p>
           <div class="eser-btns">
-            <a href="https://hediyekitap.com/book.php?slug=osmanli-padisahlari-kart-seti" class="btn btn-warm eser-al" target="_blank" rel="noopener"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.6.6-.2 1.7.7 1.7H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg> Satın Al ↗</a>
-            <a href="/osmanli-kartlari/" class="btn btn-ghost eser-dijital"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg> Ücretsiz Dijital Kartlar</a>
+            <a href="https://www.kitapyurdu.com/kitap/islamda-kadinin-izzeti-hz-hatice-ra/778773.html?publisher_id=1723" class="btn btn-warm eser-al" target="_blank" rel="noopener"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.6.6-.2 1.7.7 1.7H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg> Kitapyurdu’nda Satın Al ↗</a>
+            <a href="/hazretihatice/" class="btn btn-ghost eser-dijital"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.4-2.7A1 1 0 013 16.4V5.6a1 1 0 011.4-.9L9 7m0 13l6-3m-6 3V7m6 10l4.6 2.3a1 1 0 001.4-.9V7.6a1 1 0 00-.6-.9L15 4m0 13V4m0 0L9 7"/></svg> Ücretsiz Okuma Atlası</a>
           </div>
+          <p class="eser-ciltler">Editör: Prof. Dr. Ahmet Şimşirgil Hocamız</p>
+        </div>
+      </article>
+      <article class="eser eser-sair">
+        <div class="eser-kapak book3d">
+          <div class="bk">
+            <div class="bk-spine" aria-hidden="true"></div>
+            <div class="bk-front">
+              <picture>
+                <img src="/images/eserler/sair-ne-demek-istedi-480.webp" srcset="/images/eserler/sair-ne-demek-istedi-240.webp 240w, /images/eserler/sair-ne-demek-istedi-480.webp 480w" sizes="180px" alt="Şair Ne Demek İstedi? · Resimlerle 52 Beyit kitabının kapağı" width="240" height="342" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="bk-pages" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="eser-govde">
+          <span class="eser-yayin"><b class="eser-rozet">Yeni çıktı</b> Kitap · Yeni Kök Yayınları</span>
+          <h3 class="eser-ad"><a href="/sair-ne-demek-istedi/">Şair Ne Demek İstedi?</a></h3>
+          <p class="eser-slogan">Hayâtî İnanç Hocamızdan resimlerle 52 beyit</p>
+          <p class="eser-seref" data-imza="Rauf Enç">Yayına hazırlamakla şerefyâb olduğum eser.</p>
+          <p class="eser-desc">Yirmi altı şairin elli iki beyti; her biri Hocamızın sade izahı ve bir tabloyla. Arka kapaktaki karekod, beyitleri Hocamızın sesinden dinletir.</p>
+          <ul class="eser-olgu"><li><b>52</b> beyit</li><li><b>52</b> tablo</li><li><b>26</b> şair</li><li><b>112</b> sayfa</li></ul>
+          <p class="eser-fiyat"><b>390 TL</b><span>hediyekitap.com’da</span></p>
+          <div class="eser-btns">
+            <a href="https://hediyekitap.com/kitap/sair-ne-demek-istedi/" class="btn btn-warm eser-al" target="_blank" rel="noopener"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.6.6-.2 1.7.7 1.7H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg> Satın Al ↗</a>
+            <a href="/52beyit/" class="btn btn-ghost eser-dijital"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2zm12-3c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2zM9 10l12-3"/></svg> Hocamızın Sesinden 52 Beyit</a>
+          </div>
+          <p class="eser-ciltler">Ayrıca: <a href="/aruz/">Fâilâtün, aruz atölyesi</a> · <a href="/sair-ne-demek-istedi/">kitabın sayfası</a></p>
         </div>
       </article>
       <article class="eser eser-iyilik">
@@ -2305,6 +2293,31 @@
             <a href="https://hediyekitap.com/book.php?slug=iyiliklerle-buyuyorum-serisi-2-cildi" target="_blank" rel="noopener">2. cilt</a> ·
             <a href="https://hediyekitap.com/book.php?slug=iyiliklerle-buyuyorum-serisi-3-cildi" target="_blank" rel="noopener">3. cilt</a>
           </p>
+        </div>
+      </article>
+      <article class="eser eser-osmanli">
+        <div class="eser-kapak book3d">
+          <div class="bk">
+            <div class="bk-spine" aria-hidden="true"></div>
+            <div class="bk-front">
+              <picture>
+                <img src="/images/eserler/osmanli-kartlari-480.webp" srcset="/images/eserler/osmanli-kartlari-240.webp 240w, /images/eserler/osmanli-kartlari-480.webp 480w" sizes="170px" alt="Osmanlı Padişahları Kart Seti kutusu" width="240" height="360" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="bk-pages" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="eser-govde">
+          <span class="eser-yayin">Kart Seti · Yeni Kök Yayınları</span>
+          <h3 class="eser-ad">Osmanlı Padişahları Kart Seti</h3>
+          <p class="eser-slogan">Osman Gazi’den Sultan Vahdeddin Han’a</p>
+          <p class="eser-desc">Padişahlarımızın hayatı, devri ve hizmetleri 36 çift yüzlü kartta. Evde ailece, sınıfta öğrencilerle; ecdadımızı oynayarak tanımak için.</p>
+          <ul class="eser-olgu"><li><b>36</b> padişah</li><li><b>36</b> çift yüzlü kart</li><li><b>623</b> yıllık tarih</li></ul>
+          <p class="eser-fiyat"><b>150 TL</b><span>hediyekitap.com’da</span></p>
+          <div class="eser-btns">
+            <a href="https://hediyekitap.com/book.php?slug=osmanli-padisahlari-kart-seti" class="btn btn-warm eser-al" target="_blank" rel="noopener"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.6.6-.2 1.7.7 1.7H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg> Satın Al ↗</a>
+            <a href="/osmanli-kartlari/" class="btn btn-ghost eser-dijital"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg> Ücretsiz Dijital Kartlar</a>
+          </div>
         </div>
       </article>
     </div>
