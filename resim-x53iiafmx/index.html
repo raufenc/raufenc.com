@@ -37,8 +37,8 @@ button{cursor:pointer}
 .perde input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;pointer-events:none}
 .perde:focus-within{outline:3px solid var(--sari);outline-offset:3px}
 
-.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.uc button{padding:0 0 8px;border:0;background:var(--koyu);color:#fff;font-size:16px;line-height:1.25;box-shadow:0 0 0 1px #ffffff2e}
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+.uc button{display:flex;flex-direction:column;align-items:center;padding:0 0 8px;border:0;background:var(--koyu);color:#fff;font-size:16px;line-height:1.25;box-shadow:0 0 0 1px #ffffff2e}
 .uc img{width:100%;margin-bottom:8px}
 .uc button[aria-pressed=true]{background:#fff;color:var(--yesil);box-shadow:0 0 0 4px var(--sari);font-weight:600}
 .izah{min-height:5.2em}
@@ -70,7 +70,7 @@ textarea{display:block;width:100%;min-height:92px;padding:12px 14px;border:1.5px
  .sual .iki img{order:2}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:819px){.sual img[src*=haki]{max-width:280px;margin-inline:0}}
+@media(max-width:819px){.ust .iki{gap:14px}.ust .giris{display:contents}.giris h1,.giris h1+p{order:-1}.perde{width:min(68vw,400px)}.perde span{font-size:14px;bottom:8px}.perde .sol{left:8px}.perde .sag{right:8px}.ust .yok{justify-self:start}.sual img[src*=haki]{max-width:280px;margin-inline:0}}
 </style>
 </head>
 <body>
@@ -83,7 +83,7 @@ textarea{display:block;width:100%;min-height:92px;padding:12px 14px;border:1.5px
   </div>
   <div class="giris">
     <h1>Saffet Efendi’nin hangi resmi konsun?</h1>
-    <p>Hocam, aşağıdaki üç resimden birine dokunun. Ortadaki çizgiyi sağa sola çekerseniz aslıyla karşılaştırabilirsiniz.</p>
+    <p>Hocam, aşağıdaki resimlerden birine dokunun. Ortadaki çizgiyi sağa sola çekerseniz aslıyla karşılaştırabilirsiniz.</p>
     <div class="uc" id="uc"></div>
     <p class="izah" id="izah" aria-live="polite"></p>
     <button class="sec" id="sec" type="button"></button>
@@ -133,6 +133,9 @@ textarea{display:block;width:100%;min-height:92px;padding:12px 14px;border:1.5px
 const $=s=>document.querySelector(s);
 const R={
  sarikli:['Sarıklı','Yüzü ve duruşu aslına yakın. Aslında alnın üstünde silik bir gölge var, suni zekâ bunu sarık diye tamamladı. Sarığın kıvrımları ve yüzün ince hatları tahminîdir.'],
+ uzun:['Uzun sarıklı','Çok net ve vakur. Fakat suni zekâ yüzü yeniden çizdi, çehre aslından biraz ayrılıyor. Sarık da tahminîdir.'],
+ genis:['Geniş sarıklı','Sarık daha geniş, alnın üstündeki koyu çizgi de aslındaki gibi duruyor. Bunda da çehre aslından biraz ayrılıyor.'],
+ fesli:['Fesli sarık','Sarık fes üstüne sarılmış. Fes aslında görünmüyor, suni zekâ ekledi. Bunda da çehre aslından biraz ayrılıyor.'],
  sariksiz:['Sarıksız','Alnın üstündeki koyu çizgi aslındaki gibi bırakıldı, sarık eklenmedi. Yüzün ince hatlarını yine suni zekâ tamamladı.'],
  sade:['Sade rötuş','Şu an kitapta olan bu. Yalnız leke ve karıncalanma temizlendi, yüze hiçbir şey eklenmedi. O yüzden bulanık.']};
 const A='hatirat-uc-sual';
