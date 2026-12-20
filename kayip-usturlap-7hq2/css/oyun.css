@@ -503,3 +503,8 @@ button,[data-delil],[data-yer],.secenek{touch-action:manipulation;-webkit-user-s
 @media (max-width:640px){.dosyalar{grid-auto-columns:42%}}
 .ana-ekran-ipucu{margin:10px auto 0;max-width:520px;padding:8px 14px;border-radius:12px;background:rgba(0,0,0,.45);border:1px solid rgba(241,198,106,.3);font-size:13px;line-height:1.4;text-align:center}
 .dosyalar{justify-content:start}
+.kod-kart{margin:16px auto;max-width:360px;padding:18px 20px;border-radius:16px;text-align:center;background:linear-gradient(135deg,#f6e7c1,#e9cf8e);color:#2a1d0b;box-shadow:0 10px 30px rgba(0,0,0,.4);border:2px solid #b8862f}
+.kod-kart small{display:block;letter-spacing:.25em;font-size:11px;opacity:.7}
+.kod-kart b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:clamp(28px,5vw,40px);letter-spacing:.12em;margin:4px 0}
+.kod-kart span{font-size:12px;opacity:.75}
+.kod-dugmeler{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}

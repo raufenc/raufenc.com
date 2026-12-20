@@ -838,9 +838,27 @@
 
   function asamaGec(id) {
     const a2 = V.asama2 || { bildirim: "📂 Yeni: 4 ifade ve 3 yer açıldı" }, a3 = V.asama3 || { yer: "fotograf", bildirim: "⏱️ Selin lobide! Fotoğraf odasındasın." };
-    if (id === 1) sinema("gorev1", () => { D.asama = 2; kaydet(); masaAc(); sekme = "kisiler"; ciz(); bildir(a2.bildirim); });
+    if (id === 1) sinema("gorev1", () => { D.asama = 2; kaydet(); masaAc(); sekme = "kisiler"; ciz(); bildir(a2.bildirim); setTimeout(kodKarti, 1600); });
     if (id === 2) sinema("gorev2", () => { D.asama = 3; kaydet(); masaAc(); sekme = "yerler"; yerAcik = a3.yer; D.ziyaret[a3.yer] = true; ciz(); bildir(a3.bildirim); });
     if (id === 3) sinema("final", () => { D.asama = 4; kaydet(); sonEkrani(); });
+  }
+
+  /* ilk görevden sonra bir kez: dedektif kartı (kayıt kodu) */
+  window.kodKarti = () => kodKarti(true);
+  function kodKarti(zorla) {
+    let gor = false; try { const g = localStorage.getItem("kayip-usturlap-kodkart"); gor = g === D.kod || g === "*"; } catch (e) {}
+    if ((gor && !zorla) || !D.kod) return;
+    try { localStorage.setItem("kayip-usturlap-kodkart", D.kod); } catch (e) {}
+    const kod = Bulut.goster(D.kod), bag = location.origin + location.pathname + "?k=" + D.kod.toLowerCase();
+    modalAc(`<h3>🪪 Dedektif Kartın</h3>
+      <p class="m-alt">Tebrikler, ilk görevi çözdün! Bu senin dedektif numaran. İlerlemen bu numarayla saklanıyor.</p>
+      <div class="kod-kart"><small>DEDEKTİF NO</small><b>${esc(kod)}</b><span>Ayşe Sümeyra Dedektiflik Bürosu</span></div>
+      <p class="m-alt">Bir kâğıda yaz ya da büyüklerine söyle. Başka bir cihazda oynarsan girişte <b>“Kayıt kodunla devam et”</b> düğmesine bu numarayı yazman yeter. Numarayı menüde (☰) her zaman görebilirsin.</p>
+      <div class="kod-dugmeler"><button class="dugme kucuk" id="kodKopya">Numarayı kopyala</button><button class="dugme kucuk" id="bagKopya">Kendi bağlantımı kopyala</button><button class="dugme altin" data-kapat>Tamam, devam!</button></div>`);
+    const kopya = (t, el) => { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { el.textContent = "✔ Kopyalandı"; }, () => { prompt("Kopyala:", t); }); };
+    $("#kodKopya").addEventListener("click", (e) => kopya(kod, e.currentTarget));
+    $("#bagKopya").addEventListener("click", (e) => kopya(bag, e.currentTarget));
+    $("#modalIcerik [data-kapat]").addEventListener("click", modalKapat);
   }
 
   /* ---------------- SON ---------------- */
