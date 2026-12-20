@@ -508,3 +508,8 @@ button,[data-delil],[data-yer],.secenek{touch-action:manipulation;-webkit-user-s
 .kod-kart b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:clamp(28px,5vw,40px);letter-spacing:.12em;margin:4px 0}
 .kod-kart span{font-size:12px;opacity:.75}
 .kod-dugmeler{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+
+/* yıldız durumu (cevap formu) */
+.yildiz-durum{margin-top:10px;font-size:.86rem;opacity:.82;text-align:center;line-height:1.4}
+.yildiz-durum b{letter-spacing:2px}
+#btnGonder:disabled{opacity:.6;cursor:wait}

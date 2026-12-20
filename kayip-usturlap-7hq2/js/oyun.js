@@ -38,6 +38,9 @@
     yapboz: {},          // çözülen yapbozlar
     ek: {},              // eklenti bulmacaların durumu: D.ek[delilId] = {...}
     lastik: {},          // bakılan araç lastikleri
+    gonderim: [],        // her cevap gönderimi: {g, c, y (yanlış soru no'ları), s (süre)}
+    bitis: {},           // görev bitince o anki süre: bitis[gorevId] = sn
+    bekle: 0,            // yanlıştan sonra gönder düğmesi bu ana kadar kapalı
     kod: "",            // bulut kayıt kodu
     t: 0                // son değişiklik
   });
@@ -126,7 +129,7 @@
         if (v && (!yerelAyni || (v.t || 0) > (D.t || 0)) && $("#giris").classList.contains("aktif")) {
           yaz(v, kod); girisGuncelle(); bildir("☁️ Kaydın geri geldi. Kaldığın yerden devam!");
         } else if (!yerelAyni) { D.kod = kod; kaydet(); }
-        else if (!v || (D.t || 0) > (v.t || 0)) { kirliMi = true; gonder(); }
+        else if ((D.t || 0) > ((v && v.t) || 0)) { kirliMi = true; gonder(); }
         durum = durum === "bekliyor" ? "tamam" : durum;
       } catch (e) { if (!D.kod) D.kod = kod; durum = "hata"; }
     }
@@ -800,7 +803,8 @@
     });
     h += `</div><div id="sonucMesaj">${mesaj || ""}</div><div class="ipucu-kutu" id="ipucuKutu">${ipucuHTML(g)}</div>
       <div class="form-alt"><button class="dugme kucuk" id="btnIpucu" ${D.ipucu[g.id] >= 3 ? "disabled" : ""}>💡 İpucu al (${3 - D.ipucu[g.id]} kaldı)</button>
-      <button class="dugme altin" id="btnGonder">Cevabımı Gönder</button></div>`;
+      <button class="dugme altin" id="btnGonder">Cevabımı Gönder</button></div>
+      <div class="yildiz-durum" id="yildizDurum">${yildizDurum()}</div>`;
     modalAc(h);
     $$(".secenek").forEach((b) => b.addEventListener("click", () => {
       const i = +b.dataset.s, j = +b.dataset.c; sec[i] = j; kaydet();
@@ -810,29 +814,62 @@
       if (D.ipucu[g.id] >= 3) return; D.ipucu[g.id]++; kaydet();
       $("#ipucuKutu").innerHTML = ipucuHTML(g);
       const b = $("#btnIpucu"); b.textContent = `💡 İpucu al (${3 - D.ipucu[g.id]} kaldı)`; if (D.ipucu[g.id] >= 3) b.disabled = true;
+      const yd = $("#yildizDurum"); if (yd) yd.innerHTML = yildizDurum();
       Ses.tik(1200, .1, .06);
     });
     $("#btnGonder").addEventListener("click", () => gonder(g));
+    bekleKur();
+  }
+  function yildizSay() {
+    const ceza = (D.ipucu[1] + D.ipucu[2] + D.ipucu[3]) * 0.5 + D.yanlis[1] + D.yanlis[2] + D.yanlis[3];
+    return ceza <= 2 ? 3 : ceza <= 5 ? 2 : 1;
+  }
+  function yildizDurum() {
+    const y = yildizSay();
+    return `Şu anki rütbe: <b>${"⭐".repeat(y)}${"☆".repeat(3 - y)}</b> · Her yanlış deneme 1, her ipucu yarım puan götürür.`;
+  }
+  let bekleSaat = null;
+  function bekleKur() {
+    const b = $("#btnGonder"); if (!b) return;
+    clearInterval(bekleSaat);
+    const tik = () => {
+      if (!document.body.contains(b)) { clearInterval(bekleSaat); return; }
+      const k = Math.ceil(((D.bekle || 0) - Date.now()) / 1000);
+      if (k > 0) { b.disabled = true; b.textContent = `🔎 Delillere bak… ${k}`; }
+      else { b.disabled = false; b.textContent = "Cevabımı Gönder"; clearInterval(bekleSaat); }
+    };
+    tik(); if ((D.bekle || 0) > Date.now()) bekleSaat = setInterval(tik, 250);
   }
   function ipucuHTML(g) { return g.ipuclari.slice(0, D.ipucu[g.id]).map((t, i) => `<div class="ipucu"><b>İpucu ${i + 1}:</b> ${esc(t)}</div>`).join(""); }
 
   function gonder(g) {
     const sec = D.cevap[g.id];
     if (g.sorular.some((q, i) => sec[i] === undefined)) { $("#sonucMesaj").innerHTML = `<div class="sonuc-mesaj yanlis">Önce bütün soruları cevapla.</div>`; Ses.hata(); return; }
+    if ((D.bekle || 0) > Date.now()) return;
     const dogru = g.sorular.filter((q, i) => sec[i] === q.d).length;
+    const hangi = g.sorular.map((q, i) => sec[i] === q.d ? 0 : i + 1).filter(Boolean);
+    D.gonderim = (D.gonderim || []).concat({ g: g.id, c: g.sorular.map((q, i) => sec[i]).join(""), y: hangi.join(""), s: D.sure }).slice(-80);
     if (dogru === g.sorular.length) {
+      D.bitis = D.bitis || {}; D.bitis[g.id] = D.sure; kaydet();
       Ses.basari(); Ses.damga();
       $("#sonucMesaj").innerHTML = `<div class="sonuc-mesaj dogru">✔ Hepsi doğru! Harika iş, Dedektif.</div>`;
       $("#btnGonder").disabled = true;
       setTimeout(() => { $("#modal").hidden = true; asamaGec(g.id); }, 1300);
     } else {
-      D.yanlis[g.id]++; kaydet(); Ses.hata();
+      D.yanlis[g.id]++;
+      D.bekle = Date.now() + Math.min(10 * D.yanlis[g.id], 30) * 1000;
+      kaydet(); Ses.hata();
       const f = $("#gorevForm"); f.classList.remove("titre"); void f.offsetWidth; f.classList.add("titre");
-      const hangi = g.sorular.map((q, i) => sec[i] === q.d ? 0 : i + 1).filter(Boolean);
-      const yol = D.yanlis[g.id] >= 2
-        ? ` Bir daha bakman gereken: <b>${hangi.join(". ve ")}. soru</b>.`
-        : " Hangisi olduğunu şimdilik söylemeyeceğim; delillere bir daha bak. (Bir kez daha yanılırsan hangi soru olduğunu söylerim.)";
-      $("#sonucMesaj").innerHTML = `<div class="sonuc-mesaj yanlis">Cevaplarından en az biri delillerle uyuşmuyor.${yol}</div>`;
+      const kalan = 3 - D.ipucu[g.id];
+      const yol = D.yanlis[g.id] >= 3
+        ? ` Bir daha bakman gereken: <b>${hangi.join(". ve ")}. soru</b>. Önce o sorunun delilini bul, sonra seç.`
+        : D.yanlis[g.id] === 2
+          ? " Dedektif tahmin etmez, delil gösterir. Her cevabın için kendine sor: “Bunu hangi delil söylüyor?” (Bir kez daha yanılırsan hangi soru olduğunu söylerim.)"
+          : " Dedektif aceleye gelmez. Delillerine bir daha bak; her cevabın arkasında bir delil olsun.";
+      const ip = kalan > 0 ? ` <br>Takıldıysan <b>💡 İpucu al</b>: ipucu, yanlış denemenin yarısı kadar puan götürür.` : "";
+      $("#sonucMesaj").innerHTML = `<div class="sonuc-mesaj yanlis">Cevaplarından en az biri delillerle uyuşmuyor.${yol}${ip}</div>`;
+      const yd = $("#yildizDurum"); if (yd) yd.innerHTML = yildizDurum();
+      bekleKur();
     }
   }
 
@@ -865,8 +902,7 @@
   function sonEkrani() {
     ekran("son"); $("#son").scrollTop = 0;
     const ip = D.ipucu[1] + D.ipucu[2] + D.ipucu[3], yn = D.yanlis[1] + D.yanlis[2] + D.yanlis[3];
-    const ceza = ip * 0.5 + yn;   // ipucu yarım ceza; ipucu almak yanlış denemekten iyidir
-    const y = ceza <= 2 ? 3 : ceza <= 5 ? 2 : 1;
+    const y = yildizSay();   // ipucu yarım ceza; ipucu almak yanlış denemekten iyidir
     $("#yildizlar").innerHTML = [0, 1, 2].map((i) => `<span class="${i < y ? "" : "bos"}" style="animation-delay:${0.9 + i * 0.25}s">⭐</span>`).join("");
     $("#rutbe").textContent = y === 3 ? "Rütbe: Baş Dedektif" : y === 2 ? "Rütbe: Usta Dedektif" : "Rütbe: Dedektif";
     const dk = Math.max(1, Math.round(D.sure / 60));
