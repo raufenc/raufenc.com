@@ -1,0 +1,44 @@
+/* Vaka 5 eklenti stilleri — "karala" kalem izi, "tunel" tünel haritası */
+
+/* ---------- KARALA ---------- */
+.karala-kutu{position:relative;margin-top:8px;border-radius:12px;overflow:hidden;box-shadow:var(--golge);background:#f5ecd6}
+.karala-kutu canvas{display:block;width:100%;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.karala-ipucu{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(42,36,32,.82);color:var(--krem);font-weight:800;pointer-events:none;animation:krNabiz 1.6s ease-in-out infinite}
+@keyframes krNabiz{0%,100%{opacity:.75}50%{opacity:1}}
+.karala-cubuk{height:8px;border-radius:999px;background:rgba(255,255,255,.12);margin:10px 2px 4px;overflow:hidden}
+.karala-dolu{height:100%;background:linear-gradient(90deg,#8d8d99,#e8e2d3);border-radius:999px;transition:width .25s}
+.karala-sonuc{min-height:1.4em;margin:8px 2px;line-height:1.55;font-family:var(--el);font-size:1.35rem;color:var(--altin2)}
+.karala-sonuc b{font-family:var(--sans);font-size:.95rem;color:var(--krem);margin-right:6px}
+
+/* ---------- TÜNEL ---------- */
+.tn-kap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0;margin-top:8px}
+.tn-izgara{--sut:6;display:grid;grid-template-columns:34px repeat(var(--sut),minmax(46px,76px)) 34px;gap:3px;justify-content:center;
+  padding:8px;border-radius:16px;background:#2b211b;border:2px solid #6b5443;
+  background-image:radial-gradient(circle at 30% 20%,rgba(232,196,160,.10),transparent 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 6px,transparent 6px 12px);
+  min-width:calc(68px + var(--sut)*49px)}
+.tn-bos{min-height:30px}
+.tn-cikis{display:flex;align-items:center;justify-content:center;min-height:30px;border-radius:8px;font-size:20px;background:rgba(255,255,255,.05);transition:background .3s,box-shadow .3s}
+.tn-cikis.tn-giris{background:rgba(241,198,106,.25);box-shadow:0 0 12px rgba(241,198,106,.45)}
+.tn-cikis.ulasti{background:rgba(62,154,90,.55);box-shadow:0 0 16px rgba(143,224,165,.8)}
+.tn-h{position:relative;aspect-ratio:1/1;min-width:44px;min-height:44px;border-radius:8px;background:#4a3a30;border:1px solid rgba(240,210,180,.16);padding:0;touch-action:manipulation;overflow:hidden}
+button.tn-h:hover{border-color:rgba(241,198,106,.55)}
+.tn-h svg{width:100%;height:100%;display:block}
+.tn-duvar{fill:none;stroke:#1d1612;stroke-width:34;stroke-linecap:round}
+.tn-yol{fill:none;stroke:#cdb79d;stroke-width:22;stroke-linecap:round;transition:stroke .3s}
+.tn-orta{fill:#cdb79d;transition:fill .3s}
+.tn-h.isik .tn-yol{stroke:#ffcf6e}
+.tn-h.isik .tn-orta{fill:#ffcf6e}
+.tn-h.isik{box-shadow:inset 0 0 18px rgba(255,190,90,.45)}
+.tn-h.don svg{animation:tnDon .22s ease-out}
+@keyframes tnDon{from{transform:rotate(-90deg)}to{transform:none}}
+.tn-gocuk{background:#3a2c25;cursor:not-allowed}
+.tn-moloz circle{fill:#7d6656;stroke:#2a1f19;stroke-width:3}
+.tn-carpi{stroke:#e0634f;stroke-width:9;stroke-linecap:round;opacity:.85}
+.tunel.cozuldu .tn-izgara{border-color:#8fe0a5;box-shadow:0 0 22px rgba(143,224,165,.35)}
+.tn-lejant{display:flex;flex-wrap:wrap;gap:6px 10px;margin:10px 2px;font-size:.9rem}
+.tn-lejant>div{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.tn-giris-et{background:rgba(241,198,106,.18)!important}
+.tn-et.ulasti{background:rgba(62,154,90,.45);border-color:#8fe0a5;font-weight:800}
+.tn-mesaj{min-height:1.5em;margin:6px 2px;line-height:1.5}
+.tn-mesaj.iyi{color:#9fe3b0}
+@media (max-width:600px){.tn-izgara{grid-template-columns:26px repeat(var(--sut),minmax(44px,1fr)) 26px;gap:2px;padding:6px;min-width:calc(52px + var(--sut)*46px)}.tn-cikis{font-size:16px}}

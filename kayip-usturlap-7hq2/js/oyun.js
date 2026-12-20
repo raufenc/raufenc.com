@@ -10,6 +10,7 @@
   window.VAKA = V;
   const KAYIT = VNO === 1 ? "kayip-usturlap-v1" : "kayip-usturlap-d" + VNO;
   try { localStorage.setItem("kayip-usturlap-dosya", VNO); } catch (e) {}
+  const EK = window.DELIL_TURLERI = window.DELIL_TURLERI || {};
   const yerelOku = (k) => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } };
   const $ = (s, k = document) => k.querySelector(s);
   const $$ = (s, k = document) => [...k.querySelectorAll(s)];
@@ -35,6 +36,7 @@
     rehber: false,
     ses: true,
     yapboz: {},          // çözülen yapbozlar
+    ek: {},              // eklenti bulmacaların durumu: D.ek[delilId] = {...}
     lastik: {},          // bakılan araç lastikleri
     kod: "",            // bulut kayıt kodu
     t: 0                // son değişiklik
@@ -219,6 +221,7 @@
   addEventListener("resize", boyut); boyut();
   function yagmurKur() {
     const n = Math.min(420, Math.floor(innerWidth * innerHeight / 3200));
+    if (V.hava === "sis") { damlalar = Array.from({ length: 14 }, () => ({ x: Math.random() * tuval.width, y: Math.random() * tuval.height, r: (160 + Math.random() * 260) * devicePixelRatio, v: 0.15 + Math.random() * 0.35, a: 0.05 + Math.random() * 0.07 })); return; }
     damlalar = V.hava === "kar"
       ? Array.from({ length: Math.round(n * 0.6) }, () => ({ x: Math.random() * tuval.width, y: Math.random() * tuval.height, r: 1 + Math.random() * 2.8, v: 0.5 + Math.random() * 1.3, f: Math.random() * 6.3, a: 0.45 + Math.random() * 0.5 }))
       : Array.from({ length: n }, () => ({ x: Math.random() * tuval.width, y: Math.random() * tuval.height, h: 10 + Math.random() * 22, v: 9 + Math.random() * 10, a: 0.15 + Math.random() * 0.35 }));
@@ -226,6 +229,15 @@
   function yagmurCiz(t) {
     c2.clearRect(0, 0, tuval.width, tuval.height);
     const r = devicePixelRatio, ruzgar = 3.2 * r;
+    if (V.hava === "sis") {
+      for (const d of damlalar) {
+        const g = c2.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r);
+        g.addColorStop(0, `rgba(225,232,236,${d.a})`); g.addColorStop(1, "rgba(225,232,236,0)");
+        c2.fillStyle = g; c2.fillRect(d.x - d.r, d.y - d.r, d.r * 2, d.r * 2);
+        d.x += d.v * r; if (d.x - d.r > tuval.width) { d.x = -d.r; d.y = Math.random() * tuval.height; }
+      }
+      yagmurRaf = requestAnimationFrame(yagmurCiz); return;
+    }
     if (V.hava === "kar") {
       for (const d of damlalar) {
         c2.fillStyle = `rgba(255,255,255,${d.a})`; c2.beginPath(); c2.arc(d.x, d.y, d.r * r, 0, 6.283); c2.fill();
@@ -241,7 +253,7 @@
       d.y += d.v * r; d.x += ruzgar * 0.9;
       if (d.y > tuval.height) { d.y = -20; d.x = Math.random() * tuval.width * 1.1 - tuval.width * 0.1; }
     }
-    if (t > simsekZamani) { simsekZamani = t + 7000 + Math.random() * 9000; simsek(); }
+    if (V.simsek !== false && t > simsekZamani) { simsekZamani = t + 7000 + Math.random() * 9000; simsek(); }
     yagmurRaf = requestAnimationFrame(yagmurCiz);
   }
   function simsek() { const s = $("#simsek"); s.classList.remove("cak"); void s.offsetWidth; s.classList.add("cak"); Ses.gok(); }
@@ -283,7 +295,7 @@
         if (p.img !== onceki) aktifR.classList.remove("gorunur"); else { aktifR.classList.remove("gorunur"); }
         aktifR = yeni; onceki = p.img;
       }
-      yagmur(p.efekt === "firtina" || p.efekt === "kar" || ad === "giris" && i < 2);
+      yagmur(!!p.efekt && p.efekt !== "yok" || ad === "giris" && i < 2);
       if (p.efekt === "firtina" && i === 0) setTimeout(simsek, 900);
       // başlık kartı
       $("#sinemaBaslik").hidden = !p.baslik;
@@ -291,7 +303,7 @@
       if (p.baslik) { Ses.damga(); return; }
       // konuşan
       const k = p.konusan && (V.kisiler[p.konusan] || { ad: p.konusan });
-      $("#sinemaKonusan").innerHTML = k ? `<img src="${img(k.portre)}" alt=""><b>${esc(k.ad)}</b>${p.tel ? '<span class="tel">📞 telefonda</span>' : ""}` : "";
+      $("#sinemaKonusan").innerHTML = k ? `<img src="${img(k.portre)}" alt=""><b>${esc(k.ad)}</b>${p.tel ? `<span class="tel">${p.tel === "telsiz" ? "📻 telsizde" : "📞 telefonda"}</span>` : ""}` : "";
       $("#sinemaSayac").textContent = `${i + 1} / ${liste.length}`;
       // daktilo
       hedef = p.konusan ? `“${p.metin}”` : p.metin;
@@ -349,7 +361,7 @@
     ds.innerHTML = Object.keys(window.VAKALAR).map(Number).sort().map((n) => {
       const v = window.VAKALAR[n], k = n === VNO ? D : yerelOku(n === 1 ? "kayip-usturlap-v1" : "kayip-usturlap-d" + n);
       const durum = k && k.asama >= 4 ? "✔ Çözüldü" : k && k.sinemaGoruldu && k.sinemaGoruldu.giris ? "Devam ediyor" : "Yeni";
-      return `<button class="dosya-sec ${n === VNO ? "secili" : ""}" data-dosya="${n}"><small>DOSYA ${n}</small><b>${esc(v.ad)}</b><i>${durum}</i></button>`;
+      return `<button class="dosya-sec ${n === VNO ? "secili" : ""}" data-dosya="${n}" style="background-image:url(${img(v.kapak)})"><small>DOSYA ${n}</small><b>${esc(v.ad)}</b><i>${durum}</i></button>`;
     }).join("");
     $$("[data-dosya]", ds).forEach((b) => b.addEventListener("click", () => {
       const n = +b.dataset.dosya; if (n === VNO) return;
@@ -364,6 +376,12 @@
     $("#btnBasla").textContent = D.sinemaGoruldu.giris ? "Baştan Başla" : "Vakayı Aç";
   }
   girisGuncelle();
+  (function anaEkran() {
+    const ipad = /iPad|iPhone/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const tam = navigator.standalone || matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches;
+    if (ipad && !tam) $("#anaEkranIpucu").hidden = false;
+    if (tam) document.documentElement.classList.add("tam-ekran");
+  })();
   Bulut.basla();
   $("#btnKod").addEventListener("click", kodlaGetir);
   async function kodlaGetir() {
@@ -453,7 +471,7 @@
     const f = V.ifadeler.find((x) => (x.ekler || []).includes(d)); if (f) return f.asama;
     return V.deliller[d].asama || 2;
   }
-  function turAdi(t) { return ({ kayit: "Kayıt", el: "El yazısı", foto: "Fotoğraf", kart: "Kart", eser: "Eser kartı", pano: "Pano", kamera: "Kamera", not: "Not", mesaj: "Mesajlar", kilit: "Bilgisayar", duyuru: "Duyuru", sohbet: "Konuşma", belge: "Belge", fis: "Fiş", tarti: "Tartı", uv: "Mor ışık", lastik: "Karşılaştırma", yapboz: "Yapboz" })[t] || ""; }
+  function turAdi(t) { return ({ kayit: "Kayıt", el: "El yazısı", foto: "Fotoğraf", kart: "Kart", eser: "Eser kartı", pano: "Pano", kamera: "Kamera", not: "Not", mesaj: "Mesajlar", kilit: "Bilgisayar", duyuru: "Duyuru", sohbet: "Konuşma", belge: "Belge", fis: "Fiş", tarti: "Tartı", uv: "Mor ışık", lastik: "Karşılaştırma", yapboz: "Yapboz" })[t] || (EK[t] && EK[t].ad) || ""; }
 
   function kisilerHTML() {
     const ka = V.kisilerAciklama || ["Şüphelilerin ifadeleri 1. görevden sonra Komiser Hande Hanım'dan gelecek. Şimdilik Zehra Teyze'yi dinleyebilirsin.", "İfadeleri delillerle karşılaştır. Cevaplara dokunursan işaretlenir."];
@@ -514,7 +532,8 @@
     if (t === "uv") h += uvHTML(k);
     if (t === "lastik") h += lastikHTML(k);
     if (t === "yapboz") h += yapbozHTML(id, k);
-    if (k.not && t !== "duyuru" && !(t === "uv" && !D.yapboz["uv_" + id])) h += `<div class="m-not" id="mNot">${esc(k.not)}</div>`;
+    if (EK[t]) h += EK[t].html(id, k, api());
+    if (k.not && t !== "duyuru" && !(t === "uv" && !D.yapboz["uv_" + id]) && !(EK[t] && EK[t].notGizle && EK[t].notGizle(id, k, api()))) h += `<div class="m-not" id="mNot">${esc(k.not)}</div>`;
     modalAc(h);
     if (t === "foto") buyutecKur();
     if (t === "kamera") kameraKur(k);
@@ -523,8 +542,15 @@
     if (t === "uv") uvKur(id, k);
     if (t === "lastik") lastikKur(k);
     if (t === "yapboz") yapbozKur(id, k);
+    if (EK[t] && EK[t].kur) EK[t].kur(id, k, api());
     isaretKur(id);
     if (ilk) setTimeout(() => bildir(`🧳 Çantaya eklendi: ${k.ad}`), 300);
+  }
+
+  /* eklentilere verilen araçlar */
+  function api() {
+    if (!D.ek) D.ek = {};
+    return { $, $$, esc, img, V, D, kaydet, Ses, bildir, delilAc, durum: (id) => (D.ek[id] = D.ek[id] || {}) };
   }
 
   function kayitHTML(id, k) {
@@ -599,7 +625,7 @@
 
   function kilitHTML(id, k) {
     const acik = D.acikKilit[id];
-    if (acik) return `<div class="kilit-ekran acildi"><div class="asma">🔓</div><p>Klasör açık. İçinde katalog için çekilmiş 48 fotoğraf var. Usturlabın fotoğrafı da burada.</p><button class="dugme altin" data-ac="${k.acilinca}">KATALOG_014.jpg dosyasını aç</button></div>`;
+    if (acik) return `<div class="kilit-ekran acildi"><div class="asma">🔓</div><p>${esc(k.acikMetin || "Klasör açık. İçinde katalog için çekilmiş 48 fotoğraf var. Usturlabın fotoğrafı da burada.")}</p>${k.acilinca ? `<button class="dugme altin" data-ac="${k.acilinca}">${esc(k.acikDugme || "KATALOG_014.jpg dosyasını aç")}</button>` : ""}</div>`;
     return `<div class="kilit-ekran" id="kilitEkran"><div class="asma">🔒</div><p>${esc(k.soru)}</p>
       <div class="haneler">${[0, 1, 2, 3].map((i) => `<div class="hane"><button data-h="${i}" data-y="1">▲</button><div id="hane${i}">0</div><button data-h="${i}" data-y="-1">▼</button></div>`).join("")}</div>
       <button class="dugme altin" id="kilitDene">Aç</button></div>`;
@@ -609,7 +635,7 @@
     const h = [0, 0, 0, 0];
     $$("[data-h]").forEach((b) => b.addEventListener("click", () => { const i = +b.dataset.h; h[i] = (h[i] + +b.dataset.y + 10) % 10; $("#hane" + i).textContent = h[i]; Ses.tik(1000, .03, .06); }));
     $("#kilitDene").addEventListener("click", () => {
-      if (h.join("") === k.cevap) { D.acikKilit[id] = true; kaydet(); Ses.basari(); bildir("🔓 Klasör açıldı!"); setTimeout(() => delilAc(id), 500); }
+      if (h.join("") === k.cevap) { D.acikKilit[id] = true; kaydet(); Ses.basari(); bildir(k.acilBildirim || "🔓 Klasör açıldı!"); setTimeout(() => delilAc(id), 500); }
       else { const e = $("#kilitEkran"); e.classList.remove("titre"); void e.offsetWidth; e.classList.add("titre"); Ses.hata(); }
     });
   }
@@ -685,7 +711,7 @@
   }
   function lastikHTML(k) {
     return `<div class="lastik-sahne"><div class="lastik-iz"><div class="asama-baslik">${esc(k.iz.ad)}</div>${desenSVG(k.iz.desen, k.iz.genislik)}</div>
-      <div class="lastik-araclar"><div class="asama-baslik">Sokaktaki araçlar · birine dokun, lastiğine bak</div><div class="lastik-dugmeler">
+      <div class="lastik-araclar"><div class="asama-baslik">${esc(k.aracBaslik || "Sokaktaki araçlar · birine dokun, lastiğine bak")}</div><div class="lastik-dugmeler">
       ${k.araclar.map((a) => `<button class="arac" data-arac="${a.id}"><span class="arac-renk" style="background:${a.renk}"></span><b>${esc(a.ad)}</b><small>${esc(a.sahip)}</small></button>`).join("")}</div>
       <div class="lastik-goster" id="lastikGoster"><p class="m-alt">Bir araca dokun.</p></div></div></div>`;
   }
@@ -802,8 +828,11 @@
     } else {
       D.yanlis[g.id]++; kaydet(); Ses.hata();
       const f = $("#gorevForm"); f.classList.remove("titre"); void f.offsetWidth; f.classList.add("titre");
-      const yanlisSay = g.sorular.length - dogru;
-      $("#sonucMesaj").innerHTML = `<div class="sonuc-mesaj yanlis">${dogru} / ${g.sorular.length} doğru. ${yanlisSay === 1 ? "Bir cevap" : yanlisSay + " cevap"} delillerle uyuşmuyor. Hangisi olduğunu söylemeyeceğim; delillere bir daha bak.</div>`;
+      const hangi = g.sorular.map((q, i) => sec[i] === q.d ? 0 : i + 1).filter(Boolean);
+      const yol = D.yanlis[g.id] >= 2
+        ? ` Bir daha bakman gereken: <b>${hangi.join(". ve ")}. soru</b>.`
+        : " Hangisi olduğunu şimdilik söylemeyeceğim; delillere bir daha bak. (Bir kez daha yanılırsan hangi soru olduğunu söylerim.)";
+      $("#sonucMesaj").innerHTML = `<div class="sonuc-mesaj yanlis">Cevaplarından en az biri delillerle uyuşmuyor.${yol}</div>`;
     }
   }
 
@@ -818,8 +847,8 @@
   function sonEkrani() {
     ekran("son"); $("#son").scrollTop = 0;
     const ip = D.ipucu[1] + D.ipucu[2] + D.ipucu[3], yn = D.yanlis[1] + D.yanlis[2] + D.yanlis[3];
-    const ceza = ip + yn;
-    const y = ceza <= 2 ? 3 : ceza <= 6 ? 2 : 1;
+    const ceza = ip * 0.5 + yn;   // ipucu yarım ceza; ipucu almak yanlış denemekten iyidir
+    const y = ceza <= 2 ? 3 : ceza <= 5 ? 2 : 1;
     $("#yildizlar").innerHTML = [0, 1, 2].map((i) => `<span class="${i < y ? "" : "bos"}" style="animation-delay:${0.9 + i * 0.25}s">⭐</span>`).join("");
     $("#rutbe").textContent = y === 3 ? "Rütbe: Baş Dedektif" : y === 2 ? "Rütbe: Usta Dedektif" : "Rütbe: Dedektif";
     const dk = Math.max(1, Math.round(D.sure / 60));

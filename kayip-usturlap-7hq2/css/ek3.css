@@ -1,0 +1,57 @@
+/* Vaka 3 eklenti stilleri — "rota" deniz haritası */
+.rota{margin-top:6px}
+.rota-ust{line-height:1.5;margin-bottom:10px;opacity:.92}
+.rota-adim{padding:10px 14px;border-radius:12px;background:rgba(44,123,128,.22);border-left:4px solid var(--teal2);line-height:1.45;margin-bottom:10px}
+.rota-adim b{color:var(--altin2);margin-right:6px;letter-spacing:.04em}
+.rota-kap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.rota-harita{--sut:8;display:grid;grid-template-columns:26px repeat(var(--sut),minmax(44px,1fr));gap:2px;min-width:calc(26px + var(--sut)*46px);
+  background:#0b2a36;padding:6px;border-radius:14px;border:2px solid #2a5a66;
+  background-image:radial-gradient(circle at 30% 20%,rgba(120,190,200,.12),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 8px,transparent 8px 16px)}
+.rota-et,.rota-kose{display:flex;align-items:center;justify-content:center;font:700 13px var(--mono);color:#9cc7cc;min-height:24px}
+.rota-kose{flex-direction:column;line-height:1;color:var(--altin2);font-size:12px}
+.rota-h{position:relative;aspect-ratio:1/1;min-height:44px;border-radius:6px;background:rgba(20,80,100,.55);border:1px solid rgba(150,210,220,.18);touch-action:manipulation;transition:background .2s,transform .12s}
+.rota-h:hover{background:rgba(40,120,140,.7)}
+.rota-h:active{transform:scale(.96)}
+.rota-ad{position:absolute;left:4px;top:2px;font:600 10px var(--mono);font-style:normal;color:rgba(200,230,235,.45);pointer-events:none}
+.rota-h.kara{background:#b49b6c;border-color:#8a7650;background-image:radial-gradient(circle at 35% 40%,#c9b382,#9e8558);cursor:not-allowed}
+.rota-h.kara .rota-ad{color:rgba(60,40,10,.5)}
+.rota-h.yol::before{content:"";position:absolute;left:-2px;right:-2px;top:50%;border-top:3px dashed rgba(255,214,120,.8);transform:translateY(-50%);pointer-events:none}
+.rota-h.nokta::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--altin2);box-shadow:0 0 0 3px rgba(241,198,106,.25);pointer-events:none}
+.rota-h.gemi::after{content:"⛴️";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;width:auto;height:auto;margin:0;background:none;box-shadow:none;border-radius:0}
+.rota-h.dusme{background:rgba(220,90,70,.45);border-color:#ff9a80}
+.rota-h.dusme::after{content:"💦";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;width:auto;height:auto;margin:0;background:none;box-shadow:none}
+.rota-h.secili{outline:3px solid var(--altin2);outline-offset:-3px;background:rgba(241,198,106,.35)}
+.rota-h.yanlis{animation:rotaSalla .5s}
+.rota-h.arama{background:rgba(255,255,255,.55);animation:rotaFener .5s ease-in-out infinite alternate}
+.rota-h.bulundu{background:rgba(62,154,90,.6);border-color:#8fe0a5}
+.rota-h.bulundu::after{content:"🚤";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;width:auto;height:auto;margin:0;background:none;box-shadow:none}
+@keyframes rotaSalla{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes rotaFener{from{box-shadow:0 0 0 rgba(255,255,255,0)}to{box-shadow:0 0 22px rgba(255,255,255,.9)}}
+.rota-alt{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;opacity:.8;margin:8px 2px}
+.rota-mesaj{min-height:1.5em;margin:8px 0;line-height:1.5}
+.rota-mesaj.iyi{color:#9fe3b0}
+.rota-mesaj.kotu{color:#ffb4a6}
+.rota-dugmeler{display:flex;justify-content:center;margin:6px 0}
+.rota-gonder{min-height:48px}
+.rota-bulunan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin-top:10px;padding:12px;border-radius:14px;background:rgba(62,154,90,.14);border:1px solid rgba(143,224,165,.35)}
+.rota-bulunan img{border-radius:10px;width:100%}
+.rota-bulunan p{line-height:1.55}
+@media (max-width:600px){.rota-bulunan{grid-template-columns:1fr}.rota-h.gemi::after,.rota-h.dusme::after,.rota-h.bulundu::after{font-size:18px}}
+/* yerleşim: geniş ekranda yönerge solda, harita sağda */
+.rota-ic{display:grid;grid-template-columns:1fr;gap:12px}
+.rota-sag{width:100%;max-width:560px;margin:0 auto}
+@media (min-width:860px){
+  .rota-ic{grid-template-columns:minmax(220px,1fr) minmax(0,520px);align-items:start;gap:20px}
+  .rota-sag{max-width:520px;margin:0}
+  .rota-sol{position:sticky;top:0}
+  .rota-dugmeler{justify-content:flex-start}
+}
+.rota-sonuc{scroll-margin-top:12px}
+/* dar ekran: ızgara taşmasın, yazı kesilmesin */
+.rota-ic>*{min-width:0}
+@media (max-width:600px){
+  .rota-harita{grid-template-columns:20px repeat(var(--sut),minmax(32px,1fr));min-width:calc(20px + var(--sut)*34px);gap:2px;padding:4px}
+  .rota-h{min-height:34px}
+  .rota-ad{font-size:9px;left:3px}
+  .rota-et,.rota-kose{font-size:11px}
+}
