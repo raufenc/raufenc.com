@@ -1,8 +1,12 @@
 /* Kayıp Usturlap — vaka verisi
    Dedektif: Ayşe Sümeyra Enç (oyuncu "sen") */
-window.VAKA = {
+(window.VAKALAR = window.VAKALAR || {})[1] = {
+  no: 1,
   ad: "Kayıp Usturlap",
+  adParca: ["Kayıp", "Usturlap"],
   dosyaNo: "2027/01",
+  kapak: "s_kapak",
+  hava: "yagmur",
 
   kisiler: {
     zehra:  { ad: "Zehra Aydın", rol: "Müze müdürü · teyzen", portre: "p_zehra" },
@@ -282,7 +286,7 @@ window.VAKA = {
       cevap: "1577",
       acilinca: "katalog14" },
 
-    katalog14: { ad: "Katalog fotoğrafı 014", tur: "foto", ikon: "📷", img: "e_katalog14", gizli: true,
+    katalog14: { asama: 2, ad: "Katalog fotoğrafı 014", tur: "foto", ikon: "📷", img: "e_katalog14", gizli: true,
       bilgi: "Dosya: KATALOG_014.jpg (seri çekim 014–017, saniyede 4 kare) · Çekim: 22.01.2027  17:35:12 · Fotoğrafçı: Selin Arslan",
       not: "Usturlap yerine konurken çekilen seri fotoğrafların ilki. Büyüteçle vitrinin sağ yanını dikkatle incele. Klasördeki 015, 016 ve 017 numaralı karelerde aynı parmak sırayla üç başka tuşta." },
 

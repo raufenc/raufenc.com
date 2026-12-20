@@ -1,8 +1,16 @@
 /* Kayıp Usturlap — oyun motoru */
 (function () {
   "use strict";
-  const V = window.VAKA;
-  const KAYIT = "kayip-usturlap-v1";
+  const VNO = (() => {
+    const u = +new URLSearchParams(location.search).get("vaka"); if (window.VAKALAR[u]) return u;
+    let s = 0; try { s = +localStorage.getItem("kayip-usturlap-dosya"); } catch (e) {}
+    return window.VAKALAR[s] ? s : 1;
+  })();
+  const V = window.VAKALAR[VNO];
+  window.VAKA = V;
+  const KAYIT = VNO === 1 ? "kayip-usturlap-v1" : "kayip-usturlap-d" + VNO;
+  try { localStorage.setItem("kayip-usturlap-dosya", VNO); } catch (e) {}
+  const yerelOku = (k) => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } };
   const $ = (s, k = document) => k.querySelector(s);
   const $$ = (s, k = document) => [...k.querySelectorAll(s)];
   const img = (ad) => `img/${ad}.jpg`;
@@ -26,6 +34,8 @@
     sinemaGoruldu: {},
     rehber: false,
     ses: true,
+    yapboz: {},          // çözülen yapbozlar
+    lastik: {},          // bakılan araç lastikleri
     kod: "",            // bulut kayıt kodu
     t: 0                // son değişiklik
   });
@@ -33,18 +43,20 @@
   function yukle() { try { const k = JSON.parse(localStorage.getItem(KAYIT)); if (k && k.asama) D = Object.assign(BOS(), k); } catch (e) {} }
   function kaydet(hafif) {
     D.t = Date.now();
+    if (D.kod) try { localStorage.setItem("kayip-usturlap-kod", D.kod); } catch (e) {}
     try { localStorage.setItem(KAYIT, JSON.stringify(D)); } catch (e) {}
     Bulut.kirli(!hafif);
   }
   function sifirla() { const s = D.ses, k = D.kod; D = BOS(); D.ses = s; D.kod = k; kaydet(); }
   yukle();
+  if (!D.kod) D.kod = (() => { try { return localStorage.getItem("kayip-usturlap-kod") || ""; } catch (e) { return ""; } })() || ((yerelOku("kayip-usturlap-v1") || {}).kod || "");
   setInterval(() => { if ($("#masa").classList.contains("aktif") && !document.hidden) { D.sure += 5; kaydet(true); } }, 5000);
 
   /* ---------------- bulut kaydı (Ders Odası Firebase, anonim giriş) ----------------
      İlerleme her değişiklikte sessizce sunucuya gider; kayıt koduyla başka cihazda geri gelir. */
   const Bulut = (() => {
     const FB = { k: "AIzaSyCr9eR9eEbLdc-KpTGdObr4wIE86K1eFM0", db: "https://ders-odasi-raufenc-default-rtdb.europe-west1.firebasedatabase.app", oda: "kusturlap" };
-    const HARF = "abcdefghjkmnpqrstuvwxyz23456789", PARCA = 1900, EN_COK = 12;
+    const HARF = "abcdefghjkmnpqrstuvwxyz23456789", PARCA = 1900, EN_COK = 12, S = V.bulutEk || "", GK = "kayip-usturlap-v1-g";
     let tok = null, saat = null, kirliMi = false, durum = "bekliyor", son = 0;
     let girisHata = 0;   // giriş başarısızsa 30 sn yeniden deneme yok
     const yeniKod = () => [...crypto.getRandomValues(new Uint8Array(8))].map((b) => HARF[b % HARF.length]).join("");
@@ -52,7 +64,7 @@
     const goster = (k) => (k || "").toUpperCase().replace(/^(.{4})(.+)$/, "$1-$2");
     async function token() {
       if (tok && tok.son > Date.now()) return tok.t;
-      try { const c = JSON.parse(localStorage.getItem(KAYIT + "-g")); if (c && c.son > Date.now()) { tok = c; return c.t; } if (c && c.r) tok = c; } catch (e) {}
+      try { const c = JSON.parse(localStorage.getItem(GK)); if (c && c.son > Date.now()) { tok = c; return c.t; } if (c && c.r) tok = c; } catch (e) {}
       let j = null;
       if (tok && tok.r) {
         try {
@@ -67,7 +79,7 @@
       }
       if (!j.idToken) { girisHata = Date.now(); throw new Error("giriş"); }
       tok = { t: j.idToken, r: j.refreshToken, son: Date.now() + 50 * 60000 };
-      try { localStorage.setItem(KAYIT + "-g", JSON.stringify(tok)); } catch (e) {}
+      try { localStorage.setItem(GK, JSON.stringify(tok)); } catch (e) {}
       return tok.t;
     }
     async function gonder(kapanis) {
@@ -76,8 +88,8 @@
       kirliMi = false;
       const metin = JSON.stringify(D), g = {}, k = D.kod, n = Math.ceil(metin.length / PARCA);
       if (n > EN_COK) return;
-      for (let i = 0; i < EN_COK; i++) g[k + "-" + i] = i < n ? { m: metin.slice(i * PARCA, (i + 1) * PARCA) } : null;
-      g[k + "-ozet"] = { m: JSON.stringify({ n, t: D.t, asama: D.asama, sure: D.sure, ipucu: D.ipucu, yanlis: D.yanlis, cihaz: navigator.userAgent.slice(0, 60) }) };
+      for (let i = 0; i < EN_COK; i++) g[k + "-" + S + i] = i < n ? { m: metin.slice(i * PARCA, (i + 1) * PARCA) } : null;
+      g[k + "-" + S + "ozet"] = { m: JSON.stringify({ n, dosya: VNO, t: D.t, asama: D.asama, sure: D.sure, ipucu: D.ipucu, yanlis: D.yanlis, cihaz: navigator.userAgent.slice(0, 60) }) };
       try {
         const t = await token();
         const r = await fetch(`${FB.db}/do-odalar/${FB.oda}/kisiler.json?auth=${t}`, { method: "PATCH", keepalive: !!kapanis, body: JSON.stringify(g) });
@@ -92,9 +104,9 @@
       const r = await fetch(`${FB.db}/do-odalar/${FB.oda}/kisiler.json?auth=${t}&${q}`);
       if (!r.ok) throw new Error(r.status);
       const j = await r.json();
-      if (!j || !j[kod + "-ozet"]) return null;
-      const o = JSON.parse(j[kod + "-ozet"].m); let m = "";
-      for (let i = 0; i < o.n; i++) { if (!j[kod + "-" + i]) return null; m += j[kod + "-" + i].m; }
+      if (!j || !j[kod + "-" + S + "ozet"]) return null;
+      const o = JSON.parse(j[kod + "-" + S + "ozet"].m); let m = "";
+      for (let i = 0; i < o.n; i++) { if (!j[kod + "-" + S + i]) return null; m += j[kod + "-" + S + i].m; }
       return JSON.parse(m);
     }
     function yaz(v, kod) { const s = D.ses; D = Object.assign(BOS(), v); D.ses = s; D.kod = kod; try { localStorage.setItem(KAYIT, JSON.stringify(D)); } catch (e) {} }
@@ -145,11 +157,11 @@
         if (!hazir()) return;
         if (ac && !yagmurDugum) {
           const k = ctx.createBufferSource(); k.buffer = gurultu(3); k.loop = true;
-          const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 1400;
+          const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = V.hava === "kar" ? 520 : 1400;
           const f2 = ctx.createBiquadFilter(); f2.type = "highpass"; f2.frequency.value = 200;
           yagmurKazanc = ctx.createGain(); yagmurKazanc.gain.value = 0;
           k.connect(f).connect(f2).connect(yagmurKazanc).connect(ctx.destination); k.start();
-          yagmurKazanc.gain.linearRampToValueAtTime(0.16, ctx.currentTime + 2);
+          yagmurKazanc.gain.linearRampToValueAtTime(V.hava === "kar" ? 0.07 : 0.16, ctx.currentTime + 2);
           yagmurDugum = k;
         } else if (!ac && yagmurDugum) {
           const k = yagmurDugum, g = yagmurKazanc; yagmurDugum = null;
@@ -207,11 +219,21 @@
   addEventListener("resize", boyut); boyut();
   function yagmurKur() {
     const n = Math.min(420, Math.floor(innerWidth * innerHeight / 3200));
-    damlalar = Array.from({ length: n }, () => ({ x: Math.random() * tuval.width, y: Math.random() * tuval.height, h: 10 + Math.random() * 22, v: 9 + Math.random() * 10, a: 0.15 + Math.random() * 0.35 }));
+    damlalar = V.hava === "kar"
+      ? Array.from({ length: Math.round(n * 0.6) }, () => ({ x: Math.random() * tuval.width, y: Math.random() * tuval.height, r: 1 + Math.random() * 2.8, v: 0.5 + Math.random() * 1.3, f: Math.random() * 6.3, a: 0.45 + Math.random() * 0.5 }))
+      : Array.from({ length: n }, () => ({ x: Math.random() * tuval.width, y: Math.random() * tuval.height, h: 10 + Math.random() * 22, v: 9 + Math.random() * 10, a: 0.15 + Math.random() * 0.35 }));
   }
   function yagmurCiz(t) {
     c2.clearRect(0, 0, tuval.width, tuval.height);
     const r = devicePixelRatio, ruzgar = 3.2 * r;
+    if (V.hava === "kar") {
+      for (const d of damlalar) {
+        c2.fillStyle = `rgba(255,255,255,${d.a})`; c2.beginPath(); c2.arc(d.x, d.y, d.r * r, 0, 6.283); c2.fill();
+        d.f += 0.012; d.y += d.v * r; d.x += Math.sin(d.f) * 0.6 * r + 0.25 * r;
+        if (d.y > tuval.height + 10) { d.y = -10; d.x = Math.random() * tuval.width; }
+      }
+      yagmurRaf = requestAnimationFrame(yagmurCiz); return;
+    }
     c2.lineCap = "round";
     for (const d of damlalar) {
       c2.strokeStyle = `rgba(200,220,235,${d.a})`; c2.lineWidth = 1.1 * r;
@@ -261,7 +283,7 @@
         if (p.img !== onceki) aktifR.classList.remove("gorunur"); else { aktifR.classList.remove("gorunur"); }
         aktifR = yeni; onceki = p.img;
       }
-      yagmur(p.efekt === "firtina" || ad === "giris" && i < 2);
+      yagmur(p.efekt === "firtina" || p.efekt === "kar" || ad === "giris" && i < 2);
       if (p.efekt === "firtina" && i === 0) setTimeout(simsek, 900);
       // başlık kartı
       $("#sinemaBaslik").hidden = !p.baslik;
@@ -300,7 +322,7 @@
   // karakterlere odaklanan hareketler: resim konumu
   function konum(h) {
     return ({ "kb-zehra": "25% 30%", "kb-ayse": "70% 35%", "kb-burak": "30% 35%", "kb-zehra2": "65% 35%", "kb-ayse2": "85% 40%",
-      "kb-kemal": "25% 25%", "kb-hande": "75% 20%", "kb-selin": "33% 30%", "kb-ayse3": "60% 45%", "kb-nevzat": "70% 40%", "kb-ayse4": "45% 50%" })[h] || "center";
+      "kb-kemal": "25% 25%", "kb-hande": "75% 20%", "kb-selin": "33% 30%", "kb-ayse3": "60% 45%", "kb-nevzat": "70% 40%", "kb-ayse4": "45% 50%", ...(V.odak || {}) })[h] || "center";
   }
   $("#sinema").addEventListener("click", (e) => { if (e.target.closest("[data-ses]") || e.target.closest("#sinemaGec")) return; sahne && sahne.ileri(); });
   $("#sinemaGec").addEventListener("click", (e) => { e.stopPropagation(); sahne && sahne.bitir(); });
@@ -310,6 +332,33 @@
   });
 
   /* ---------------- GİRİŞ ---------------- */
+  function metinleriKur() {
+    document.title = `${V.ad} · Dedektif Ayşe Sümeyra Enç`;
+    $$(".giris-ust").forEach((e) => e.textContent = `DEDEKTİF AYŞE SÜMEYRA ENÇ · VAKA DOSYASI ${VNO}`);
+    if (V.adParca) $$(".giris-baslik").forEach((e) => e.innerHTML = `<span>${esc(V.adParca[0])}</span> ${esc(V.adParca[1])}`);
+    if (V.girisAlt) $(".giris-alt").innerHTML = V.girisAlt;
+    if (V.kapak) $(".giris-resim").style.backgroundImage = `url(${img(V.kapak)})`;
+    $(".dosya-etiket").innerHTML = `<b>DOSYA ${esc(V.dosyaNo)}</b><span>${esc(V.ad)}</span>`;
+    if (V.belge) {
+      $(".belge-ust").textContent = V.belge.ust; $("#sertifika p").textContent = V.belge.metin; if (V.belge.alt) $$("#sertifika p")[1].textContent = V.belge.alt;
+      const im = $$(".belge-imza > div:not(.muhur)");
+      im[0].innerHTML = `<span>${esc(V.belge.imza1[0])}</span>${esc(V.belge.imza1[1])}`;
+      im[1].innerHTML = `<span>${esc(V.belge.imza2[0])}</span>${esc(V.belge.imza2[1])}`;
+    }
+    const ds = $("#dosyalar"); if (!ds) return;
+    ds.innerHTML = Object.keys(window.VAKALAR).map(Number).sort().map((n) => {
+      const v = window.VAKALAR[n], k = n === VNO ? D : yerelOku(n === 1 ? "kayip-usturlap-v1" : "kayip-usturlap-d" + n);
+      const durum = k && k.asama >= 4 ? "✔ Çözüldü" : k && k.sinemaGoruldu && k.sinemaGoruldu.giris ? "Devam ediyor" : "Yeni";
+      return `<button class="dosya-sec ${n === VNO ? "secili" : ""}" data-dosya="${n}"><small>DOSYA ${n}</small><b>${esc(v.ad)}</b><i>${durum}</i></button>`;
+    }).join("");
+    $$("[data-dosya]", ds).forEach((b) => b.addEventListener("click", () => {
+      const n = +b.dataset.dosya; if (n === VNO) return;
+      const q = new URLSearchParams(location.search); q.set("vaka", n);
+      try { localStorage.setItem("kayip-usturlap-dosya", n); } catch (e) {}
+      Bulut.gonder().finally(() => { location.search = q.toString(); });
+    }));
+  }
+  metinleriKur();
   function girisGuncelle() {
     $("#btnDevam").hidden = !D.sinemaGoruldu.giris;
     $("#btnBasla").textContent = D.sinemaGoruldu.giris ? "Baştan Başla" : "Vakayı Aç";
@@ -386,7 +435,8 @@
   }
   function delillerHTML() {
     let h = `<h2>Delil Çantası</h2><p class="aciklama">Topladığın her şey burada. Kayıtlarda bir satıra dokunursan sarıyla işaretlenir; önemli gördüklerini böyle not edebilirsin.</p>`;
-    const gruplar = [[1, "GÖREV 1 · OLAY YERİ"], [2, "GÖREV 2 · ŞÜPHELİLER"], [3, "GÖREV 3 · USTURLAP NEREDE?"]];
+    const gg = V.gorevGrup || ["GÖREV 1 · OLAY YERİ", "GÖREV 2 · ŞÜPHELİLER", "GÖREV 3 · USTURLAP NEREDE?"];
+    const gruplar = [[1, gg[0]], [2, gg[1]], [3, gg[2]]];
     let bos = true;
     gruplar.forEach(([a, ad]) => {
       const ids = Object.keys(V.deliller).filter((d) => D.gorulen[d] && delilAsama(d) === a);
@@ -401,26 +451,26 @@
   function delilAsama(d) {
     const y = V.yerler.find((x) => x.deliller.includes(d)); if (y) return y.asama;
     const f = V.ifadeler.find((x) => (x.ekler || []).includes(d)); if (f) return f.asama;
-    if (d === "katalog14") return 2;
-    return 2;
+    return V.deliller[d].asama || 2;
   }
-  function turAdi(t) { return ({ kayit: "Kayıt", el: "El yazısı", foto: "Fotoğraf", kart: "Kart", eser: "Eser kartı", pano: "Pano", kamera: "Kamera", not: "Not", mesaj: "Mesajlar", kilit: "Bilgisayar", duyuru: "Duyuru", sohbet: "Konuşma", belge: "Belge", fis: "Fiş", tarti: "Tartı" })[t] || ""; }
+  function turAdi(t) { return ({ kayit: "Kayıt", el: "El yazısı", foto: "Fotoğraf", kart: "Kart", eser: "Eser kartı", pano: "Pano", kamera: "Kamera", not: "Not", mesaj: "Mesajlar", kilit: "Bilgisayar", duyuru: "Duyuru", sohbet: "Konuşma", belge: "Belge", fis: "Fiş", tarti: "Tartı", uv: "Mor ışık", lastik: "Karşılaştırma", yapboz: "Yapboz" })[t] || ""; }
 
   function kisilerHTML() {
-    let h = `<h2>Kişiler</h2><p class="aciklama">${D.asama < 2 ? "Şüphelilerin ifadeleri 1. görevden sonra Komiser Hande Hanım'dan gelecek. Şimdilik Zehra Teyze'yi dinleyebilirsin." : "İfadeleri delillerle karşılaştır. Cevaplara dokunursan işaretlenir."}</p><div class="delil-izgara" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">`;
+    const ka = V.kisilerAciklama || ["Şüphelilerin ifadeleri 1. görevden sonra Komiser Hande Hanım'dan gelecek. Şimdilik Zehra Teyze'yi dinleyebilirsin.", "İfadeleri delillerle karşılaştır. Cevaplara dokunursan işaretlenir."];
+    let h = `<h2>Kişiler</h2><p class="aciklama">${D.asama < 2 ? ka[0] : ka[1]}</p><div class="delil-izgara" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">`;
     V.ifadeler.forEach((f, n) => {
       const k = V.kisiler[f.kisi], kilit = f.asama > D.asama;
       h += `<button class="kisi-kart ${kilit ? "kilitli" : ""} ${!kilit && !D.kisiOkundu[f.kisi] ? "yeni" : ""}" data-kisi="${f.kisi}" style="animation-delay:${n * 60}ms">
         <img src="${img(k.portre)}" alt=""><span><b>${esc(k.ad)}</b><small>${esc(k.rol)}</small><span class="durum">${kilit ? "🔒 İfade bekleniyor" : D.kisiOkundu[f.kisi] ? "✔ Okundu" : "İfadesini oku ›"}</span></span></button>`;
     });
+    const dg = V.digerleri || [["p_hande", "Komiser Hande Yılmaz", "Üsküdar Emniyeti · yolda, fırtına yüzünden gecikiyor"], ["p_ayse", "Ayşe Sümeyra Enç", "Sen! Teyzenin yanında yarıyıl tatilindesin."]];
     h += `</div><div class="asama-baslik">DİĞERLERİ</div><div class="delil-izgara" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
-      <div class="kisi-kart" style="pointer-events:none"><img src="${img("p_hande")}" alt=""><span><b>Komiser Hande Yılmaz</b><small>Üsküdar Emniyeti · yolda, fırtına yüzünden gecikiyor</small></span></div>
-      <div class="kisi-kart" style="pointer-events:none"><img src="${img("p_ayse")}" alt=""><span><b>Ayşe Sümeyra Enç</b><small>Sen! Teyzenin yanında yarıyıl tatilindesin.</small></span></div></div>`;
+      ${dg.map(([p, a, r]) => `<div class="kisi-kart" style="pointer-events:none"><img src="${img(p)}" alt=""><span><b>${esc(a)}</b><small>${esc(r)}</small></span></div>`).join("")}</div>`;
     return h;
   }
   function notHTML() {
     return `<div class="zaman-panel"><h2>Dedektif Defteri</h2><p class="aciklama">Gerçek dedektifler not tutar. Saatleri sıraya koy, şüphelerini yaz. Defterin otomatik kaydedilir.</p>
-      <textarea maxlength="6000" placeholder="Örnek:\n21.03  Elektrik gitti...\n21.11  ?\nKim yalan söylüyor?"></textarea></div>`;
+      <textarea maxlength="6000" placeholder="${esc(V.defterOrnek || "Örnek:\n21.03  Elektrik gitti...\n21.11  ?\nKim yalan söylüyor?")}"></textarea></div>`;
   }
 
   $("#icerik").addEventListener("click", (e) => {
@@ -456,17 +506,23 @@
     if (t === "kamera") h += kameraHTML(k);
     if (t === "mesaj") h += telefonHTML(id, k);
     if (t === "kilit") h += kilitHTML(id, k);
-    if (t === "duyuru") h += `<div class="duyuru">${k.satirlar.map((s) => `<div>${esc(s)}</div>`).join("")}</div><div class="m-not">İskelenin dijital panosu. Zehra Teyze fotoğrafını çekiyor: “Dünden beri böyle yazıyormuş.”</div>`;
+    if (t === "duyuru") h += `<div class="duyuru">${k.satirlar.map((s) => `<div>${esc(s)}</div>`).join("")}</div><div class="m-not">${esc(k.notDuyuru || "İskelenin dijital panosu. Zehra Teyze fotoğrafını çekiyor: “Dünden beri böyle yazıyormuş.”")}</div>`;
     if (t === "sohbet") h += sohbetHTML(k);
     if (t === "belge") h += `<div class="kagit"><h3>${esc(k.baslik)}</h3><table class="tablo"><tbody>${k.satir.map((s) => `<tr><td><b>${esc(s[0])}</b></td><td>${esc(s[1])}</td></tr>`).join("")}</tbody></table></div>`;
     if (t === "fis") h += `<div class="fis">${k.satirlar.map((s) => `<div>${esc(s)}</div>`).join("")}</div>`;
     if (t === "tarti") h += tartiHTML(k);
-    if (k.not && t !== "duyuru") h += `<div class="m-not">${esc(k.not)}</div>`;
+    if (t === "uv") h += uvHTML(k);
+    if (t === "lastik") h += lastikHTML(k);
+    if (t === "yapboz") h += yapbozHTML(id, k);
+    if (k.not && t !== "duyuru" && !(t === "uv" && !D.yapboz["uv_" + id])) h += `<div class="m-not" id="mNot">${esc(k.not)}</div>`;
     modalAc(h);
     if (t === "foto") buyutecKur();
     if (t === "kamera") kameraKur(k);
     if (t === "kilit") kilitKur(id, k);
     if (t === "tarti") tartiKur(k);
+    if (t === "uv") uvKur(id, k);
+    if (t === "lastik") lastikKur(k);
+    if (t === "yapboz") yapbozKur(id, k);
     isaretKur(id);
     if (ilk) setTimeout(() => bildir(`🧳 Çantaya eklendi: ${k.ad}`), 300);
   }
@@ -489,7 +545,7 @@
 
   function fotoHTML(k) {
     return `<div class="foto-arac"><button class="buyutec-dugme" id="btnBuyutec">🔍 Büyüteç</button>${k.bilgi ? `<span class="bilgi">${esc(k.bilgi)}</span>` : ""}</div>
-      <div class="foto-kutu" id="fotoKutu"><img src="${img(k.img)}" alt="${esc(k.ad)}" draggable="false"><div class="mercek" id="mercek"></div></div>`;
+      <div class="foto-kutu" id="fotoKutu"><img src="${img(k.img)}" alt="${esc(k.ad)}" draggable="false"><div class="mercek ${k.raster ? "raster" : ""}" id="mercek"></div></div>`;
   }
   function buyutecKur() {
     const kutu = $("#fotoKutu"), m = $("#mercek"), im = $("img", kutu), btn = $("#btnBuyutec");
@@ -531,12 +587,13 @@
   }
 
   function telefonHTML(id, k) {
-    return `<div class="telefon"><div class="ekr"><div class="ust"><i>B</i>${esc(k.kisi)}</div><div class="akis">
+    return `<div class="telefon"><div class="ekr"><div class="ust"><i>${esc(k.kisi[0])}</i>${esc(k.kisi)}</div><div class="akis">
       ${k.mesajlar.map((m, i) => `<div class="balon ${m.kim} ${D.isaret[id + ":" + i] ? "isaret" : ""}" data-isaret="${id}:${i}">${m.ses ? `<div class="ses">▶<span></span>${esc(m.ses)}</div>` : ""}${esc(m.metin)}<small>${esc(m.saat)}</small></div>`).join("")}
       </div></div></div>`;
   }
   function sohbetHTML(k) {
-    const p = { ayse: ["p_ayse", "Sen"], riza: ["p_riza", "Rıza Amca"] };
+    const p = Object.assign({ ayse: ["p_ayse", "Sen"], riza: ["p_riza", "Rıza Amca"] }, V.sohbetKisi || {},
+      Object.fromEntries(Object.entries(V.kisiler).filter(([a]) => !(V.sohbetKisi || {})[a] && a !== "ayse").map(([a, x]) => [a, [x.portre, x.ad]])));
     return `<img class="sohbet-resim" src="${img(k.img)}" alt=""><div class="sohbet">${k.satirlar.map(([kim, m]) => `<div class="s ${kim === "ayse" ? "sag" : ""}"><img src="${img(p[kim][0])}" alt=""><div class="yazi"><b>${p[kim][1]}</b>${esc(m)}</div></div>`).join("")}</div>`;
   }
 
@@ -590,12 +647,101 @@
     }));
   }
 
+  /* ---------------- MOR IŞIK (UV) ---------------- */
+  function uvHTML(k) {
+    return `<p class="m-alt">${esc(k.ust || "")}</p><div class="uv-kutu" id="uvKutu"><img src="${img(k.img)}" alt="" draggable="false"><div class="uv-isik" id="uvIsik"></div></div>`;
+  }
+  function uvKur(id, k) {
+    const kutu = $("#uvKutu"), l = $("#uvIsik"), im = $("img", kutu);
+    l.style.backgroundImage = `url(${im.src})`; if (k.parla) l.classList.add("parla");
+    let mesafe = 0, son = null;
+    function tasi(e) {
+      const r = kutu.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (x < 0 || y < 0 || x > r.width || y > r.height) { l.classList.remove("gorunur"); return; }
+      l.classList.add("gorunur"); l.style.left = x + "px"; l.style.top = y + "px";
+      l.style.backgroundSize = `${r.width}px ${r.height}px`;
+      const w = l.offsetWidth / 2; l.style.backgroundPosition = `${-(x - w)}px ${-(y - w)}px`;
+      if (son) mesafe += Math.hypot(x - son[0], y - son[1]); son = [x, y];
+      if (mesafe > r.width * 1.2 && !D.yapboz["uv_" + id]) {
+        D.yapboz["uv_" + id] = true; kaydet(); Ses.basari();
+        if (k.not && !$("#mNot")) kutu.insertAdjacentHTML("afterend", `<div class="m-not" id="mNot">${esc(k.not)}</div>`);
+      }
+    }
+    kutu.addEventListener("pointermove", tasi);
+    kutu.addEventListener("pointerdown", (e) => { kutu.setPointerCapture(e.pointerId); tasi(e); });
+    kutu.addEventListener("pointerleave", () => l.classList.remove("gorunur"));
+  }
+
+  /* ---------------- LASTİK KARŞILAŞTIRMA ---------------- */
+  function desenSVG(d, gen) {
+    const w = 120, h = 200, cizgi = { dalga: "M10 0 Q35 14 60 0 T110 0", zikzak: "M8 0 L34 18 L60 0 L86 18 L112 0", blok: "", kaburga: "M10 0 L110 0" }[d];
+    let ic = "";
+    for (let y = 8; y < h; y += d === "blok" ? 34 : 22) {
+      if (d === "blok") ic += `<rect x="10" y="${y}" width="44" height="26" rx="4"/><rect x="66" y="${y + 17}" width="44" height="26" rx="4"/>`;
+      else ic += `<path d="${cizgi}" transform="translate(0 ${y})" fill="none" stroke-width="7" stroke-linecap="round"/>`;
+    }
+    if (d === "dalga") ic += `<line x1="40" y1="0" x2="40" y2="${h}" stroke-width="5"/><line x1="80" y1="0" x2="80" y2="${h}" stroke-width="5"/>`;
+    return `<svg class="desen" viewBox="0 0 ${w} ${h}" aria-hidden="true"><rect width="${w}" height="${h}" rx="10" class="zemin"/><g class="cizim">${ic}</g></svg><div class="olcu">↔ ${esc(gen)}</div>`;
+  }
+  function lastikHTML(k) {
+    return `<div class="lastik-sahne"><div class="lastik-iz"><div class="asama-baslik">${esc(k.iz.ad)}</div>${desenSVG(k.iz.desen, k.iz.genislik)}</div>
+      <div class="lastik-araclar"><div class="asama-baslik">Sokaktaki araçlar · birine dokun, lastiğine bak</div><div class="lastik-dugmeler">
+      ${k.araclar.map((a) => `<button class="arac" data-arac="${a.id}"><span class="arac-renk" style="background:${a.renk}"></span><b>${esc(a.ad)}</b><small>${esc(a.sahip)}</small></button>`).join("")}</div>
+      <div class="lastik-goster" id="lastikGoster"><p class="m-alt">Bir araca dokun.</p></div></div></div>`;
+  }
+  function lastikKur(k) {
+    function goster(id) {
+      const a = k.araclar.find((x) => x.id === id); D.lastik[id] = true; kaydet();
+      $$("[data-arac]").forEach((b) => b.classList.toggle("secili", b.dataset.arac === id));
+      $("#lastikGoster").innerHTML = `<div class="asama-baslik">${esc(a.ad)} · ön lastik</div>${desenSVG(a.desen, a.genislik)}`;
+      Ses.tik(700, .05, .06);
+    }
+    $$("[data-arac]").forEach((b) => b.addEventListener("click", () => goster(b.dataset.arac)));
+  }
+
+  /* ---------------- YAPBOZ (yırtık fiş) ---------------- */
+  function fisIci(k) {
+    return `<div class="fis-tam">${k.fis.map((s, i) => `<div class="${i < 2 ? "kalin" : ""}">${esc(s)}</div>`).join("")}${k.elNot ? `<div class="el-not">${esc(k.elNot)}</div>` : ""}</div>`;
+  }
+  function yapbozHTML(id, k) {
+    if (D.yapboz[id]) return `<div class="yapboz-bitti">${fisIci(k)}</div>`;
+    return `<p class="m-alt">${esc(k.ust || "")}</p><div class="yapboz-alan" id="ybAlan">${[0, 1, 2, 3].map((i) => `<div class="yb-yuva" data-yuva="${i}"></div>`).join("")}</div>
+      <div class="yb-tepsi" id="ybTepsi"></div>`;
+  }
+  function yapbozKur(id, k) {
+    if (D.yapboz[id]) return;
+    const yer = [null, null, null, null]; let secili = null;
+    const sira = [2, 0, 3, 1];
+    const parca = (i) => `<div class="yb-parca p${i}" data-parca="${i}"><div class="yb-ic">${fisIci(k)}</div></div>`;
+    function ciz() {
+      $("#ybTepsi").innerHTML = sira.filter((i) => !yer.includes(i)).map(parca).join("") || "";
+      $$(".yb-yuva").forEach((y, j) => { y.innerHTML = yer[j] === null ? "" : parca(yer[j]); });
+      $$("[data-parca]").forEach((p) => p.classList.toggle("secili", +p.dataset.parca === secili));
+    }
+    $("#modalIcerik").addEventListener("click", function tik(e) {
+      if (!$("#ybAlan")) { $("#modalIcerik").removeEventListener("click", tik); return; }
+      const p = e.target.closest("[data-parca]"), y = e.target.closest("[data-yuva]");
+      if (p && p.closest("#ybTepsi")) { secili = +p.dataset.parca; Ses.kagit(); ciz(); return; }
+      if (y) {
+        const j = +y.dataset.yuva;
+        if (yer[j] !== null) { yer[j] = null; Ses.tik(500, .04, .05); ciz(); return; }
+        if (secili === null) return;
+        yer[j] = secili; secili = null; Ses.tik(900, .05, .06); ciz();
+        if (yer.every((v, i) => v === i)) {
+          D.yapboz[id] = true; kaydet(); Ses.basari(); bildir("🧩 Parçalar birleşti!");
+          setTimeout(() => delilAc(id), 700);
+        }
+      }
+    });
+    ciz();
+  }
+
   /* ---------------- İFADE ---------------- */
   function ifadeAc(kisi) {
     const f = V.ifadeler.find((x) => x.kisi === kisi), k = V.kisiler[kisi];
     D.kisiOkundu[kisi] = true; kaydet();
     const id = "ifade_" + kisi;
-    let h = `<div class="tutanak"><div class="t-ust"><img src="${img(k.portre)}" alt=""><div><small>${esc(f.baslik.toUpperCase())} · 23.01.2027</small><b>${esc(k.ad)}</b><span>${esc(k.rol)}</span></div></div>
+    let h = `<div class="tutanak"><div class="t-ust"><img src="${img(k.portre)}" alt=""><div><small>${esc(f.baslik.toUpperCase())} · ${esc(V.ifadeTarihi || "23.01.2027")}</small><b>${esc(k.ad)}</b><span>${esc(k.rol)}</span></div></div>
       ${f.soru.map(([s, c], i) => `<div class="sr"><div class="sor">S: ${esc(s)}</div><div class="cvp ${D.isaret[id + ":" + i] ? "isaret" : ""}" data-isaret="${id}:${i}">C: ${esc(c)}</div></div>`).join("")}
       ${f.ekler ? `<div class="ekler">${f.ekler.map((e) => `<button data-ek="${e}">📎 ${esc(V.deliller[e].ad)}</button>`).join("")}</div>` : ""}</div>`;
     modalAc(h); isaretKur(id);
@@ -604,7 +750,7 @@
 
   /* ---------------- GÖREV ---------------- */
   function gorevKartGuncelle() {
-    if (D.asama >= 4) { $("#gkNo").textContent = "VAKA KAPANDI"; $("#gkAd").textContent = "Usturlap bulundu!"; $("#gkIlerleme").style.width = "100%"; $("#btnCevapla").textContent = "Sonuç"; $("#gorevHapMetin").textContent = "Çözüldü ✔"; return; }
+    if (D.asama >= 4) { $("#gkNo").textContent = "VAKA KAPANDI"; $("#gkAd").textContent = V.bitisBaslik || "Usturlap bulundu!"; $("#gkIlerleme").style.width = "100%"; $("#btnCevapla").textContent = "Sonuç"; $("#gorevHapMetin").textContent = "Çözüldü ✔"; return; }
     const g = V.gorevler[D.asama - 1];
     $("#gkNo").textContent = `GÖREV ${g.id} / 3`;
     $("#gkAd").textContent = `${g.ad}: ${g.soruBaslik}`;
@@ -662,8 +808,9 @@
   }
 
   function asamaGec(id) {
-    if (id === 1) sinema("gorev1", () => { D.asama = 2; kaydet(); masaAc(); sekme = "kisiler"; ciz(); bildir("📂 Yeni: 4 ifade ve 3 yer açıldı"); });
-    if (id === 2) sinema("gorev2", () => { D.asama = 3; kaydet(); masaAc(); sekme = "yerler"; yerAcik = "fotograf"; D.ziyaret.fotograf = true; ciz(); bildir("⏱️ Selin lobide! Fotoğraf odasındasın."); });
+    const a2 = V.asama2 || { bildirim: "📂 Yeni: 4 ifade ve 3 yer açıldı" }, a3 = V.asama3 || { yer: "fotograf", bildirim: "⏱️ Selin lobide! Fotoğraf odasındasın." };
+    if (id === 1) sinema("gorev1", () => { D.asama = 2; kaydet(); masaAc(); sekme = "kisiler"; ciz(); bildir(a2.bildirim); });
+    if (id === 2) sinema("gorev2", () => { D.asama = 3; kaydet(); masaAc(); sekme = "yerler"; yerAcik = a3.yer; D.ziyaret[a3.yer] = true; ciz(); bildir(a3.bildirim); });
     if (id === 3) sinema("final", () => { D.asama = 4; kaydet(); sonEkrani(); });
   }
 
@@ -679,7 +826,7 @@
     $("#istatistik").textContent = `${dk} dakika · ${ip} ipucu · ${yn} yanlış deneme`;
     $("#sonZaman").innerHTML = V.zaman.map(([s, m], i) => `<li style="animation-delay:${1.4 + i * 0.18}s"><b>${s}</b>${esc(m)}</li>`).join("");
     const t = new Date();
-    $("#belgeTarih").textContent = t.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) + " · Vaka Dosyası 2027/01";
+    $("#belgeTarih").textContent = t.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) + " · Vaka Dosyası " + V.dosyaNo;
     setTimeout(() => Ses.damga(), 400);
   }
   $("#btnYazdir").addEventListener("click", () => print());
@@ -692,9 +839,11 @@
     modalAc(`<div class="m-baslik">Menü</div><div class="rehber">
       <div><b>🎬</b><span><button class="dugme kucuk" id="mGiris">Açılış sahnesini yeniden izle</button></span></div>
       <div><b>❓</b><span><button class="dugme kucuk" id="mRehber">Nasıl oynanır?</button></span></div>
+      <div><b>📁</b><span><button class="dugme kucuk" id="mDosyalar">Vaka dosyaları (başka dosya seç)</button></span></div>
       <div><b>☁️</b><span><strong>Kayıt kodun: <span class="kayit-kod">${esc(Bulut.goster(D.kod))}</span></strong><br><small id="bulutDurum">${Bulut.yazi()}</small><br><small>Başka bir cihazda devam etmek için bu kodu not et.</small><br><button class="dugme kucuk" id="mKod">Başka cihazdaki kaydı getir</button></span></div>
       <div><b>🗑️</b><span><button class="dugme kucuk" id="mSifirla">Vakayı baştan başlat</button></span></div></div>`);
     $("#mKod").addEventListener("click", kodlaGetir);
+    $("#mDosyalar").addEventListener("click", () => { $("#modal").hidden = true; metinleriKur(); girisGuncelle(); ekran("giris"); yagmur(true); });
     $("#mGiris").addEventListener("click", () => { $("#modal").hidden = true; sinema("giris", () => masaAc()); });
     $("#mRehber").addEventListener("click", rehberGoster);
     $("#mSifirla").addEventListener("click", () => { if (!confirm("Bütün ilerleme silinecek. Emin misin?")) return; sifirla(); $("#modal").hidden = true; sinema("giris", () => masaAc()); });
