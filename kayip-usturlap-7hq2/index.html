@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Kayıp Usturlap · Dedektif Ayşe Sümeyra Enç</title>
+<meta name="theme-color" content="#0d1b22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='26' cy='26' r='16' fill='none' stroke='%23d9a441' stroke-width='6'/%3E%3Cpath d='M38 38l16 16' stroke='%23d9a441' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/oyun.css">
+</head>
+<body>
+
+<!-- Yağmur katmanı -->
+<canvas id="yagmur" aria-hidden="true"></canvas>
+<div id="simsek" aria-hidden="true"></div>
+
+<!-- GİRİŞ -->
+<section id="giris" class="ekran aktif">
+  <div class="giris-resim" style="background-image:url(img/s_kapak.jpg)"></div>
+  <div class="giris-icerik">
+    <div class="giris-ust">DEDEKTİF AYŞE SÜMEYRA ENÇ · VAKA DOSYASI 1</div>
+    <h1 class="giris-baslik"><span>Kayıp</span> Usturlap</h1>
+    <p class="giris-alt">Fırtınalı bir gece. Kilitli bir vitrin. Dört yüz elli yıllık bir sır.<br>Polis gelene kadar dosya senin elinde.</p>
+    <div class="giris-dugmeler">
+      <button class="dugme altin" id="btnBasla">Vakayı Aç</button>
+      <button class="dugme" id="btnDevam" hidden>Kaldığın Yerden Devam</button>
+    </div>
+    <button class="kod-bag" id="btnKod">Başka cihazda başladın mı? Kayıt kodunla devam et</button>
+    <div class="giris-kunye">Tek kişilik dedektif oyunu · 12 yaş ve üstü · ~60 dakika · Acele yok, kaydın otomatik tutulur.</div>
+  </div>
+  <button class="ses-dugme" data-ses title="Sesi aç/kapat">🔈</button>
+</section>
+
+<!-- SİNEMA -->
+<section id="sinema" class="ekran">
+  <div class="sinema-sahne">
+    <div class="sinema-resim" id="sinemaResim"></div>
+    <div class="sinema-resim ikinci" id="sinemaResim2"></div>
+    <div class="sinema-karart"></div>
+  </div>
+  <div class="sinema-baslik" id="sinemaBaslik" hidden>
+    <div class="giris-ust">DEDEKTİF AYŞE SÜMEYRA ENÇ · VAKA DOSYASI 1</div>
+    <h1 class="giris-baslik"><span>Kayıp</span> Usturlap</h1>
+  </div>
+  <div class="sinema-kutu" id="sinemaKutu">
+    <div class="konusan" id="sinemaKonusan"></div>
+    <p id="sinemaMetin"></p>
+    <div class="sinema-alt"><span id="sinemaSayac"></span><span class="devam-ok">Devam ▸</span></div>
+  </div>
+  <button class="gec" id="sinemaGec">Geç ⏭</button>
+  <button class="ses-dugme" data-ses title="Sesi aç/kapat">🔈</button>
+</section>
+
+<!-- MASA (ana oyun) -->
+<section id="masa" class="ekran">
+  <header class="ust-serit">
+    <div class="dosya-etiket"><b>DOSYA 2027/01</b><span>Kayıp Usturlap</span></div>
+    <button class="gorev-hap" id="gorevHap"><span class="nabiz"></span><span id="gorevHapMetin">Görev 1</span></button>
+    <div class="ust-sag">
+      <button class="ikon-dugme" id="btnDefter" title="Dedektif defteri">📝<span>Defter</span></button>
+      <button class="ikon-dugme" data-ses title="Ses">🔈</button>
+      <button class="ikon-dugme" id="btnMenu" title="Menü">☰</button>
+    </div>
+  </header>
+
+  <nav class="sekmeler" id="sekmeler">
+    <button data-sekme="yerler" class="secili">🗺️<span>Yerler</span></button>
+    <button data-sekme="deliller">🧳<span>Deliller</span><i class="rozet" id="rozetDelil" hidden></i></button>
+    <button data-sekme="kisiler">👥<span>Kişiler</span><i class="rozet" id="rozetKisi" hidden></i></button>
+    <button data-sekme="zaman">🕰️<span>Zaman</span></button>
+  </nav>
+
+  <main class="icerik" id="icerik"></main>
+
+  <div class="gorev-kart" id="gorevKart">
+    <div class="gk-sol">
+      <div class="gk-no" id="gkNo">GÖREV 1</div>
+      <div class="gk-ad" id="gkAd">Olay Yeri</div>
+      <div class="gk-ilerleme"><i id="gkIlerleme"></i></div>
+    </div>
+    <button class="dugme altin kucuk" id="btnCevapla">Cevapla</button>
+  </div>
+</section>
+
+<!-- SON -->
+<section id="son" class="ekran">
+  <div class="son-ic">
+    <div class="damga">ÇÖZÜLDÜ</div>
+    <h2>Vaka kapandı!</h2>
+    <div class="yildizlar" id="yildizlar"></div>
+    <div class="rutbe" id="rutbe"></div>
+    <div class="istatistik" id="istatistik"></div>
+
+    <h3>Olay nasıl oldu?</h3>
+    <ol class="zaman-cizelgesi" id="sonZaman"></ol>
+
+    <div class="belge-cerceve" id="sertifika">
+      <div class="belge-ust">ÜSKÜDAR GÖKBİLİM MÜZESİ</div>
+      <div class="belge-baslik">Teşekkür Belgesi</div>
+      <p>Bu belge, 22 Ocak gecesi kaybolan dört yüz elli yıllık pirinç usturlabı keskin gözü, sabrı ve dürüstlüğüyle bulan</p>
+      <div class="belge-ad">Dedektif Ayşe Sümeyra Enç</div>
+      <p>adına, müzemizin minnetiyle verilmiştir.</p>
+      <div class="belge-imza">
+        <div><span>Zehra Aydın</span>Müze Müdürü</div>
+        <div class="muhur">✦<br>MÜHÜR</div>
+        <div><span>Hande Yılmaz</span>Komiser</div>
+      </div>
+      <div class="belge-tarih" id="belgeTarih"></div>
+    </div>
+    <div class="son-dugmeler">
+      <button class="dugme altin" id="btnYazdir">Belgeyi Yazdır</button>
+      <button class="dugme" id="btnMasaya">Dosyaya Dön</button>
+      <button class="dugme" id="btnYeniden">Baştan Oyna</button>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-zemin" data-kapat></div>
+  <div class="modal-kutu" id="modalKutu" role="dialog" aria-modal="true">
+    <button class="modal-kapat" data-kapat aria-label="Kapat">✕</button>
+    <div id="modalIcerik"></div>
+  </div>
+</div>
+
+<div class="bildirim" id="bildirim"></div>
+
+<script src="js/vaka.js"></script>
+<script src="js/oyun.js"></script>
+</body>
+</html>
