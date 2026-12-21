@@ -129,18 +129,27 @@
     }
     async function basla() {
       const u = temiz(new URLSearchParams(location.search).get("k"));
-      const istenen = u.length >= 4 ? u : D.kod;
+      let ortak = ""; try { ortak = localStorage.getItem("kayip-usturlap-kod") || ""; } catch (e) {}
+      const istenen = u.length >= 4 ? u : (ortak || D.kod), ilkT = D.t || 0;   // cihazdaki son numara bütün dosyalarda geçerli
+      const giriste = () => $("#giris").classList.contains("aktif");
       let kod = istenen;
       if (!kod) { D.kod = yeniKod(); kaydet(); return; }
       try {
         kod = await yonlendir(istenen);
-        if (kod !== istenen && D.kod === istenen) kodYaz(kod);   // buradaki ilerleme yeni numarayla sürer
+        if (D.kod && D.kod !== kod && await yonlendir(D.kod) === kod) kodYaz(kod);   // numara taşınmış: buradaki ilerleme sürer
         const v = await oku(kod);
-        const yerelAyni = D.kod === kod;
-        if (v && (!yerelAyni || (v.t || 0) > (D.t || 0)) && $("#giris").classList.contains("aktif")) {
-          yaz(v, kod); metinleriKur(); girisGuncelle(); bildir("☁️ Kaydın geri geldi. Kaldığın yerden devam!");
-        } else if (!yerelAyni) { D.kod = kod; kaydet(); }
-        else if ((D.t || 0) > ((v && v.t) || 0)) { kirliMi = true; gonder(); }
+        if (D.kod && D.kod !== kod) {   // bu cihazda başka bir çocuk oynamış: onunkini gönder, sonra ayrı deftere geç
+          if (D.t) { const e = await oku(D.kod); if (D.t > ((e && e.t) || 0)) { kirliMi = true; await gonder(); if (kirliMi) throw new Error("gönderilemedi"); } }
+          clearTimeout(saat); kirliMi = false;
+          yaz(v || {}, kod);
+          if (!giriste()) { location.reload(); return; }
+          metinleriKur(); girisGuncelle(); bildir(v ? "☁️ Kaydın geri geldi. Kaldığın yerden devam!" : "🪪 Yeni dedektif defteri açıldı.");
+        } else if (v && (!D.kod || (v.t || 0) > ilkT)) {
+          clearTimeout(saat); kirliMi = false; yaz(v, kod);
+          if (!giriste()) { location.reload(); return; }
+          metinleriKur(); girisGuncelle(); bildir("☁️ Kaydın geri geldi. Kaldığın yerden devam!");
+        } else if (!D.kod) { D.kod = kod; kaydet(); }
+        else { kodYaz(kod); if ((D.t || 0) > ((v && v.t) || 0)) { kirliMi = true; gonder(); } }
         durum = durum === "bekliyor" ? "tamam" : durum;
       } catch (e) { if (!D.kod) D.kod = kod; durum = "hata"; }
     }
@@ -150,7 +159,7 @@
     setInterval(() => { if (kirliMi) gonder(); }, 60000);
     return {
       kirli(hemen) { kirliMi = true; if (hemen && durum !== "hata") { clearTimeout(saat); saat = setTimeout(gonder, 1200); } },
-      basla, oku, yonlendir, yaz, temiz, goster, yazi, gonder: () => { kirliMi = true; return gonder(); }
+      basla, oku, yonlendir, yaz, temiz, goster, yazi, gonder: () => gonder()
     };
   })();
 
@@ -373,8 +382,8 @@
     }
     const ds = $("#dosyalar"); if (!ds) return;
     ds.innerHTML = Object.keys(window.VAKALAR).map(Number).sort().map((n) => {
-      const v = window.VAKALAR[n], k = n === VNO ? D : yerelOku(n === 1 ? "kayip-usturlap-v1" : "kayip-usturlap-d" + n);
-      const durum = k && k.asama >= 4 ? "✔ Çözüldü" : k && k.sinemaGoruldu && k.sinemaGoruldu.giris ? "Devam ediyor" : "Yeni";
+      const v = window.VAKALAR[n], k = n === VNO ? D : yerelOku(n === 1 ? "kayip-usturlap-v1" : "kayip-usturlap-d" + n), bizim = k && (n === VNO || !k.kod || k.kod === D.kod);
+      const durum = !bizim ? "Yeni" : k && k.asama >= 4 ? "✔ Çözüldü" : k && k.sinemaGoruldu && k.sinemaGoruldu.giris ? "Devam ediyor" : "Yeni";
       return `<button class="dosya-sec ${n === VNO ? "secili" : ""}" data-dosya="${n}" style="background-image:url(${img(v.kapak)})"><small>DOSYA ${n}</small><b>${esc(v.ad)}</b><i>${durum}</i></button>`;
     }).join("");
     $$("[data-dosya]", ds).forEach((b) => b.addEventListener("click", () => {
