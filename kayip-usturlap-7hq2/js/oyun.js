@@ -1,17 +1,25 @@
 /* Kayıp Usturlap — oyun motoru */
 (function () {
   "use strict";
+  /* Çocuğa özel sayfa: window.COCUK = {kod, ad, tam}. Numara sayfaya sabittir; cihazdaki kayıtlar ayrı bölmede durur. */
+  const C = window.COCUK || null, BOLME = C ? C.kod + ":" : "";
+  const AD = C ? C.ad : "Ayşe Sümeyra", TAM = C ? C.tam : "Ayşe Sümeyra Enç";
+  const Depo = { getItem: (k) => localStorage.getItem(BOLME + k), setItem: (k, v) => localStorage.setItem(BOLME + k, v) };
+  const adla = (t) => t.replace(/Ayşe Sümeyra Enç/g, TAM).replace(/Ayşe Sümeyra|Ayşe/g, AD);
+  if (C && AD !== "Ayşe Sümeyra") (function gez(o) {
+    for (const k in o) { if (typeof o[k] === "string") o[k] = adla(o[k]); else if (o[k] && typeof o[k] === "object") gez(o[k]); }
+  })(window.VAKALAR);
   const VNO = (() => {
     const u = +new URLSearchParams(location.search).get("vaka"); if (window.VAKALAR[u]) return u;
-    let s = 0; try { s = +localStorage.getItem("kayip-usturlap-dosya"); } catch (e) {}
+    let s = 0; try { s = +Depo.getItem("kayip-usturlap-dosya"); } catch (e) {}
     return window.VAKALAR[s] ? s : 1;
   })();
   const V = window.VAKALAR[VNO];
   window.VAKA = V;
   const KAYIT = VNO === 1 ? "kayip-usturlap-v1" : "kayip-usturlap-d" + VNO;
-  try { localStorage.setItem("kayip-usturlap-dosya", VNO); } catch (e) {}
+  try { Depo.setItem("kayip-usturlap-dosya", VNO); } catch (e) {}
   const EK = window.DELIL_TURLERI = window.DELIL_TURLERI || {};
-  const yerelOku = (k) => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } };
+  const yerelOku = (k) => { try { return JSON.parse(Depo.getItem(k)) || null; } catch (e) { return null; } };
   const $ = (s, k = document) => k.querySelector(s);
   const $$ = (s, k = document) => [...k.querySelectorAll(s)];
   const img = (ad) => `img/${ad}.jpg`;
@@ -45,16 +53,16 @@
     t: 0                // son değişiklik
   });
   let D = BOS();
-  function yukle() { try { const k = JSON.parse(localStorage.getItem(KAYIT)); if (k && k.asama) D = Object.assign(BOS(), k); } catch (e) {} }
+  function yukle() { try { const k = JSON.parse(Depo.getItem(KAYIT)); if (k && k.asama) D = Object.assign(BOS(), k); } catch (e) {} }
   function kaydet(hafif) {
     D.t = Date.now();
-    if (D.kod) try { localStorage.setItem("kayip-usturlap-kod", D.kod); } catch (e) {}
-    try { localStorage.setItem(KAYIT, JSON.stringify(D)); } catch (e) {}
+    if (D.kod) try { Depo.setItem("kayip-usturlap-kod", D.kod); } catch (e) {}
+    try { Depo.setItem(KAYIT, JSON.stringify(D)); } catch (e) {}
     Bulut.kirli(!hafif);
   }
   function sifirla() { const s = D.ses, k = D.kod; D = BOS(); D.ses = s; D.kod = k; kaydet(); }
   yukle();
-  if (!D.kod) D.kod = (() => { try { return localStorage.getItem("kayip-usturlap-kod") || ""; } catch (e) { return ""; } })() || ((yerelOku("kayip-usturlap-v1") || {}).kod || "");
+  if (!D.kod) D.kod = (() => { try { return Depo.getItem("kayip-usturlap-kod") || ""; } catch (e) { return ""; } })() || ((yerelOku("kayip-usturlap-v1") || {}).kod || "");
   setInterval(() => { if ($("#masa").classList.contains("aktif") && !document.hidden) { D.sure += 5; kaydet(true); } }, 5000);
 
   /* ---------------- bulut kaydı (Ders Odası Firebase, anonim giriş) ----------------
@@ -70,7 +78,7 @@
     const goster = (k) => (k || "").toUpperCase().replace(/^(.{4})(.+)$/, "$1-$2");
     async function token() {
       if (tok && tok.son > Date.now()) return tok.t;
-      try { const c = JSON.parse(localStorage.getItem(GK)); if (c && c.son > Date.now()) { tok = c; return c.t; } if (c && c.r) tok = c; } catch (e) {}
+      try { const c = JSON.parse(Depo.getItem(GK)); if (c && c.son > Date.now()) { tok = c; return c.t; } if (c && c.r) tok = c; } catch (e) {}
       let j = null;
       if (tok && tok.r) {
         try {
@@ -85,7 +93,7 @@
       }
       if (!j.idToken) { girisHata = Date.now(); throw new Error("giriş"); }
       tok = { t: j.idToken, r: j.refreshToken, son: Date.now() + 50 * 60000 };
-      try { localStorage.setItem(GK, JSON.stringify(tok)); } catch (e) {}
+      try { Depo.setItem(GK, JSON.stringify(tok)); } catch (e) {}
       return tok.t;
     }
     async function gonder(kapanis) {
@@ -110,7 +118,15 @@
       if (!r.ok) throw new Error(r.status);
       const j = await r.json(); return (j && temiz(j.m)) || kod;
     }
-    function kodYaz(kod) { D.kod = kod; try { localStorage.setItem("kayip-usturlap-kod", kod); localStorage.setItem(KAYIT, JSON.stringify(D)); } catch (e) {} }
+    async function sayfasinaGit(kod, hep) {   // çocuğun kendi sayfası varsa oraya geçer
+      const t = await token();
+      const r = await fetch(`${FB.db}/do-odalar/${FB.oda}/kisiler/${encodeURIComponent(kod + "-sayfa")}.json?auth=${t}`);
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json(), m = /^(!?)(\/dedektif-[a-z0-9-]+\/)$/.exec((j && j.m) || "");
+      if (!m || !(hep || m[1])) return false;
+      location.replace(m[2]); return true;
+    }
+    function kodYaz(kod) { D.kod = kod; try { Depo.setItem("kayip-usturlap-kod", kod); Depo.setItem(KAYIT, JSON.stringify(D)); } catch (e) {} }
     async function oku(kod) {
       const t = await token();
       const q = `orderBy=${encodeURIComponent('"$key"')}&startAt=${encodeURIComponent('"' + kod + '-"')}&endAt=${encodeURIComponent('"' + kod + '-~"')}`;
@@ -128,15 +144,15 @@
       return durum === "tamam" ? `☁️ Kaydedildi · ${zaman}` : durum === "hata" ? "⚠️ İnternet yok; cihazda duruyor, bağlanınca gönderilecek" : "☁️ Kayıt hazır";
     }
     async function basla() {
-      const u = temiz(new URLSearchParams(location.search).get("k"));
-      let ortak = ""; try { ortak = localStorage.getItem("kayip-usturlap-kod") || ""; } catch (e) {}
+      const u = C ? C.kod : temiz(new URLSearchParams(location.search).get("k"));
+      let ortak = ""; try { ortak = Depo.getItem("kayip-usturlap-kod") || ""; } catch (e) {}
       const istenen = u.length >= 4 ? u : (ortak || D.kod), ilkT = D.t || 0;   // cihazdaki son numara bütün dosyalarda geçerli
       const giriste = () => $("#giris").classList.contains("aktif");
       let kod = istenen;
       if (!kod) { D.kod = yeniKod(); kaydet(); return; }
       try {
-        kod = await yonlendir(istenen);
-        if (D.kod && D.kod !== kod && await yonlendir(D.kod) === kod) kodYaz(kod);   // numara taşınmış: buradaki ilerleme sürer
+        if (!C) { kod = await yonlendir(istenen); if (await sayfasinaGit(kod, u.length >= 4)) return; }
+        if (!C && D.kod && D.kod !== kod && await yonlendir(D.kod) === kod) kodYaz(kod);   // numara taşınmış: buradaki ilerleme sürer
         const v = await oku(kod);
         if (D.kod && D.kod !== kod) {   // bu cihazda başka bir çocuk oynamış: onunkini gönder, sonra ayrı deftere geç
           if (D.t) { const e = await oku(D.kod); if (D.t > ((e && e.t) || 0)) { kirliMi = true; await gonder(); if (kirliMi) throw new Error("gönderilemedi"); } }
@@ -159,7 +175,7 @@
     setInterval(() => { if (kirliMi) gonder(); }, 60000);
     return {
       kirli(hemen) { kirliMi = true; if (hemen && durum !== "hata") { clearTimeout(saat); saat = setTimeout(gonder, 1200); } },
-      basla, oku, yonlendir, yaz, temiz, goster, yazi, gonder: () => gonder()
+      basla, oku, yonlendir, sayfasinaGit, yaz, temiz, goster, yazi, gonder: () => gonder()
     };
   })();
 
@@ -368,8 +384,9 @@
 
   /* ---------------- GİRİŞ ---------------- */
   function metinleriKur() {
-    document.title = `${V.ad} · Dedektif Ayşe Sümeyra Enç`;
-    $$(".giris-ust").forEach((e) => e.textContent = `DEDEKTİF AYŞE SÜMEYRA ENÇ · VAKA DOSYASI ${VNO}`);
+    document.title = `${V.ad} · Dedektif ${TAM}`;
+    $$(".giris-ust").forEach((e) => e.textContent = `DEDEKTİF ${TAM.toLocaleUpperCase("tr")} · VAKA DOSYASI ${VNO}`);
+    $$(".belge-ad").forEach((e) => e.textContent = `Dedektif ${TAM}`);
     if (V.adParca) $$(".giris-baslik").forEach((e) => e.innerHTML = `<span>${esc(V.adParca[0])}</span> ${esc(V.adParca[1])}`);
     if (V.girisAlt) $(".giris-alt").innerHTML = V.girisAlt;
     if (V.kapak) $(".giris-resim").style.backgroundImage = `url(${img(V.kapak)})`;
@@ -389,7 +406,7 @@
     $$("[data-dosya]", ds).forEach((b) => b.addEventListener("click", () => {
       const n = +b.dataset.dosya; if (n === VNO) return;
       const q = new URLSearchParams(location.search); q.set("vaka", n);
-      try { localStorage.setItem("kayip-usturlap-dosya", n); } catch (e) {}
+      try { Depo.setItem("kayip-usturlap-dosya", n); } catch (e) {}
       Bulut.gonder().finally(() => { location.search = q.toString(); });
     }));
   }
@@ -406,13 +423,13 @@
     if (tam) document.documentElement.classList.add("tam-ekran");
   })();
   Bulut.basla();
-  $("#btnKod").addEventListener("click", kodlaGetir);
+  $("#btnKod").addEventListener("click", kodlaGetir); if (C) $("#btnKod").hidden = true;
   async function kodlaGetir() {
     const g = prompt("Kayıt kodunu yaz (örnek: ABCD-EFGH). Kodu menüde görebilirsin.");
     let kod = Bulut.temiz(g); if (!kod) return;
     if (kod.length < 4) { alert("Bu kod çok kısa."); return; }
     try {
-      kod = await Bulut.yonlendir(kod);
+      kod = await Bulut.yonlendir(kod); if (await Bulut.sayfasinaGit(kod, true)) return;
       const v = await Bulut.oku(kod);
       if (!v) { alert("Bu kodla bir kayıt bulunamadı. Harfleri kontrol eder misin?"); return; }
       if (D.sinemaGoruldu.giris && D.kod !== kod && !confirm("Bu cihazdaki ilerlemenin yerine o kayıt gelecek. Emin misin?")) return;
@@ -505,7 +522,7 @@
       h += `<button class="kisi-kart ${kilit ? "kilitli" : ""} ${!kilit && !D.kisiOkundu[f.kisi] ? "yeni" : ""}" data-kisi="${f.kisi}" style="animation-delay:${n * 60}ms">
         <img src="${img(k.portre)}" alt=""><span><b>${esc(k.ad)}</b><small>${esc(k.rol)}</small><span class="durum">${kilit ? "🔒 İfade bekleniyor" : D.kisiOkundu[f.kisi] ? "✔ Okundu" : "İfadesini oku ›"}</span></span></button>`;
     });
-    const dg = V.digerleri || [["p_hande", "Komiser Hande Yılmaz", "Üsküdar Emniyeti · yolda, fırtına yüzünden gecikiyor"], ["p_ayse", "Ayşe Sümeyra Enç", "Sen! Teyzenin yanında yarıyıl tatilindesin."]];
+    const dg = V.digerleri || [["p_hande", "Komiser Hande Yılmaz", "Üsküdar Emniyeti · yolda, fırtına yüzünden gecikiyor"], ["p_ayse", TAM, "Sen! Teyzenin yanında yarıyıl tatilindesin."]];
     h += `</div><div class="asama-baslik">DİĞERLERİ</div><div class="delil-izgara" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
       ${dg.map(([p, a, r]) => `<div class="kisi-kart" style="pointer-events:none"><img src="${img(p)}" alt=""><span><b>${esc(a)}</b><small>${esc(r)}</small></span></div>`).join("")}</div>`;
     return h;
@@ -904,14 +921,14 @@
   /* ilk görevden sonra bir kez: dedektif kartı (kayıt kodu) */
   window.kodKarti = () => kodKarti(true);
   function kodKarti(zorla) {
-    let gor = false; try { const g = localStorage.getItem("kayip-usturlap-kodkart"); gor = g === D.kod || g === "*"; } catch (e) {}
+    let gor = false; try { const g = Depo.getItem("kayip-usturlap-kodkart"); gor = g === D.kod || g === "*"; } catch (e) {}
     if ((gor && !zorla) || !D.kod) return;
-    try { localStorage.setItem("kayip-usturlap-kodkart", D.kod); } catch (e) {}
-    const kod = Bulut.goster(D.kod), bag = location.origin + location.pathname + "?k=" + D.kod.toLowerCase();
+    try { Depo.setItem("kayip-usturlap-kodkart", D.kod); } catch (e) {}
+    const kod = Bulut.goster(D.kod), bag = location.origin + location.pathname + (C ? "" : "?k=" + D.kod.toLowerCase());
     modalAc(`<h3>🪪 Dedektif Kartın</h3>
       <p class="m-alt">Tebrikler, ilk görevi çözdün! Bu senin dedektif numaran. İlerlemen bu numarayla saklanıyor.</p>
-      <div class="kod-kart"><small>DEDEKTİF NO</small><b>${esc(kod)}</b><span>Ayşe Sümeyra Dedektiflik Bürosu</span></div>
-      <p class="m-alt">Bir kâğıda yaz ya da büyüklerine söyle. Başka bir cihazda oynarsan girişte <b>“Kayıt kodunla devam et”</b> düğmesine bu numarayı yazman yeter. Numarayı menüde (☰) her zaman görebilirsin.</p>
+      <div class="kod-kart"><small>DEDEKTİF NO</small><b>${esc(kod)}</b><span>${esc(AD)} Dedektiflik Bürosu</span></div>
+      <p class="m-alt">Bir kâğıda yaz ya da büyüklerine söyle. ${C ? "Başka bir cihazda oynarsan <b>kendi bağlantını</b> açman yeter." : "Başka bir cihazda oynarsan girişte <b>“Kayıt kodunla devam et”</b> düğmesine bu numarayı yazman yeter."} Numarayı menüde (☰) her zaman görebilirsin.</p>
       <div class="kod-dugmeler"><button class="dugme kucuk" id="kodKopya">Numarayı kopyala</button><button class="dugme kucuk" id="bagKopya">Kendi bağlantımı kopyala</button><button class="dugme altin" data-kapat>Tamam, devam!</button></div>`);
     const kopya = (t, el) => { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { el.textContent = "✔ Kopyalandı"; }, () => { prompt("Kopyala:", t); }); };
     $("#kodKopya").addEventListener("click", (e) => kopya(kod, e.currentTarget));
@@ -944,9 +961,9 @@
       <div><b>🎬</b><span><button class="dugme kucuk" id="mGiris">Açılış sahnesini yeniden izle</button></span></div>
       <div><b>❓</b><span><button class="dugme kucuk" id="mRehber">Nasıl oynanır?</button></span></div>
       <div><b>📁</b><span><button class="dugme kucuk" id="mDosyalar">Vaka dosyaları (başka dosya seç)</button></span></div>
-      <div><b>☁️</b><span><strong>Kayıt kodun: <span class="kayit-kod">${esc(Bulut.goster(D.kod))}</span></strong><br><small id="bulutDurum">${Bulut.yazi()}</small><br><small>Başka bir cihazda devam etmek için bu kodu not et.</small><br><button class="dugme kucuk" id="mKod">Başka cihazdaki kaydı getir</button></span></div>
+      <div><b>☁️</b><span><strong>Kayıt kodun: <span class="kayit-kod">${esc(Bulut.goster(D.kod))}</span></strong><br><small id="bulutDurum">${Bulut.yazi()}</small><br>${C ? "<small>Bu defter yalnız " + esc(AD) + " içindir.</small>" : `<small>Başka bir cihazda devam etmek için bu kodu not et.</small><br><button class="dugme kucuk" id="mKod">Başka cihazdaki kaydı getir</button>`}</span></div>
       <div><b>🗑️</b><span><button class="dugme kucuk" id="mSifirla">Vakayı baştan başlat</button></span></div></div>`);
-    $("#mKod").addEventListener("click", kodlaGetir);
+    $("#mKod") && $("#mKod").addEventListener("click", kodlaGetir);
     $("#mDosyalar").addEventListener("click", () => { $("#modal").hidden = true; metinleriKur(); girisGuncelle(); ekran("giris"); yagmur(true); });
     $("#mGiris").addEventListener("click", () => { $("#modal").hidden = true; sinema("giris", () => masaAc()); });
     $("#mRehber").addEventListener("click", rehberGoster);
