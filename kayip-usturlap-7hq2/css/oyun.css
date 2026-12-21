@@ -513,3 +513,9 @@ button,[data-delil],[data-yer],.secenek{touch-action:manipulation;-webkit-user-s
 .yildiz-durum{margin-top:10px;font-size:.86rem;opacity:.82;text-align:center;line-height:1.4}
 .yildiz-durum b{letter-spacing:2px}
 #btnGonder:disabled{opacity:.6;cursor:wait}
+
+/* açılış örtüsü / Kim oynuyor? */
+#ortu{position:fixed;inset:0;z-index:9999;background:#0d1b22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
+#ortu h2{font-family:Fraunces,serif;font-size:2.4rem;color:#f6ecd8;margin:0}
+#ortu div{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+#ortu .dugme{min-width:230px;min-height:84px;font-size:1.4rem}

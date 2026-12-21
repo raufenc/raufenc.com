@@ -1,8 +1,32 @@
 /* Kayıp Usturlap — oyun motoru */
 (function () {
   "use strict";
-  /* Çocuğa özel sayfa: window.COCUK = {kod, ad, tam}. Numara sayfaya sabittir; cihazdaki kayıtlar ayrı bölmede durur. */
-  const C = window.COCUK || null, BOLME = C ? C.kod + ":" : "";
+  /* Kim oynuyor? Her numaranın bu cihazda AYRI bölmesi vardır ("<numara>:..."); çocukların kayıtları hiçbir yerde aynı kutuda durmaz.
+     Sıra: çocuğa özel sayfa (window.COCUK) → bağlantıdaki ?k= → "Kim oynuyor?" cevabı → cihazdaki son numara → yeni numara. */
+  const Ham = {
+    al: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    koy: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+    json: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  };
+  const SAYFA = window.COCUK || null, ORTAK = "kayip-usturlap-kod", CIHAZ = "kayip-usturlap-cihaz";
+  const BAGLANTI = (() => { const k = (new URLSearchParams(location.search).get("k") || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 16); return k.length >= 4 ? k : ""; })();
+  const SECILEN = (() => { try { return sessionStorage.getItem("kayip-usturlap-secilen") || ""; } catch (e) { return ""; } })();
+  const sonKod = Ham.al(ORTAK) || (Ham.json("kayip-usturlap-v1") || {}).kod || "";
+  const KOD = (SAYFA && SAYFA.kod) || BAGLANTI || SECILEN || sonKod || (() => {
+    const h = "abcdefghjkmnpqrstuvwxyz23456789"; return [...crypto.getRandomValues(new Uint8Array(8))].map((b) => h[b % h.length]).join("");
+  })();
+  if (!Ham.al(ORTAK)) Ham.koy(ORTAK, sonKod || KOD);
+  const DEFTERLER = Object.keys(window.VAKALAR).map((n) => +n === 1 ? "kayip-usturlap-v1" : "kayip-usturlap-d" + n);
+  // bölmesiz eski kayıtlar sahibinin bölmesine geçer
+  DEFTERLER.forEach((k) => {
+    const e = Ham.json(k), kimin = e && (e.kod || sonKod); if (!kimin) return;
+    const y = Ham.json(kimin + ":" + k); if (!y || (y.t || 0) < (e.t || 0)) Ham.koy(kimin + ":" + k, JSON.stringify(Object.assign(e, { kod: kimin })));
+  });
+  const PROFIL = SAYFA ? null : Ham.json(KOD + ":cocuk");   // {ad, tam, sor, kardes:[{kod, ad}]} ya da {} (sıradan oyuncu)
+  const C = SAYFA || (PROFIL && PROFIL.ad ? PROFIL : null), BOLME = KOD + ":";
+  const cihazdakiler = Ham.json(CIHAZ) || [];
+  const sorulsunMu = (pr) => !SAYFA && !BAGLANTI && !SECILEN && !!(pr && pr.ad && (pr.sor || (pr.kardes || []).some((x) => cihazdakiler.includes(x.kod))));
+  if (!SAYFA && !cihazdakiler.includes(KOD)) { cihazdakiler.push(KOD); Ham.koy(CIHAZ, JSON.stringify(cihazdakiler)); }
   const AD = C ? C.ad : "Ayşe Sümeyra", TAM = C ? C.tam : "Ayşe Sümeyra Enç";
   const Depo = { getItem: (k) => localStorage.getItem(BOLME + k), setItem: (k, v) => localStorage.setItem(BOLME + k, v) };
   const adla = (t) => t.replace(/Ayşe Sümeyra Enç/g, TAM).replace(/Ayşe Sümeyra|Ayşe/g, AD);
@@ -20,6 +44,7 @@
   try { Depo.setItem("kayip-usturlap-dosya", VNO); } catch (e) {}
   const EK = window.DELIL_TURLERI = window.DELIL_TURLERI || {};
   const yerelOku = (k) => { try { return JSON.parse(Depo.getItem(k)) || null; } catch (e) { return null; } };
+  window.DEFTER = yerelOku; window.DEFTER.kod = KOD;   // denemeler için
   const $ = (s, k = document) => k.querySelector(s);
   const $$ = (s, k = document) => [...k.querySelectorAll(s)];
   const img = (ad) => `img/${ad}.jpg`;
@@ -56,13 +81,12 @@
   function yukle() { try { const k = JSON.parse(Depo.getItem(KAYIT)); if (k && k.asama) D = Object.assign(BOS(), k); } catch (e) {} }
   function kaydet(hafif) {
     D.t = Date.now();
-    if (D.kod) try { Depo.setItem("kayip-usturlap-kod", D.kod); } catch (e) {}
     try { Depo.setItem(KAYIT, JSON.stringify(D)); } catch (e) {}
     Bulut.kirli(!hafif);
   }
   function sifirla() { const s = D.ses, k = D.kod; D = BOS(); D.ses = s; D.kod = k; kaydet(); }
   yukle();
-  if (!D.kod) D.kod = (() => { try { return Depo.getItem("kayip-usturlap-kod") || ""; } catch (e) { return ""; } })() || ((yerelOku("kayip-usturlap-v1") || {}).kod || "");
+  D.kod = KOD;
   setInterval(() => { if ($("#masa").classList.contains("aktif") && !document.hidden) { D.sure += 5; kaydet(true); } }, 5000);
 
   /* ---------------- bulut kaydı (Ders Odası Firebase, anonim giriş) ----------------
@@ -73,12 +97,11 @@
     const HARF = "abcdefghjkmnpqrstuvwxyz23456789", PARCA = 1900, EN_COK = 12, S = V.bulutEk || "", GK = "kayip-usturlap-v1-g";
     let tok = null, saat = null, kirliMi = false, durum = "bekliyor", son = 0;
     let girisHata = 0;   // giriş başarısızsa 30 sn yeniden deneme yok
-    const yeniKod = () => [...crypto.getRandomValues(new Uint8Array(8))].map((b) => HARF[b % HARF.length]).join("");
     const temiz = (k) => String(k || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 16);
     const goster = (k) => (k || "").toUpperCase().replace(/^(.{4})(.+)$/, "$1-$2");
     async function token() {
       if (tok && tok.son > Date.now()) return tok.t;
-      try { const c = JSON.parse(Depo.getItem(GK)); if (c && c.son > Date.now()) { tok = c; return c.t; } if (c && c.r) tok = c; } catch (e) {}
+      try { const c = JSON.parse(Ham.al(GK)); if (c && c.son > Date.now()) { tok = c; return c.t; } if (c && c.r) tok = c; } catch (e) {}
       let j = null;
       if (tok && tok.r) {
         try {
@@ -93,12 +116,12 @@
       }
       if (!j.idToken) { girisHata = Date.now(); throw new Error("giriş"); }
       tok = { t: j.idToken, r: j.refreshToken, son: Date.now() + 50 * 60000 };
-      try { Depo.setItem(GK, JSON.stringify(tok)); } catch (e) {}
+      try { Ham.koy(GK, JSON.stringify(tok)); } catch (e) {}
       return tok.t;
     }
     async function gonder(kapanis) {
       clearTimeout(saat); saat = null;
-      if (!D.kod || !kirliMi) return;
+      if (!D.kod || !kirliMi || !okundu) return;   // buluttaki kayıt okunmadan üstüne yazılmaz
       kirliMi = false;
       const metin = JSON.stringify(D), g = {}, k = D.kod, n = Math.ceil(metin.length / PARCA);
       if (n > EN_COK) return;
@@ -118,15 +141,12 @@
       if (!r.ok) throw new Error(r.status);
       const j = await r.json(); return (j && temiz(j.m)) || kod;
     }
-    async function sayfasinaGit(kod, hep) {   // çocuğun kendi sayfası varsa oraya geçer
+    async function profilAl(kod) {   // çocuğun adı ve kardeşleri (<kod>-cocuk kaydı)
       const t = await token();
-      const r = await fetch(`${FB.db}/do-odalar/${FB.oda}/kisiler/${encodeURIComponent(kod + "-sayfa")}.json?auth=${t}`);
+      const r = await fetch(`${FB.db}/do-odalar/${FB.oda}/kisiler/${encodeURIComponent(kod + "-cocuk")}.json?auth=${t}`);
       if (!r.ok) throw new Error(r.status);
-      const j = await r.json(), m = /^(!?)(\/dedektif-[a-z0-9-]+\/)$/.exec((j && j.m) || "");
-      if (!m || !(hep || m[1])) return false;
-      location.replace(m[2]); return true;
+      const j = await r.json(); try { return (j && JSON.parse(j.m)) || {}; } catch (e) { return {}; }
     }
-    function kodYaz(kod) { D.kod = kod; try { Depo.setItem("kayip-usturlap-kod", kod); Depo.setItem(KAYIT, JSON.stringify(D)); } catch (e) {} }
     async function oku(kod) {
       const t = await token();
       const q = `orderBy=${encodeURIComponent('"$key"')}&startAt=${encodeURIComponent('"' + kod + '-"')}&endAt=${encodeURIComponent('"' + kod + '-~"')}`;
@@ -138,44 +158,54 @@
       for (let i = 0; i < o.n; i++) { if (!j[kod + "-" + S + i]) return null; m += j[kod + "-" + S + i].m; }
       return JSON.parse(m);
     }
-    function yaz(v, kod) { const s = D.ses; D = Object.assign(BOS(), v); D.ses = s; kodYaz(kod); }
+    function yaz(v, kod) { const s = D.ses; D = Object.assign(BOS(), v); D.ses = s; D.kod = kod; try { Depo.setItem(KAYIT, JSON.stringify(D)); } catch (e) {} }
     function yazi() {
       const zaman = son ? new Date(son).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "";
       return durum === "tamam" ? `☁️ Kaydedildi · ${zaman}` : durum === "hata" ? "⚠️ İnternet yok; cihazda duruyor, bağlanınca gönderilecek" : "☁️ Kayıt hazır";
     }
+    let okundu = false;
+    const ilkT = D.t || 0, SENK = KAYIT + "-senk", ileri = (x) => (x.asama || 1) * 1e6 + (x.sure || 0);
     async function basla() {
-      const u = C ? C.kod : temiz(new URLSearchParams(location.search).get("k"));
-      let ortak = ""; try { ortak = Depo.getItem("kayip-usturlap-kod") || ""; } catch (e) {}
-      const istenen = u.length >= 4 ? u : (ortak || D.kod), ilkT = D.t || 0;   // cihazdaki son numara bütün dosyalarda geçerli
-      const giriste = () => $("#giris").classList.contains("aktif");
-      let kod = istenen;
-      if (!kod) { D.kod = yeniKod(); kaydet(); return; }
       try {
-        if (!C) { kod = await yonlendir(istenen); if (await sayfasinaGit(kod, u.length >= 4)) return; }
-        if (!C && D.kod && D.kod !== kod && await yonlendir(D.kod) === kod) kodYaz(kod);   // numara taşınmış: buradaki ilerleme sürer
-        const v = await oku(kod);
-        if (D.kod && D.kod !== kod) {   // bu cihazda başka bir çocuk oynamış: onunkini gönder, sonra ayrı deftere geç
-          if (D.t) { const e = await oku(D.kod); if (D.t > ((e && e.t) || 0)) { kirliMi = true; await gonder(); if (kirliMi) throw new Error("gönderilemedi"); } }
-          clearTimeout(saat); kirliMi = false;
-          yaz(v || {}, kod);
-          if (!giriste()) { location.reload(); return; }
-          metinleriKur(); girisGuncelle(); bildir(v ? "☁️ Kaydın geri geldi. Kaldığın yerden devam!" : "🪪 Yeni dedektif defteri açıldı.");
-        } else if (v && (!D.kod || (v.t || 0) > ilkT)) {
-          clearTimeout(saat); kirliMi = false; yaz(v, kod);
-          if (!giriste()) { location.reload(); return; }
+        if (!SAYFA) {
+          const kod = await yonlendir(KOD);
+          if (kod !== KOD) {   // numara taşınmış: bölmeyi yeni numaraya geçir
+            DEFTERLER.forEach((k) => {
+              const e = Ham.json(BOLME + k), y = Ham.json(kod + ":" + k);
+              if (e && (e.t || 0) > ((y && y.t) || 0)) Ham.koy(kod + ":" + k, JSON.stringify(Object.assign(e, { kod })));
+            });
+            if (Ham.al(ORTAK) === KOD) Ham.koy(ORTAK, kod);
+            if (BAGLANTI) { const q = new URLSearchParams(location.search); q.set("k", kod); location.replace("?" + q); } else if (Ham.al(ORTAK) === kod) location.reload();
+            return;
+          }
+          const pr = await profilAl(kod), eski = JSON.stringify(PROFIL), yeni = JSON.stringify(pr);
+          if (yeni !== eski) {
+            Ham.koy(KOD + ":cocuk", yeni);
+            if (Ham.al(KOD + ":cocuk") === yeni && ((pr.ad || "") !== ((PROFIL || {}).ad || "") || sorulsunMu(pr))) { location.reload(); return; }
+          }
+        }
+        const v = await oku(KOD);
+        const vt = (v && v.t) || 0, yeniVar = vt > ilkT;
+        // bu cihaz bu kaydı hiç görmediyse ya da ikisi birden ilerlediyse: daha ileride olan kalır
+        const kararsiz = !Depo.getItem(SENK) || (yeniVar && (D.t || 0) > ilkT);
+        const buluttan = v && (kararsiz ? ileri(v) > ileri(D) : yeniVar);
+        okundu = true; try { Depo.setItem(SENK, "1"); } catch (e) {}
+        if (buluttan) {
+          clearTimeout(saat); kirliMi = false; yaz(v, KOD);
+          if (!$("#giris").classList.contains("aktif")) { location.reload(); return; }
           metinleriKur(); girisGuncelle(); bildir("☁️ Kaydın geri geldi. Kaldığın yerden devam!");
-        } else if (!D.kod) { D.kod = kod; kaydet(); }
-        else { kodYaz(kod); if ((D.t || 0) > ((v && v.t) || 0)) { kirliMi = true; gonder(); } }
+        } else if (D.t && D.t !== vt) { kirliMi = true; gonder(); }
         durum = durum === "bekliyor" ? "tamam" : durum;
-      } catch (e) { if (!D.kod) D.kod = kod; durum = "hata"; }
+      } catch (e) { durum = "hata"; setTimeout(basla, 20000); }
+      ortuKaldir();
     }
     addEventListener("pagehide", () => gonder(true));
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") gonder(true); });
-    addEventListener("online", () => gonder());
+    addEventListener("online", () => { if (okundu) gonder(); });
     setInterval(() => { if (kirliMi) gonder(); }, 60000);
     return {
       kirli(hemen) { kirliMi = true; if (hemen && durum !== "hata") { clearTimeout(saat); saat = setTimeout(gonder, 1200); } },
-      basla, oku, yonlendir, sayfasinaGit, yaz, temiz, goster, yazi, gonder: () => gonder()
+      basla, oku, yonlendir, temiz, goster, yazi, gonder: () => gonder()
     };
   })();
 
@@ -399,7 +429,7 @@
     }
     const ds = $("#dosyalar"); if (!ds) return;
     ds.innerHTML = Object.keys(window.VAKALAR).map(Number).sort().map((n) => {
-      const v = window.VAKALAR[n], k = n === VNO ? D : yerelOku(n === 1 ? "kayip-usturlap-v1" : "kayip-usturlap-d" + n), bizim = k && (n === VNO || !k.kod || k.kod === D.kod);
+      const v = window.VAKALAR[n], k = n === VNO ? D : yerelOku(n === 1 ? "kayip-usturlap-v1" : "kayip-usturlap-d" + n), bizim = !!k;
       const durum = !bizim ? "Yeni" : k && k.asama >= 4 ? "✔ Çözüldü" : k && k.sinemaGoruldu && k.sinemaGoruldu.giris ? "Devam ediyor" : "Yeni";
       return `<button class="dosya-sec ${n === VNO ? "secili" : ""}" data-dosya="${n}" style="background-image:url(${img(v.kapak)})"><small>DOSYA ${n}</small><b>${esc(v.ad)}</b><i>${durum}</i></button>`;
     }).join("");
@@ -422,19 +452,29 @@
     if (ipad && !tam) $("#anaEkranIpucu").hidden = false;
     if (tam) document.documentElement.classList.add("tam-ekran");
   })();
-  Bulut.basla();
+  /* açılış örtüsü ve "Kim oynuyor?" */
+  function ortu(ic) { const o = document.createElement("div"); o.id = "ortu"; o.innerHTML = ic; document.body.appendChild(o); return o; }
+  function ortuKaldir() { const o = $("#ortu"); if (o) o.remove(); }
+  if (sorulsunMu(PROFIL)) {
+    const o = ortu(`<h2>🔎 Kim oynuyor?</h2><div>${[{ kod: KOD, ad: PROFIL.ad }, ...PROFIL.kardes].sort((a, b) => a.ad.localeCompare(b.ad, "tr")).map((x) => `<button class="dugme altin" data-kim="${esc(x.kod)}">${esc(x.ad)}</button>`).join("")}</div>`);
+    $$("[data-kim]", o).forEach((b) => b.addEventListener("click", () => { try { sessionStorage.setItem("kayip-usturlap-secilen", b.dataset.kim); } catch (e) {} location.reload(); }));
+  } else {
+    if (!SAYFA && !PROFIL && (BAGLANTI || SECILEN || sonKod)) { ortu("<h2>📂 Defterin açılıyor…</h2>"); setTimeout(ortuKaldir, 7000); }
+    Bulut.basla();
+  }
   $("#btnKod").addEventListener("click", kodlaGetir); if (C) $("#btnKod").hidden = true;
   async function kodlaGetir() {
     const g = prompt("Kayıt kodunu yaz (örnek: ABCD-EFGH). Kodu menüde görebilirsin.");
     let kod = Bulut.temiz(g); if (!kod) return;
     if (kod.length < 4) { alert("Bu kod çok kısa."); return; }
     try {
-      kod = await Bulut.yonlendir(kod); if (await Bulut.sayfasinaGit(kod, true)) return;
+      kod = await Bulut.yonlendir(kod);
       const v = await Bulut.oku(kod);
       if (!v) { alert("Bu kodla bir kayıt bulunamadı. Harfleri kontrol eder misin?"); return; }
-      if (D.sinemaGoruldu.giris && D.kod !== kod && !confirm("Bu cihazdaki ilerlemenin yerine o kayıt gelecek. Emin misin?")) return;
-      Bulut.yaz(v, kod); $("#modal").hidden = true; metinleriKur(); girisGuncelle(); bildir("☁️ Kaydın geri geldi!");
-      if ($("#masa").classList.contains("aktif")) masaAc();
+      const y = Ham.json(kod + ":" + KAYIT);   // buradaki oyuncunun kaydı kendi bölmesinde kalır
+      if (!y || (y.t || 0) < (v.t || 0)) Ham.koy(kod + ":" + KAYIT, JSON.stringify(Object.assign(v, { kod })));
+      Ham.koy(ORTAK, kod); try { sessionStorage.removeItem("kayip-usturlap-secilen"); } catch (e) {}
+      const q = new URLSearchParams(location.search); q.set("k", kod); await Bulut.gonder(); location.search = q.toString();
     } catch (e) { alert("Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene."); }
   }
   $("#btnBasla").addEventListener("click", () => {
@@ -921,10 +961,10 @@
   /* ilk görevden sonra bir kez: dedektif kartı (kayıt kodu) */
   window.kodKarti = () => kodKarti(true);
   function kodKarti(zorla) {
-    let gor = false; try { const g = Depo.getItem("kayip-usturlap-kodkart"); gor = g === D.kod || g === "*"; } catch (e) {}
+    let gor = false; try { gor = Depo.getItem("kayip-usturlap-kodkart") === D.kod || ["*", D.kod].includes(Ham.al("kayip-usturlap-kodkart")); } catch (e) {}
     if ((gor && !zorla) || !D.kod) return;
     try { Depo.setItem("kayip-usturlap-kodkart", D.kod); } catch (e) {}
-    const kod = Bulut.goster(D.kod), bag = location.origin + location.pathname + (C ? "" : "?k=" + D.kod.toLowerCase());
+    const kod = Bulut.goster(D.kod), bag = location.origin + location.pathname + (SAYFA ? "" : "?k=" + D.kod.toLowerCase());
     modalAc(`<h3>🪪 Dedektif Kartın</h3>
       <p class="m-alt">Tebrikler, ilk görevi çözdün! Bu senin dedektif numaran. İlerlemen bu numarayla saklanıyor.</p>
       <div class="kod-kart"><small>DEDEKTİF NO</small><b>${esc(kod)}</b><span>${esc(AD)} Dedektiflik Bürosu</span></div>
