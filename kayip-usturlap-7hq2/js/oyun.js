@@ -59,6 +59,7 @@
 
   /* ---------------- bulut kaydı (Ders Odası Firebase, anonim giriş) ----------------
      İlerleme her değişiklikte sessizce sunucuya gider; kayıt koduyla başka cihazda geri gelir. */
+  const tamEkranMi = () => !!(navigator.standalone || matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches);
   const Bulut = (() => {
     const FB = { k: "AIzaSyCr9eR9eEbLdc-KpTGdObr4wIE86K1eFM0", db: "https://ders-odasi-raufenc-default-rtdb.europe-west1.firebasedatabase.app", oda: "kusturlap" };
     const HARF = "abcdefghjkmnpqrstuvwxyz23456789", PARCA = 1900, EN_COK = 12, S = V.bulutEk || "", GK = "kayip-usturlap-v1-g";
@@ -94,7 +95,7 @@
       const metin = JSON.stringify(D), g = {}, k = D.kod, n = Math.ceil(metin.length / PARCA);
       if (n > EN_COK) return;
       for (let i = 0; i < EN_COK; i++) g[k + "-" + S + i] = i < n ? { m: metin.slice(i * PARCA, (i + 1) * PARCA) } : null;
-      g[k + "-" + S + "ozet"] = { m: JSON.stringify({ n, dosya: VNO, t: D.t, asama: D.asama, sure: D.sure, ipucu: D.ipucu, yanlis: D.yanlis, cihaz: navigator.userAgent.slice(0, 60) }) };
+      g[k + "-" + S + "ozet"] = { m: JSON.stringify({ n, dosya: VNO, t: D.t, asama: D.asama, sure: D.sure, ipucu: D.ipucu, yanlis: D.yanlis, ikon: tamEkranMi(), cihaz: navigator.userAgent.slice(0, 60) }) };
       try {
         const t = await token();
         const r = await fetch(`${FB.db}/do-odalar/${FB.oda}/kisiler.json?auth=${t}`, { method: "PATCH", keepalive: !!kapanis, body: JSON.stringify(g) });
@@ -103,6 +104,13 @@
       } catch (e) { kirliMi = true; durum = "hata"; if (!kapanis) saat = setTimeout(gonder, 20000); }
       const el = $("#bulutDurum"); if (el) el.innerHTML = yazi();
     }
+    async function yonlendir(kod) {   // numara taşındıysa yenisini verir (<eski>-yeni kaydı)
+      const t = await token();
+      const r = await fetch(`${FB.db}/do-odalar/${FB.oda}/kisiler/${encodeURIComponent(kod + "-yeni")}.json?auth=${t}`);
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json(); return (j && temiz(j.m)) || kod;
+    }
+    function kodYaz(kod) { D.kod = kod; try { localStorage.setItem("kayip-usturlap-kod", kod); localStorage.setItem(KAYIT, JSON.stringify(D)); } catch (e) {} }
     async function oku(kod) {
       const t = await token();
       const q = `orderBy=${encodeURIComponent('"$key"')}&startAt=${encodeURIComponent('"' + kod + '-"')}&endAt=${encodeURIComponent('"' + kod + '-~"')}`;
@@ -114,20 +122,23 @@
       for (let i = 0; i < o.n; i++) { if (!j[kod + "-" + S + i]) return null; m += j[kod + "-" + S + i].m; }
       return JSON.parse(m);
     }
-    function yaz(v, kod) { const s = D.ses; D = Object.assign(BOS(), v); D.ses = s; D.kod = kod; try { localStorage.setItem(KAYIT, JSON.stringify(D)); } catch (e) {} }
+    function yaz(v, kod) { const s = D.ses; D = Object.assign(BOS(), v); D.ses = s; kodYaz(kod); }
     function yazi() {
       const zaman = son ? new Date(son).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "";
       return durum === "tamam" ? `☁️ Kaydedildi · ${zaman}` : durum === "hata" ? "⚠️ İnternet yok; cihazda duruyor, bağlanınca gönderilecek" : "☁️ Kayıt hazır";
     }
     async function basla() {
       const u = temiz(new URLSearchParams(location.search).get("k"));
-      const kod = u.length >= 4 ? u : D.kod;
+      const istenen = u.length >= 4 ? u : D.kod;
+      let kod = istenen;
       if (!kod) { D.kod = yeniKod(); kaydet(); return; }
       try {
+        kod = await yonlendir(istenen);
+        if (kod !== istenen && D.kod === istenen) kodYaz(kod);   // buradaki ilerleme yeni numarayla sürer
         const v = await oku(kod);
         const yerelAyni = D.kod === kod;
         if (v && (!yerelAyni || (v.t || 0) > (D.t || 0)) && $("#giris").classList.contains("aktif")) {
-          yaz(v, kod); girisGuncelle(); bildir("☁️ Kaydın geri geldi. Kaldığın yerden devam!");
+          yaz(v, kod); metinleriKur(); girisGuncelle(); bildir("☁️ Kaydın geri geldi. Kaldığın yerden devam!");
         } else if (!yerelAyni) { D.kod = kod; kaydet(); }
         else if ((D.t || 0) > ((v && v.t) || 0)) { kirliMi = true; gonder(); }
         durum = durum === "bekliyor" ? "tamam" : durum;
@@ -139,7 +150,7 @@
     setInterval(() => { if (kirliMi) gonder(); }, 60000);
     return {
       kirli(hemen) { kirliMi = true; if (hemen && durum !== "hata") { clearTimeout(saat); saat = setTimeout(gonder, 1200); } },
-      basla, oku, yaz, temiz, goster, yazi, gonder: () => { kirliMi = true; return gonder(); }
+      basla, oku, yonlendir, yaz, temiz, goster, yazi, gonder: () => { kirliMi = true; return gonder(); }
     };
   })();
 
@@ -381,7 +392,7 @@
   girisGuncelle();
   (function anaEkran() {
     const ipad = /iPad|iPhone/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const tam = navigator.standalone || matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches;
+    const tam = tamEkranMi();
     if (ipad && !tam) $("#anaEkranIpucu").hidden = false;
     if (tam) document.documentElement.classList.add("tam-ekran");
   })();
@@ -389,13 +400,14 @@
   $("#btnKod").addEventListener("click", kodlaGetir);
   async function kodlaGetir() {
     const g = prompt("Kayıt kodunu yaz (örnek: ABCD-EFGH). Kodu menüde görebilirsin.");
-    const kod = Bulut.temiz(g); if (!kod) return;
+    let kod = Bulut.temiz(g); if (!kod) return;
     if (kod.length < 4) { alert("Bu kod çok kısa."); return; }
     try {
+      kod = await Bulut.yonlendir(kod);
       const v = await Bulut.oku(kod);
       if (!v) { alert("Bu kodla bir kayıt bulunamadı. Harfleri kontrol eder misin?"); return; }
       if (D.sinemaGoruldu.giris && D.kod !== kod && !confirm("Bu cihazdaki ilerlemenin yerine o kayıt gelecek. Emin misin?")) return;
-      Bulut.yaz(v, kod); $("#modal").hidden = true; girisGuncelle(); bildir("☁️ Kaydın geri geldi!");
+      Bulut.yaz(v, kod); $("#modal").hidden = true; metinleriKur(); girisGuncelle(); bildir("☁️ Kaydın geri geldi!");
       if ($("#masa").classList.contains("aktif")) masaAc();
     } catch (e) { alert("Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene."); }
   }
