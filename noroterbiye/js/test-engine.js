@@ -10,6 +10,9 @@
  *     { min: 0, max: 25, label: '...', text: '...', emoji: '...' },
  *     ...
  *   ],
+ *   alanlar: {             // opsiyonel: sonuçta en çok zorlanılan alanı adıyla söyler
+ *     ekran: { ad, bolum, sayfa, adim, arac: { ad, url } }, ...
+ *   },                     // sorunun alanı `alan`, şıkka göre değişiyorsa şıkta `alan`
  *   onComplete: function(result) {} // opsiyonel callback
  * }
  */
@@ -104,9 +107,49 @@ const TestEngine = {
     }
   },
 
+  // Cevapları alanlara böler, en çok zorlanılandan başlayarak sıralar (yük: 0-100)
+  alanSonuclari() {
+    const tanim = this.config.alanlar;
+    if (!tanim) return [];
+    const topla = {};
+    this.config.questions.forEach((q, i) => {
+      const cevap = this.state.answers[i];
+      if (!cevap) return;
+      const id = q.secenekler[cevap.idx].alan || q.alan;
+      if (!tanim[id]) return;
+      const a = topla[id] || (topla[id] = { id, puan: 0, enCok: 0, soru: 0 });
+      a.puan += cevap.puan;
+      a.enCok += Math.max(...q.secenekler.map(s => s.puan || 0));
+      a.soru++;
+    });
+    return Object.values(topla)
+      .map(a => ({ ...a, ...tanim[a.id], yuk: Math.round((a.puan / a.enCok) * 100) }))
+      .sort((a, b) => b.yuk - a.yuk || b.soru - a.soru);
+  },
+
+  alanSonucuHtml(alanlar) {
+    const ilk = alanlar[0];
+    const satirlar = alanlar.map(a => `
+      <li class="nt-alan-satir${a === ilk ? ' ilk' : ''}">
+        <span>${a.ad}</span>
+        <span class="nt-alan-cubuk" aria-hidden="true"><i style="width:${Math.max(a.yuk, 3)}%"></i></span>
+        <span class="nt-alan-soz">${a.yuk >= 70 ? 'zorluyor' : a.yuk >= 35 ? 'yokluyor' : 'rahat'}</span>
+      </li>`).join('');
+    return `
+      <div class="nt-alan">
+        <p class="nt-label">En çok zorlandığın yer</p>
+        <h2 class="nt-alan-ad">${ilk.ad}</h2>
+        <div class="nt-alan-adim"><strong>Bugünün adımı</strong><p>${ilk.adim}</p></div>
+        <ul class="nt-alan-liste">${satirlar}</ul>
+        <a class="nt-alan-kitap" href="/noroterbiye/satin-al/">Kitapta: ${ilk.bolum}, s. ${ilk.sayfa} →</a>
+      </div>`;
+  },
+
   showResult(container) {
     ntBitti(this.tur || (this.tur = {}));
     const { totalScore, total, answers } = this.state;
+    const alanlar = this.alanSonuclari();
+    const alanVar = alanlar.length > 0 && alanlar[0].yuk >= 35;
     const maxScore = this.config.questions.reduce((sum, q) =>
       sum + Math.max(...q.secenekler.map(s => s.puan || 0)), 0);
     const rawPct = Math.round((totalScore / maxScore) * 100);
@@ -130,10 +173,11 @@ const TestEngine = {
 
     container.innerHTML = `
       <div class="nt-result">
+        ${alanVar ? this.alanSonucuHtml(alanlar) : `
         <div style="font-size:3rem;margin-bottom:12px">${result.emoji || '📊'}</div>
         <div class="nt-result-score">${pct}%</div>
         <div class="nt-result-label">${result.label}</div>
-        <div class="nt-result-text">${result.text}</div>
+        <div class="nt-result-text">${result.text}</div>`}
         <p style="font-size:0.78rem;color:var(--muted);margin-bottom:24px">Bu test teşhis koymaz; farkındalık oluşturur.</p>
         <div class="nt-result-actions">
           <button class="nt-btn nt-btn-primary" onclick="TestEngine.shareResult()">
@@ -150,7 +194,9 @@ const TestEngine = {
           </a>
         </div>
         <div style="margin-top:32px">
-          <a href="/noroterbiye/araclar/" class="nt-btn nt-btn-secondary nt-btn-sm">Planını Oluştur →</a>
+          ${alanVar
+            ? `<a href="${alanlar[0].arac.url}" class="nt-btn nt-btn-secondary nt-btn-sm">${alanlar[0].arac.ad} →</a>`
+            : '<a href="/noroterbiye/araclar/" class="nt-btn nt-btn-secondary nt-btn-sm">Planını Oluştur →</a>'}
         </div>
       </div>
     `;

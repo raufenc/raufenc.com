@@ -41,16 +41,18 @@
       slug: 'hile-risk-radari',
       questions: [
         {
+          alan: 'ekran',
           soru: 'Canın sıkıldığında ilk yaptığın şey nedir?',
           secenekler: [
             { text: 'Telefonu açıp sosyal medyaya bakarım', puan: 4 },
-            { text: 'Atıştırmalık bir şeyler ararım', puan: 3 },
+            { text: 'Atıştırmalık bir şeyler ararım', puan: 3, alan: 'yemek' },
             { text: 'Bir oyun veya dizi açarım', puan: 3 },
             { text: 'Yürüyüşe çıkarım veya kitap okurum', puan: 0 },
           ],
           aciklama: 'Can sıkıntısı anında nefsin en çok hangi "kısa yol"a yöneldiğini gösterir.'
         },
         {
+          alan: 'para',
           soru: 'Alışveriş yaparken "bunu gerçekten ihtiyacım var mı?" diye düşünür müsün?',
           secenekler: [
             { text: 'Nadiren, genelde hemen alırım', puan: 4 },
@@ -60,6 +62,7 @@
           ]
         },
         {
+          alan: 'ekran',
           soru: 'Gece yatmadan önce ekranla ne kadar vakit geçirirsin?',
           secenekler: [
             { text: '2 saatten fazla', puan: 4 },
@@ -70,6 +73,7 @@
           aciklama: 'Gece ekranı, uyku kalitesini düşürerek ertesi gün iradenin zayıflamasına yol açar.'
         },
         {
+          alan: 'yemek',
           soru: 'Tok olduğun halde "bir şey yesem" isteği ne sıklıkla gelir?',
           secenekler: [
             { text: 'Günde birkaç kez', puan: 4 },
@@ -80,6 +84,7 @@
           aciklama: 'Hedonik açlık: Miden değil, beynin haz istiyor. Dopaminin klasik tuzağı.'
         },
         {
+          alan: 'ekran',
           soru: 'Sosyal medyada başkalarının hayatını görünce nasıl hissedersin?',
           secenekler: [
             { text: 'Eksik ve yetersiz hissederim', puan: 4 },
@@ -89,6 +94,7 @@
           ]
         },
         {
+          alan: 'muzik',
           soru: 'Müziksiz ne kadar dayanabilirsin?',
           secenekler: [
             { text: 'Çok zor, sürekli kulaklığım takılı', puan: 4 },
@@ -98,6 +104,7 @@
           ]
         },
         {
+          alan: 'oyun',
           soru: 'Oyun (mobil veya bilgisayar) oynamaya başlayınca durabilir misin?',
           secenekler: [
             { text: '"Son bir tur" deyip saatlerce devam ederim', puan: 4 },
@@ -107,6 +114,7 @@
           ]
         },
         {
+          alan: 'ekran',
           soru: 'Bildirim sesi geldiğinde telefona bakmadan ne kadar durabilirsin?',
           secenekler: [
             { text: 'Hemen bakarım, dayanamam', puan: 4 },
@@ -117,6 +125,7 @@
           aciklama: 'Her bildirim bir dopamin beklentisi tetikler. Telefon, en yaygın dikkat korsanıdır.'
         },
         {
+          alan: 'ekran',
           soru: 'Bir dizi/film bitince hemen bir sonrakini açar mısın?',
           secenekler: [
             { text: 'Evet, gece boyunca izleyebilirim', puan: 4 },
@@ -126,6 +135,7 @@
           ]
         },
         {
+          alan: 'para',
           soru: 'Parasız bir hafta sonu geçirmek sana nasıl gelir?',
           secenekler: [
             { text: 'Çok sıkıcı, harcamadan eğlenemem', puan: 4 },
@@ -135,6 +145,7 @@
           ]
         },
         {
+          alan: 'dil',
           soru: 'Birinin arkasından konuşma fırsatı çıktığında ne yaparsın?',
           secenekler: [
             { text: 'Katılırım, bazen başlatırım bile', puan: 4 },
@@ -145,6 +156,7 @@
           aciklama: 'Gıybet, "ucuz serotonin + dopamin" kaynağıdır — başkası üzerinden statü ve haz elde etme.'
         },
         {
+          alan: 'stres',
           soru: 'Stresli bir durumda kendini sakinleştirmek için ne yaparsın?',
           secenekler: [
             { text: 'Yeme, ekran veya sigara gibi alışkanlıklara yönelirim', puan: 4 },
@@ -154,6 +166,16 @@
           ]
         },
       ],
+      // Sayfalar kitap haritasından; "bugünün adımı" cümleleri taslak, Rauf'un onayı bekleniyor
+      alanlar: {
+        ekran: { ad: 'Ekran', bolum: 'Ekran', sayfa: 68, adim: 'Bu gece telefonunu yatak odasının dışında şarj et.', arac: { ad: 'Ekran sözleşmeni yaz', url: '/noroterbiye/araclar/ekran-suresi-sozlesmesi/' } },
+        yemek: { ad: 'Yemek', bolum: 'Yemek', sayfa: 58, adim: 'Bugün tokken canın bir şey çekerse önce bir bardak su iç, on dakika bekle.', arac: { ad: 'Ne zaman çektiğini kaydet', url: '/noroterbiye/araclar/tetikleyici-kaydi/' } },
+        oyun: { ad: 'Oyun', bolum: 'Oyun', sayfa: 79, adim: 'Bugün oyunu açmadan önce kaçta kapatacağını bir kâğıda yaz.', arac: { ad: 'Kendinle anlaşma yap', url: '/noroterbiye/araclar/caydirici-anlasma/' } },
+        para: { ad: 'Alışveriş', bolum: 'Para', sayfa: 86, adim: 'Bugün sepete attığını alma. Yarın aynı saatte bir daha bak.', arac: { ad: 'Neyin dürttüğünü kaydet', url: '/noroterbiye/araclar/tetikleyici-kaydi/' } },
+        muzik: { ad: 'Müzik', bolum: 'Müzik', sayfa: 90, adim: 'Bugün bir yolu kulaklıksız yürü.', arac: { ad: 'Yerine ne koyacağını planla', url: '/noroterbiye/araclar/aliskanlik-kanvasi/' } },
+        dil: { ad: 'Dilini tutmak', bolum: 'Ahlakî Zaaflar', sayfa: 108, adim: 'Bugün söz birinin arkasından konuşmaya gelirse konuyu bir kere değiştir.', arac: { ad: 'Akşam kendini yokla', url: '/noroterbiye/araclar/nefs-gunlugu/' } },
+        stres: { ad: 'Gerginlik', bolum: 'Stresin Faydaları', sayfa: 203, adim: 'Bugün gerildiğinde telefona uzanmadan önce iki dakika yürü.', arac: { ad: 'Neyin gerdiğini kaydet', url: '/noroterbiye/araclar/tetikleyici-kaydi/' } },
+      },
       resultRanges: [
         { min: 80, max: 100, label: 'Dengeli Seyrediyor', text: 'Modern tuzaklara karşı güçlü bir farkındalığın var. Yine de uyanık kal — nefs her an yeni kapılar dener.', emoji: '🛡️' },
         { min: 55, max: 79, label: 'Bazı Alanlar Hassas', text: 'Genel olarak idare ediyorsun ama belirli alanlarda kırılganlığın var. Bu alanları tespit edip alternatifler üretmek seni güçlendirir.', emoji: '⚠️' },

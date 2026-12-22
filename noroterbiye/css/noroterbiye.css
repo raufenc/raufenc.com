@@ -1321,3 +1321,18 @@ html.light .gvc-go { color: #4f46e5; }
 .gvc-story-vis span { --c: #888; display: inline-flex; align-items: center; gap: 8px; font-size: .76rem; font-weight: 700; color: var(--text-secondary); padding: 8px 12px 8px 8px; border-radius: 100px; background: var(--nt-glass); border: 1px solid var(--nt-glass-border); margin: 4px; }
 .gvc-story-vis i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: .66rem; font-weight: 800; color: #fff; background: var(--c); box-shadow: 0 0 10px var(--c); }
 @media (max-width: 800px) { .gvc-story { flex-direction: column; align-items: flex-start; } .gvc-story-vis { justify-content: flex-start; } }
+
+/* Test sonucu: en çok zorlanılan alan */
+.nt-alan { text-align: left; margin-bottom: 24px; }
+.nt-alan-ad { font-size: 2.2rem; font-weight: 800; line-height: 1.15; color: var(--text); margin: 4px 0 20px; }
+.nt-alan-adim { background: var(--nt-green-soft); border-radius: 14px; padding: 16px 18px; margin-bottom: 24px; color: var(--text); }
+.nt-alan-adim strong { font-size: 0.85rem; color: var(--nt-green); }
+.nt-alan-adim p { font-size: 1.1rem; line-height: 1.5; margin: 4px 0 0; }
+.nt-alan-liste { list-style: none; margin: 0 0 20px; padding: 0; }
+.nt-alan-satir { display: grid; grid-template-columns: 7em 1fr 5em; gap: 10px; align-items: center; padding: 7px 0; font-size: 0.9rem; color: var(--text-secondary); }
+.nt-alan-satir.ilk { color: var(--text); font-weight: 700; }
+.nt-alan-cubuk { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.nt-alan-cubuk i { display: block; height: 100%; border-radius: 3px; background: var(--muted); }
+.nt-alan-satir.ilk .nt-alan-cubuk i { background: var(--nt-amber); }
+.nt-alan-soz { text-align: right; font-size: 0.8rem; }
+.nt-alan-kitap { display: inline-block; padding: 10px 0; color: var(--text); text-decoration: underline; text-underline-offset: 4px; font-size: 0.95rem; }
