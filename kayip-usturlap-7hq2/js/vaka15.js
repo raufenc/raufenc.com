@@ -281,7 +281,7 @@
     vakfiye: { ad: "Kutudan çıkan kâğıt", tur: "el", ikon: "📜",
       baslik: "Serçeli Çeşme'nin vakfiyesinden",
       satirlar: ["Ben Sâliha Hatun. Kendi malımdan yaptırdığım bu çeşmeyi, suyunu ve önündeki arsayı vakfettim; mütevelliye teslim ettim.", "Şartım budur: Suyu kesilmeye, arsası satılmaya. Gelen geçen içe, kuş da içe.", "Suretini çıkaran: Ârif ve on talebesi, 1929", "Ârif'in notu: Yılı, kitabenin son sözündedir."],
-      not: "Zehra Teyze: “Mütevelli, vakfa bakan kişi demek. Vakıf malı kimsenin mülkü değildir. Teslim edildikten sonra Sâliha Hatun'un kendisi bile geri alamazdı. Bir şart koştuysa ona da uymak lazımdır.”" },
+      not: "Zehra Teyze: “Mütevelli, vakfa bakan kişi demek. Vakıf malı kimsenin mülkü değildir. Teslim edildikten sonra Sâliha Hatun'un kendisi bile geri alamazdı. Bir şart koştuysa ona da uymak lazımdır; hâkimin değiştirebileceği şartlar yalnız yedi tanedir.”" },
     ebced: { ad: "Son sözün sayısı", tur: "v15_ebced", ikon: "🔢",
       ust: "Eskiden her harf bir sayıyı da gösterirdi; buna ebced denirdi. Kitabelere yıl bazen rakamla değil, bir kelimeyle yazılırdı. Kelimedeki her harfi çizelgede bul, üstüne dokun.",
       ustTop: "Beş sayı da çıktı. Şimdi topla, yılı kur.",

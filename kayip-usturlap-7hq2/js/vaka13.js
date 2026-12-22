@@ -269,7 +269,7 @@
         { kim: "8 altın kalmış. Hanımı, üç oğlu, bir kızı var:", pay: [["hanımı", 1, "es"], ["oğul", 2, "og"], ["oğul", 2, "og"], ["oğul", 2, "og"], ["kız", 1, "kiz"]] },
         { kim: "16 altın kalmış. Hanımı, iki oğlu, üç kızı var:", pay: [["hanımı", 2, "es"], ["oğul", 4, "og"], ["oğul", 4, "og"], ["kız", 2, "kiz"], ["kız", 2, "kiz"], ["kız", 2, "kiz"]] }
       ],
-      not: "Hâfız Efendi'nin usulünde bu maldan vasiyete en çok 8 pul gider: 1.600.000 lira. Vasiyet yoksa Rukiye Hanım'a 3 pul (600.000), Ömer Bey'e 14 pul (2.800.000), Esma Hanım'a 7 pul (1.400.000) düşer. Zarftaki kâğıt hiçbirini tutturamamış." },
+      not: "Hâfız Efendi'nin usulünde bu maldan vasiyete en çok 8 pul gider: 1.600.000 lira. Fazlası ancak mirasçılar izin verirse olur; Ömer Bey'in bugün atacağı imza bu yüzden mühim. Vasiyet yoksa Rukiye Hanım'a 3 pul (600.000), Ömer Bey'e 14 pul (2.800.000), Esma Hanım'a 7 pul (1.400.000) düşer. Zarftaki kâğıt hiçbirini tutturamamış." },
 
     /* atölye */
     hat: { ad: "Işıklı masa", tur: "v13_hat", ikon: "💡",
@@ -377,7 +377,7 @@
     { id: 1, ad: "Yirmi Dört Pul", soruBaslik: "Hâfız Efendi olsa nasıl paylaştırırdı?",
       giris: "Zarftaki kâğıt malın yarısını derneğe veriyor. Hâfız Efendi'nin ders tepsisi ise hâlâ yerinde. Çalışma odasında kalan malın kaç lira olduğuna bak, sonra tepsinin başına geç: Misallerden usulü bul, yirmi dört pulu dağıt.",
       sorular: [
-        { s: "Hâfız Efendi'nin usulünde, bu maldan vasiyete en çok kaç lira gidebilir?", olc: "ucte_bir",
+        { s: "Mirasçılar daha fazlasına izin vermedikçe, bu maldan vasiyete en çok kaç lira gidebilir?", olc: "ucte_bir",
           c: ["2.400.000 lira", "1.600.000 lira", "1.200.000 lira", "600.000 lira"], d: 1 },
         { s: "Hiç vasiyet yoksa Rukiye Hanım'a kaç lira düşer?", olc: "miras",
           c: ["1.600.000 lira", "1.200.000 lira", "200.000 lira", "600.000 lira"], d: 3 },
@@ -387,7 +387,7 @@
       ipuclari: [
         "Tepsinin iki sayfası var. Önce vasiyet misallerine bak: Kalan altınla vasiyete verilen altını yan yana koy. Vasiyet büyüyünce verilen de hep büyüyor mu?",
         "Dokuz altından en çok üç, on iki altından en çok dört verilmiş. İkinci sayfada hanımının payını bütün altınla, oğlun payını kızın payıyla karşılaştır. Aynısını 24 pulda kur, “Notla karşılaştır” düğmesine bas.",
-        "Vasiyet en çok üçte bir: 24 pulda 8. Hanımı sekizde bir alır: 24 pulda 3. Kalan 21 pulda oğul iki alırken kız bir alır: 14 ve 7. Bütün mal 4.800.000 lira olduğuna göre bir pul 200.000 lira eder."
+        "Mirasçılar fazlasına izin vermedikçe vasiyet en çok üçte bir: 24 pulda 8. Hanımı sekizde bir alır: 24 pulda 3. Kalan 21 pulda oğul iki alırken kız bir alır: 14 ve 7. Bütün mal 4.800.000 lira olduğuna göre bir pul 200.000 lira eder."
       ] },
     { id: 2, ad: "İki Kâğıt Üst Üste", soruBaslik: "O kâğıdı kim hazırladı?",
       giris: "Hesap tutmuyor, ama yazı Hâfız Efendi'nin yazısına benziyor. Sadık'ın atölyesinde kelimeleri üst üste kaydır. Sonra defterin, kâğıdın ve şahitlerin izini sür: Kim ne görmüş, kimden duymuş? Ömer Bey ile Sadık da bir şey saklıyor.",

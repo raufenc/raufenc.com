@@ -261,10 +261,10 @@
     /* hastane */
     zekat_sayfasi: { ad: "Defter: “Zekât günüm”", tur: "el", ikon: "📒",
       baslik: "1 Receb 1449",
-      satirlar: ["Zekât günüm 1 Receb. Hicrî yıl 354 gündür; dolunca otururum hesaba.", "Nisap, altında yirmi miskal, yani 96 gram. Elimdeki çok üstünde.", "Altını, satılık kumaşı, alacağımı topladım. Borcumu düştüm.", "Kalanı kırk göze böldüm. Bir gözü benim değil: 225.000 lira. Verildi.", "Emanetler hesaba girmez, benim malım değil. 23 kese, demir sandıkta, üstlerinde adları."] },
+      satirlar: ["Zekât günüm 1 Receb. Hicrî yıl 354 gündür, bazen 355; dolunca otururum hesaba.", "Nisap, altında yirmi miskal, yani 96 gram. Elimdeki çok üstünde.", "Altını, satılık kumaşı, alacağımı topladım. Borcumu düştüm.", "Kalanı kırk göze böldüm. Bir gözü benim değil: 225.000 lira. Verildi.", "Emanetler hesaba girmez, benim malım değil. 23 kese, demir sandıkta, üstlerinde adları."] },
     kime_sayfasi: { ad: "Defter: “Kime, nasıl?”", tur: "el", ikon: "📖",
       baslik: "Unutma Nâfiz",
-      satirlar: ["Anaya, babaya, dedeye, nineye zekât verilmez.", "Kendi çocuğuna, toruna, hanımına da verilmez.", "Zekâtı açıktan ver. Yalnız “Bu zekâttır” demek gerekmez.", "Kışın bıraktığın zarflar zekât değil, sadaka; onu gizli ver. Zarfı bırak, kapıyı çal, köşeyi dön. Dizlerin ağrıyorsa önce yolu ölç.", "Pusulaya da zarfa da ad yazma. Kimseye adını söyleme."] },
+      satirlar: ["Anaya, babaya, dedeye, nineye zekât verilmez.", "Kendi çocuğuna, toruna, hanımına da verilmez.", "Zekâtı ayırırken ya da verirken niyet et; niyetsiz verilen zekât olmaz. Açıktan ver, ama “Bu zekâttır” demek gerekmez.", "Kışın bıraktığın zarflar zekât değil, sadaka; onu gizli ver. Zarfı bırak, kapıyı çal, köşeyi dön. Dizlerin ağrıyorsa önce yolu ölç.", "Pusulaya da zarfa da ad yazma. Kimseye adını söyleme."] },
     cep_pusulasi: { ad: "Ceketten çıkan pusula", tur: "not", ikon: "🧾",
       baslik: "Nâfiz Bey'in el yazısı",
       satirlar: ["29.11.2027", "Zekât günüm.", "225.000 lira", "Verildi."] },
@@ -440,7 +440,7 @@
       ],
       ipuclari: [
         "Dört pusulanın durduğu tezgâhta oku ileri çevir, ay on iki kere yenilenince dur. Bir yıl sonraki 1 Receb yine 21 Aralık'a mı geldi? “İflas” için de çay ocağındaki tahtayı saat saat oku.",
-        "Hicrî yıl 354, duvar takvimindeki yıl 365 gün. O yüzden Ramazan gibi Receb de her yıl on, on bir gün erken gelir. Liste için Nâfiz Bey'in “Kime, nasıl?” sayfasını oku, sonra Kişiler'de kimin kim olduğuna bak.",
+        "Hicrî yıl 354, bazen 355 gün; duvar takvimindeki yıl 365. O yüzden Ramazan gibi Receb de her yıl on, on bir gün erken gelir. Liste için Nâfiz Bey'in “Kime, nasıl?” sayfasını oku, sonra Kişiler'de kimin kim olduğuna bak.",
         "1 Receb: 21 Aralık 2025, 10 Aralık 2026, 29 Kasım 2027. İnsan kendi çocuğuna zekât vermez; Şule'nin soyadı Kocabaş. Vedat Bey “Saat 11.00'de duydum” diyor ama İdris Efendi'ye 08.30'da kendisi söylemiş. Bekçinin defterinde 15 Ağustos gecesine de bak."
       ] },
     { id: 3, ad: "Dört Han", soruBaslik: "Yirmi sekiz denk hangi hanın altında?",
@@ -463,7 +463,7 @@
   /* ---------- İLİM DEFTERİ YAPRAĞI ---------- */
   yaprak: {
     harf: "M", baslik: "Helâl Lokma", kim: "İmâm-ı A'zam Ebû Hanîfe (rahmetullahi aleyh)", img: "e9_yaprak_harf",
-    metin: "Evlâdım, İmâm-ı A'zam Ebû Hanîfe (rahmetullahi aleyh) büyük bir âlimdi, geçimini de kumaş ticaretinden kazanırdı. Bir gün ortağı, kusurlu bir kumaşı kusurunu söylemeden sattı. İmâm öğrenince o malın bütün parasını sadaka olarak dağıttı. Terazinin bir kefesi çarşıda ise öbür kefesi kalbindedir. Kimse bakmazken de ikisini doğru tut."
+    metin: "Evlâdım, İmâm-ı A'zam Ebû Hanîfe (rahmetullahi aleyh) büyük bir âlimdi, geçimini de kumaş ticaretinden kazanırdı. Bir gün ortağı, içinde kusurlu bir kumaş bulunan malı sattı, kusuru söylemeyi unuttu; kime sattığını da bilmiyordu. İmâm öğrenince o malın bütün parasını sadaka olarak dağıttı. Terazinin bir kefesi çarşıda ise öbür kefesi kalbindedir. Kimse bakmazken de ikisini doğru tut."
   },
 
   /* ---------- ZAMAN ÇİZELGESİ (son ekran) ---------- */
