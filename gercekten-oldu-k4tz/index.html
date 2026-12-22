@@ -6,34 +6,134 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <title>Gerçekten oldu</title>
+<meta name="description" content="Yapay zekâ üzerine, yaşanmış on iki olay. Her birinde kararı sen veriyorsun.">
+<meta property="og:title" content="Gerçekten oldu">
+<meta property="og:description" content="Yapay zekâ üzerine, yaşanmış on iki olay. Her birinde kararı sen veriyorsun.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://raufenc.com/gercekten-oldu-k4tz/kapak.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="dizi.css">
 <style>
-.ilk{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
-.ilk .alt h1{font-size:clamp(3.6rem,13vw,12rem);line-height:.84;letter-spacing:-.06em}
-.ilk .alt p{margin-top:max(26px,2.8vw);font-size:clamp(1.15rem,1.9vw,1.6rem)}
-.lst{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px;max-width:1800px;margin:0 auto}
-.lst a{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;color:#fff;text-decoration:none;background:#111}
-.lst img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
-.lst a:hover img,.lst a:focus-visible img{transform:scale(1.05)}
-.lst a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.05) 62%)}
-.lst div{position:absolute;z-index:2;left:20px;right:20px;bottom:18px}
-.lst b{display:block;font-size:clamp(1.35rem,2.1vw,2.1rem);line-height:1;letter-spacing:-.04em;text-wrap:balance}
-.lst span{display:block;margin-top:8px;color:#c9cac8;font-size:.98rem}
-.lst .izl{position:absolute;z-index:2;right:14px;top:14px;margin:0;background:rgba(0,0,0,.6);border-radius:99px;padding:4px 12px;font-size:.82rem;display:none}.lst .izd .izl{display:block}
+.ilk{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000}
+.ilk .sah{position:absolute;inset:0;opacity:0;transition:opacity 1.3s}.ilk .sah.g{opacity:1}
+.ilk::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.9) 0,rgba(0,0,0,.62) 24%,rgba(0,0,0,.14) 52%,transparent 72%,rgba(0,0,0,.24)),linear-gradient(90deg,rgba(0,0,0,.36),transparent 55%)}
+.ilk .alt{bottom:max(84px,11vh)}
+.ilk h1{font-size:clamp(3.7rem,9.4vw,10rem);line-height:.86;letter-spacing:-.058em}
+.ilk .alt p{margin-top:max(20px,1.5vw);font-size:clamp(1.15rem,1.7vw,1.5rem);max-width:none;text-wrap:balance}.ilk .d{margin-top:22px}
+.simdi{position:absolute;z-index:3;right:max(22px,5vw);bottom:max(84px,11vh);width:min(330px,30vw);color:#fff;text-decoration:none;transition:opacity .4s}
+.simdi span{display:block;color:#d2d3d1;font-size:1rem}.simdi b{display:block;margin-top:6px;font-size:clamp(1.25rem,1.9vw,1.75rem);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+.simdi:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.simdi.sil{opacity:0}
+.cizgi{position:absolute;z-index:3;left:max(22px,5vw);right:max(22px,5vw);bottom:max(14px,2.6vh);display:flex;gap:6px}
+.cizgi button{flex:1;height:44px;padding:0;border:0;background:none;display:grid;align-items:center}
+.cizgi i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden;transition:background .2s}.cizgi button:hover i{background:rgba(255,255,255,.6)}
+.cizgi u{display:block;height:100%;width:0;background:#fff}
+.anlat{padding:max(64px,9vw) max(22px,5vw) max(44px,6vw)}.anlat p{margin:0;max-width:24ch;font-weight:700;font-size:clamp(1.75rem,4.2vw,3.9rem);line-height:1.04;letter-spacing:-.04em;color:#fff;text-wrap:balance}.anlat small{display:block;margin-top:20px;font-size:1.05rem;color:var(--s)}
+.lst{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:0 10px;max-width:1900px;margin:0 auto}
+.lst a{position:relative;display:block;grid-column:span 2;aspect-ratio:4/3;overflow:hidden;color:#fff;text-decoration:none;background:#111}
+.lst a:nth-child(5n+1),.lst a:nth-child(5n+2){grid-column:span 3;aspect-ratio:16/9}
+.lst img,.lst canvas,.lst video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lst canvas,.lst video{opacity:0;transition:opacity .6s}.lst .can canvas,.lst .can video{opacity:1}
+.lst a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.04) 60%)}
+.yz{position:absolute;z-index:2;left:22px;right:22px;bottom:20px;display:flex;align-items:end;justify-content:space-between;gap:16px}
+.yz b{display:block;font-size:clamp(1.35rem,2.1vw,2.1rem);line-height:1;letter-spacing:-.04em;text-wrap:balance}
+.lst a:nth-child(5n+1) b,.lst a:nth-child(5n+2) b{font-size:clamp(1.35rem,2.9vw,3rem);max-width:13ch}
+.yz small{display:block;margin-top:9px;color:#d2d3d1;font-size:.98rem}
+.yz em{flex:none;font-style:normal;font-weight:700;font-size:1rem;background:#f4f4f2;color:#000;border-radius:8px;padding:11px 18px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.lst a:not(:nth-child(5n+1)):not(:nth-child(5n+2)) em{display:none}
+.lst a:hover em,.lst a:focus-visible em,.lst .can em{opacity:1;transform:none}
+.izl{position:absolute;z-index:2;right:14px;top:14px;background:rgba(0,0,0,.6);border-radius:99px;padding:4px 12px;font-size:.82rem;display:none}.izd .izl{display:block}
 .dip{padding:70px max(22px,5vw) 60px;color:var(--s);display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between;align-items:end}.dip p{margin:0;font-size:.98rem;color:var(--s);max-width:62ch}.dip a{color:#fff}
-@media(max-width:1000px){.lst{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.lst{grid-template-columns:1fr;gap:6px;padding:6px}.lst a{aspect-ratio:16/11}}
+@media(max-width:1000px){.lst{grid-template-columns:1fr 1fr}.lst a:nth-child(n){grid-column:auto;aspect-ratio:4/3}.lst a:nth-child(n) b{font-size:clamp(1.3rem,2.9vw,1.9rem);max-width:none}.yz em{display:none}}
+@media(max-width:760px){.ilk::after{background:linear-gradient(0deg,rgba(0,0,0,.92) 4%,rgba(0,0,0,.5) 40%,transparent 62%,rgba(0,0,0,.1) 78%,rgba(0,0,0,.62))}.ilk .alt p{max-width:24ch}.simdi{left:22px;right:130px;width:auto;top:max(20px,env(safe-area-inset-top));bottom:auto}.simdi b{font-size:1.2rem}.ilk .alt{bottom:78px}.cizgi{gap:4px}}
+@media(max-width:620px){.lst{grid-template-columns:1fr;gap:6px;padding:0 6px}.lst a:nth-child(n){aspect-ratio:16/11}.lst a:nth-child(n) b{font-size:1.55rem}}
+@media(max-height:620px) and (min-width:761px){.ilk h1{font-size:min(11vw,22vh)}}
 </style>
 </head>
 <body>
-<section class="ilk golge"><video class="dolu" src="01/v/s3.mp4" poster="01/v/s3.jpg" muted loop playsinline autoplay></video><div class="alt"><h1>Gerçekten oldu</h1><p>Yapay zekâ üzerine on iki olay. Hepsi yaşandı. Her birinde o koltuğa sen oturacak, kararı sen vereceksin.</p><a class="d" id="dev" href="01/index.html">İlk bölümü aç</a></div></section>
-<nav class="lst" aria-label="Bölümler"></nav>
+<section class="ilk" id="ilk">
+<div class="alt"><h1>Gerçekten oldu</h1><p>Yapay zekâ üzerine on iki olay. Hepsi yaşandı.</p><a class="d" id="dev" href="01/index.html">İlk bölümü aç</a></div>
+<a class="simdi" id="simdi" href="01/index.html"><span></span><b></b></a>
+<div class="cizgi" id="cizgi" role="group" aria-label="Bölümlerden sahneler"></div>
+<button class="ses" id="dur" aria-pressed="false">Durdur</button>
+</section>
+<section class="anlat"><p>Olayı izliyorsun. O koltuğa sen oturuyorsun. Sonra gerçekte ne olduğunu öğreniyorsun.</p><small id="say">Her bölüm üç dakika. Ses açık olsun.</small></section>
+<nav class="lst" id="lst" aria-label="Bölümler"></nav>
 <footer class="dip"><p>Olaylar gerçek, konuşmaların bir kısmı canlandırma. Görüntüler ve sesler yapay zekâyla üretildi, gördüğün kişiler gerçekte yok. Her bölümün sonunda neyi bildiğimiz ve kaynakları yazıyor. Bu bir taslaktır, hiçbir kurumun resmî yayını değildir.</p><p><a href="ogretmen.html">Öğretmen sayfası</a></p></footer>
+<script src="derin.js"></script>
+<script src="ana.js"></script>
 <script>
-var B=[["Toplantıdaki herkes sahteydi.","Hong Kong, 2024","s3"],["Notunu, hiç girmediğin bir sınav belirledi.","İngiltere, 2020","s3"],["Bu davaların hiçbiri yaşanmadı.","New York, 2023","s5"],["Bilgisayar “bu o” dedi.","Detroit, 2020","s1"],["Program kadınları eledi. Kimse öyle istemedi.","Amazon, 2014","s3"],["“Evet, bunu ben yazdım.”","Texas, 2023","s1"],["Kamera, dikkatini puanlıyor.","Hangzhou, 2018","s1"],["Kızının sesiydi. Kızı yatağındaydı.","Arizona, 2023","s2"],["Testi sen çözdün. Arkadaşların ödedi.","Her yer, 2014","s2"],["Müdürün sesiydi. Müdür konuşmamıştı.","Baltimore, 2024","s1"],["Birinci oldu. Ödülü almadı.","Londra, 2023","s4"],["Sekreteri, odadan çıkmasını istedi.","Amerika, 1966","s2"]];
-var iz={};try{iz=JSON.parse(localStorage.getItem("go-izlendi")||"{}")}catch(e){}
-document.querySelector(".lst").innerHTML=B.map(function(b,i){var n=("0"+(i+1)).slice(-2);return '<a href="'+n+'/index.html" class="'+(iz[i+1]?"izd":"")+'"><img src="'+n+'/v/'+b[2]+'.jpg" alt="" loading="lazy"><span class="izl">İzledin</span><div><b>'+b[0]+'</b><span>'+b[1]+'</span></div></a>'}).join("");
-for(var i=1;i<=12;i++)if(!iz[i]){var d=document.getElementById("dev");d.href=("0"+i).slice(-2)+"/index.html";if(i>1)d.textContent="Kaldığın yerden: "+i+". bölüm";break}
+(function(){
+"use strict";
+/* ad, yer ve yıl, karttaki sahne, düğme, açılıştaki sahne, açılıştaki kamera planı */
+var B = [
+["Toplantıdaki herkes sahteydi.","Hong Kong, 2024","s3","Toplantıya gir","s3",0],
+["Notunu, hiç girmediğin bir sınav belirledi.","İngiltere, 2020","s3","Zarfı aç","s1",0],
+["Bu davaların hiçbiri yaşanmadı.","New York, 2023","s5","Kürsüye geç","s5",0],
+["Bilgisayar “bu o” dedi.","Detroit, 2020","s1","Dosyayı aç","s1",0],
+["Program kadınları eledi. Kimse öyle istemedi.","Amazon, 2014","s3","Özgeçmişini ver","s3",0],
+["“Evet, bunu ben yazdım.”","Texas, 2023","s1","E-postayı aç","s1",0],
+["Kamera, dikkatini puanlıyor.","Hangzhou, 2018","s1","Yerine otur","s3",0],
+["Kızının sesiydi. Kızı yatağındaydı.","Arizona, 2023","s2","Telefonu aç","s4",0],
+["Testi sen çözdün. Arkadaşların ödedi.","Her yer, 2014","s2","Testi çöz","s1",0],
+["Müdürün sesiydi. Müdür konuşmamıştı.","Baltimore, 2024","s1","Grubu aç","s6",0],
+["Birinci oldu. Ödülü almadı.","Londra, 2023","s4","Jüriye katıl","s4",0],
+["Sekreteri, odadan çıkmasını istedi.","Amerika, 1966","s2","Makinenin başına otur","s4",0]];
+var $ = function(s, e){ return (e||document).querySelector(s); }, no = function(i){ return ("0"+(i+1)).slice(-2); }, az = matchMedia("(prefers-reduced-motion:reduce)").matches, i;
+var iz = {}; try{ iz = JSON.parse(localStorage.getItem("go-izlendi")||"{}"); }catch(e){}
+var ilk = 0, biten = 0; for(i=11;i>=0;i--){ if(!iz[i+1]) ilk = i; else biten++; }
+if(biten && biten < 12){ $("#dev").href = no(ilk)+"/index.html"; $("#dev").textContent = "Kaldığın yerden: "+(ilk+1)+". bölüm"; $("#say").textContent = biten+" bölümü izledin, "+(12-biten)+" bölüm kaldı."; }
+if(biten === 12) $("#say").textContent = "On iki bölümü de izledin.";
+
+/* bir sahneyi canlı çizer; olmazsa duran kareye döner */
+function sahne(i, ad){
+  var n = no(i), e;
+  if(n === "01"){ e = document.createElement("video"); e.muted = true; e.loop = true; e.playsInline = true; e.setAttribute("playsinline", ""); e.preload = "auto"; e.poster = n+"/v/"+ad+".jpg"; e.src = n+"/v/"+ad+".mp4"; return e; }
+  if(window.DERIN && window.ANA && ANA[n] && ANA[n][ad]) e = DERIN.yap(n+"/v/"+ad, ANA[n][ad], {once:n+"/v/"+ad+".jpg"});
+  if(!e){ e = new Image(); e.alt = ""; e.src = n+"/v/"+ad+".jpg"; } return e;
+}
+function oyna(e){ var p = e.play && e.play(); if(p && p.catch) p.catch(function(){}); }
+
+/* ---- açılış: on iki olay sırayla ---- */
+var SURE = 6.8, simdi = -1, S = [], bas = 0, gecen = 0, durdu = az, gorunur = true;
+$("#cizgi").innerHTML = B.map(function(b, i){ return '<button aria-label="'+(i+1)+'. bölümden bir sahne: '+b[0].replace(/"/g, "")+'"><i><u></u></i></button>'; }).join("");
+var C = [].slice.call(document.querySelectorAll("#cizgi button")), U = C.map(function(c){ return $("u", c); });
+function hazirla(i){ if(S[i]) return S[i]; var d = document.createElement("div"); d.className = "sah"; d.setAttribute("aria-hidden", "true"); var e = d._e = sahne(i, B[i][4]); e.className = "dolu"; d.appendChild(e); $("#ilk").insertBefore(d, $("#ilk .alt")); return S[i] = d; }
+function cek(i){ var e = S[i]._e; gecen = 0; bas = performance.now(); if(!e.cek){ oyna(e); return; } e.hazir.then(function(){ if(simdi !== i) return; if(durdu) e.kare(B[i][5], .5, SURE); else { gecen = 0; bas = performance.now(); e.cek(B[i][5], SURE); } }, function(){}); }
+function gec(i){
+  if(i === simdi) return; var eski = S[simdi], d = hazirla(i), y = $("#simdi"); simdi = i;
+  if(eski){ eski.classList.remove("g"); setTimeout(function(){ if(S[simdi] !== eski && eski._e.pause) eski._e.pause(); }, 500); }
+  requestAnimationFrame(function(){ d.classList.add("g"); }); cek(i);
+  y.classList.add("sil"); setTimeout(function(){ if(simdi !== i) return; y.href = no(i)+"/index.html"; $("span", y).textContent = B[i][1]; $("b", y).textContent = B[i][0]; y.classList.remove("sil"); }, 420);
+  C.forEach(function(c, j){ if(j === i) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current"); U[j].style.width = j < i ? "100%" : "0"; });
+  setTimeout(function(){ if(simdi === i) hazirla((i+1)%12); }, 1500);
+}
+function akis(t){
+  requestAnimationFrame(akis); if(durdu || !gorunur || document.hidden){ bas = t-gecen; return; }
+  gecen = Math.max(0, t-bas); var q = gecen/1000/SURE; U[simdi].style.width = Math.min(100, q*100)+"%"; if(q >= 1) gec((simdi+1)%12);
+}
+C.forEach(function(c, i){ c.onclick = function(){ gec(i); }; });
+$("#dur").onclick = function(){ durdu = !durdu; this.textContent = durdu ? "Oynat" : "Durdur"; this.setAttribute("aria-pressed", durdu); var e = S[simdi]._e; if(!durdu) cek(simdi); else if(e.pause) e.pause(); };
+if(az) $("#dur").hidden = true;
+gec(biten === 12 ? 0 : ilk); requestAnimationFrame(akis);
+if(window.IntersectionObserver) new IntersectionObserver(function(L){ var a = L[L.length-1].isIntersecting; if(a === gorunur) return; gorunur = a; var e = S[simdi]._e; if(!a){ if(e.pause) e.pause(); } else if(!durdu) cek(simdi); }, {threshold:.12}).observe($("#ilk"));
+
+/* ---- bölümler: üzerine gelinen (telefonda ortadaki) kare canlanır ---- */
+$("#lst").innerHTML = B.map(function(b, i){ return '<a href="'+no(i)+'/index.html" class="'+(iz[i+1] ? "izd" : "")+'"><img src="'+no(i)+'/v/'+b[2]+'.jpg" alt="" loading="lazy"><span class="izl">İzledin</span><span class="yz"><span><b>'+b[0]+'</b><small>'+b[1]+'</small></span><em>'+b[3]+'</em></span></a>'; }).join("");
+var K = [].slice.call(document.querySelectorAll("#lst a")), can = null;
+function sondur(){ if(!can) return; can.classList.remove("can"); if(can._e && can._e.pause) can._e.pause(); can = null; }
+function uyandir(a){
+  if(can === a || az) return; sondur(); can = a; var i = K.indexOf(a);
+  if(!a._e){ var e = sahne(i, B[i][2]); if(e.tagName === "IMG"){ a.classList.add("can"); return; } a._e = e; a.insertBefore(e, $(".izl", a)); }
+  (a._e.hazir||Promise.resolve()).then(function(){ if(can !== a) return; oyna(a._e); setTimeout(function(){ if(can === a) a.classList.add("can"); }, 60); }, function(){});
+}
+if(matchMedia("(hover:hover)").matches) K.forEach(function(a){ a.addEventListener("pointerenter", function(){ uyandir(a); }); a.addEventListener("pointerleave", function(){ if(can === a) sondur(); }); });
+else if(window.IntersectionObserver){ var o = new IntersectionObserver(function(L){ L.forEach(function(x){ if(x.isIntersecting) uyandir(x.target); else if(can === x.target) sondur(); }); }, {rootMargin:"-46% 0px -46% 0px"}); K.forEach(function(a){ o.observe(a); }); }
+K.forEach(function(a){ a.addEventListener("focus", function(){ if(a.matches(":focus-visible")) uyandir(a); }); a.addEventListener("blur", function(){ if(can === a) sondur(); }); });
+addEventListener("pageshow", function(e){ if(e.persisted) location.reload(); });
+window.ANAS = {gec:gec, uyandir:function(i){ uyandir(K[i]); }, hal:function(){ return simdi; }};
+})();
 </script>
 </body>
 </html>
