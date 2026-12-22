@@ -18,6 +18,12 @@ const FIREBASE_CONFIG = {
 
 const DATA_VERSION = 'v5'; // v5: 210 yeniden üretilen görsel güncellendi (2026-03-30)
 
+// Veritabanındaki kayıtlar herkesçe yazılabilir olabilir: HTML'e basılan her değer kaçırılır.
+function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+const DURUMLAR = ['uygun', 'uygun_degil', 'beklemede'];
+
 let db = null; // Firebase ref
 let allImages = [];
 let filteredImages = [];
@@ -196,7 +202,7 @@ function getReview(key) {
 
 function getStatus(key) {
     const r = getReview(key);
-    return r ? r.durum : 'beklemede';
+    return r && DURUMLAR.includes(r.durum) ? r.durum : 'beklemede';
 }
 
 async function setReview(gorselId, durum, not) {
@@ -687,11 +693,17 @@ function renderDashboardTable() {
             <td>${img._bolum_baslik || '-'}</td>
             <td>${img.tur || '-'}</td>
             <td style="${statusClass};font-weight:600">${statusLabel}</td>
-            <td>${r?.not || '-'}</td>
-            <td>${r?.reviewer || '-'}</td>
+            <td>${esc(r?.not || '-')}</td>
+            <td>${esc(r?.reviewer || '-')}</td>
             <td>${tarih}</td>
         </tr>`;
     }).join('');
+}
+
+// Tırnak kaçırılır; = + - @ ile başlayan değer Excel'de formül olarak çalışmasın
+function csvHucre(v) {
+    const s = String(v ?? '');
+    return `"${(/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
 }
 
 function exportCSV() {
@@ -709,12 +721,12 @@ function exportCSV() {
             img._bolum_baslik || '',
             img.tur || '',
             statusLabel,
-            (r?.not || '').replace(/"/g, '""'),
+            r?.not || '',
             r?.reviewer || '',
             tarih
         ]);
     });
-    const csv = rows.map(r => r.map(c => `"${c}"`).join(',')).join('\n');
+    const csv = rows.map(r => r.map(csvHucre).join(',')).join('\n');
     const bom = '\uFEFF';
     const blob = new Blob([bom + csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);

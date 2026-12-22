@@ -60,12 +60,18 @@ function absolutize(url, base) { try { return new URL(url, base).href; } catch (
 async function fetchText(url, hosts = FEED_HOSTS) {
   const u = new URL(url);
   if (u.protocol !== 'https:' || !hosts.includes(u.hostname)) throw new Error('host_not_allowed');
-  const r = await fetch(u.href, { headers: { 'User-Agent': UA, 'Accept': 'text/html,application/xml,text/xml,*/*' }, redirect: 'follow' });
+  const r = await fetch(u.href, { headers: { 'User-Agent': UA, 'Accept': 'text/html,application/xml,text/xml,*/*' }, redirect: 'follow', signal: AbortSignal.timeout(12000) });
   let son = u;
   try { if (r.url) son = new URL(r.url); } catch (_) {}
   if (son.protocol !== 'https:' || !hosts.includes(son.hostname)) throw new Error('host_not_allowed');
   if (!r.ok) throw new Error(`upstream_${r.status}`);
   return r.text();
+}
+
+// Kaynakta bozuk bir tarih bütün akışı düşürmesin (geçersiz Date → toISOString hata atar)
+function isoTarih(s) {
+  const d = new Date(s || Date.now());
+  return Number.isNaN(d.getTime()) ? '' : d.toISOString();
 }
 
 function parseRss(xml, meta) {
@@ -87,7 +93,7 @@ function parseRss(xml, meta) {
       link,
       image,
       summary: stripTags(desc).slice(0, 280),
-      date: new Date(stripTags(tag(b, 'pubDate')) || Date.now()).toISOString(),
+      date: isoTarih(stripTags(tag(b, 'pubDate'))),
       kaynak: meta.kaynak,
       tur: meta.tur || (cat === '2' ? 'duyuru' : 'haber'),
     });
@@ -305,7 +311,7 @@ export default async function handler(req) {
       const items = await cached('yt:' + id, async () => parseYoutube(await fetchText(url)));
       return json({ ok: true, items, fetchedAt: new Date().toISOString() });
     }
-    const names = src === 'all' ? Object.keys(SOURCES) : src.split(',').filter(n => SOURCES[n]);
+    const names = src === 'all' ? Object.keys(SOURCES) : src.split(',').filter(n => Object.hasOwn(SOURCES, n));
     if (!names.length) return json({ error: 'unknown_source' }, 400);
     const results = await Promise.allSettled(names.map(loadSource));
     const items = [];

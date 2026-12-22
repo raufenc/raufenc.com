@@ -132,7 +132,7 @@ function parseKalbininHaritasiInput(body) {
   if ('system' in body || 'prompt' in body) return null;
 
   const testKey = cleanKey(body.testKey);
-  const test = VALID_TESTS[testKey];
+  const test = Object.hasOwn(VALID_TESTS, testKey) ? VALID_TESTS[testKey] : null;
   if (!test) return null;
 
   const rawPercentages = body.percentages || {};
@@ -222,8 +222,13 @@ export default async function handler(req) {
 
   const messages = buildMessages(input);
 
+  // Bağlantı kurulamazsa ya da 25 sn'de yanıt başlamazsa 502 (işlev çökmesin, askıda kalmasın).
+  // Yanıt başlayınca süre kaldırılır; akış yarıda kesilmez.
+  const kesici = new AbortController();
+  const sure = setTimeout(() => kesici.abort(), 25000);
   const upstream = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
+    signal: kesici.signal,
     headers: {
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`
@@ -234,9 +239,10 @@ export default async function handler(req) {
       stream: true,
       messages
     })
-  });
+  }).catch(e => { console.error('gemini sağlayıcı hatası:', e && e.message); return null; });
+  clearTimeout(sure);
 
-  if (!upstream.ok || !upstream.body) {
+  if (!upstream || !upstream.ok || !upstream.body) {
     return json({ error: 'upstream_error' }, 502, req);
   }
 

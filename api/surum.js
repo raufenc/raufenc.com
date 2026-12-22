@@ -25,7 +25,7 @@ export default async function handler(req) {
   const basliklar = { 'User-Agent': 'raufenc.com', Accept: 'application/vnd.github+json' };
   if (process.env.GITHUB_TOKEN) basliklar.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   try {
-    const r = await fetch(`https://api.github.com/repos/${DEPO}/commits/${ref}`, { headers: basliklar });
+    const r = await fetch(`https://api.github.com/repos/${DEPO}/commits/${ref}`, { headers: basliklar, signal: AbortSignal.timeout(8000) });
     if (!r.ok) return json({ tarih: null });
     const j = await r.json();
     const tarih = j && j.commit && j.commit.committer && j.commit.committer.date;

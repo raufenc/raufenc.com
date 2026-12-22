@@ -25,7 +25,7 @@ const KILITLI = {"KA01":[{"t":"A-L-M","k":"Arapça A-L-M • bilmek","e":"Arapç
 
 export const config = { runtime: 'edge' };
 
-import { kokenIzinli, istekKokeni, istekHostu } from '../lib/guvenlik.js';
+import { kokenIzinli, istekKokeni, istekHostu, govdeOku } from '../lib/guvenlik.js';
 
 const GEREKEN = 3;   // beş kelimeden kaçı yeterli
 
@@ -82,7 +82,7 @@ function tutan(kart, metin, jetonlar) {
 }
 
 function esles(seri, girdi) {
-  const kilitli = KILITLI[seri];
+  const kilitli = Object.hasOwn(KILITLI, seri) ? KILITLI[seri] : null;
   if (!kilitli) return { ok: false, sebep: 'seri' };
 
   const metin = normalle(girdi);
@@ -119,10 +119,10 @@ export default async function handler(req) {
   if (rateLimited(req))      return json({ ok: false, hata: 'yavasla' }, 429);
 
   let g;
-  try { g = await req.json(); } catch { return json({ ok: false, hata: 'govde' }, 400); }
+  try { g = JSON.parse(await govdeOku(req, 8000)); } catch { return json({ ok: false, hata: 'govde' }, 400); }
 
   const seri = String(g && g.seri || '').slice(0, 8);
-  if (!KILITLI[seri]) return json({ ok: false, hata: 'seri' }, 400);
+  if (!Object.hasOwn(KILITLI, seri)) return json({ ok: false, hata: 'seri' }, 400);
 
   /* Tek kart doğrulama — anında geri bildirim için */
   if (typeof g.metin === 'string') {

@@ -23,6 +23,7 @@
 .checks label{display:inline-flex;gap:7px;align-items:center;background:var(--cream2);border:1.5px solid var(--line);border-radius:18px;padding:7px 13px;font-size:13.5px;cursor:pointer;user-select:none}
 .checks label:has(input:checked){border-color:var(--teal);background:rgba(31,110,107,.08);font-weight:700;color:var(--navy)}
 .checks input{accent-color:var(--teal)}
+@media(max-width:760px){.builder{grid-template-columns:minmax(0,1fr)}.preview{position:static!important}}
 .preview{position:sticky;top:80px;background:var(--navy);border-radius:16px;padding:24px;color:#dfe7e4;box-shadow:var(--sh-md)}
 .preview h4{color:#fff;font-size:16px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
 .preview .st{font-size:11.5px;color:var(--goldl);letter-spacing:.1em}

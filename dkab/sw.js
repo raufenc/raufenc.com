@@ -1,7 +1,7 @@
 // ===== DKAB Akademi - Service Worker (Offline Destek) =====
 // Cache-first for static assets and data, network-first for Firebase
 
-const CACHE_NAME = 'dkab-v14';
+const CACHE_NAME = 'dkab-v15';
 const DATA_CACHE = 'dkab-data-v12';
 
 // Static assets to precache

@@ -652,7 +652,8 @@ body {
     }
     .filters-bar { padding: 10px 12px; }
     .stats-bar { padding: 8px 12px; }
-    .review-header { padding: 12px 16px; }
+    .review-header { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+    .header-actions { flex-wrap: wrap; }
     .header-title { font-size: 1.1rem; }
     .modal-content { width: 98%; max-height: 96vh; }
     .keyboard-hints { display: none; }

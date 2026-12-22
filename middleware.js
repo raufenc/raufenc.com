@@ -81,7 +81,9 @@ function isSensitivePath(pathname, method) {
   if (/\.(?:bak|backup|old|orig|sql|sqlite3?|env|log|map|zip|tar|tgz|gz|rar|7z)$/i.test(path)) return true;
   if (/(^|\/)(?:scripts|tests|\.claude)(?:\/|$)/i.test(path)) return true;
   // Sunucu tarafı kaynak ve yapılandırma dosyaları statik dosya olarak sunulmaz.
-  if (/^\/(?:middleware\.js|vercel\.json|package\.json|lib\/(?:sunumlar-server\.mjs|guvenlik\.js))$/i.test(path)) return true;
+  if (/^\/(?:middleware\.js|vercel\.json|package\.json|lib\/(?:sunumlar-server\.mjs|guvenlik\.js|kitap-kayit\.js))$/i.test(path)) return true;
+  // Alt klasörlerdeki veritabanı kuralları, yayın ayarları ve üretim betikleri de sunulmaz.
+  if (/\.(?:rules|py|sh)$/i.test(path) || /\/(?:vercel|firebase-kurallari)\.json$/i.test(path)) return true;
   if (/(^|\/)(?:DENETIM_RAPORU_|.*PROMPT.*\.md$|README(?:\s+\d+)?\.md$)/i.test(path)) return true;
   return false;
 }

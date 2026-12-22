@@ -14,7 +14,7 @@
    ============================================================ */
 export const config = { runtime: 'edge' };
 
-import { kokenIzinli, istekKokeni, istekHostu } from '../lib/guvenlik.js';
+import { kokenIzinli, istekKokeni, istekHostu, govdeOku as sinirliOku } from '../lib/guvenlik.js';
 
 const ALLOWED = ['https://raufenc.com', 'https://www.raufenc.com'];
 const KONULAR = {
@@ -66,7 +66,7 @@ async function govdeOku(req, formMu) {
     const f = await req.formData();
     return Object.fromEntries([...f.entries()].map(([k, v]) => [k, typeof v === 'string' ? v : '']));
   }
-  const ham = await req.text();
+  const ham = await sinirliOku(req, 48000);
   if (ham.length > 12000) throw new Error('too_large');
   return JSON.parse(ham);
 }
@@ -95,7 +95,7 @@ export default async function handler(req) {
   const mesaj = metin(b.message, 5000);
   if (ad.length < 2) return yanit(400, { error: 'invalid', alan: 'name' }, formMu);
   if (!EPOSTA.test(eposta)) return yanit(400, { error: 'invalid', alan: 'email' }, formMu);
-  if (!(konuKodu in KONULAR)) return yanit(400, { error: 'invalid', alan: 'subject' }, formMu);
+  if (!Object.hasOwn(KONULAR, konuKodu)) return yanit(400, { error: 'invalid', alan: 'subject' }, formMu);
   if (mesaj.length < 10) return yanit(400, { error: 'invalid', alan: 'message' }, formMu);
 
   const KEY = process.env.RESEND_API_KEY || '';
@@ -118,6 +118,7 @@ export default async function handler(req) {
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
+      signal: AbortSignal.timeout(15000),
       headers: { 'Authorization': `Bearer ${KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ from: gonderen, to: [alici], reply_to: eposta, subject: konu, text: govde }),
     });

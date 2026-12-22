@@ -4,7 +4,7 @@
      Köken: raufenc.github.io (ve yerel deneme). Gövde en çok 24 KB, dakikada 40 olay / IP.
    GET  (Rauf için): ?gun=2026-12-09 ya da ?son=3 (gün), başlıkta x-kayit-sifre: KITAP_KAYIT_SIFRE
    ============================================================ */
-import { kokenIzinli, istekKokeni, istekHostu, corsKokeni } from '../lib/guvenlik.js';
+import { kokenIzinli, istekKokeni, istekHostu, corsKokeni, govdeOku } from '../lib/guvenlik.js';
 import { kayitYaz, kayitOku } from '../lib/kitap-kayit.js';
 
 const IZINLI = ['https://raufenc.github.io', 'https://raufenc.com', 'https://www.raufenc.com'];
@@ -38,7 +38,8 @@ export async function POST(req) {
   const simdi = Date.now(), v = (VURUS.get(ip) || []).filter((t) => simdi - t < 60_000);
   v.push(simdi); VURUS.set(ip, v); if (VURUS.size > 5000) VURUS.clear();
   if (v.length > 40) return json({ hata: 'cok_sik' }, 429, origin, izinli);
-  const ham = await req.text();
+  let ham;
+  try { ham = await govdeOku(req, 96_000); } catch (_) { return json({ hata: 'cok_buyuk' }, 413, origin, izinli); } // bayt üst sınırı (24 bin harf, en çok 4 bayt)
   if (ham.length > 24_000) return json({ hata: 'cok_buyuk' }, 413, origin, izinli);
   let g; try { g = JSON.parse(ham); } catch (_) { return json({ hata: 'bozuk' }, 400, origin, izinli); }
   if (!g || !OLAYLAR.has(g.olay)) return json({ hata: 'olay' }, 400, origin, izinli);

@@ -339,7 +339,9 @@ export default async function handler(req) {
   }
 
   try {
-    const { query } = JSON.parse(ham) || {};
+    let govde = null;
+    try { govde = JSON.parse(ham); } catch (_) { /* bozuk gövde aşağıda 400 döner */ }
+    const { query } = govde || {};
     // Yalnız düz metin sorgu (dizi/nesne modele içerik parçası olarak gitmesin)
     if (typeof query !== 'string' || query.length < 3 || query.length > 500) {
       return new Response(JSON.stringify({ error: 'Invalid query' }), {
@@ -357,6 +359,7 @@ export default async function handler(req) {
 
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
+      signal: AbortSignal.timeout(20000),
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`

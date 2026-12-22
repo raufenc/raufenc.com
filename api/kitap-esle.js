@@ -21,7 +21,7 @@
    ============================================================ */
 
 import Anthropic from '@anthropic-ai/sdk';
-import { kokenIzinli, istekKokeni, istekHostu, corsKokeni } from '../lib/guvenlik.js';
+import { kokenIzinli, istekKokeni, istekHostu, corsKokeni, govdeOku } from '../lib/guvenlik.js';
 import { kayitYaz } from '../lib/kitap-kayit.js';
 
 const IZINLI = ['https://raufenc.github.io', 'https://raufenc.com', 'https://www.raufenc.com'];
@@ -119,17 +119,19 @@ export async function POST(req) {
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'yok';
   if (hizSiniri(ip)) return json({ hata: 'cok_sik' }, 429, origin, izinli);
 
-  const ham = await req.text();
+  let ham;
+  try { ham = await govdeOku(req, MAX_GOVDE * 4); } catch (_) { return json({ hata: 'cok_buyuk' }, 413, origin, izinli); }
   if (ham.length > MAX_GOVDE) return json({ hata: 'cok_buyuk' }, 413, origin, izinli);
   let g;
   try { g = JSON.parse(ham); } catch (_) { return json({ hata: 'bozuk' }, 400, origin, izinli); }
+  if (!g || typeof g !== 'object') return json({ hata: 'bozuk' }, 400, origin, izinli);
   if (!esit(g.sifre || '', sifre)) {
     await kayitYaz('claude', { cihaz: kirp(g.cihaz, 40), oturum: kirp(g.oturum, 40), kitap: kirp(g.kitap, 120), hata: 'sifre', sifreBoy: String(g.sifre || '').length }).catch(() => {});
     return json({ hata: 'sifre' }, 401, origin, izinli);
   }
 
-  const karekodlar = Array.isArray(g.karekodlar) ? g.karekodlar.slice(0, MAX_KAREKOD) : [];
-  const dosyalar = Array.isArray(g.dosyalar) ? g.dosyalar.slice(0, MAX_DOSYA) : [];
+  const karekodlar = Array.isArray(g.karekodlar) ? g.karekodlar.filter((q) => q && typeof q === 'object').slice(0, MAX_KAREKOD) : [];
+  const dosyalar = Array.isArray(g.dosyalar) ? g.dosyalar.filter((d) => typeof d === 'string').slice(0, MAX_DOSYA) : [];
   if (!karekodlar.length || !dosyalar.length) return json({ hata: 'bos' }, 400, origin, izinli);
 
   const kitap = `Kitap: ${kirp(g.kitap, 120)} · yazı yönü: ${g.yon === 'rtl' ? 'sağdan sola (Arapça)' : 'soldan sağa'}`;

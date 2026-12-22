@@ -563,8 +563,8 @@ function renderDashboardTable() {
             <td>${item.title || '-'}</td>
             <td>${item.tag || '-'}</td>
             <td style="color:${statusColor};font-weight:600">${statusLabel}</td>
-            <td>${r?.not || '-'}</td>
-            <td>${r?.reviewer || '-'}</td>
+            <td>${esc(r?.not || '-')}</td>
+            <td>${esc(r?.reviewer || '-')}</td>
             <td>${tarih}</td>
         </tr>`;
     }).join('');
@@ -723,3 +723,8 @@ function bindSwipeGestures() {
 }
 
 window.reviewApp = { quickAction, exportJSON, exportCSV, resetAll, openDashboard };
+
+// Kullanıcı girdisi tabloya basılmadan önce kaçırılır
+function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
