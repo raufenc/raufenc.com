@@ -707,8 +707,9 @@
         (m.tur === 'yazim' ? (/yeni yazıldı/.test(m.kaynak) ? 'Aralık 2026’da yazıldı' : 'Aralık 2026’da yeniden yazıldı') : 'Mart 2026 tarihli kaynaklı liste') + '</td></tr>';
     }).join('');
     return '<section class="sayfa-ust"><div class="ic belir"><p class="ustyazi">Nasıl soruyoruz?</p><h1>Usul</h1>' +
-      '<p class="giris">Soru, cevap aramak içindir; karşıdakini susturmak için değil. Amaç, verilen cevabın hangi yeni varsayımı gerektirdiğini görünür kılmaktır. Bu sitedeki sorular aşağıdaki beş ölçüye göre yazılır.</p></div></section>' +
+      '<p class="giris">Soru, cevap aramak içindir; karşıdakini susturmak için değil. Amaç, verilen cevabın hangi yeni varsayımı gerektirdiğini görünür kılmaktır. Bu sitedeki sorular aşağıdaki altı ölçüye göre yazılır.</p></div></section>' +
       '<div class="ic"><div class="usul"><ol>' +
+      '<li><b>Soru dine hizmet eder.</b><span>Her soru Ehl-i Sünnet itikadının doğru bildiği yerden sorulur. Mucizeyi, vahyi, âhireti inkâr edenin itirazını başka bir dine yöneltmeyiz; aynı mantıkla inancımıza dönecek soruyu sormayız.</span></li>' +
       '<li><b>Fikre sorarız, şahsa değil.</b><span>Muhatap bir insan ya da topluluk değil, bir görüştür. Kimseye niyet, ahlak ya da karakter atfetmeyiz.</span></li>' +
       '<li><b>İddiayı sahibinin ifadesiyle alırız.</b><span>Bir görüşü, onu savunanın kabul edeceği biçimde özetleriz. Görüşün içinde ayrılık varsa soruyu “… diyorsanız” diye kurarız.</span></li>' +
       '<li><b>Soru, soru olarak kalır.</b><span>Cevabı sorunun içine saklamayız. Hüküm okuyana aittir.</span></li>' +
