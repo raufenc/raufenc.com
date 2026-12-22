@@ -13,7 +13,7 @@
 <meta property="og:title" content="Tur · Deiste Sorular · Biz de Soruyoruz">
 <meta property="og:description" content="Deiste Sorular setinden yedi soruluk tur.">
 <meta property="og:url" content="https://raufenc.com/biz-de-soruyoruz/deist/tur/">
-<meta property="og:image" content="https://raufenc.com/biz-de-soruyoruz/og/deist.jpg?s=a28717d5">
+<meta property="og:image" content="https://raufenc.com/biz-de-soruyoruz/og/deist.jpg?s=939ad6cf">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Biz de Soruyoruz: Bize soruluyor. Biz de soruyoruz.">
@@ -26,9 +26,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/biz-de-soruyoruz/stil.css?s=a82621de">
-<link rel="preload" as="script" href="/biz-de-soruyoruz/veri.js?s=a53a4c80">
-<link rel="preload" as="script" href="/biz-de-soruyoruz/uygulama.js?s=a80bff04">
+<link rel="stylesheet" href="/biz-de-soruyoruz/stil.css?s=1a1b4c13">
+<link rel="preload" as="script" href="/biz-de-soruyoruz/veri.js?s=27ae5dd8">
+<link rel="preload" as="script" href="/biz-de-soruyoruz/uygulama.js?s=21c90468">
 <script>/* Görünüm tercihi: boyamadan önce uygulanır. Sayaç (lib/sayac.js): adresin soru işaretinden sonrası (arama kelimesi, süzgeç) sayaca gönderilmez. */
 (function(){var k=document.documentElement;try{var t=localStorage.getItem('bds.tema');if(t)k.dataset.tema=t}catch(e){}
 /* eski biçimli adres (…/#/s/ateist/5): yeni adrese çevrilene dek ana sayfa görünmesin */
@@ -76,17 +76,18 @@ window.SAYAC_YOL=function(){if(location.search)return location.pathname};</scrip
   <div class="palet-kutu" role="dialog" aria-modal="true" aria-label="Sorularda ara">
     <div class="palet-ust">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-      <input id="palet-ara" type="search" autocomplete="off" spellcheck="false" placeholder="Kelime ya da konu yaz…" aria-label="Sorularda ara">
-      <button type="button" data-eylem="palet-kapat" aria-label="Aramayı kapat"><kbd>esc</kbd></button>
+      <input id="palet-ara" type="search" role="combobox" aria-expanded="false" aria-controls="palet-sonuc" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Kelime ya da konu yaz…" aria-label="Sorularda ara">
+      <button type="button" data-eylem="palet-kapat" aria-label="Aramayı kapat"><kbd>esc</kbd><span class="carpi" aria-hidden="true">×</span></button>
     </div>
     <div class="palet-sonuc" id="palet-sonuc"></div>
+    <div class="gorunmez" id="palet-durum" role="status"></div>
   </div>
 </div>
 
 <div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
 <div class="gorunmez" id="duyuru" aria-live="polite" aria-atomic="true"></div>
 
-<script src="/biz-de-soruyoruz/veri.js?s=a53a4c80"></script>
-<script src="/biz-de-soruyoruz/uygulama.js?s=a80bff04"></script>
+<script src="/biz-de-soruyoruz/veri.js?s=27ae5dd8"></script>
+<script src="/biz-de-soruyoruz/uygulama.js?s=21c90468"></script>
 </body>
 </html>
