@@ -1,9 +1,9 @@
 /* Gerçekten oldu, dizi oynatıcısı: film -> öğrencinin işi -> gerçek -> soru -> son */
 (function(){
 "use strict";
-var D = {}, B, KAT = {}, kat;
+var D = {}, B, KAT = {}, kat, arka;
 var $ = function(s, e){ return (e||document).querySelector(s); }, $$ = function(s, e){ return [].slice.call((e||document).querySelectorAll(s)); };
-var ctx, ana, tampon = {}, calan = [], sesli = true, zaman = [], adim = 0;
+var ctx, ana, ham = {}, tampon = {}, calan = [], sesli = true, zaman = [], adim = 0;
 D.$ = $; D.$$ = $$;
 
 /* ---- ses ---- */
@@ -12,9 +12,10 @@ function sesAc(){
   var A = window.AudioContext || window.webkitAudioContext; if(!A) return;
   ctx = new A(); ana = ctx.createGain(); ana.connect(ctx.destination); if(ctx.state === "suspended") ctx.resume();
 }
+/* önce iner (sayfa açılınca, sessizce), düğmeye basılınca çözülür; inmezse null döner ve bir dahakine yeniden denenir */
+function indir(ad){ return ham[ad] || (ham[ad] = al((ad === "oda" || ad === "gerilim" ? "../ortak/" : "s/")+ad+".mp3").catch(function(){ ham[ad] = null; return null; })); }
 function yukle(ad){
-  var y = (ad === "oda" || ad === "gerilim" ? "../ortak/" : "s/")+ad+".mp3";
-  if(!tampon[ad]) tampon[ad] = al(y).then(function(b){ return new Promise(function(ok, no){ ctx.decodeAudioData(b, ok, no); }); }).catch(function(){ return null; });
+  if(!tampon[ad]) tampon[ad] = indir(ad).then(function(b){ return new Promise(function(ok, no){ ctx.decodeAudioData(b, ok, no); }); }).catch(function(){ tampon[ad] = ham[ad] = null; return null; });
   return tampon[ad];
 }
 /* dosyadan açılınca fetch çalışmaz, ses.js içindeki gömülü sesler kullanılır */
@@ -23,10 +24,11 @@ function al(y){
   if(g){ var s = atob(g), a = new Uint8Array(s.length); for(var i=0;i<s.length;i++) a[i] = s.charCodeAt(i); return Promise.resolve(a.buffer); }
   return fetch(y).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); });
 }
+/* enc: ses bu kadar milisaniyede inmezse beklenmez, sessiz sürer */
 function cal(ad, o){
   o = o || {}; var benim = adim;
   if(!ctx) return Promise.resolve(null);
-  return yukle(ad).then(function(b){
+  return (o.enc ? Promise.race([yukle(ad), sure(o.enc)]) : yukle(ad)).then(function(b){
     if(!b || benim !== adim) return null;
     var k = ctx.createBufferSource(), g = ctx.createGain(), v = o.g == null ? 1 : o.g; k.buffer = b; k.loop = !!o.dongu; g.gain.value = o.gec ? 0 : v; if(o.gec) g.gain.linearRampToValueAtTime(v, ctx.currentTime+o.gec);
     k.connect(g); g.connect(ana); k.start(); var n = {k:k, g:g, bas:ctx.currentTime, sure:b.duration}; calan.push(n); k.onended = function(){ if(o.bitti && benim === adim) o.bitti(); }; return n;
@@ -36,25 +38,36 @@ function sus(sure){ calan.forEach(function(n){ try{ n.k.onended = null; n.g.gain
 $("#ses").onclick = function(){ sesli = !sesli; this.textContent = sesli ? "Sesi kapat" : "Sesi aç"; this.setAttribute("aria-pressed", !sesli); if(ana) ana.gain.value = sesli ? 1 : 0; };
 
 /* ---- sahne ---- */
+function sure(ms){ return new Promise(function(ok){ setTimeout(ok, ms, null); }); }
+/* görüntü ekrana gelmeye hazır olunca (videoda durağan ilk kare yeter) */
+function hazirMi(e){
+  if(e.hazir) return e.hazir.catch(function(){}); if(e.tagName === "IMG" ? e.complete : e.readyState > 1) return Promise.resolve();
+  return new Promise(function(ok){ ["load","loadeddata","error"].forEach(function(x){ e.addEventListener(x, ok, {once:true}); }); if(e.poster){ var i = new Image(); i.onload = ok; i.src = e.poster; } });
+}
 function bekle(ms, f){ var b = adim, t = setTimeout(function(){ if(b === adim) f(); }, ms); zaman.push(t); return t; }
 function temizle(){ adim++; zaman.forEach(function(t){ clearTimeout(t); cancelAnimationFrame(t); clearInterval(t); }); zaman = []; if(ctx) sus(); }
 function sahne(id){ temizle(); $$(".ek").forEach(function(e){ var a = e.id === id; e.classList.toggle("on", a); e.inert = !a; $$("video,canvas", e).forEach(function(v){ if(!a && v.pause) v.pause(); }); }); $("#ses").hidden = id === "ac"; }
-function oyn(v){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+/* videonun adresi sırası gelince verilir; oynatılacaksa hemen */
+function kaynak(v){ if(v._kay){ v.src = v._kay; v._kay = null; } }
+function oyn(v){ kaynak(v); var p = v.play(); if(p && p.catch) p.catch(function(){}); }
 /* aynı kare filmde birkaç kez geçer; her geçişte sıradaki kamera planı oynar */
 function sira(ad, k){ var n = 0, g = B.kes[ad][k][1], i, L = ad === "f2" ? B.kes.f1.concat(B.kes.f2.slice(0, k)) : B.kes.f1.slice(0, k); for(i=0;i<L.length;i++) if(L[i][1] === g) n++; return n; }
 function kay(v, sn){ v.style.animation = "none"; void v.offsetWidth; v.style.animation = "kay "+(sn+1.2)+"s linear both"; }
-function basla(v, sn){ if(!v || !v.play) return; try{ v.currentTime = sn||0; }catch(e){} oyn(v); }
+function basla(v, sn){ if(!v || !v.play) return; kaynak(v); try{ v.currentTime = sn||0; }catch(e){} oyn(v); }
 
 /* ---- film: anlatıcının cümlelerine göre kesilir
    kes satırı: [cümle no, görüntü ya da null, başlangıç sn, dev yazı, cümle içi gecikme, süzgeç] ---- */
+/* anlatıcının sesi ve ilk görüntü gelmeden film başlamaz; bağlantı çok yavaşsa sessiz ya da görüntüsüz de olsa başlar */
+function gerek(ad){ var ilk = B.kes[ad].filter(function(x){ return x[1]; })[0]; return Promise.all([ctx ? Promise.race([yukle(ad), sure(20000)]) : null, ilk ? Promise.race([hazirMi(KAT[ilk[1]]), sure(6000)]) : null]); }
 function film(ad, sonra){
-  sahne("film"); var alt = $("#film .alty span"), dev = $("#film .dev"), ince = $("#film .ince"), L = ALTY[ad], K = B.kes[ad], son = L[L.length-1][1]+.9, cum = -1, kes = -1, t0 = performance.now(), n = null, bitti = false, b = adim;
+  sahne("film"); var alt = $("#film .alty span"), dev = $("#film .dev"), ince = $("#film .ince"), L = ALTY[ad], K = B.kes[ad], son = L[L.length-1][1]+.9, cum = -1, kes = -1, t0 = performance.now(), n = null, bitti = false, basladi = false, b = adim;
   alt.textContent = ""; dev.className = "dev"; dev.textContent = ""; $$(".g", kat).forEach(function(e){ e.classList.remove("g"); });
   function git(){ if(bitti) return; bitti = true; sonra(); }
   $("#film .gec").onclick = git;
-  cal("gerilim", {dongu:true, g:.9, gec:1.5}); cal("oda", {dongu:true, g:.7});
-  (ctx ? cal(ad) : Promise.resolve(null)).then(function(q){
-    if(b !== adim) return; n = q; t0 = performance.now();
+  arka.then(function(){ if(b === adim){ cal("gerilim", {dongu:true, g:.9, gec:1.5}); cal("oda", {dongu:true, g:.7}); } });
+  bekle(1200, function(){ if(!basladi) alt.textContent = "Yükleniyor"; });
+  gerek(ad).then(function(r){ return b === adim && r[0] ? cal(ad) : null; }).then(function(q){
+    if(b !== adim) return; basladi = true; alt.textContent = ""; n = q; t0 = performance.now();
     (function f(){
       if(b !== adim) return; var t = n ? ctx.currentTime-n.bas : (performance.now()-t0)/1000, i, c = -1, k = -1;
       for(i=0;i<L.length;i++) if(t >= L[i][0]-.05) c = i;
@@ -79,13 +92,16 @@ function sayi(e, m){
 }
 
 /* ---- bölüm parçaları ---- */
-function medya(n, s){
+function medya(n, s, sonra){
   /* canli.js'te planı olan kare derinlikli sahne olarak çizilir; ekran kartı el vermezse duran kare yavaşça kayar */
-  var c = window.CANLI && CANLI[n], e = c && window.DERIN ? DERIN.yap("v/"+n, c, {once:"v/"+n+".jpg"}) : null, f = !!c || B.foto.indexOf(n) > -1;
-  if(!e){ e = document.createElement(f ? "img" : "video"); if(f) e.alt = ""; else { e.muted = true; e.playsInline = true; e.setAttribute("playsinline",""); e.preload = "auto"; e.poster = "v/"+n+".jpg"; } e.src = "v/"+n+(f ? ".jpg" : ".mp4"); }
+  var m = window.MINI && MINI[n], c = window.CANLI && CANLI[n], e = c && window.DERIN ? DERIN.yap("v/"+n, c, {mini:m, once:"v/"+n+".jpg", sonra:sonra}) : null, f = !!c || B.foto.indexOf(n) > -1;
+  if(!e){ e = document.createElement(f ? "img" : "video"); if(m) e.style.background = "#000 url("+m+") center/cover no-repeat"; if(f) e.alt = ""; else { e.muted = true; e.playsInline = true; e.setAttribute("playsinline",""); e.preload = sonra ? "metadata" : "auto"; e.poster = "v/"+n+".jpg"; }
+    if(f) e.src = "v/"+n+".jpg"; else { e._kay = "v/"+n+".mp4"; if(sonra) sonra.then(function(){ kaynak(e); }); else kaynak(e); } }
   e.className = "dolu "+(s||""); if(B.konum && B.konum[n]) e.style.setProperty("--op", B.konum[n]); return e;
 }
-D.medya = medya; D.oyn = oyn; D.basla = basla; D.cal = cal; D.sus = sus; D.bekle = bekle; D.ses = function(){ return !!ctx; };
+D.medya = medya; D.oyn = oyn; D.basla = basla; D.cal = cal; D.sus = sus; D.bekle = bekle;
+/* sesi başlatır, ms sonra sıradakine geçer; ses geç inerse sıra bozulmaz */
+D.calip = function(ad, ms, f){ var b = adim; cal(ad, {enc:5000}).then(function(){ if(b === adim) bekle(ms, f); }); }; D.ses = function(){ return !!ctx; };
 D.tekrar = function(ms, f){ var b = adim, t = setInterval(function(){ if(b === adim) f(); else clearInterval(t); }, ms); zaman.push(t); return t; };
 D.ekle = function(u, h){ var d = document.createElement("div"); d.innerHTML = h; var e = d.firstElementChild; u.appendChild(e); return e; };
 D.kac = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
@@ -112,12 +128,24 @@ window.BOLUM = function(b){
     '<section class="ek" id="film"><div class="kat"></div><div class="dev"></div><div class="alty" aria-live="polite"><span></span></div><button class="gec">Geç</button><div class="ince"></div></section><section class="ek" id="oyun"></section>'+
     '<section class="ek golge kay" id="huk"><div class="ic"><h2>'+S.b+'</h2><p>'+(S.p||"")+'</p><div class="sec">'+S.sec.map(function(x, i){ return '<button data-h="'+i+'">'+x[0]+'<small>'+x[1]+'</small></button>'; }).join("")+'</div></div></section>'+
     '<section class="ek kay" id="son"><div class="ic"><h2 id="sonb"></h2><p id="sont"></p><div class="uc">'+b.koru.map(function(k){ return '<div><b>'+k[0]+'</b><p>'+k[1]+'</p></div>'; }).join("")+'</div><div class="sr">'+(sonra ? '<a class="d" href="../'+sonra+'/index.html">Sonraki bölüm</a>' : '<a class="d" href="../index.html">Bütün bölümler</a>')+'<button class="d h" id="bas2">Baştan izle</button>'+(sonra ? '<a class="d h" href="../index.html">Bölümler</a>' : '')+'</div><details><summary>Neyi biliyoruz, neyi canlandırdık?</summary><p class="not">'+b.bilgi+' Görüntüler ve sesler yapay zekâyla üretildi; gördüğün kişiler gerçekte yok. Kaynaklar: '+b.kaynak.map(function(k){ return '<a href="'+k[1]+'" target="_blank" rel="noopener">'+k[0]+'</a>'; }).join(", ")+'.</p></details></div></section>');
-  var a = medya(b.kapak); a.loop = true; $("#ac").insertBefore(a, $("#ac").firstChild); if(a.play) oyn(a);
-  $("#huk").insertBefore(medya(S.arka), $("#huk").firstChild); var sm = medya(b.sonArka||S.arka); sm.style.opacity = .62; $("#son").insertBefore(sm, $("#son").firstChild); if(window.DERIN && a.cek) DERIN.isit([a]);
-  kat = $("#film .kat"); b.medya.concat(b.foto).forEach(function(n){ var e = medya(n, "sol"); kat.appendChild(e); KAT[n] = e; }); if(window.DERIN) DERIN.isit($$("canvas", kat));
+  /* yavaş bağlantıda sıra: kapak, anlatıcının sesi, sahneler (filmdeki sırayla, ikişer), arka sesler, kalanı */
+  var ver, video = !(window.CANLI && CANLI[b.kapak]) && b.foto.indexOf(b.kapak) < 0, a = medya(b.kapak, "", video ? new Promise(function(f){ ver = f; }) : null); a.loop = true; $("#ac").insertBefore(a, $("#ac").firstChild); if(a.cek) oyn(a);
+  var ilkses = Promise.race([hazirMi(a), sure(2500)]).then(function(){ return Promise.race([indir("f1"), sure(7000)]); });
+  if(video) ilkses.then(function(){ ver(); if($("#ac").classList.contains("on")) oyn(a); });
+  var kol = [ilkses, ilkses], sirali = []; b.kes.f1.concat(b.kes.f2).forEach(function(x){ if(x[1] && sirali.indexOf(x[1]) < 0) sirali.push(x[1]); });
+  b.medya.concat(b.foto).forEach(function(n){ if(sirali.indexOf(n) < 0) sirali.push(n); }); kat = $("#film .kat");
+  sirali.forEach(function(n, i){ var e = medya(n, "sol", kol[i%2]); kat.appendChild(e); KAT[n] = e; kol[i%2] = kol[i%2].then(function(){ return Promise.race([hazirMi(e), sure(6000)]); }); });
+  arka = Promise.race([Promise.all(kol), sure(12000)]).then(function(){ indir("gerilim"); indir("oda"); $$("video").forEach(function(v){ v.preload = "auto"; }); });
+  $("#huk").insertBefore(medya(S.arka, "", arka), $("#huk").firstChild); var sm = medya(b.sonArka||S.arka, "", arka); sm.style.opacity = .62; $("#son").insertBefore(sm, $("#son").firstChild); if(window.DERIN && a.cek) DERIN.isit([a]);
+  if(window.DERIN) DERIN.isit($$("canvas", kat));
   $$("#huk [data-h]").forEach(function(d){ d.onclick = function(){ var s = S.sec[+d.dataset.h]; $("#sonb").textContent = s[2]; $("#sont").textContent = s[3]+(D.not ? " "+D.not : ""); sahne("son"); $("#son").scrollTop = 0; if(sm.cek) oyn(sm); if(ctx) cal("oda", {dongu:true, g:.6}); try{ var i = JSON.parse(localStorage.getItem("go-izlendi")||"{}"); i[b.no] = 1; localStorage.setItem("go-izlendi", JSON.stringify(i)); }catch(e){} }; });
   function oyunaGec(){ D.not = ""; b.oyun(D); }
-  $("#basla").onclick = function(){ sesAc(); (b.sesler||[]).concat("f2").forEach(function(s){ if(ctx) yukle(s); }); film("f1", oyunaGec); };
+  /* bekleme gerekiyorsa kapakta, düğmenin üstünde olur */
+  var basildi = false; $("#basla").onclick = function(){
+    if(basildi) return; basildi = true; var d = this, u = adim, t = setTimeout(function(){ d.disabled = true; d.textContent = "Yükleniyor"; }, 300);
+    sesAc(); if(ctx) arka.then(function(){ (b.sesler||[]).concat("f2").forEach(yukle); });
+    gerek("f1").then(function(){ clearTimeout(t); basildi = d.disabled = false; d.textContent = b.dugme||"Başla"; if(u === adim) film("f1", oyunaGec); });
+  };
   $("#bas2").onclick = function(){ D.not = ""; sahne("ac"); if(a.play) oyn(a); };
   $$(".ek").forEach(function(e){ e.inert = e.id !== "ac"; }); document.body.classList.add("bol");
   window.GO = {sahne:sahne, film:film, oyun:oyunaGec, hukum:hukum, D:D};

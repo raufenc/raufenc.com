@@ -18,11 +18,11 @@ oyun:function(D){
   var sa = D.$(".sa", e), ko = D.$(".kon3", e);
   function yaz(t, sen){ ko.className = "kon3 gel"+(sen ? " sen" : ""); ko.textContent = t; }
   D.tekrar(1000, function(){ if(son) return; kal = Math.max(0, kal-hiz); sa.textContent = Math.floor(kal/60)+":"+("0"+kal%60).slice(-2); sa.classList.toggle("az", kal < 75); if(kal === 0){ son = true; D.sus(); D.bitir("Süre doldu. Kimseyi aramadın.", "Dört dakika boyunca kızını kimse aramadı. Panik, en basit soruyu unutturur: Şu an gerçekten nerede?"); } });
-  D.cal("kiz1"); D.bekle(3600, function(){ yaz("“Kızın bende. Polisi arama. Bir milyon dolar istiyorum.”"); D.cal("a1"); });
+  D.calip("kiz1", 3600, function(){ yaz("“Kızın bende. Polisi arama. Bir milyon dolar istiyorum.”"); D.cal("a1"); });
   D.$$("[data-a]", e).forEach(function(b){ b.onclick = function(){
     if(son) return; var a = b.dataset.a; b.disabled = true;
     if(a === "ode"){ son = true; D.sus(); D.bitir("Gerçekte para ödenmedi.", "Ödemeyi seçtin. Kızı o sırada güvendeydi ve bunu öğrenmek tek bir telefona bakıyordu."); return; }
-    if(a === "ara"){ son = true; D.$$(".tb", e).forEach(function(x){ x.disabled = true; }); yaz("Öbür telefon çalıyor…", true); D.sus(); D.cal("zil2"); D.bekle(3800, function(){ yaz("“Anne? Yataktayım. Ne oldu ki?”"); D.cal("kiz2"); D.bekle(4200, function(){ D.bitir("Kızı güvendeydi.", "Sen doğru kapıyı çaldın: Sesin geldiği yeri değil, kızın gerçekten olduğu yeri aradın."); }); }); return; }
+    if(a === "ara"){ son = true; D.$$(".tb", e).forEach(function(x){ x.disabled = true; }); yaz("Öbür telefon çalıyor…", true); D.sus(); D.calip("zil2", 3800, function(){ yaz("“Anne? Yataktayım. Ne oldu ki?”"); D.calip("kiz2", 4200, function(){ D.bitir("Kızı güvendeydi.", "Sen doğru kapıyı çaldın: Sesin geldiği yeri değil, kızın gerçekten olduğu yeri aradın."); }); }); return; }
     var y = Y[a]; yaz("Sen: "+y.sen, true); kal = Math.max(30, kal-y.sure); D.bekle(2300, function(){ if(son) return; yaz(y.c); if(y.ses) D.cal(y.ses); });
   }; });
 },

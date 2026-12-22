@@ -12,12 +12,12 @@ kes:{
 oyun:function(D){
   var e = D.ekran('<style>'+css+'</style><div class="ust2"><i></i><span class="sure">00:00</span></div><div class="iz">'+["Finans müdürü","Yönetici","Muhasebe","Hukuk"].map(function(a){ return '<div class="kisi"><b>'+a+'</b></div>'; }).join("")+'</div><div class="kon2"><p class="sz" aria-live="polite"></p><div class="tus"><button class="tb" data-a="soru">“Hangi ödeme bu?” diye sor</button><button class="tb" data-a="bas">“Başınızı yana çevirir misiniz?” de</button><button class="tb" data-a="ad">Kendini tanıt</button></div></div>');
   var K = D.$$(".kisi", e), V = ["y1","y2","y3","y4"].map(function(n, i){ var v = D.medya(n); v.loop = true; K[i].insertBefore(v, K[i].firstChild); if(i) D.basla(v, i*1.7); return v; }), sz = D.$(".sz", e), sn = 0, i = 0, konus = false, sordu = false;
-  D.tekrar(1000, function(){ sn++; D.$(".sure", e).textContent = "00:"+("0"+sn).slice(-2); }); D.cal("baglan", {g:.8});
+  D.tekrar(1000, function(){ sn++; D.$(".sure", e).textContent = "0"+Math.floor(sn/60)+":"+("0"+sn%60).slice(-2); }); D.cal("baglan", {g:.8});
   function sus1(){ konus = false; K[0].classList.remove("kon"); V[0].pause(); try{ V[0].currentTime = 0; }catch(x){} }
   function soyle(){
     var s = SOZ[i++], gecti = false; konus = true; sz.className = "sz"; sz.textContent = s[1]; K[0].classList.add("kon"); D.basla(V[0], .3);
     function bitti(){ if(gecti) return; gecti = true; sus1(); if(i === SOZ.length) D.bekle(500, kopar); else D.bekle(s[2], soyle); }
-    if(D.ses()) D.cal(s[0], {bitti:bitti}).then(function(n){ D.bekle(n ? n.sure*1000+700 : 4500, bitti); }); else D.bekle(4500, bitti);
+    if(D.ses()) D.cal(s[0], {bitti:bitti, enc:5000}).then(function(n){ D.bekle(n ? n.sure*1000+700 : 4500, bitti); }); else D.bekle(4500, bitti);
   }
   D.$$(".tus .tb", e).forEach(function(b){ b.onclick = function(){ var d = DE[b.dataset.a]; if(b.dataset.a !== "ad") sordu = true; b.disabled = true; sz.className = "sz sen"; sz.textContent = "Sen: "+d[0]; D.bekle(1700, function(){ if(sz.textContent === "Sen: "+d[0]){ sz.className = "sz"; sz.textContent = konus ? "Konuşmaya devam ediyor." : d[1]; } }); }; });
   function kopar(){ D.sus(.05); D.cal("kopus"); V.forEach(function(v){ v.pause(); }); K.forEach(function(k){ k.classList.add("don"); }); D.$$(".tus .tb", e).forEach(function(b){ b.disabled = true; }); sz.className = "sz"; sz.textContent = "Bağlantı kesildi."; D.bekle(2300, karar); }

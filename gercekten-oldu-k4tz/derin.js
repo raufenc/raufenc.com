@@ -83,9 +83,12 @@ function orgu(){
 /* ---- resimler: aynı kare sayfada birkaç yerde kullanılır, bir kez yüklenir ---- */
 var DEPO = {};
 function adres(y){ var g = window.GOMGOZ && GOMGOZ[y.split("/").slice(-1)[0]]; return g ? "data:image/webp;base64,"+g : y; }
-function resim(y){ return new Promise(function(ok, no){ var i = new Image(); i.onload = function(){ ok(i); }; i.onerror = no; i.src = adres(y); }); }
-function yukle(y){
-  if(DEPO[y]) return DEPO[y]; var k = DEPO[y] = {hazir:false}; k.soz = Promise.all([resim(y+".webp"), resim(y+"_d.webp"), resim(y+"_a.webp")]).then(function(r){
+/* bağlantı koparsa iki kez daha dener */
+function resim(y, hizli, n){ return new Promise(function(ok, no){ var i = new Image(); if(hizli && "fetchPriority" in i) i.fetchPriority = "high"; i.onload = function(){ ok(i); };
+  i.onerror = function(){ if(n > 1) no(); else setTimeout(function(){ resim(y, hizli, (n||0)+1).then(ok, no); }, 1200); }; i.src = adres(y); }); }
+/* sonra: verilirse indirme o söz tutulunca başlar (önce kapak insin diye) */
+function yukle(y, sonra){
+  if(DEPO[y]) return DEPO[y]; var k = DEPO[y] = {hazir:false}; k.soz = Promise.resolve(sonra).then(function(){ return Promise.all([resim(y+".webp", !sonra), resim(y+"_d.webp", !sonra), resim(y+"_a.webp", !sonra)]); }).then(function(r){
     /* _d.webp: alt alta dört gri harita: ön derinlik, arka derinlik, ön katmanın kenar maskesi, arka katmanın yeri */
     var gw = r[1].width, gh = r[1].height/4, c = document.createElement("canvas"); c.width = gw; c.height = gh*4; var x = c.getContext("2d", {willReadFrequently:true}); x.drawImage(r[1], 0, 0);
     var q = x.getImageData(0, 0, gw, gh*4).data, n = (GX+1)*(GY+1), d = new Float32Array(n), a = new Float32Array(n), v = new Uint8Array(n), m = new Uint8Array(gw*gh), i, j, L = [];
@@ -131,7 +134,7 @@ function kamera(s, w, h, su){
   return {C:[cx, cy, cz], O:[ox, oy], V:[vx, vy, 1/gx, 1/gy], F:Qf, G:G, ca:ca};
 }
 function ciz(e, su){
-  var s = e._s, k = s.depo; if(!k.hazir) return false; var w = e.clientWidth, h = e.clientHeight; if(!w || !h) return false; if(!ag) return false;
+  var s = e._s, k = s.depo; if(!k.hazir){ s.bekledi = true; return false; } var w = e.clientWidth, h = e.clientHeight; if(!w || !h) return false; if(!ag) return false;
   if(s.bas === null) s.bas = su; bagla(k);
   var o = Math.min(window.devicePixelRatio||1, 2), c = Math.min(o, (w > h ? 1760 : 1500)/Math.max(w, h))*kalite*(s.kalite||1), W = Math.max(2, Math.round(w*c)), H = Math.max(2, Math.round(h*c));
   if(e.width !== W || e.height !== H){ e.width = W; e.height = H; } if(cv.width < W || cv.height < H){ cv.width = Math.max(cv.width, W); cv.height = Math.max(cv.height, H); }
@@ -141,8 +144,13 @@ function ciz(e, su){
   /* önce arkada kalan zemin (derinliğe yazmaz, yalnız boşluğu doldurur), sonra asıl kare */
   if(k.L.length){ GL.depthMask(false); GL.uniform1f(p.S, 1); GL.bindBuffer(GL.ARRAY_BUFFER, k.dab); GL.vertexAttribPointer(1, 1, GL.FLOAT, false, 0, 0); GL.bindBuffer(GL.ELEMENT_ARRAY_BUFFER, k.ib); GL.drawElements(GL.TRIANGLES, k.L.length, GL.UNSIGNED_INT, 0); GL.depthMask(true); }
   GL.uniform1f(p.S, 0); GL.bindBuffer(GL.ARRAY_BUFFER, k.db); GL.vertexAttribPointer(1, 1, GL.FLOAT, false, 0, 0); GL.bindBuffer(GL.ELEMENT_ARRAY_BUFFER, k.sb); GL.drawElements(GL.TRIANGLES, ag.n, GL.UNSIGNED_INT, 0);
-  s.x.drawImage(cv, 0, 0, W, H, 0, 0, W, H); if(!s.goruldu){ s.goruldu = true; e.style.backgroundImage = ""; } return true;
+  /* ekranda bulanık önizleme duruyorduysa sahne onun üstüne yumuşakça açılır */
+  if(!s.goruldu){ s.goruldu = su; s.acil = s.bekledi && s.on; } var al = s.acil ? (su-s.goruldu)/450 : 1; if(al < 1) onciz(s, W, H); else s.acil = null;
+  s.x.globalAlpha = kis(al, 0, 1); s.x.drawImage(cv, 0, 0, W, H, 0, 0, W, H); s.x.globalAlpha = 1; return true;
 }
+function onciz(s, W, H){ var i = s.on, d = W/H < i.width/i.height, w = d ? i.height*W/H : i.width, h = d ? i.height : i.width*H/W; s.x.drawImage(i, (i.width-w)/2, (i.height-h)/2, w, h, 0, 0, W, H); }
+/* resimler inene kadar tuvalde küçük bulanık önizleme durur; hiç inmezse yedek resim */
+function onyuz(e, y){ if(!y) return; var i = new Image(); i.onload = function(){ var s = e._s; if(s.goruldu) return; s.on = i; e.width = i.width; e.height = i.height; s.x.drawImage(i, 0, 0); }; i.src = y; }
 var onceki = 0;
 function dongu(su){
   raf = 0; fare.x += (fare.hx-fare.x)*.06; fare.y += (fare.hy-fare.y)*.06;
@@ -156,8 +164,7 @@ function uyan(e){ if(acik.indexOf(e) < 0) acik.push(e); if(!raf) raf = requestAn
 /* ---- dışarıya ---- */
 function yap(y, t, o){
   if(!kur()) return null; o = o||{}; var e = document.createElement("canvas"); e.width = 3; e.height = 2; e.setAttribute("aria-hidden", "true");
-  if(o.once) e.style.background = "#000 url("+o.once+") center/cover";
-  var s = e._s = {t:t, x:e.getContext("2d", {alpha:false}), plan:(t.a||t.p[0]), bas:null, faz:(y.length*7+y.charCodeAt(y.length-1)*3)%19, yon:1, sure:0, fare:o.fare, kalite:o.kalite, tur:o.tur, depo:yukle(y)};
+  var s = e._s = {t:t, x:e.getContext("2d", {alpha:false}), plan:(t.a||t.p[0]), bas:null, faz:(y.length*7+y.charCodeAt(y.length-1)*3)%19, yon:1, sure:0, fare:o.fare, kalite:o.kalite, tur:o.tur, depo:yukle(y, o.sonra)}; onyuz(e, o.mini||o.once); s.depo.soz.catch(function(){ onyuz(e, o.once); });
   e.src = y+".webp"; e.duration = 0; Object.defineProperty(e, "currentTime", {get:function(){ return s.bas === null ? 0 : (performance.now()-s.bas)/1000; }, set:function(){}});
   e.play = function(){ s.dur = 0; if(s.sure || s.bas === null){ s.sure = 0; s.plan = t.a||t.p[0]; s.bas = performance.now(); } uyan(e); };
   /* durunca hemen kesmez: karartma bitene kadar oynar */

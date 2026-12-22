@@ -14,6 +14,8 @@
 <meta property="og:image" content="https://raufenc.com/gercekten-oldu-k4tz/kapak.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="font/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/geist-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="dizi.css">
 <style>
 .ilk{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000}
@@ -86,12 +88,18 @@ var ilk = 0, biten = 0; for(i=11;i>=0;i--){ if(!iz[i+1]) ilk = i; else biten++; 
 if(biten && biten < 12){ $("#dev").href = no(ilk)+"/index.html"; $("#dev").textContent = "Kaldığın yerden: "+(ilk+1)+". bölüm"; $("#say").textContent = biten+" bölümü izledin, "+(12-biten)+" bölüm kaldı."; }
 if(biten === 12) $("#say").textContent = "On iki bölümü de izledin.";
 
+function mini(i, ad){ return window.MINI && MINI[no(i)] && MINI[no(i)][ad]; }
+/* görüntü gelince e._ok olur; açılışta sıradaki sahne hazır değilse eldeki sahne sürer, ekran kararmaz */
+function izle(e){
+  var ok = function(){ e._ok = true; }; if(e.hazir) e.hazir.then(ok, ok); else if(e.tagName === "IMG"){ if(e.complete) ok(); else e.onload = e.onerror = ok; }
+  else { e.addEventListener("loadeddata", ok); e.addEventListener("error", ok); var p = new Image(); p.onload = ok; p.src = e.poster; } return e;
+}
 /* bir sahneyi canlı çizer; olmazsa duran kareye döner */
 function sahne(i, ad){
-  var n = no(i), e;
-  if(n === "01"){ e = document.createElement("video"); e.muted = true; e.loop = true; e.playsInline = true; e.setAttribute("playsinline", ""); e.preload = "auto"; e.poster = n+"/v/"+ad+".jpg"; e.src = n+"/v/"+ad+".mp4"; return e; }
-  if(window.DERIN && window.ANA && ANA[n] && ANA[n][ad]) e = DERIN.yap(n+"/v/"+ad, ANA[n][ad], {once:n+"/v/"+ad+".jpg"});
-  if(!e){ e = new Image(); e.alt = ""; e.src = n+"/v/"+ad+".jpg"; } return e;
+  var n = no(i), e, m = mini(i, ad);
+  if(n === "01"){ e = document.createElement("video"); if(m) e.style.background = "#000 url("+m+") center/cover no-repeat"; e.muted = true; e.loop = true; e.playsInline = true; e.setAttribute("playsinline", ""); e.preload = "auto"; e.poster = n+"/v/"+ad+".jpg"; e.src = n+"/v/"+ad+".mp4"; return e; }
+  if(window.DERIN && window.ANA && ANA[n] && ANA[n][ad]) e = DERIN.yap(n+"/v/"+ad, ANA[n][ad], {mini:m, once:n+"/v/"+ad+".jpg"});
+  if(!e){ e = new Image(); e.alt = ""; if(m) e.style.background = "#000 url("+m+") center/cover no-repeat"; e.src = n+"/v/"+ad+".jpg"; } return e;
 }
 function oyna(e){ var p = e.play && e.play(); if(p && p.catch) p.catch(function(){}); }
 
@@ -99,10 +107,10 @@ function oyna(e){ var p = e.play && e.play(); if(p && p.catch) p.catch(function(
 var SURE = 6.8, simdi = -1, S = [], bas = 0, gecen = 0, durdu = az, gorunur = true;
 $("#cizgi").innerHTML = B.map(function(b, i){ return '<button aria-label="'+(i+1)+'. bölümden bir sahne: '+b[0].replace(/"/g, "")+'"><i><u></u></i></button>'; }).join("");
 var C = [].slice.call(document.querySelectorAll("#cizgi button")), U = C.map(function(c){ return $("u", c); });
-function hazirla(i){ if(S[i]) return S[i]; var d = document.createElement("div"); d.className = "sah"; d.setAttribute("aria-hidden", "true"); var e = d._e = sahne(i, B[i][4]); e.className = "dolu"; d.appendChild(e); $("#ilk").insertBefore(d, $("#ilk .alt")); return S[i] = d; }
+function hazirla(i){ if(S[i]) return S[i]; var d = document.createElement("div"); d.className = "sah"; d.setAttribute("aria-hidden", "true"); var e = d._e = izle(sahne(i, B[i][4])); e.className = "dolu"; d.appendChild(e); $("#ilk").insertBefore(d, $("#ilk .alt")); return S[i] = d; }
 function cek(i){ var e = S[i]._e; gecen = 0; bas = performance.now(); if(!e.cek){ oyna(e); return; } e.hazir.then(function(){ if(simdi !== i) return; if(durdu) e.kare(B[i][5], .5, SURE); else { gecen = 0; bas = performance.now(); e.cek(B[i][5], SURE); } }, function(){}); }
 function gec(i){
-  if(i === simdi) return; var eski = S[simdi], d = hazirla(i), y = $("#simdi"); simdi = i;
+  if(i === simdi) return; var eski = S[simdi], d = hazirla(i), y = $("#simdi"); simdi = i; if(!d._e._ok && d._e._s) d._e._s.bekledi = true;
   if(eski){ eski.classList.remove("g"); setTimeout(function(){ if(S[simdi] !== eski && eski._e.pause) eski._e.pause(); }, 500); }
   requestAnimationFrame(function(){ d.classList.add("g"); }); cek(i);
   y.classList.add("sil"); setTimeout(function(){ if(simdi !== i) return; y.href = no(i)+"/index.html"; $("span", y).textContent = B[i][1]; $("b", y).textContent = B[i][0]; y.classList.remove("sil"); }, 420);
@@ -111,7 +119,7 @@ function gec(i){
 }
 function akis(t){
   requestAnimationFrame(akis); if(durdu || !gorunur || document.hidden){ bas = t-gecen; return; }
-  gecen = Math.max(0, t-bas); var q = gecen/1000/SURE; U[simdi].style.width = Math.min(100, q*100)+"%"; if(q >= 1) gec((simdi+1)%12);
+  gecen = Math.max(0, t-bas); var q = gecen/1000/SURE; U[simdi].style.width = Math.min(100, q*100)+"%"; if(q >= 1){ var j = (simdi+1)%12; if(hazirla(j)._e._ok || q > 2.4) gec(j); }
 }
 C.forEach(function(c, i){ c.onclick = function(){ gec(i); }; });
 $("#dur").onclick = function(){ durdu = !durdu; this.textContent = durdu ? "Oynat" : "Durdur"; this.setAttribute("aria-pressed", durdu); var e = S[simdi]._e; if(!durdu) cek(simdi); else if(e.pause) e.pause(); };
@@ -120,7 +128,7 @@ gec(biten === 12 ? 0 : ilk); requestAnimationFrame(akis);
 if(window.IntersectionObserver) new IntersectionObserver(function(L){ var a = L[L.length-1].isIntersecting; if(a === gorunur) return; gorunur = a; var e = S[simdi]._e; if(!a){ if(e.pause) e.pause(); } else if(!durdu) cek(simdi); }, {threshold:.12}).observe($("#ilk"));
 
 /* ---- bölümler: üzerine gelinen (telefonda ortadaki) kare canlanır ---- */
-$("#lst").innerHTML = B.map(function(b, i){ return '<a href="'+no(i)+'/index.html" class="'+(iz[i+1] ? "izd" : "")+'"><img src="'+no(i)+'/v/'+b[2]+'.jpg" alt="" loading="lazy"><span class="izl">İzledin</span><span class="yz"><span><b>'+b[0]+'</b><small>'+b[1]+'</small></span><em>'+b[3]+'</em></span></a>'; }).join("");
+$("#lst").innerHTML = B.map(function(b, i){ return '<a href="'+no(i)+'/index.html" class="'+(iz[i+1] ? "izd" : "")+'"><img src="'+no(i)+'/v/'+b[2]+'.jpg" alt="" loading="lazy"'+(mini(i, b[2]) ? ' style="background:url('+mini(i, b[2])+') center/cover"' : "")+'><span class="izl">İzledin</span><span class="yz"><span><b>'+b[0]+'</b><small>'+b[1]+'</small></span><em>'+b[3]+'</em></span></a>'; }).join("");
 var K = [].slice.call(document.querySelectorAll("#lst a")), can = null;
 function sondur(){ if(!can) return; can.classList.remove("can"); if(can._e && can._e.pause) can._e.pause(); can = null; }
 function uyandir(a){
