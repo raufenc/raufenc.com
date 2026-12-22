@@ -99,6 +99,9 @@ function medya(n, s, sonra){
     if(f) e.src = "v/"+n+".jpg"; else { e._kay = "v/"+n+".mp4"; if(sonra) sonra.then(function(){ kaynak(e); }); else kaynak(e); } }
   e.className = "dolu "+(s||""); if(B.konum && B.konum[n]) e.style.setProperty("--op", B.konum[n]); return e;
 }
+/* oyundaki fotoğraf: filmde zaten inen dosyanın kendisi; inene kadar altında bulanık önizlemesi durur (style içine yazılır) */
+function yol(n){ return "v/"+n+(KAT[n] && KAT[n].cek ? ".webp" : ".jpg"); }
+D.foto = function(n){ var m = window.MINI && MINI[n]; return "background-image:url("+yol(n)+")"+(m ? ",url("+m+")" : ""); };
 D.medya = medya; D.oyn = oyn; D.basla = basla; D.cal = cal; D.sus = sus; D.bekle = bekle;
 /* sesi başlatır, ms sonra sıradakine geçer; ses geç inerse sıra bozulmaz */
 D.calip = function(ad, ms, f){ var b = adim; cal(ad, {enc:5000}).then(function(){ if(b === adim) bekle(ms, f); }); }; D.ses = function(){ return !!ctx; };
@@ -128,18 +131,23 @@ window.BOLUM = function(b){
     '<section class="ek" id="film"><div class="kat"></div><div class="dev"></div><div class="alty" aria-live="polite"><span></span></div><button class="gec">Geç</button><div class="ince"></div></section><section class="ek" id="oyun"></section>'+
     '<section class="ek golge kay" id="huk"><div class="ic"><h2>'+S.b+'</h2><p>'+(S.p||"")+'</p><div class="sec">'+S.sec.map(function(x, i){ return '<button data-h="'+i+'">'+x[0]+'<small>'+x[1]+'</small></button>'; }).join("")+'</div></div></section>'+
     '<section class="ek kay" id="son"><div class="ic"><h2 id="sonb"></h2><p id="sont"></p><div class="uc">'+b.koru.map(function(k){ return '<div><b>'+k[0]+'</b><p>'+k[1]+'</p></div>'; }).join("")+'</div><div class="sr">'+(sonra ? '<a class="d" href="../'+sonra+'/index.html">Sonraki bölüm</a>' : '<a class="d" href="../index.html">Bütün bölümler</a>')+'<button class="d h" id="bas2">Baştan izle</button>'+(sonra ? '<a class="d h" href="../index.html">Bölümler</a>' : '')+'</div><details><summary>Neyi biliyoruz, neyi canlandırdık?</summary><p class="not">'+b.bilgi+' Görüntüler ve sesler yapay zekâyla üretildi; gördüğün kişiler gerçekte yok. Kaynaklar: '+b.kaynak.map(function(k){ return '<a href="'+k[1]+'" target="_blank" rel="noopener">'+k[0]+'</a>'; }).join(", ")+'.</p></details></div></section>');
-  /* yavaş bağlantıda sıra: kapak, anlatıcının sesi, sahneler (filmdeki sırayla, ikişer), arka sesler, kalanı */
+  /* yavaş bağlantıda sıra: kapak, anlatıcının sesi, sahneler (filmdeki sırayla, ikişer; oyunun fotoğrafları ikinci filmden önce), arka sesler, kalanı */
   var ver, video = !(window.CANLI && CANLI[b.kapak]) && b.foto.indexOf(b.kapak) < 0, a = medya(b.kapak, "", video ? new Promise(function(f){ ver = f; }) : null); a.loop = true; $("#ac").insertBefore(a, $("#ac").firstChild); if(a.cek) oyn(a);
   var ilkses = Promise.race([hazirMi(a), sure(2500)]).then(function(){ return Promise.race([indir("f1"), sure(7000)]); });
   if(video) ilkses.then(function(){ ver(); if($("#ac").classList.contains("on")) oyn(a); });
-  var kol = [ilkses, ilkses], sirali = []; b.kes.f1.concat(b.kes.f2).forEach(function(x){ if(x[1] && sirali.indexOf(x[1]) < 0) sirali.push(x[1]); });
+  var kol = [ilkses, ilkses], sirali = []; b.kes.f1.concat((b.oyunda||[]).map(function(n){ return [0, n]; }), b.kes.f2).forEach(function(x){ if(x[1] && sirali.indexOf(x[1]) < 0) sirali.push(x[1]); });
   b.medya.concat(b.foto).forEach(function(n){ if(sirali.indexOf(n) < 0) sirali.push(n); }); kat = $("#film .kat");
   sirali.forEach(function(n, i){ var e = medya(n, "sol", kol[i%2]); kat.appendChild(e); KAT[n] = e; kol[i%2] = kol[i%2].then(function(){ return Promise.race([hazirMi(e), sure(6000)]); }); });
   arka = Promise.race([Promise.all(kol), sure(12000)]).then(function(){ indir("gerilim"); indir("oda"); $$("video").forEach(function(v){ v.preload = "auto"; }); });
   $("#huk").insertBefore(medya(S.arka, "", arka), $("#huk").firstChild); var sm = medya(b.sonArka||S.arka, "", arka); sm.style.opacity = .62; $("#son").insertBefore(sm, $("#son").firstChild); if(window.DERIN && a.cek) DERIN.isit([a]);
   if(window.DERIN) DERIN.isit($$("canvas", kat));
   $$("#huk [data-h]").forEach(function(d){ d.onclick = function(){ var s = S.sec[+d.dataset.h]; $("#sonb").textContent = s[2]; $("#sont").textContent = s[3]+(D.not ? " "+D.not : ""); sahne("son"); $("#son").scrollTop = 0; if(sm.cek) oyn(sm); if(ctx) cal("oda", {dongu:true, g:.6}); try{ var i = JSON.parse(localStorage.getItem("go-izlendi")||"{}"); i[b.no] = 1; localStorage.setItem("go-izlendi", JSON.stringify(i)); }catch(e){} }; });
-  function oyunaGec(){ D.not = ""; b.oyun(D); }
+  /* oyunda bakılacak fotoğraf varsa (oyunda:[...]) o inmeden oyun açılmaz, en çok 10 sn; bu sırada filmin son karesi durur */
+  function oyunaGec(){
+    D.not = ""; if(!b.oyunda){ b.oyun(D); return; }
+    temizle(); var u = adim; bekle(300, function(){ $("#film .alty span").textContent = "Yükleniyor"; });
+    Promise.race([Promise.all(b.oyunda.map(function(n){ return new Promise(function(ok){ var i = new Image(); i.onload = i.onerror = ok; i.src = yol(n); }); })), sure(10000)]).then(function(){ if(u === adim) b.oyun(D); });
+  }
   /* bekleme gerekiyorsa kapakta, düğmenin üstünde olur */
   var basildi = false; $("#basla").onclick = function(){
     if(basildi) return; basildi = true; var d = this, u = adim, t = setTimeout(function(){ d.disabled = true; d.textContent = "Yükleniyor"; }, 300);
