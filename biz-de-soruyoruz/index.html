@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biz de Soruyoruz</title>
 <meta name="description" content="Bize soruluyor. Biz de soruyoruz. On iki görüşe, kendi iddiası üzerinden, kaynağını göstererek yöneltilmiş sorular: ateizm, deizm, agnostisizm, sekülerlik, felsefe ekolleri, Hristiyanlık, Yahudilik, Budizm, Hinduizm ve İslam içi yaklaşımlar.">
-<meta name="theme-color" content="#f5f0e6">
+<meta name="theme-color" content="#090a0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css?s=2">
 <script>/* Ziyaret sayacı (lib/sayac.js): #/s/ateist/12 → /biz-de-soruyoruz/s/ateist/12/. Arama kelimeleri ve defter süzgeci sayaca gönderilmez. */window.SAYAC_HASH=1;window.SAYAC_YOL=function(){var m=/^#\/(ara|defter)(\/|$)/.exec(location.hash);if(m)return "/biz-de-soruyoruz/"+m[1]+"/"};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>
@@ -32,12 +32,14 @@
     <nav class="menu" aria-label="Ana menü">
       <a href="#/" data-menu="ana">Muhataplar</a>
       <a href="#/tema" data-menu="tema">Temalar</a>
-      <a href="#/ara" data-menu="ara">Ara</a>
-      <a href="#/defter" data-menu="defter">Defterim <span class="rozet" id="defter-sayi" hidden></span></a>
+      <a href="#/defter" data-menu="defter">Defterim <span class="rozet" data-rozet hidden></span></a>
       <a href="#/usul" data-menu="usul">Usul</a>
     </nav>
+    <button class="ara-dugme" type="button" data-eylem="palet" aria-label="Sorularda ara">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>Soru ara</span><kbd>/</kbd>
+    </button>
     <button class="tema-dugme" type="button" data-eylem="tema" aria-label="Açık ve koyu görünüm arasında geç">
-      <span aria-hidden="true">◐</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
     </button>
   </div>
 </header>
@@ -51,10 +53,28 @@
   </div>
 </footer>
 
+<nav class="alt-menu" aria-label="Alt menü">
+  <a href="#/" data-menu="ana"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg>Muhataplar</a>
+  <a href="#/tema" data-menu="tema"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="7" height="16" rx="2"/><rect x="13.5" y="4" width="7" height="16" rx="2"/></svg>Temalar</a>
+  <button type="button" data-eylem="palet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>Ara</button>
+  <a href="#/defter" data-menu="defter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h11a2 2 0 0 1 2 2v15l-7.5-4-7.5 4v-15a2 2 0 0 1 2-2z"/></svg>Defterim<span class="rozet" data-rozet hidden></span></a>
+</nav>
+
+<div class="palet" id="palet" hidden>
+  <div class="palet-kutu" role="dialog" aria-modal="true" aria-label="Sorularda ara">
+    <div class="palet-ust">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="palet-ara" type="search" autocomplete="off" spellcheck="false" placeholder="Kelime ya da konu yaz…" aria-label="Sorularda ara">
+      <button type="button" data-eylem="palet-kapat" aria-label="Aramayı kapat"><kbd>esc</kbd></button>
+    </div>
+    <div class="palet-sonuc" id="palet-sonuc"></div>
+  </div>
+</div>
+
 <div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
 
 <noscript><p style="padding:2rem">Bu site soruları göstermek için JavaScript kullanır.</p></noscript>
-<script src="veri.js"></script>
-<script src="uygulama.js"></script>
+<script src="veri.js?s=2"></script>
+<script src="uygulama.js?s=2"></script>
 </body>
 </html>
