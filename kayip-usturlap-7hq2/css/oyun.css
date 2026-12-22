@@ -415,8 +415,8 @@ img{max-width:100%;display:block}
 .dosya-sec small{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#d9a441}
 .dosya-sec b{font-family:Fraunces,serif;font-size:19px}
 .dosya-sec i{font-style:normal;font-size:12px;opacity:.75}
-.dosya-sec.secili{background:rgba(217,164,65,.18);border-color:#d9a441;box-shadow:0 0 0 2px rgba(217,164,65,.25)}
-.dosya-sec:hover{background:rgba(217,164,65,.12)}
+.dosya-sec.secili{background-color:rgba(217,164,65,.18);border-color:#d9a441;box-shadow:0 0 0 2px rgba(217,164,65,.25)}
+.dosya-sec:hover{background-color:rgba(217,164,65,.12)}
 /* baskı noktaları */
 .mercek.raster::after{content:"";position:absolute;inset:0;border-radius:50%;
   background:radial-gradient(circle,transparent 0 1.6px,rgba(255,255,255,.78) 2.3px) 0 0/6px 6px,

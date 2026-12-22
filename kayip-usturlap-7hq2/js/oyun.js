@@ -42,6 +42,7 @@
   window.VAKA = V;
   const KAYIT = VNO === 1 ? "kayip-usturlap-v1" : "kayip-usturlap-d" + VNO;
   try { Depo.setItem("kayip-usturlap-dosya", VNO); } catch (e) {}
+  const OZET = "kayip-usturlap-ozet", SAYFAM = "kayip-usturlap-sayfam", BULUNAN = "kayip-usturlap-yaprak";   // öteki dosyaların durumu, İlim Defteri'ndeki kendi sayfası
   const EK = window.DELIL_TURLERI = window.DELIL_TURLERI || {};
   const yerelOku = (k) => { try { return JSON.parse(Depo.getItem(k)) || null; } catch (e) { return null; } };
   window.DEFTER = yerelOku; window.DEFTER.kod = KOD;   // denemeler için
@@ -153,6 +154,10 @@
       const r = await fetch(`${FB.db}/do-odalar/${FB.oda}/kisiler.json?auth=${t}&${q}`);
       if (!r.ok) throw new Error(r.status);
       const j = await r.json();
+      if (j) try {   // öteki dosyaların durumu: raf ve İlim Defteri başka cihazda da doğru görünsün
+        const y = {}; Object.entries(window.VAKALAR).forEach(([n, v]) => { const x = j[kod + "-" + (v.bulutEk || "") + "ozet"]; if (x) y[n] = JSON.parse(x.m).asama || 1; });
+        if (kod === KOD) { Depo.setItem(OZET, JSON.stringify(y)); if (j[kod + "-defter"] && !Depo.getItem(SAYFAM)) Depo.setItem(SAYFAM, j[kod + "-defter"].m); }
+      } catch (e) {}
       if (!j || !j[kod + "-" + S + "ozet"]) return null;
       const o = JSON.parse(j[kod + "-" + S + "ozet"].m); let m = "";
       for (let i = 0; i < o.n; i++) { if (!j[kod + "-" + S + i]) return null; m += j[kod + "-" + S + i].m; }
@@ -162,6 +167,11 @@
     function yazi() {
       const zaman = son ? new Date(son).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "";
       return durum === "tamam" ? `☁️ Kaydedildi · ${zaman}` : durum === "hata" ? "⚠️ İnternet yok; cihazda duruyor, bağlanınca gönderilecek" : "☁️ Kayıt hazır";
+    }
+    async function sayfaYaz(m) {   // İlim Defteri'nin son sayfası (<kod>-defter)
+      const t = await token();
+      const r = await fetch(`${FB.db}/do-odalar/${FB.oda}/kisiler/${encodeURIComponent(D.kod + "-defter")}.json?auth=${t}`, { method: "PUT", body: JSON.stringify({ m }) });
+      if (!r.ok) throw new Error(r.status);
     }
     let okundu = false;
     const ilkT = D.t || 0, SENK = KAYIT + "-senk", ileri = (x) => (x.asama || 1) * 1e6 + (x.sure || 0);
@@ -195,6 +205,7 @@
           if (!$("#giris").classList.contains("aktif")) { location.reload(); return; }
           metinleriKur(); girisGuncelle(); bildir("☁️ Kaydın geri geldi. Kaldığın yerden devam!");
         } else if (D.t && D.t !== vt) { kirliMi = true; gonder(); }
+        else if ($("#giris").classList.contains("aktif")) metinleriKur();
         durum = durum === "bekliyor" ? "tamam" : durum;
       } catch (e) { durum = "hata"; setTimeout(basla, 20000); }
       ortuKaldir();
@@ -205,7 +216,7 @@
     setInterval(() => { if (kirliMi) gonder(); }, 60000);
     return {
       kirli(hemen) { kirliMi = true; if (hemen && durum !== "hata") { clearTimeout(saat); saat = setTimeout(gonder, 1200); } },
-      basla, oku, yonlendir, temiz, goster, yazi, gonder: () => gonder()
+      basla, oku, sayfaYaz, yonlendir, temiz, goster, yazi, gonder: () => gonder()
     };
   })();
 
@@ -327,7 +338,7 @@
   }
   function simsek() { const s = $("#simsek"); s.classList.remove("cak"); void s.offsetWidth; s.classList.add("cak"); Ses.gok(); }
   function yagmur(ac) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) ac = false;
+    if (V.hava === "acik" || matchMedia("(prefers-reduced-motion: reduce)").matches) ac = false;   // "acik": yağışsız, sessiz gök
     if (ac === yagmurAcik) return;
     yagmurAcik = ac; tuval.classList.toggle("acik", ac); Ses.yagmur(ac);
     if (ac) { yagmurKur(); simsekZamani = performance.now() + 2500; yagmurRaf = requestAnimationFrame(yagmurCiz); }
@@ -347,7 +358,7 @@
   /* ---------------- SİNEMA ---------------- */
   let sahne = null;
   function sinema(ad, bitince) {
-    const liste = V.sinema[ad]; let i = 0, yaziyor = false, zam = 0, hedef = "";
+    const liste = V.sinema[ad].map((p, k, d) => p.img ? p : { ...p, img: (d.slice(0, k).reverse().find((q) => q.img) || {}).img || V.kapak || "s1_kapak" }); let i = 0, yaziyor = false, zam = 0, hedef = "";
     ekran("sinema");
     const r1 = $("#sinemaResim"), r2 = $("#sinemaResim2");
     let onceki = null, aktifR = r1;
@@ -413,6 +424,7 @@
   });
 
   /* ---------------- GİRİŞ ---------------- */
+  const YAPRAKLAR = Object.keys(window.VAKALAR).map(Number).filter((n) => window.VAKALAR[n].yaprak).sort((a, b) => a - b);
   function metinleriKur() {
     document.title = `${V.ad} · Dedektif ${TAM}`;
     $$(".giris-ust").forEach((e) => e.textContent = `DEDEKTİF ${TAM.toLocaleUpperCase("tr")} · VAKA DOSYASI ${VNO}`);
@@ -428,19 +440,61 @@
       im[1].innerHTML = `<span>${esc(V.belge.imza2[0])}</span>${esc(V.belge.imza2[1])}`;
     }
     const ds = $("#dosyalar"); if (!ds) return;
-    ds.innerHTML = Object.keys(window.VAKALAR).map(Number).sort().map((n) => {
-      const v = window.VAKALAR[n], k = n === VNO ? D : yerelOku(n === 1 ? "kayip-usturlap-v1" : "kayip-usturlap-d" + n), bizim = !!k;
-      const durum = !bizim ? "Yeni" : k && k.asama >= 4 ? "✔ Çözüldü" : k && k.sinemaGoruldu && k.sinemaGoruldu.giris ? "Devam ediyor" : "Yeni";
+    ds.innerHTML = Object.keys(window.VAKALAR).map(Number).sort((a, b) => a - b).map((n) => {
+      const v = window.VAKALAR[n], as = asamasi(n);
+      const durum = as >= 4 ? "✔ Çözüldü" : as ? "Devam ediyor" : "Yeni";
       return `<button class="dosya-sec ${n === VNO ? "secili" : ""}" data-dosya="${n}" style="background-image:url(${img(v.kapak)})"><small>DOSYA ${n}</small><b>${esc(v.ad)}</b><i>${durum}</i></button>`;
     }).join("");
-    $$("[data-dosya]", ds).forEach((b) => b.addEventListener("click", () => {
-      const n = +b.dataset.dosya; if (n === VNO) return;
-      const q = new URLSearchParams(location.search); q.set("vaka", n);
-      try { Depo.setItem("kayip-usturlap-dosya", n); } catch (e) {}
-      Bulut.gonder().finally(() => { location.search = q.toString(); });
-    }));
+    $$("[data-dosya]", ds).forEach((b) => b.addEventListener("click", () => dosyaAc(+b.dataset.dosya)));
+    const sec = $(".dosya-sec.secili", ds); if (sec) requestAnimationFrame(() => { ds.scrollLeft = sec.offsetLeft - (ds.clientWidth - sec.offsetWidth) / 2; });
+    const say = YAPRAKLAR.filter(yaprakVar).length, bd = $("#btnIlim");
+    if (bd) { bd.hidden = !YAPRAKLAR.length; bd.innerHTML = `📖 İlim Defteri <b>${say}/10</b>`; }
   }
+  /* bir dosyanın durumu: 0 yeni, 1-3 görev, 4 çözüldü (cihazdaki kayıt ile buluttaki özetin ileride olanı) */
+  function asamasi(n) {
+    const k = n === VNO ? D : yerelOku(n === 1 ? "kayip-usturlap-v1" : "kayip-usturlap-d" + n);
+    const y = k && k.sinemaGoruldu && k.sinemaGoruldu.giris ? k.asama : 0;
+    return Math.max(y, n === VNO ? 0 : (yerelOku(OZET) || {})[n] || 0);
+  }
+  function dosyaAc(n) {
+    if (n === VNO || !window.VAKALAR[n]) return;
+    const q = new URLSearchParams(location.search); q.set("vaka", n);
+    try { Depo.setItem("kayip-usturlap-dosya", n); } catch (e) {}
+    Bulut.gonder().finally(() => { location.search = q.toString(); });
+  }
+
+  /* ---------------- İLİM DEFTERİ: 6-15. dosyaların her birinde bir yaprak bulunur ---------------- */
+  function yaprakVar(n) { return asamasi(n) >= 4 || (yerelOku(BULUNAN) || []).includes(n); }   // vaka baştan oynansa da yaprak kalır
+  let yaprakAcik = 0;
+  function ilimDefteri(n) {
+    const var_ = YAPRAKLAR.filter(yaprakVar), hepsi = var_.length >= 10;
+    yaprakAcik = n || yaprakAcik || var_[var_.length - 1] || 0;
+    let e = $("#ilim"); if (!e) { e = document.createElement("div"); e.id = "ilim"; document.body.appendChild(e); }
+    const harfler = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((x) => ({ x, v: window.VAKALAR[x], ac: YAPRAKLAR.includes(x) && yaprakVar(x) }));
+    const goz = (h) => h.ac
+      ? `<button class="il-goz acik ${h.x === yaprakAcik ? "secili" : ""}" data-yaprak="${h.x}"><i>${esc(h.v.yaprak.harf)}</i><span>${esc(h.v.yaprak.baslik)}</span></button>`
+      : `<div class="il-goz"><i>?</i><span>${h.v ? `${h.x}. dosyada saklı` : "Henüz aranıyor"}</span></div>`;
+    const y = yaprakAcik && yaprakAcik !== 99 && window.VAKALAR[yaprakAcik] ? window.VAKALAR[yaprakAcik].yaprak : null;
+    let sag;
+    if (yaprakAcik === 99 && hepsi) sag = `<h3>On birinci yaprak</h3><p class="il-kim">Senin yaprağın</p><p>“Defterin son sayfasını boş bıraktım. Ne öğrendiysen yaz, senden sonrakine emanet et.”</p>
+        <textarea id="ilSayfam" maxlength="1500" placeholder="Buraya yaz…">${esc(Depo.getItem(SAYFAM) || "")}</textarea><button class="dugme altin kucuk" id="ilYaz">Deftere yaz</button>`;
+    else if (y) sag = `${y.img ? `<img src="${img(y.img)}" alt="">` : ""}<h3>${esc(y.baslik)}</h3>${y.kim ? `<p class="il-kim">${esc(y.kim)}</p>` : ""}${y.metin.split("\n").map((s) => `<p>${esc(s)}</p>`).join("")}`;
+    else sag = `<h3>Müderris Ârif Efendi'nin defteri</h3><p>On yaprak, on talebeye emanet edilmiş. Her birinin köşesinde bir harf var.</p><p>Yeni dosyaları çözdükçe yapraklar bir bir geri dönecek. Hepsi toplanınca son sayfa açılacak.</p>`;
+    e.innerHTML = `<div class="il-kitap"><button class="il-kapat" aria-label="Kapat">✕</button>
+      <div class="il-sol"><h2>İlim Defteri</h2><div class="il-gozler">${harfler.map(goz).join("")}</div>
+        ${hepsi ? `<button class="il-son ${yaprakAcik === 99 ? "secili" : ""}" data-yaprak="99">İLİM EMANET · son sayfayı aç</button>` : `<p class="il-sayi">${var_.length} yaprak bulundu, ${10 - var_.length} yaprak kaldı</p>`}</div>
+      <div class="il-sag">${sag}</div></div>`;
+    $(".il-kapat", e).addEventListener("click", () => e.remove());
+    e.onclick = (o) => { if (o.target === e) e.remove(); };
+    $$("[data-yaprak]", e).forEach((b) => b.addEventListener("click", () => { Ses.kagit(); ilimDefteri(+b.dataset.yaprak); }));
+    const yz = $("#ilYaz"); if (yz) yz.addEventListener("click", () => {
+      const m = $("#ilSayfam").value.trim(); Depo.setItem(SAYFAM, m); Ses.damga();
+      Bulut.sayfaYaz(m).then(() => bildir("📖 Sayfan deftere yazıldı."), () => bildir("📖 Yazıldı. İnternet gelince bu düğmeye bir daha bas."));
+    });
+  }
+  window.ilimDefteri = ilimDefteri;
   metinleriKur();
+  $("#btnIlim").addEventListener("click", () => ilimDefteri());
   function girisGuncelle() {
     $("#btnDevam").hidden = !D.sinemaGoruldu.giris;
     $("#btnBasla").textContent = D.sinemaGoruldu.giris ? "Baştan Başla" : "Vakayı Aç";
@@ -552,7 +606,7 @@
     const f = V.ifadeler.find((x) => (x.ekler || []).includes(d)); if (f) return f.asama;
     return V.deliller[d].asama || 2;
   }
-  function turAdi(t) { return ({ kayit: "Kayıt", el: "El yazısı", foto: "Fotoğraf", kart: "Kart", eser: "Eser kartı", pano: "Pano", kamera: "Kamera", not: "Not", mesaj: "Mesajlar", kilit: "Bilgisayar", duyuru: "Duyuru", sohbet: "Konuşma", belge: "Belge", fis: "Fiş", tarti: "Tartı", uv: "Mor ışık", lastik: "Karşılaştırma", yapboz: "Yapboz" })[t] || (EK[t] && EK[t].ad) || ""; }
+  function turAdi(t) { return ({ kayit: "Kayıt", el: "El yazısı", foto: "Fotoğraf", kart: "Kart", eser: "Eser kartı", pano: "Pano", kamera: "Kamera", not: "Not", mesaj: "Mesajlar", kilit: "Kilit", duyuru: "Duyuru", sohbet: "Konuşma", belge: "Belge", fis: "Fiş", tarti: "Tartı", uv: "Mor ışık", lastik: "Karşılaştırma", yapboz: "Yapboz" })[t] || (EK[t] && EK[t].ad) || ""; }
 
   function kisilerHTML() {
     const ka = V.kisilerAciklama || ["Şüphelilerin ifadeleri 1. görevden sonra Komiser Hande Hanım'dan gelecek. Şimdilik Zehra Teyze'yi dinleyebilirsin.", "İfadeleri delillerle karşılaştır. Cevaplara dokunursan işaretlenir."];
@@ -989,6 +1043,12 @@
     const t = new Date();
     $("#belgeTarih").textContent = t.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) + " · Vaka Dosyası " + V.dosyaNo;
     setTimeout(() => Ses.damga(), 400);
+    const yk = $("#sonYaprak"); yk.hidden = !V.yaprak;
+    if (V.yaprak) try { const b = yerelOku(BULUNAN) || []; if (!b.includes(VNO)) Depo.setItem(BULUNAN, JSON.stringify([...b, VNO])); } catch (e) {}
+    if (V.yaprak) { yk.innerHTML = `<i>${esc(V.yaprak.harf)}</i><span><b>İlim Defteri'ne bir yaprak döndü</b>${esc(V.yaprak.baslik)}</span><em>Defteri aç ▸</em>`; yk.onclick = () => ilimDefteri(VNO); }
+    if (V.yaprak && YAPRAKLAR.filter(yaprakVar).length >= 10) { yk.innerHTML = `<i>${esc(V.yaprak.harf)}</i><span><b>On yaprak tamamlandı!</b>İlim Defteri'nin son sayfası açıldı</span><em>Son sayfayı aç ▸</em>`; yk.onclick = () => ilimDefteri(99); }
+    const sira = Object.keys(window.VAKALAR).map(Number).sort((a, b) => a - b), so = sira.find((n) => n > VNO && asamasi(n) < 4) || sira.find((n) => n !== VNO && asamasi(n) < 4);
+    const bs = $("#btnSiradaki"); bs.hidden = !so; if (so) { bs.textContent = `Sıradaki: ${window.VAKALAR[so].ad} ▸`; bs.onclick = () => dosyaAc(so); }
   }
   $("#btnYazdir").addEventListener("click", () => print());
   $("#btnMasaya").addEventListener("click", () => masaAc());
@@ -1001,12 +1061,14 @@
       <div><b>🎬</b><span><button class="dugme kucuk" id="mGiris">Açılış sahnesini yeniden izle</button></span></div>
       <div><b>❓</b><span><button class="dugme kucuk" id="mRehber">Nasıl oynanır?</button></span></div>
       <div><b>📁</b><span><button class="dugme kucuk" id="mDosyalar">Vaka dosyaları (başka dosya seç)</button></span></div>
+      ${YAPRAKLAR.length ? `<div><b>📖</b><span><button class="dugme kucuk" id="mIlim">İlim Defteri</button></span></div>` : ""}
       <div><b>☁️</b><span><strong>Kayıt kodun: <span class="kayit-kod">${esc(Bulut.goster(D.kod))}</span></strong><br><small id="bulutDurum">${Bulut.yazi()}</small><br>${C ? "<small>Bu defter yalnız " + esc(AD) + " içindir.</small>" : `<small>Başka bir cihazda devam etmek için bu kodu not et.</small><br><button class="dugme kucuk" id="mKod">Başka cihazdaki kaydı getir</button>`}</span></div>
       <div><b>🗑️</b><span><button class="dugme kucuk" id="mSifirla">Vakayı baştan başlat</button></span></div></div>`);
     $("#mKod") && $("#mKod").addEventListener("click", kodlaGetir);
     $("#mDosyalar").addEventListener("click", () => { $("#modal").hidden = true; metinleriKur(); girisGuncelle(); ekran("giris"); yagmur(true); });
     $("#mGiris").addEventListener("click", () => { $("#modal").hidden = true; sinema("giris", () => masaAc()); });
     $("#mRehber").addEventListener("click", rehberGoster);
+    $("#mIlim") && $("#mIlim").addEventListener("click", () => { modalKapat(); ilimDefteri(); });
     $("#mSifirla").addEventListener("click", () => { if (!confirm("Bütün ilerleme silinecek. Emin misin?")) return; sifirla(); $("#modal").hidden = true; sinema("giris", () => masaAc()); });
   });
   function rehberGoster() {
