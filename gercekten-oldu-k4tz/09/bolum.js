@@ -1,0 +1,33 @@
+/* 9. bölüm: Cambridge Analytica. Öğrencinin işi: bir kişilik testi çözmek ve fişini görmek */
+(function(){
+"use strict";
+var Q = [["Boş bir akşamın var.",["Arkadaşlarımı çağırırım","Kulaklığımı takarım"]],["Yeni bir yola girdin.",["Haritaya bakarım","Yürür görürüm"]],["Biri seni kızdırdı.",["Hemen söylerim","İçime atarım"]],["Masan nasıl?",["Dağınık ama yerini bilirim","Düzenli"]]];
+var css = ".ts{background:#f6f3ff;color:#1b1330;border-radius:16px;padding:clamp(24px,5vw,48px);display:grid;gap:16px;max-width:640px;margin:auto;width:100%}.ts h2{font-size:clamp(1.8rem,4vw,2.9rem)}.ts p{color:#4b4264}.ts .tb{background:#5b2ee5;color:#fff;text-align:center;font-size:1.1rem}.ts .tb:hover{background:#4720c4!important}.ts .ince2{background:none;color:#7b7193;font-size:.86rem;min-height:0;font-weight:400;padding:4px}.ts .ince2:disabled{opacity:1;color:#b3261e;font-weight:600;font-size:1rem}.ts .ince2:hover{background:none!important;text-decoration:underline}.kc{font-size:.78rem!important;color:#8d84a3!important}.no3{display:grid;grid-template-columns:repeat(32,1fr);gap:4px}.no3 i{aspect-ratio:1;border-radius:50%;background:#2a2d30;transition:background .3s}.no3 i.y{background:var(--v)}.no3 i.s{background:#fff}@media(max-width:760px){.no3{grid-template-columns:repeat(20,1fr);gap:3px}}";
+BOLUM({no:9, ad:"Testi sen çözdün. Arkadaşların ödedi.", alt:"2014. Milyonların arasında bir kişilik testi dolaştı. Dört soruda kim olduğunu söylüyordu.", dugme:"Testi çöz", kapak:"s2",
+medya:["s1","s2","s3","s5"], foto:["s4","s6"], konum:{s1:"50%",s2:"50%",s5:"72%",s6:"46%"},
+kes:{
+ f1:[[0,"s1",0],[2,"s1",2.4],[3,"s6",0],[4,"s2",0],[5,"s1",5],[6,"s3",0],[7,"s4",0]],
+ f2:[[0,null,0,"#87000000|kişi"],[1,"s1",1],[2,"s2",1],[3,"s6",0],[4,"s3",1.5],[5,"s4",0],[6,"s2",4.6],[7,"s5",0],[8,null,0,"5 milyar $"],[9,"s6",0]]},
+oyun:function(D){
+  var i = 0, red = false;
+  function izin(){ var e = D.ekran('<style>'+css+'</style><div class="ts gel"><h2>Sen gerçekte kimsin?</h2><p>4 soru, 20 saniye. Arkadaşların çoktan çözdü!</p><button class="tb" data-a="1">Devam et ve izin ver</button><button class="tb ince2" data-a="0">İzin vermeden devam et</button><p class="kc">Devam ederek profilini, arkadaş listeni ve arkadaşlarının beğenilerini görmemize izin verirsin.</p></div>', {sinif:"orta"});
+    D.$$("[data-a]", e).forEach(function(b){ b.onclick = function(){ if(b.dataset.a === "0"){ red = true; b.textContent = "Üzgünüz, izin vermeden test açılmıyor."; b.disabled = true; var d = D.ekle(e, '<button class="d h gel" style="margin:0 auto">Vazgeçtim, çözmüyorum</button>'); d.onclick = function(){ fis(true); }; return; } soru(); }; }); }
+  function soru(){ if(i >= Q.length){ sonuc(); return; } var q = Q[i++], e = D.ekran('<style>'+css+'</style><div class="ts gel"><p>'+i+' / 4</p><h2>'+q[0]+'</h2>'+q[1].map(function(x){ return '<button class="tb">'+x+'</button>'; }).join("")+'</div>', {sinif:"orta"}); D.$$(".tb", e).forEach(function(b){ b.onclick = soru; }); }
+  function sonuc(){ var e = D.ekran('<style>'+css+'</style><div class="ts gel"><p>Sonucun</p><h2>Sen bir Sessiz Kaptansın!</h2><p>Az konuşur, çok düşünürsün. Seni tanıyan sever, tanımayan merak eder.</p><button class="tb">Harika! Kapat</button></div>', {sinif:"orta"}); D.$(".tb", e).onclick = function(){ fis(false); }; }
+  function fis(vaz){
+    var n = 320, h = ""; for(var k=0;k<n;k++) h += '<i></i>';
+    var e = D.ekran('<style>'+css+'</style><h2>'+(vaz ? "Sen çözmedin. Bir arkadaşın çözdü." : "Test bitti. Alınanlar bunlar.")+'</h2><div class="no3">'+h+'</div><p class="ak">Beyaz nokta '+(vaz ? "testi çözen arkadaşın" : "sensin")+'. Kırmızılar arkadaş listesi.</p><div class="uz"><div class="pn"><b>Testi çözenden</b><p class="gor">Doğum tarihi, şehir, arkadaş listesi, beğeniler</p></div><div class="pn"><b>Arkadaşlarından</b><p class="gor">Ad, doğum tarihi, şehir, beğeniler</p></div><div class="pn"><b>Arkadaşlarına soruldu mu?</b><p class="gor">Hayır.</p></div></div>', {});
+    var N = D.$$(".no3 i", e), a = 0, ben = 168; N[ben].className = "s"; var S = N.map(function(_, k){ return k; }).filter(function(k){ return k !== ben; }).sort(function(x, y){ return Math.abs(x-ben)-Math.abs(y-ben); });
+    D.tekrar(28, function(){ for(var z=0;z<3 && a<S.length;z++) N[S[a++]].className = "y"; });
+    D.bekle(4300, function(){ if(vaz) N[S[5]].className = "s"; if(vaz) D.$(".ak", e).textContent = "Listedeki ikinci beyaz nokta sensin. Sen hayır demiştin, bilgin yine gitti."; var d = D.ekle(e, '<button class="d gel">Kaç kişiye olmuş?</button>'); d.onclick = function(){ D.bitir("", vaz ? "Sen izin vermedin. O yıllarda bu yetmiyordu, çünkü arkadaşının izni senin bilgini de açıyordu." : red ? "Önce izin vermek istemedin, sonra verdin. Testin tasarımı tam da bunu bekliyordu." : "İznin altındaki küçük yazıyı okumuş muydun?"); }; });
+  }
+  izin();
+},
+soru:{b:"87 milyon kişinin bilgisinden kim sorumluydu?", p:"", arka:"s2", sn:3, sec:[
+ ["Testi çözenler","Okumadan izin verdiler.","Kendi bilgin için izin verebilirsin. Arkadaşınınki için?","Testi çözenler kapıyı açtı, ama o kapının arkadaşlarına açıldığı küçük harflerle yazıyordu."],
+ ["Facebook","Sistemi buna izin veriyordu.","Ceza da en çok ona kesildi.","O yıllarda uygulamalar arkadaş bilgisini alabiliyordu. Kapı sonradan kapatıldı."],
+ ["Testi yapan ve bilgiyi satan","Söyledikleri amaç başkaydı.","Alınan bilgi, söylenenden başka bir işe gitti.","Bilgi bir kere el değiştirdi mi geri toplamak çok zor. Bu yüzden asıl soru en başta sorulur: Neden istiyorsun?"]]},
+koru:[["Bu bilgi ne işe yarayacak?","Dört soruluk test, arkadaş listeni ne yapacak?"],["Başkası adına izin verme.","Rehberin ve arkadaş listen yalnız sana ait değil."],["Bugün bir izni kapat.","Telefonunda kullanmadığın bir uygulamanın iznini şimdi kaldır."]],
+bilgi:"Olay gerçek. 87 milyon, Facebook'un en yüksek tahminidir; uygulamayı indirenlerin sayısı kaynaklara göre 250.000 ile 300.000 arasında değişir. Verinin seçim sonuçlarını değiştirdiği kanıtlanmadı, İngiltere'nin veri kurumu etkinin sanıldığından düşük olabileceğini yazdı. 5 milyar dolarlık ceza yalnız bu olay için değil, daha geniş gizlilik ihlalleri içindi. Şirket suçlamaları kabul etmedi. Buradaki test ve 320 nokta örnektir; 320, iki sayının birbirine bölünmesiyle bulunan ortalamadır.",
+kaynak:[["ABD Ticaret Komisyonu","https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook"],["Facebook","https://about.fb.com/news/2018/04/restricting-data-access/"],["İngiltere Bilgi Komisyonu","https://cy.ico.org.uk/media2/migrated/2618383/20201002_ico-o-ed-l-rtl-0181_to-julian-knight-mp.pdf"]]});
+})();

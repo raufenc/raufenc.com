@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Öğretmen sayfası · Gerçekten oldu</title>
+<link rel="stylesheet" href="dizi.css">
+<style>
+:root{color-scheme:light}
+html,body{background:#f4f4f2;color:#111}
+.kp{width:min(1080px,100% - 40px);margin:0 auto;padding:36px 0 90px}
+.kp h1{font-size:clamp(2.6rem,7vw,5rem);margin:34px 0 18px}.kp h2{font-size:clamp(1.6rem,3vw,2.4rem);margin:64px 0 18px}
+.kp p,.kp li{color:#333;font-size:1.06rem;max-width:68ch}.kp a{color:#b02a14}
+.geri{font-weight:700;text-decoration:none;color:#111!important}
+ol.ak{padding-left:1.2em;display:grid;gap:8px;margin:0}
+.kd{border-top:4px solid #111;padding:20px 0 34px;display:grid;grid-template-columns:270px 1fr;gap:10px 40px}
+.kd h3{margin:0;font-size:1.42rem;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}.kd h3 a{color:#111;text-decoration:none}.kd h3 a:hover{text-decoration:underline}
+.kd .yr{margin:8px 0 0;font-size:.95rem;color:#666}
+.kd dl{margin:0;display:grid;grid-template-columns:130px 1fr;gap:9px 18px}.kd dt{font-weight:700}.kd dd{margin:0;color:#333;max-width:60ch}
+.dk2 dt{color:#b02a14}
+@media(max-width:760px){.kd,.kd dl{grid-template-columns:1fr;gap:6px}.kd dd{margin-bottom:10px}}
+@media print{.kd{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="kp">
+<a class="geri" href="index.html">Gerçekten oldu</a>
+<h1>Öğretmen sayfası</h1>
+<p>Her bölüm yaklaşık üç dakika sürer ve bir soruyla biter. Asıl ders ondan sonra başlar. Öğrencinin hesabı yoktur, yazdıkları hiçbir yere gönderilmez.</p>
+<h2>Kırk dakikalık ders</h2>
+<ol class="ak"><li><b>0–3. dakika:</b> Bölümün adını okuyun, “Sizce ne oldu?” diye sorun. Cevapları düzeltmeyin.</li><li><b>3–8. dakika:</b> Bölümü sınıfça açın. Ekranın başında bir öğrenci olsun, kararı sınıf versin.</li><li><b>8–12. dakika:</b> Bölüm sonundaki soruyu el kaldırarak oylayın. Kendi oyunuzu söylemeyin.</li><li><b>12–32. dakika:</b> Önce azınlıkta kalanlar konuşsun. “Aynısı burada olsa kim, ne zaman durdurabilirdi?” diye sorun.</li><li><b>32–40. dakika:</b> Herkes tek cümle yazsın: Bu hafta neyi farklı yapacağım?</li></ol>
+<h2>On iki bölüm</h2>
+<div id="b"></div>
+<h2>Dayanaklar</h2>
+<p>Bölümlerin MEB belgelerindeki yeri yukarıda sayfa numarasıyla yazılı. Eşleştirmeyi biz yaptık; Bakanlığın onayı anlamına gelmez. “Kılavuz”, Eğitimde Yapay Zekâ Uygulamaları Etik Kılavuzu'dur (Ocak 2026). “Rehber”, Eğitimde Yapay Zekâ Uygulamaları Etik Kullanım Rehberi'dir (18 Aralık 2026).</p>
+<ul><li><a href="https://ttkbyayin.meb.gov.tr/yayin/369">Etik Kullanım Rehberi</a></li><li><a href="https://ttkb.meb.gov.tr/meb_iys_dosyalar/2026_01/09152326_egitimdeyapayzekauygulamalari_etik_kilavuzu.pdf">Etik Kılavuzu</a></li><li><a href="https://op.europa.eu/en/publication-detail/-/publication/f692aa0b-17a7-11f1-8870-01aa75ed71a1/">Avrupa Komisyonu, eğitimciler için etik kılavuz (2026)</a></li><li><a href="https://yazek.meb.gov.tr/">YAZEK, etik beyan sistemi</a></li></ul>
+<p>Rehberdeki yedi riskten altısı bölümlerde işleniyor. “Erişim ve fırsat eşitsizliği” için henüz bir bölüm yok.</p>
+</div>
+<script>
+var B=[
+["Toplantıdaki herkes sahteydi.","Hong Kong, 2024","Sahte görüntü ve ses","Ekrandaki müdürünüz sizden acele bir şey istese ilk ne yapardınız?","Kılavuz, güvenilirlik ilkesi (s.&nbsp;11). Rehber, veri gizliliği ve güvenliği.",""],
+["Notunu, hiç girmediğin bir sınav belirledi.","İngiltere, 2020","Algoritmayla değerlendirme","Notunuzu sizin değil okulunuzun geçmişi belirlese kime giderdiniz?","Kılavuz, hesap verebilirlik: sınıf geçme gibi kararlarda yapay zekâ yalnız yardımcı olur (s.&nbsp;11).","Sınav kaygısı yüksek bir sınıfta sınav haftasına denk getirmeyin."],
+["Bu davaların hiçbiri yaşanmadı.","New York, 2023","Uydurma bilgi","Kaynağını açıp bakmadığınız bir bilgiyi en son nerede kullandınız?","Rehber, 6. senaryo: uydurma kaynak (s.&nbsp;40). Kılavuz, şeffaflık (s.&nbsp;10).",""],
+["Bilgisayar “bu o” dedi.","Detroit, 2020","Yüz tanıma ve yanlış suçlama","Bir programın uyarı yazısını okuyup geçtiğiniz oldu mu?","Kılavuz, eşitlik: sistem farklı gruplarda aynı doğrulukla çalışmalı (s.&nbsp;9). Rehber, önyargı ve gözetim.","Irk ve ten rengi üzerine alay başlarsa durdurun; konu, programın kimde daha çok yanıldığıdır."],
+["Program kadınları eledi. Kimse öyle istemedi.","Amazon, 2014","Veriden öğrenilen önyargı","Kimse istemediği hâlde haksızlık çıkabilir mi?","Rehber, 5. senaryo: cinsiyete göre bölüm öneren program (s.&nbsp;38).",""],
+["“Evet, bunu ben yazdım.”","Texas, 2023","Akademik dürüstlük","Ödevinizi kendiniz yazdığınızı nasıl gösterirdiniz?","Rehber, akademik dürüstlük; tanıma sistemlerinin yanılması (s.&nbsp;11).","Sınıfta süren bir kopya meselesi varsa önce onu kapatın."],
+["Kamera, dikkatini puanlıyor.","Hangzhou, 2018","Gözetim","Şu an size bir dikkat puanı verilse kaç çıkardı?","Rehber, 10. senaryo: sınıfta duygu ve dikkat ölçen sistem (s.&nbsp;48). AB Yapay Zekâ Yasası, m. 5/1-f.",""],
+["Kızının sesiydi. Kızı yatağındaydı.","Arizona, 2023","Ses taklidi ve dolandırıcılık","Ailenizin gizli bir kelimesi olsa ne olurdu? (Söylemeyin.)","Kılavuz, mahremiyet: ses de kişisel veridir (s.&nbsp;10).","Yakınını kaybetmiş ya da şiddet görmüş öğrenci varsa bu bölümü atlayın."],
+["Testi sen çözdün. Arkadaşların ödedi.","Her yer, 2014","Kişisel veri","Arkadaşınızın bilgisini vermeye hakkınız var mı?","Kılavuz, mahremiyet: yalnız gereken en az veri (s.&nbsp;10). Rehber, verinin ticarileştirilmesi (Tablo 1).",""],
+["Müdürün sesiydi. Müdür konuşmamıştı.","Baltimore, 2024","Sahte ses ve linç","Kızdığınız bir şeyi iletmeden önce ne kadar beklersiniz?","Kılavuz, değerlere uyum: akran nezaketi, aldatıcı içeriğe karşı korunma (s.&nbsp;12).","Okulda benzer bir olay varsa önce rehberlik servisiyle konuşun."],
+["Birinci oldu. Ödülü almadı.","Londra, 2023","Emek ve beyan","Bir işi ne zaman “ben yaptım” diye anlatırsınız?","Kılavuz: yapay zekâ katkısı açıkça belirtilir (s.&nbsp;11).",""],
+["Sekreteri, odadan çıkmasını istedi.","Amerika, 1966","Makineye bağlanma","Sizi en iyi dinleyen kişi bunu nasıl yapıyor?","Kılavuz, insan merkezlilik (s.&nbsp;9) ve şeffaflık: karşısındakinin yapay zekâ olduğunu bilme hakkı (s.&nbsp;10).","Bir öğrenci kendinden söz etmeye başlarsa sınıf önünde derinleştirmeyin, ders sonrası yanında olun."]];
+document.getElementById("b").innerHTML=B.map(function(b,i){return '<div class="kd"><div><h3><a href="'+("0"+(i+1)).slice(-2)+'/index.html">'+(i+1)+'. '+b[0]+'</a></h3><p class="yr">'+b[1]+'</p></div><dl><dt>Konu</dt><dd>'+b[2]+'</dd><dt>Açılış sorusu</dt><dd>'+b[3]+'</dd><dt>Dayanak</dt><dd>'+b[4]+'</dd>'+(b[5]?'<dt style="color:#b02a14">Dikkat</dt><dd>'+b[5]+'</dd>':'')+'</dl></div>'}).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>Gerçekten oldu</title>
+<link rel="stylesheet" href="dizi.css">
+<style>
+.ilk{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
+.ilk .alt h1{font-size:clamp(3.6rem,13vw,12rem);line-height:.84;letter-spacing:-.06em}
+.ilk .alt p{margin-top:max(26px,2.8vw);font-size:clamp(1.15rem,1.9vw,1.6rem)}
+.lst{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px;max-width:1800px;margin:0 auto}
+.lst a{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;color:#fff;text-decoration:none;background:#111}
+.lst img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.lst a:hover img,.lst a:focus-visible img{transform:scale(1.05)}
+.lst a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.05) 62%)}
+.lst div{position:absolute;z-index:2;left:20px;right:20px;bottom:18px}
+.lst b{display:block;font-size:clamp(1.35rem,2.1vw,2.1rem);line-height:1;letter-spacing:-.04em;text-wrap:balance}
+.lst span{display:block;margin-top:8px;color:#c9cac8;font-size:.98rem}
+.lst .izl{position:absolute;z-index:2;right:14px;top:14px;margin:0;background:rgba(0,0,0,.6);border-radius:99px;padding:4px 12px;font-size:.82rem;display:none}.lst .izd .izl{display:block}
+.dip{padding:70px max(22px,5vw) 60px;color:var(--s);display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between;align-items:end}.dip p{margin:0;font-size:.98rem;color:var(--s);max-width:62ch}.dip a{color:#fff}
+@media(max-width:1000px){.lst{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.lst{grid-template-columns:1fr;gap:6px;padding:6px}.lst a{aspect-ratio:16/11}}
+</style>
+</head>
+<body>
+<section class="ilk golge"><video class="dolu" src="01/v/s3.mp4" poster="01/v/s3.jpg" muted loop playsinline autoplay></video><div class="alt"><h1>Gerçekten oldu</h1><p>Yapay zekâ üzerine on iki olay. Hepsi yaşandı. Her birinde o koltuğa sen oturacak, kararı sen vereceksin.</p><a class="d" id="dev" href="01/index.html">İlk bölümü aç</a></div></section>
+<nav class="lst" aria-label="Bölümler"></nav>
+<footer class="dip"><p>Olaylar gerçek, konuşmaların bir kısmı canlandırma. Görüntüler ve sesler yapay zekâyla üretildi, gördüğün kişiler gerçekte yok. Her bölümün sonunda neyi bildiğimiz ve kaynakları yazıyor. Bu bir taslaktır, hiçbir kurumun resmî yayını değildir.</p><p><a href="ogretmen.html">Öğretmen sayfası</a></p></footer>
+<script>
+var B=[["Toplantıdaki herkes sahteydi.","Hong Kong, 2024","s3"],["Notunu, hiç girmediğin bir sınav belirledi.","İngiltere, 2020","s3"],["Bu davaların hiçbiri yaşanmadı.","New York, 2023","s5"],["Bilgisayar “bu o” dedi.","Detroit, 2020","s1"],["Program kadınları eledi. Kimse öyle istemedi.","Amazon, 2014","s3"],["“Evet, bunu ben yazdım.”","Texas, 2023","s1"],["Kamera, dikkatini puanlıyor.","Hangzhou, 2018","s1"],["Kızının sesiydi. Kızı yatağındaydı.","Arizona, 2023","s2"],["Testi sen çözdün. Arkadaşların ödedi.","Her yer, 2014","s2"],["Müdürün sesiydi. Müdür konuşmamıştı.","Baltimore, 2024","s1"],["Birinci oldu. Ödülü almadı.","Londra, 2023","s4"],["Sekreteri, odadan çıkmasını istedi.","Amerika, 1966","s2"]];
+var iz={};try{iz=JSON.parse(localStorage.getItem("go-izlendi")||"{}")}catch(e){}
+document.querySelector(".lst").innerHTML=B.map(function(b,i){var n=("0"+(i+1)).slice(-2);return '<a href="'+n+'/index.html" class="'+(iz[i+1]?"izd":"")+'"><img src="'+n+'/v/'+b[2]+'.jpg" alt="" loading="lazy"><span class="izl">İzledin</span><div><b>'+b[0]+'</b><span>'+b[1]+'</span></div></a>'}).join("");
+for(var i=1;i<=12;i++)if(!iz[i]){var d=document.getElementById("dev");d.href=("0"+i).slice(-2)+"/index.html";if(i>1)d.textContent="Kaldığın yerden: "+i+". bölüm";break}
+</script>
+</body>
+</html>

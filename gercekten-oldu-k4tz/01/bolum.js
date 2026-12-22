@@ -1,0 +1,38 @@
+/* 1. bölüm: Hong Kong, sahte toplantı. Öğrencinin işi: karşısındaki kayda soru sormak */
+(function(){
+"use strict";
+var SOZ = [["m1","Herkes geldiyse başlayalım. Seni pek tanımayanlar var, kendini kısaca tanıtır mısın?",5200],["m2","Güzel. Bugünkü konu gizli. Bu odanın dışında kimseyle konuşulmayacak.",4200],["m3","Beş ayrı hesaba ödeme yapacağız. Hesap bilgileri sana birazdan yazılı gelecek. Bugün bitmesi gerekiyor.",6200],["m4","Benim başka bir toplantıya geçmem lazım. Gerisini yazışırız.",300]];
+var DE = {soru:["“Hangi ödeme bu? Sözleşmesi var mı?”","Duymamış gibi bakıyor."],bas:["“Başınızı biraz yana çevirir misiniz?”","Kimse kıpırdamıyor."],ad:["“Merhaba, finans bölümündeyim.”","Kimse karşılık vermiyor."]};
+var css = "#oyun .oy{padding:0;overflow:hidden}#oyun .or{width:100%;height:100%}.iz{position:absolute;inset:58px 0 188px;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:repeat(3,1fr);gap:8px;padding:0 max(10px,2vw)}.kisi{position:relative;background:#17191a;border-radius:8px;overflow:hidden;outline:3px solid transparent;transition:outline-color .2s}.kisi:first-child{grid-row:1/4}.kisi b{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.66);border-radius:5px;padding:3px 10px;font-size:.88rem;font-weight:600}.kisi.kon{outline-color:#38d07f}.kisi.don{filter:saturate(.4) brightness(.75)}.kon2{position:absolute;left:0;right:0;bottom:0;height:188px;padding:12px max(14px,3vw);display:flex;flex-direction:column;justify-content:space-between;gap:8px}.or .sz{min-height:3.1em;font-size:clamp(1.05rem,1.7vw,1.35rem);line-height:1.35;font-weight:500;text-align:center;margin:0 auto;max-width:52ch;color:#fff}.or .sz.sen{color:#ffd9d4}.tus{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(860px,100%);margin:0 auto}.tus .tb{text-align:center;padding:8px 10px;min-height:58px}.ust2{position:absolute;left:max(16px,3vw);top:16px;font-size:.95rem;color:var(--s)}.ust2 i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--v);margin-right:8px}@media (max-width:760px){.iz{grid-template-columns:repeat(3,1fr);grid-template-rows:2.3fr 1fr;inset:56px 0 226px}.kisi:first-child{grid-column:1/4;grid-row:1}.kisi b{font-size:.74rem;left:6px;bottom:6px;padding:2px 7px}.kon2{height:226px}.tus{gap:7px}.tus .tb{font-size:.92rem;min-height:66px}}";
+BOLUM({no:1, ad:"Toplantıdaki herkes sahteydi.", alt:"Hong Kong, 2024. Bir çalışan görüntülü toplantıya girdi ve yaklaşık 25 milyon dolar gönderdi. Şimdi o koltuğa sen oturacaksın.", dugme:"Toplantıya gir", kapak:"s1",
+medya:["s1","s2","s3","s4","s6","y1","y2","y3","y4"], foto:["s5"], konum:{s1:"46%",s2:"60%",s4:"46%",s5:"20%"}, suz:{s5:"brightness(2.8)"}, sesler:["m1","m2","m3","m4","kopus","baglan"],
+kes:{
+ f1:[[0,"s1",0],[2,"s2",0],[4,"s1",2.4],[8,"s3",0],[10,"y1",.4],[11,"y2",1.6],[11,"y3",.4,null,.45],[11,"y4",2.2,null,.9],[12,"y4",3],[13,"y1",3.2],[14,"s3",4.6],[15,null,0]],
+ f2:[[0,"s4",1],[2,null,0,"15 havale"],[3,null,0,"#25000000|$"],[4,"s6",0],[7,"s5",0],[8,"y1",2,null,0,"saturate(.25) contrast(1.15) brightness(.85)"],[9,"y2",2,null,0,"saturate(.25) contrast(1.15) brightness(.85)"],[10,"y1",5,null,0,"saturate(.25) contrast(1.15) brightness(.85)"],[11,"s5",0]]},
+oyun:function(D){
+  var e = D.ekran('<style>'+css+'</style><div class="ust2"><i></i><span class="sure">00:00</span></div><div class="iz">'+["Finans müdürü","Yönetici","Muhasebe","Hukuk"].map(function(a){ return '<div class="kisi"><b>'+a+'</b></div>'; }).join("")+'</div><div class="kon2"><p class="sz" aria-live="polite"></p><div class="tus"><button class="tb" data-a="soru">“Hangi ödeme bu?” diye sor</button><button class="tb" data-a="bas">“Başınızı yana çevirir misiniz?” de</button><button class="tb" data-a="ad">Kendini tanıt</button></div></div>');
+  var K = D.$$(".kisi", e), V = ["y1","y2","y3","y4"].map(function(n, i){ var v = D.medya(n); v.loop = true; K[i].insertBefore(v, K[i].firstChild); if(i) D.basla(v, i*1.7); return v; }), sz = D.$(".sz", e), sn = 0, i = 0, konus = false, sordu = false;
+  D.tekrar(1000, function(){ sn++; D.$(".sure", e).textContent = "00:"+("0"+sn).slice(-2); }); D.cal("baglan", {g:.8});
+  function sus1(){ konus = false; K[0].classList.remove("kon"); V[0].pause(); try{ V[0].currentTime = 0; }catch(x){} }
+  function soyle(){
+    var s = SOZ[i++], gecti = false; konus = true; sz.className = "sz"; sz.textContent = s[1]; K[0].classList.add("kon"); D.basla(V[0], .3);
+    function bitti(){ if(gecti) return; gecti = true; sus1(); if(i === SOZ.length) D.bekle(500, kopar); else D.bekle(s[2], soyle); }
+    if(D.ses()) D.cal(s[0], {bitti:bitti}).then(function(n){ D.bekle(n ? n.sure*1000+700 : 4500, bitti); }); else D.bekle(4500, bitti);
+  }
+  D.$$(".tus .tb", e).forEach(function(b){ b.onclick = function(){ var d = DE[b.dataset.a]; if(b.dataset.a !== "ad") sordu = true; b.disabled = true; sz.className = "sz sen"; sz.textContent = "Sen: "+d[0]; D.bekle(1700, function(){ if(sz.textContent === "Sen: "+d[0]){ sz.className = "sz"; sz.textContent = konus ? "Konuşmaya devam ediyor." : d[1]; } }); }; });
+  function kopar(){ D.sus(.05); D.cal("kopus"); V.forEach(function(v){ v.pause(); }); K.forEach(function(k){ k.classList.add("don"); }); D.$$(".tus .tb", e).forEach(function(b){ b.disabled = true; }); sz.className = "sz"; sz.textContent = "Bağlantı kesildi."; D.bekle(2300, karar); }
+  function karar(){
+    var k = D.ekran('<div style="flex:1"></div><h2>Hesap numaraları geldi. Ne yapıyorsun?</h2><button class="tb" data-k="1">Gönderiyorum. Müdürümü gördüm, sesini duydum.</button><button class="tb" data-k="0">Göndermiyorum, merkezi arayacağım. Müdür kızabilir.</button>', {arka:"s4", op:.75, gerilim:1});
+    D.$$("[data-k]", k).forEach(function(b){ b.onclick = function(){ D.bitir(b.dataset.k === "1" ? "O da gönderdi." : "O bunu yapmadı.", sordu ? "Toplantıda sen seslendin, kimse karşılık vermedi. En büyük ipucu buydu." : "Toplantıda hiç soru sormadın. Sorsaydın kimse cevap vermeyecekti."); }; });
+  }
+  D.bekle(1500, soyle);
+},
+soru:{b:"Sence kim hata yaptı?", p:"Dolandırıcılar suçlu, orası belli. Onların dışında?", arka:"s6", sn:5, sec:[
+ ["Çalışan","İlk başta şüphelenmişti. Sormalıydı.","O da kandırıldı. Yine de sormalı mıydı?","“Kimseyle konuşma” denince sormak zorlaşır. Bu cümle zaten bunun için söylenir. Duyduğun an durman gerekir."],
+ ["Şirket","Bu kadar para bu kadar kolay çıkmamalıydı.","İkinci bir onay bu işi bitirebilirdi.","Büyük bir para tek kişinin kararıyla çıkabiliyorsa dolandırıcının kandırması gereken de tek kişidir."],
+ ["Yüz kopyalayan aracı yapanlar","Bunun ne işe yarayacağını bilmeleri gerekirdi.","Aynı araç film de yapıyor, soygun da.","Aracı yapan, kötüye kullanılacağını bile bile satarsa sorumlu olur mu? Bunun cevabı hâlâ tartışılıyor."]]},
+sonArka:"s5",
+koru:[["Başını çevirmesini iste.","Polis, görüntüde bozulma olup olmadığına bakmayı öneriyor."],["Konuşmanın içinden soru sor.","Hazır bir kayıt sana cevap veremez."],["Kapat, sen ara.","Sana verilen numarayı değil, kendi bildiğin numarayı."]],
+bilgi:"Olay gerçek. Tutarı, hesap sayısını ve toplantının önceden hazırlanmış görüntülerden oluştuğunu Hong Kong hükûmetinin 26 Haziran 2024 tarihli cevabından, havale sayısını basın haberlerinden aldık. Toplantıdaki konuşmaları polisin anlattıklarına göre biz yazdık. Çalışanın kimliği açıklanmadığı için yüzünü göstermedik. Şirket, sahte ses ve görüntü kullanıldığını Mayıs 2024'te doğruladı.",
+kaynak:[["Hong Kong hükûmeti","https://www.info.gov.hk/gia/general/202406/26/P2024062600192.htm"],["Fortune","https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/"],["AI Incident Database","https://incidentdatabase.ai/reports/3630"]]});
+})();

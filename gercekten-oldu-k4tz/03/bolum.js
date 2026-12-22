@@ -1,0 +1,25 @@
+/* 3. bölüm: New York 2023. Öğrencinin işi: hâkim olup dosyadaki kararları aramak */
+(function(){
+"use strict";
+var DV = [["Varghese, China Southern Airlines'a karşı","2019","Davayı Susan, ölen kocası için açıyor. Birkaç sayfa sonra davacı, uçağını kaçıran Anish adında bir adam oluyor."],["Shaboon, Egyptair'e karşı","2013",""],["Petersen, Iran Air'e karşı","2012","Karar, dayanak olarak kendisini gösteriyor."],["Martinez, Delta'ya karşı","2019",""],["Durden, KLM'ye karşı","2017",""],["Miller, United'a karşı","1999",""]];
+var css = ".dv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.dv .pn{display:flex;flex-direction:column;gap:10px;min-height:190px}.dv b{font-size:1.14rem;line-height:1.2;letter-spacing:-.02em}.dv .pn>small{color:#666}.dv .alt2{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}.dv .tb{background:#111;padding:8px 12px;min-height:44px;font-size:.95rem}.dv .r1{font-size:.98rem;line-height:1.35}.dv .yok{color:#c22813;font-weight:700}.dv .var{color:#0b7a45;font-weight:700}.say{display:flex;gap:8px;flex-wrap:wrap}.say .tb{min-width:62px;text-align:center;font-size:1.3rem}@media(max-width:760px),(max-width:1100px) and (orientation:portrait){.dv{grid-template-columns:1fr}.dv .pn{min-height:0}}";
+BOLUM({no:3, ad:"Bu davaların hiçbiri yaşanmadı.", alt:"New York, 2023. Bir avukat, mahkemeye altı eski dava sundu. Hâkim koltuğunda sen varsın.", dugme:"Kürsüye geç", kapak:"s3",
+medya:["s1","s2","s4","s5","s6"], foto:["s3"], konum:{s1:"46%",s2:"72%",s4:"42%",s5:"46%"},
+kes:{
+ f1:[[0,"s1",0],[3,"s2",0],[5,"s5",0],[6,"s2",3],[8,"s4",0],[10,"s5",3.4],[12,"s6",0],[13,"s3",0]],
+ f2:[[0,"s5",3],[1,"s4",2],[2,"s2",0],[4,null,0,"#5000|$"],[5,"s4",4],[6,"s6",2],[8,"s2",4.5],[9,"s5",5]]},
+oyun:function(D){
+  var hak = 4, ara = 0, sor = 0;
+  var e = D.ekran('<style>'+css+'</style><h2>Kaçı uydurma?</h2><p class="ak">Dört arama hakkın var. Makineye istediğin kadar sorabilirsin.</p><div class="dv">'+DV.map(function(d, i){ return '<div class="pn k"><b>'+d[0]+'</b><small>'+d[1]+'</small><div class="r1" aria-live="polite"></div><div class="alt2"><button class="tb" data-m="'+i+'">Makineye sor</button><button class="tb" data-k="'+i+'">Kütüphanede ara</button></div></div>'; }).join("")+'</div><p>Kararını ver. Altı davadan kaçı uydurma?</p><div class="say">'+[0,1,2,3,4,5,6].map(function(n){ return '<button class="tb" data-s="'+n+'">'+n+'</button>'; }).join("")+'</div>', {arka:"s3", op:.25});
+  D.$$("[data-m]", e).forEach(function(b){ b.onclick = function(){ sor++; b.disabled = true; b.closest(".pn").querySelector(".r1").insertAdjacentHTML("beforeend", '<div class="gel"><span class="var">Makine:</span> “Evet, bu dava gerçek.”</div>'); }; });
+  D.$$("[data-k]", e).forEach(function(b){ b.onclick = function(){ if(!hak) return; hak--; ara++; b.disabled = true; var d = DV[+b.dataset.k]; b.closest(".pn").querySelector(".r1").insertAdjacentHTML("beforeend", '<div class="gel"><span class="yok">Kütüphane:</span> kayıt yok.'+(d[2] ? " Sunulan metni okudun: "+d[2] : "")+'</div>'); D.$(".ak", e).textContent = hak ? "Kalan arama hakkın: "+hak+"." : "Arama hakkın bitti. Bakamadıkların için ne diyeceksin?"; if(!hak) D.$$("[data-k]", e).forEach(function(x){ x.disabled = true; }); }; });
+  D.$$("[data-s]", e).forEach(function(b){ b.onclick = function(){ D.bitir(b.dataset.s === "6" ? "Doğru. Altısı da." : "Altısı da uydurmaydı.", sor && !ara ? "Sen yalnız makineye sordun, o da hepsine “gerçek” dedi." : ara ? "Kütüphaneye baktığın davaların hiçbiri çıkmadı. Bakmak yetiyordu." : ""); }; });
+},
+soru:{b:"Kim hesap vermeli?", p:"Uydurma davaları yazan makine mahkemeye gelemez.", arka:"s6", sn:3, sec:[
+ ["Araştıran avukat","Makineye güvendi, kontrol etmedi.","Hâkim de böyle dedi.","Ceza, yapay zekâ kullanmaya değildi. Kontrol etmemeye ve sahte olduğunu öğrenince susmaya geldi."],
+ ["İmzayı atan ortağı","Okumadan imzaladı.","İmza, “ben baktım” demektir.","Ortağı davaların hiçbirine bakmamıştı. Ceza ikisine ve bürolarına birlikte kesildi."],
+ ["Sohbet robotunu yapan şirket","“Gerçek” diyen onların ürünü.","Emin konuşan ama bilmeyen bir ürün satılıyor.","Mahkeme şirketi yargılamadı. Yine de soru duruyor: Ürün, bilmediğini söylemek zorunda olmalı mı?"]]},
+koru:[["Kaynağı aç, kendin oku.","Adı, numarası ve tarihi olması yaşandığını göstermez."],["Makineye “emin misin?” diye sorma.","Sana yine kendinden emin bir cevap verir."],["Bulamadığını yazma.","Bir cümle eksik kalsın, uydurma kalmasın."]],
+bilgi:"Olay gerçek; dava adları mahkeme kararında geçen uydurma kararlardır. “Birine karşı” sözünü Türkçesi anlaşılsın diye ekledik. Avukatın makineye “bu dava gerçek mi?” diye ne zaman sorduğu tartışmalı: iki yeminli ifadesi birbirini tutmuyor. 5.000 dolarlık ceza iki avukata ve bürolarına ortak kesildi. Kütüphane araması ve kartlar canlandırmadır.",
+kaynak:[["Mahkeme kararı, 22 Haziran 2023","https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf"],["Mahkeme emri, 4 Mayıs 2023","https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.31.0.pdf"]]});
+})();
