@@ -1,0 +1,77 @@
+/* Vaka 7 eklenti stilleri — "v7_fisilti" sözün yolu, "v7_zincir" haber zinciri */
+
+/* ---------- FISILTI ---------- */
+.v7f .m-alt,.v7z .m-alt{margin-bottom:10px;opacity:.8;line-height:1.45}
+.v7f-liste{display:grid;gap:7px}
+.v7f-satir{display:grid;grid-template-columns:52px 1fr 66px 54px;gap:12px;align-items:center;padding:8px 12px;border-radius:14px;background:var(--kagit);color:var(--murekkep);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.v7f-satir.bitti{background:#efe3c8}
+.v7f-satir.su-an{outline:3px solid var(--altin2);outline-offset:1px}
+.v7f-satir.kapali{background:rgba(255,255,255,.06);color:rgba(246,236,216,.4);box-shadow:none;min-height:46px;padding:4px 12px}
+.v7f-yuz{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.v7f-yuz.bos{display:grid;place-items:center;width:34px;height:34px;margin-left:7px;border:2px dashed rgba(246,236,216,.3);font-weight:800}
+.v7f-soz small{display:block;opacity:.7;font-size:.82rem;margin-bottom:3px}
+.v7f-kelimeler{display:flex;flex-wrap:wrap;gap:5px;font-family:var(--el);font-size:1.45rem;line-height:1.15}
+.v7f-k{padding:3px 6px;border-radius:8px;color:inherit}
+button.v7f-k{min-height:44px;padding:6px 12px;background:#fff;border:1.5px solid rgba(120,90,50,.35);touch-action:manipulation}
+button.v7f-k:active{transform:scale(.97)}
+.v7f-k.yeni{background:#f3b9a5;border-color:#c8443a;color:#7a1f16;font-weight:700}
+.v7f-k.titre{animation:v7tit .3s}
+@keyframes v7tit{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.v7f-top{display:grid;place-items:center;height:60px}
+.v7f-satir.bitti .v7f-top,.v7f-satir.su-an .v7f-top{height:62px}
+.v7f-top i{display:block;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e98f78,#b03a2e 70%);box-shadow:0 3px 8px rgba(0,0,0,.3);animation:v7top .5s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes v7top{from{transform:scale(.3)}}
+.v7f-say{font-weight:800;text-align:center;font-size:1.05rem}
+.v7f-say.iyi{color:#2f7d46}.v7f-say.ilk{font-size:.78rem;opacity:.65}
+.v7f-mesaj{min-height:1.5em;margin-top:9px;line-height:1.5}
+.v7f-mesaj.iyi{padding:8px 14px;border-radius:12px;background:rgba(62,154,90,.18);border:1px solid rgba(143,224,165,.4)}
+.v7f.cozuldu .v7f-satir{padding:4px 12px}
+.v7f.cozuldu .v7f-yuz{width:40px;height:40px}
+
+/* ---------- ZİNCİR ---------- */
+.v7z-kap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;background:#3a2a1e;background-image:repeating-linear-gradient(92deg,rgba(255,255,255,.03) 0 3px,transparent 3px 11px),radial-gradient(circle at 50% 30%,rgba(255,214,150,.14),transparent 70%);border:2px solid #6b4d33}
+.v7z-tahta{position:relative;min-width:700px;aspect-ratio:860/268}
+.v7z-tahta svg{position:absolute;inset:0;width:100%;height:100%}
+.v7z-bag ellipse{fill:none;stroke-width:3.4}.v7z-bag rect{stroke:none}
+.v7z-bag.bos ellipse{stroke:rgba(255,255,255,.14)}.v7z-bag.bos rect{fill:rgba(255,255,255,.12)}
+.v7z-bag.sag ellipse{stroke:var(--altin2)}.v7z-bag.sag rect{fill:var(--altin)}
+.v7z-bag.gevsek ellipse{stroke:#d8584b;stroke-dasharray:5 5}.v7z-bag.gevsek rect{fill:transparent}
+.v7z-bag.kopuk ellipse{stroke:#b7a593}.v7z-bag.kopuk rect{fill:#b7a593}
+.v7z-yuva{position:absolute;transform:translate(-50%,-50%);width:92px;height:104px;border-radius:14px;border:2px dashed rgba(246,236,216,.4);background:rgba(20,14,10,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px;touch-action:manipulation;transition:border-color .2s}
+.v7z-yuva>span{font-size:1.5rem;font-weight:800;opacity:.5}
+.v7z-yuva.dolu,.v7z-kart{border-style:solid;border-color:#c9ad7c;background:var(--kagit);color:var(--murekkep);box-shadow:0 5px 14px rgba(0,0,0,.45)}
+.v7z-yuva.sabit{border-color:var(--altin2);background:#f3e3bd}
+.v7z-yuva.bakilan{border-color:#c8443a;box-shadow:0 0 0 3px rgba(232,120,90,.55)}
+.v7z-yuva img,.v7z-kart img{width:50px;height:50px;border-radius:50%;object-fit:cover}
+.v7z-yuva b,.v7z-kart b{font-size:.8rem;line-height:1.1;text-align:center;white-space:nowrap}
+.v7z-yuva.dustu{animation:v7dus .9s ease-in both;transform-origin:50% 0}
+@keyframes v7dus{0%{transform:translate(-50%,-50%)}40%{transform:translate(-50%,-50%) rotate(-9deg)}100%{transform:translate(-50%,-38%) rotate(-5deg)}}
+.v7z-muhurler{display:flex;gap:3px;margin-top:2px}
+.v7z-muhurler i{width:19px;height:19px;border-radius:50%;border:1.5px dashed rgba(90,60,30,.35);font-style:normal;font-size:.68rem;line-height:16px;text-align:center;color:#fff}
+.v7z-muhurler i.var{background:radial-gradient(circle at 35% 30%,#d9604f,#9b2318);border:1px solid #7d1a10}
+.v7z-muhurler i.yok{border:1.5px solid #8a7a68;color:#6d5e4e;background:#ddd0b8}
+.v7z-tepsi{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:44px;justify-content:center}
+.v7z-kart{width:88px;height:88px;border-radius:14px;border-width:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;touch-action:manipulation}
+.v7z-kart.secili{border-color:#c8443a;transform:translateY(-6px);box-shadow:0 0 0 3px rgba(232,120,90,.55),0 10px 18px rgba(0,0,0,.4)}
+.v7z-panel{margin-top:10px;padding:11px 16px;border-radius:14px;background:rgba(255,255,255,.07);line-height:1.5;min-height:74px}
+.v7z-panel p+p{margin-top:6px}
+.v7z-panel.iyi{background:rgba(62,154,90,.18);min-height:0}
+.v7z-soru{font-family:var(--serif);font-weight:800;font-size:1.12rem;margin-bottom:6px;color:var(--altin2)}
+.v7z-soru i{font-style:normal;font-family:var(--sans);font-size:.78rem;padding:3px 10px;border-radius:999px;background:#9b2318;color:#fff;margin-right:6px;vertical-align:2px}
+.v7z-soz{display:block}
+.v7z-uyari{color:#f4a596}
+.v7z-dugme{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.v7z-dugme .dugme{min-height:46px}
+.v7z-dugme .altin{margin-left:auto}
+.v7z-dugme .evet.secili{background:#9b2318;border-color:#e08a7c}
+.v7z-dugme .hayir.secili{background:#6d5e4e;border-color:#cbb99f}
+@media (max-width:640px){.v7f-satir{grid-template-columns:40px 1fr 34px}.v7f-top{display:none}.v7f-yuz{width:40px;height:40px}.v7z-yuva{width:80px;height:98px}}
+
+/* uzun adlar kartın dışına taşmasın */
+.v7z-yuva b,.v7z-kart b{font-size:.72rem;letter-spacing:-.01em}
+
+/* ---------- TARTI: bu vakada çanta değil, bantlı gri karton kasa (yalnız v7k… kasaları) ---------- */
+.tarti-sahne:has([data-kasa^="v7k"]) .kasa{border-radius:4px;color:#23262b;border-color:#6f757c;background:linear-gradient(180deg,#c3c7cb 0 20px,#a9aeb4 20px)}
+.tarti-sahne:has([data-kasa^="v7k"]) .kasa::before{left:50%;right:auto;top:-2px;width:20px;height:42px;transform:translateX(-50%);background:#d8bd8a;opacity:.9}
+.tarti-sahne:has([data-kasa^="v7k"]) .kasa::after{display:none}
+.v7z-yol{align-self:center;opacity:.75;font-size:.95rem}

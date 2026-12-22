@@ -1,0 +1,55 @@
+/* Vaka 11 eklenti stilleri — "v11_aksam" akşam haritası, "v11_kible" kıble haritası */
+.v11-ust{margin:2px 0 8px;line-height:1.42}
+.v11a,.v11k{-webkit-user-select:none;user-select:none}
+.v11a.bitti .v11-ust{display:none}
+.v11a-kol{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.v11a-kol>button:not(.dugme),.v11k-ince button{width:48px;height:46px;border-radius:12px;background:rgba(255,255,255,.12);color:var(--krem);font-size:1.05rem;touch-action:manipulation;flex:none}
+.v11a-saat{font-family:var(--mono);font-weight:700;font-size:2rem;line-height:1;color:var(--altin2);width:104px;text-align:center;flex:none}
+.v11a-soz{flex:1;min-width:0;font-size:.98rem;line-height:1.28;color:var(--krem);min-height:1.28em}
+.v11a-soz.iyi{color:#9fe3b0;font-weight:700}
+.v11a-kol .dugme{min-height:46px;flex:none}
+.v11a-harita{display:block;width:100%;border-radius:16px;box-shadow:var(--golge);touch-action:none;cursor:ew-resize}
+.v11-ad{font:700 14px var(--sans);paint-order:stroke;stroke-width:3.4px;stroke-linejoin:round}
+.v11-ad.iri{font-size:18px;font-weight:800}
+.v11a-alt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr) minmax(0,.75fr);gap:8px 10px;margin-top:9px}
+.v11a-alt figure{margin:0;min-width:0}
+.v11a-alt figure svg{display:block;width:100%;height:auto}
+.v11-pen{font:700 11.5px var(--sans);fill:#dbe7ee}
+.v11-sar{fill:#ffd98a}
+.v11-hedef{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v11-hedef.tek{grid-template-columns:1fr}
+.v11-hedef>div{display:flex;gap:8px;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:.9rem;line-height:1.28;min-height:58px}
+.v11-hedef span{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);font-weight:800;font-size:.8rem}
+.v11-hedef p{margin:0}
+.v11-hedef b{display:block;color:#9fe3b0;font-family:var(--el);font-size:1.16rem;line-height:1.12;margin-top:2px}
+.v11-hedef .tamam{border-color:#8fe0a5;background:rgba(62,154,90,.2)}
+.v11-hedef .tamam span{background:var(--yesil)}
+.v11-hedef small{font-family:var(--el);font-size:1.05rem;color:var(--krem);opacity:.9;line-height:1.1}
+.v11a+.m-not,.v11k+.m-not{margin-top:8px;padding:.5em .9em}
+/* ---------- kıble ---------- */
+.v11k-iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.v11k-harita{display:block;width:100%;border-radius:16px;box-shadow:var(--golge);touch-action:none;cursor:grab}
+.v11k-b{font:700 10px var(--sans);letter-spacing:.2em;fill:#5d6a55;opacity:.75}
+.v11k-g{font:700 10.5px var(--sans);fill:#33474f;paint-order:stroke;stroke:#f7e9bd;stroke-width:3px}
+.v11k-m{font:800 14px var(--sans);fill:#2a2420;paint-order:stroke;stroke:#fff6da;stroke-width:3.4px;stroke-linejoin:round}
+.v11k-sag{display:flex;flex-direction:column;gap:8px;min-width:0}
+.v11k-sec{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.v11k-sec button{min-height:44px;border-radius:11px;background:rgba(255,255,255,.1);color:var(--krem);font-weight:700;font-size:.86rem;padding:0 2px;touch-action:manipulation}
+.v11k-sec button.secili{background:var(--teal2);box-shadow:0 0 0 2px var(--altin2)}
+.v11k-sec button.yazili::after{content:" ✔";color:#9fe3b0}
+.v11k-orta{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px;align-items:center}
+.v11k-pusula{display:block;width:100%;touch-action:none;cursor:grab}
+.v11k-h{font:800 22px var(--serif);fill:#4a3a18}
+.v11k-yan{display:flex;flex-direction:column;gap:8px;min-width:0}
+.v11k-oku small{display:block;opacity:.8;font-size:.8rem}
+.v11k-oku b{display:block;font-size:1.08rem;line-height:1.2;color:var(--altin2);min-height:2.4em}
+.v11k-ince{display:flex;align-items:center;justify-content:space-between}
+.v11k-ince i{font-style:normal;font-weight:700;opacity:.8}
+.v11k-ac{font-size:.86rem;line-height:1.25;padding-left:34px;position:relative}
+.v11k-ac u{position:absolute;left:0;top:9px;width:26px;border-top:4px dashed #e0604a}
+.v11k-ac small{opacity:.85}
+.v11k-yan .dugme{min-height:46px;padding:.4em .5em}
+@media (max-width:760px){
+  .v11k-iki,.v11-hedef{grid-template-columns:1fr}
+  .v11a-kol{flex-wrap:wrap}.v11a-soz{flex-basis:100%;order:5}
+}
