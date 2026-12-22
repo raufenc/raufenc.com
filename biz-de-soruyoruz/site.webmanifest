@@ -1,0 +1,25 @@
+{
+ "name": "Biz de Soruyoruz",
+ "short_name": "Biz de Soruyoruz",
+ "description": "İnanan insana yıllardır soru soruluyor. Burada ateizme, deizme, agnostisizme, diğer dinlere ve İslâm içi yaklaşımlara, her birinin kendi iddiası üzerinden, kaynağını göstererek soruyoruz.",
+ "lang": "tr",
+ "dir": "ltr",
+ "start_url": "/biz-de-soruyoruz/",
+ "scope": "/biz-de-soruyoruz/",
+ "display": "standalone",
+ "background_color": "#090a0f",
+ "theme_color": "#090a0f",
+ "icons": [
+  {
+   "src": "/biz-de-soruyoruz/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/biz-de-soruyoruz/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

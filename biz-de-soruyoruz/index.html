@@ -1,42 +1,57 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="hazir">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Biz de Soruyoruz</title>
-<meta name="description" content="Bize soruluyor. Biz de soruyoruz. On iki görüşe, kendi iddiası üzerinden, kaynağını göstererek yöneltilmiş sorular: ateizm, deizm, agnostisizm, sekülerlik, felsefe ekolleri, Hristiyanlık, Yahudilik, Budizm, Hinduizm ve İslam içi yaklaşımlar.">
+<title>Biz de Soruyoruz · Bize soruluyor, biz de soruyoruz</title>
+<meta name="description" content="İnanan insana yıllardır soru soruluyor. Burada ateizme, deizme, agnostisizme, diğer dinlere ve İslâm içi yaklaşımlara, her birinin kendi iddiası üzerinden, kaynağını göstererek soruyoruz.">
+<link rel="canonical" href="https://raufenc.com/biz-de-soruyoruz/">
+<meta property="og:site_name" content="Biz de Soruyoruz">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Biz de Soruyoruz: Bize soruluyor. Biz de soruyoruz.">
+<meta property="og:description" content="İnanan insana yıllardır soru soruluyor. Burada ateizme, deizme, agnostisizme, diğer dinlere ve İslâm içi yaklaşımlara, her birinin kendi iddiası üzerinden, kaynağını göstererek soruyoruz.">
+<meta property="og:url" content="https://raufenc.com/biz-de-soruyoruz/">
+<meta property="og:image" content="https://raufenc.com/biz-de-soruyoruz/og.jpg?s=879e5bbb">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Biz de Soruyoruz: Bize soruluyor. Biz de soruyoruz.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#090a0f">
+<link rel="icon" href="/biz-de-soruyoruz/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/biz-de-soruyoruz/ikon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/biz-de-soruyoruz/apple-touch-icon.png">
+<link rel="manifest" href="/biz-de-soruyoruz/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?s=5">
-<script>/* Ziyaret sayacı (lib/sayac.js): #/s/ateist/12 → /biz-de-soruyoruz/s/ateist/12/. Arama kelimeleri ve defter süzgeci sayaca gönderilmez. */window.SAYAC_HASH=1;window.SAYAC_YOL=function(){var m=/^#\/(ara|defter)(\/|$)/.exec(location.hash);if(m)return "/biz-de-soruyoruz/"+m[1]+"/"};</script>
+<link rel="stylesheet" href="/biz-de-soruyoruz/stil.css?s=a82621de">
+<link rel="preload" as="script" href="/biz-de-soruyoruz/veri.js?s=a53a4c80">
+<link rel="preload" as="script" href="/biz-de-soruyoruz/uygulama.js?s=a80bff04">
+<script>/* Görünüm tercihi: boyamadan önce uygulanır. Sayaç (lib/sayac.js): adresin soru işaretinden sonrası (arama kelimesi, süzgeç) sayaca gönderilmez. */
+(function(){var k=document.documentElement;try{var t=localStorage.getItem('bds.tema');if(t)k.dataset.tema=t}catch(e){}
+/* eski biçimli adres (…/#/s/ateist/5): yeni adrese çevrilene dek ana sayfa görünmesin */
+if(location.hash.length>2&&location.hash.indexOf('#/')===0){k.classList.add('bekle');setTimeout(function(){k.classList.remove('bekle')},4000)}})();
+window.SAYAC_YOL=function(){if(location.search)return location.pathname};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function () {
-  try {
-    var t = localStorage.getItem('bds.tema');
-    if (t) document.documentElement.dataset.tema = t;
-  } catch (e) {}
-})();
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Biz de Soruyoruz","alternateName":"Bize soruluyor. Biz de soruyoruz.","url":"https://raufenc.com/biz-de-soruyoruz/","inLanguage":"tr","description":"İnanan insana yıllardır soru soruluyor. Burada ateizme, deizme, agnostisizme, diğer dinlere ve İslâm içi yaklaşımlara, her birinin kendi iddiası üzerinden, kaynağını göstererek soruyoruz.","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://raufenc.com/biz-de-soruyoruz/ara/?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
 </head>
 <body>
 <a class="atla" href="#govde">İçeriğe geç</a>
 <header class="ust">
   <div class="ic ust-ic">
-    <a class="marka" href="#/" aria-label="Biz de Soruyoruz, ana sayfa">
+    <a class="marka" href="/biz-de-soruyoruz/" aria-label="Biz de Soruyoruz, ana sayfa">
       <span class="marka-isaret" aria-hidden="true">?</span>
       <span class="marka-ad">Biz de <em>Soruyoruz</em></span>
     </a>
     <nav class="menu" aria-label="Ana menü">
-      <a href="#/" data-menu="ana">Muhataplar</a>
-      <a href="#/tema" data-menu="tema">Temalar</a>
-      <a href="#/defter" data-menu="defter">Defterim <span class="rozet" data-rozet hidden></span></a>
-      <a href="#/usul" data-menu="usul">Usul</a>
+      <a href="/biz-de-soruyoruz/" data-menu="ana" aria-current="page">Muhataplar</a>
+      <a href="/biz-de-soruyoruz/tema/" data-menu="tema">Temalar</a>
+      <a href="/biz-de-soruyoruz/defter/" data-menu="defter">Defterim <span class="rozet" data-rozet hidden></span></a>
+      <a href="/biz-de-soruyoruz/usul/" data-menu="usul">Usul</a>
     </nav>
-    <button class="ara-dugme" type="button" data-eylem="palet" aria-label="Sorularda ara">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>Soru ara</span><kbd>/</kbd>
+    <button class="ara-dugme" type="button" data-eylem="palet" aria-label="Sorularda ara" aria-haspopup="dialog">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>Soru ara</span><kbd aria-hidden="true">/</kbd>
     </button>
     <button class="tema-dugme" type="button" data-eylem="tema" aria-label="Açık ve koyu görünüm arasında geç">
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
@@ -44,20 +59,17 @@
   </div>
 </header>
 
-<main id="govde" tabindex="-1"></main>
+<main id="govde" tabindex="-1"><section class="sahne"><div class="sahne-isik" aria-hidden="true"></div><div class="ic sahne-ic"><div class="sahne-sol"><p class="hap"><i></i>848 soru · 12 muhatap</p><h1>Bize soruluyor.<br><em>Biz de soruyoruz.</em></h1><p class="giris">İnanan insana yıllardır soru soruluyor. Soru sormak tek taraflı bir hak değil. Burada her görüşe, kendi iddiası üzerinden, kaynağını göstererek soruyoruz. Oku, tart, cevabını yaz.</p><div class="eylemler"><a class="dugme dolu buyuk" href="#muhataplar">Muhatabını seç →</a><a class="dugme buyuk" href="/biz-de-soruyoruz/usul/">Nasıl soruyoruz?</a></div><div class="sayilar"><div><b>848</b><span>soru</span></div><div><b>12</b><span>muhatap</span></div><div><b>121</b><span>bölüm</span></div><div><b>232</b><span>kaynak</span></div></div></div><div class="deste" id="deste"></div></div></section><div class="ic"><div class="bolum-baslik" id="muhataplar"><h2>Kime soralım?</h2></div><div class="kapilar" id="kapilar"><a class="kapi" href="/biz-de-soruyoruz/ateist/" data-g="gorus" style="--v:#ff5a3c;--i:0"><div class="kapi-ust"><span class="kapi-no">01</span><span class="kapi-oran">11 bölüm</span></div><h3>Ateiste Sorular</h3><div class="kapi-degisen"><p class="kapi-tanim">Bir Yaratan’ın var olmadığını savunan görüşe; akıldan bilince, ahlaktan peygamberliğe on bir başlıkta sorular.</p></div><div class="kapi-alt"><b>54</b><span>soru · 40 kaynak</span><span class="ok" aria-hidden="true">→</span></div></a><a class="kapi" href="/biz-de-soruyoruz/deist/" data-g="gorus" style="--v:#ffb020;--i:1"><div class="kapi-ust"><span class="kapi-no">02</span><span class="kapi-oran">10 bölüm</span></div><h3>Deiste Sorular</h3><div class="kapi-degisen"><p class="kapi-tanim">Yaratan’ı kabul eden, vahyi ve peygamberliği kabul etmeyen görüşe sorular.</p></div><div class="kapi-alt"><b>83</b><span>soru · 32 kaynak</span><span class="ok" aria-hidden="true">→</span></div></a><a class="kapi" href="/biz-de-soruyoruz/agnostik/" data-g="gorus" style="--v:#19c8bc;--i:2"><div class="kapi-ust"><span class="kapi-no">03</span><span class="kapi-oran">10 bölüm</span></div><h3>Agnostiğe Sorular</h3><div class="kapi-degisen"><p class="kapi-tanim">Yaratan’ın var olup olmadığının bilinemeyeceğini ya da henüz bilinmediğini savunan görüşe sorular. Her sorunun bir takip sorusu var.</p></div><div class="kapi-alt"><b>71</b><span>soru · 36 kaynak</span><span class="ok" aria-hidden="true">→</span></div></a><a class="kapi" href="/biz-de-soruyoruz/sekuler/" data-g="gorus" style="--v:#93a4c8;--i:3"><div class="kapi-ust"><span class="kapi-no">04</span><span class="kapi-oran">9 bölüm</span></div><h3>Sekülere Sorular</h3><div class="kapi-degisen"><p class="kapi-tanim">Dinin kamusal hayatı, hukuku ve ahlakı belirlememesi gerektiğini savunan görüşe sorular.</p></div><div class="kapi-alt"><b>56</b><span>soru</span><span class="ok" aria-hidden="true">→</span></div></a><a class="kapi" href="/biz-de-soruyoruz/filozof/" data-g="gorus" style="--v:#8f73ff;--i:4"><div class="kapi-ust"><span class="kapi-no">05</span><span class="kapi-oran">11 bölüm</span></div><h3>Filozofa Sorular</h3><div class="kapi-degisen"><p class="kapi-tanim">İdealizmden pragmatizme on bir felsefe ekolüne, her birinin kendi iddiası üzerinden sorular.</p></div><div class="kapi-alt"><b>52</b><span>soru</span><span class="ok" aria-hidden="true">→</span></div></a><a class="kapi" href="/biz-de-soruyoruz/hristiyan/" data-g="din" style="--v:#cf5cf0;--i:5"><div class="kapi-ust"><span class="kapi-no">06</span><span class="kapi-oran">9 bölüm</span></div><h3>Hristiyanlığa Sorular</h3><div class="kapi-degisen"><p class="kapi-tanim">Metin tarihi, teslis, kristoloji, kefaret ve aslî günah öğretisi üzerine sorular.</p></div><div class="kapi-alt"><b>86</b><span>soru · 35 kaynak</span><span class="ok" aria-hidden="true">→</span></div></a><a class="kapi" href="/biz-de-soruyoruz/yahudi/" data-g="din" style="--v:#5b86ff;--i:6"><div class="kapi-ust"><span class="kapi-no">07</span><span class="kapi-oran">9 bölüm</span></div><h3>Yahudiliğe Sorular</h3><div class="kapi-degisen"><p class="kapi-tanim">Vahiy ve kanon, sözlü gelenek, ahit, peygamberlik ve Mesih öğretisi üzerine sorular.</p></div><div class="kapi-alt"><b>45</b><span>soru · 24 kaynak</span><span class="ok" aria-hidden="true">→</span></div></a><a class="kapi" href="/biz-de-soruyoruz/budist/" data-g="din" style="--v:#ff8a1f;--i:7"><div class="kapi-ust"><span class="kapi-no">08</span><span class="kapi-oran">11 bölüm</span></div><h3>Budizme Sorular</h3><div class="kapi-degisen"><p class="kapi-tanim">Benliksizlik, karma, nirvana ve boşluk öğretileri üzerine sorular. Her soruda hangi Budist çizgiye yöneltildiği belirtilir.</p></div><div class="kapi-alt"><b>64</b><span>soru · 37 kaynak</span><span class="ok" aria-hidden="true">→</span></div></a><a class="kapi" href="/biz-de-soruyoruz/hindu/" data-g="din" style="--v:#ff4f93;--i:8"><div class="kapi-ust"><span class="kapi-no">09</span><span class="kapi-oran">11 bölüm</span></div><h3>Hinduizme Sorular</h3><div class="kapi-degisen"><p class="kapi-tanim">Veda otoritesi, Brahman, karma ve tenasüh, dharma ve kast üzerine sorular.</p></div><div class="kapi-alt"><b>63</b><span>soru · 28 kaynak</span><span class="ok" aria-hidden="true">→</span></div></a><a class="kapi" href="/biz-de-soruyoruz/modernist/" data-g="islam" style="--v:#2fcf7c;--i:9"><div class="kapi-ust"><span class="kapi-no">10</span><span class="kapi-oran">10 bölüm</span></div><h3>Moderniste Sorular</h3><div class="kapi-degisen"><p class="kapi-tanim">Dinî hükümleri tarihsel bağlama göre yeniden yorumlamayı savunan yaklaşıma sorular.</p></div><div class="kapi-alt"><b>97</b><span>soru</span><span class="ok" aria-hidden="true">→</span></div></a><a class="kapi" href="/biz-de-soruyoruz/vehhabi/" data-g="islam" style="--v:#a8cf3a;--i:10"><div class="kapi-ust"><span class="kapi-no">11</span><span class="kapi-oran">10 bölüm</span></div><h3>Vehhabiye Sorular</h3><div class="kapi-degisen"><p class="kapi-tanim">Sıfatlar, tevessül, bid’at, mezhep ve tekfir konularındaki Vehhabî-Selefî yaklaşıma sorular.</p></div><div class="kapi-alt"><b>95</b><span>soru</span><span class="ok" aria-hidden="true">→</span></div></a><a class="kapi" href="/biz-de-soruyoruz/sia/" data-g="islam" style="--v:#2eaaf2;--i:11"><div class="kapi-ust"><span class="kapi-no">12</span><span class="kapi-oran">10 bölüm</span></div><h3>Şiaya Sorular</h3><div class="kapi-degisen"><p class="kapi-tanim">İmâmet, Eshâb-⁠ı kirâm, rivayet ve usul konularındaki İmâmiyye Şiîliği yaklaşımına sorular.</p></div><div class="kapi-alt"><b>82</b><span>soru</span><span class="ok" aria-hidden="true">→</span></div></a></div><div class="bolum-baslik"><h2>Aynı mesele,<br>ayrı muhatap</h2><p>Bir mesele seç. Aynı konu farklı görüşlere nasıl soruluyor, yan yana gör.</p></div><div class="tema-serit" style="margin-bottom:70px"><a class="tema-kart" href="/biz-de-soruyoruz/tema/yontem/"><b>Bilgi ve Yöntem</b><span>Neyi, neye dayanarak bilebiliriz?</span><span class="kucuk-not">41 soru · Ateist, Deist, Agnostik, Budizm, Hinduizm</span><small aria-hidden="true"><i style="background:#ff5a3c"></i><i style="background:#ffb020"></i><i style="background:#19c8bc"></i><i style="background:#ff8a1f"></i><i style="background:#ff4f93"></i></small></a><a class="tema-kart" href="/biz-de-soruyoruz/tema/varlik/"><b>Varlık ve Başlangıç</b><span>Kâinat neden var, nasıl başladı?</span><span class="kucuk-not">25 soru · Ateist, Agnostik</span><small aria-hidden="true"><i style="background:#ff5a3c"></i><i style="background:#19c8bc"></i></small></a><a class="tema-kart" href="/biz-de-soruyoruz/tema/duzen/"><b>Hassas Ölçüler</b><span>Kâinattaki düzen neyi gösterir?</span><span class="kucuk-not">11 soru · Ateist, Agnostik</span><small aria-hidden="true"><i style="background:#ff5a3c"></i><i style="background:#19c8bc"></i></small></a><a class="tema-kart" href="/biz-de-soruyoruz/tema/bilinc/"><b>Bilinç ve Benlik</b><span>“Ben” dediğimiz şey nedir?</span><span class="kucuk-not">28 soru · Ateist, Agnostik, Budizm, Hinduizm</span><small aria-hidden="true"><i style="background:#ff5a3c"></i><i style="background:#19c8bc"></i><i style="background:#ff8a1f"></i><i style="background:#ff4f93"></i></small></a><a class="tema-kart" href="/biz-de-soruyoruz/tema/ahlak/"><b>Ahlak</b><span>İyi ile kötüyü ayıran ölçü nereden gelir?</span><span class="kucuk-not">27 soru · Ateist, Deist, Agnostik, Seküler</span><small aria-hidden="true"><i style="background:#ff5a3c"></i><i style="background:#ffb020"></i><i style="background:#19c8bc"></i><i style="background:#93a4c8"></i></small></a><a class="tema-kart" href="/biz-de-soruyoruz/tema/hikmet/"><b>Hikmet ve Ahiret</b><span>Bu dünyada görülmeyen adalet nerede görülecek?</span><span class="kucuk-not">8 soru · Deist, Agnostik</span><small aria-hidden="true"><i style="background:#ffb020"></i><i style="background:#19c8bc"></i></small></a><a class="tema-kart" href="/biz-de-soruyoruz/tema/tanri/"><b>Tanrı Tasavvuru</b><span>Nasıl bir Tanrı’dan söz ediyoruz?</span><span class="kucuk-not">38 soru · Deist, Hristiyanlık, Budizm, Hinduizm</span><small aria-hidden="true"><i style="background:#ffb020"></i><i style="background:#cf5cf0"></i><i style="background:#ff8a1f"></i><i style="background:#ff4f93"></i></small></a><a class="tema-kart" href="/biz-de-soruyoruz/tema/vahiy/"><b>Vahiy ve Peygamberlik</b><span>Yaratan insana seslenir mi?</span><span class="kucuk-not">23 soru · Deist, Yahudilik</span><small aria-hidden="true"><i style="background:#ffb020"></i><i style="background:#5b86ff"></i></small></a><a class="tema-kart" href="/biz-de-soruyoruz/tema/mucize/"><b>Mucize ve Haber</b><span>Güvenilir haber neye delil olur?</span><span class="kucuk-not">15 soru · Ateist, Deist, Agnostik</span><small aria-hidden="true"><i style="background:#ff5a3c"></i><i style="background:#ffb020"></i><i style="background:#19c8bc"></i></small></a><a class="tema-kart" href="/biz-de-soruyoruz/tema/metin/"><b>Kutsal Metin ve Tarih</b><span>Eldeki metin nereden geliyor, nasıl korundu?</span><span class="kucuk-not">54 soru · Hristiyanlık, Yahudilik, Budizm, Hinduizm</span><small aria-hidden="true"><i style="background:#cf5cf0"></i><i style="background:#5b86ff"></i><i style="background:#ff8a1f"></i><i style="background:#ff4f93"></i></small></a><a class="tema-kart" href="/biz-de-soruyoruz/tema/anlam/"><b>Anlam ve Hayat</b><span>Bu görüşle hayat nasıl anlam kazanır?</span><span class="kucuk-not">24 soru · Ateist, Deist, Agnostik, Seküler</span><small aria-hidden="true"><i style="background:#ff5a3c"></i><i style="background:#ffb020"></i><i style="background:#19c8bc"></i><i style="background:#93a4c8"></i></small></a><a class="tema-kart" href="/biz-de-soruyoruz/tema/kelam/"><b>Kelâm Açısından</b><span>Kelâm geleneği bu görüşe ne sorar?</span><span class="kucuk-not">29 soru · Agnostik, Hristiyanlık, Yahudilik, Budizm, Hinduizm</span><small aria-hidden="true"><i style="background:#19c8bc"></i><i style="background:#cf5cf0"></i><i style="background:#5b86ff"></i><i style="background:#ff8a1f"></i><i style="background:#ff4f93"></i></small></a><a class="tema-kart" href="/biz-de-soruyoruz/tema/sunnet/"><b>Sünnet ve Rivayet</b><span>Sünnet ve rivayet nasıl delil olur?</span><span class="kucuk-not">30 soru · Modernist, Vehhabi, Şia</span><small aria-hidden="true"><i style="background:#2fcf7c"></i><i style="background:#a8cf3a"></i><i style="background:#2eaaf2"></i></small></a><a class="tema-kart" href="/biz-de-soruyoruz/tema/gelenek/"><b>İcmâ ve Mezhep</b><span>Ümmetin ilim geleneği ne kadar bağlayıcıdır?</span><span class="kucuk-not">20 soru · Modernist, Vehhabi</span><small aria-hidden="true"><i style="background:#2fcf7c"></i><i style="background:#a8cf3a"></i></small></a></div></div></main>
 
 <footer class="alt">
-  <div class="ic alt-ic">
-    <p><strong>Biz de Soruyoruz.</strong> İşaretlerin ve yazdığın cevaplar yalnızca bu cihazda saklanır; hiçbir yere gönderilmez.</p>
-    <p class="soluk" id="alt-not"></p>
-  </div>
+  <div class="ic alt-ic"><p><strong>Biz de Soruyoruz.</strong> Sorular bir görüşe yöneltilir; bir kişiye ya da topluluğa değil.</p><p class="soluk">Ateist, deist, agnostik, Hristiyanlık, Yahudilik, Budizm ve Hinduizm soruları Mart 2026 tarihli kaynaklı listelerden alındı. Aralık 2026’da tek tek okunup sadeleştirildi; tekrarlar ve aynı mantıkla İslâm inancına da yöneltilebilecek sorular çıkarıldı, az sayıda yeni soru eklendi. Filozof, modernist, Vehhabi, Şia ve seküler soruları Aralık 2026’da Usul sayfasındaki ölçülere göre yazıldı.</p><p class="alt-bag"><a href="/biz-de-soruyoruz/usul/">Usul ve kaynaklar</a><a href="/biz-de-soruyoruz/tema/">Temalar</a><a href="/biz-de-soruyoruz/defter/">Defterim</a><a href="https://raufenc.com/">raufenc.com</a></p></div>
 </footer>
 
 <nav class="alt-menu" aria-label="Alt menü">
-  <a href="#/" data-menu="ana"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg>Muhataplar</a>
-  <a href="#/tema" data-menu="tema"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="7" height="16" rx="2"/><rect x="13.5" y="4" width="7" height="16" rx="2"/></svg>Temalar</a>
-  <button type="button" data-eylem="palet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>Ara</button>
-  <a href="#/defter" data-menu="defter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h11a2 2 0 0 1 2 2v15l-7.5-4-7.5 4v-15a2 2 0 0 1 2-2z"/></svg>Defterim<span class="rozet" data-rozet hidden></span></a>
+  <a href="/biz-de-soruyoruz/" data-menu="ana" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg>Muhataplar</a>
+  <a href="/biz-de-soruyoruz/tema/" data-menu="tema"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="7" height="16" rx="2"/><rect x="13.5" y="4" width="7" height="16" rx="2"/></svg>Temalar</a>
+  <button type="button" data-eylem="palet" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>Ara</button>
+  <a href="/biz-de-soruyoruz/defter/" data-menu="defter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h11a2 2 0 0 1 2 2v15l-7.5-4-7.5 4v-15a2 2 0 0 1 2-2z"/></svg>Defterim<span class="rozet" data-rozet hidden></span></a>
 </nav>
 
 <div class="palet" id="palet" hidden>
@@ -72,9 +84,9 @@
 </div>
 
 <div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+<div class="gorunmez" id="duyuru" aria-live="polite" aria-atomic="true"></div>
 
-<noscript><p style="padding:2rem">Bu site soruları göstermek için JavaScript kullanır.</p></noscript>
-<script src="veri.js?s=5"></script>
-<script src="uygulama.js?s=5"></script>
+<script src="/biz-de-soruyoruz/veri.js?s=a53a4c80"></script>
+<script src="/biz-de-soruyoruz/uygulama.js?s=a80bff04"></script>
 </body>
 </html>
