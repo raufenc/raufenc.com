@@ -16,6 +16,7 @@ const API_METHODS = {
   '/api/arge-bildirim': ['POST', 'OPTIONS'],
   '/api/iletisim': ['POST', 'OPTIONS'],
   '/api/surum': ['GET', 'HEAD'],
+  '/api/mor-agac': ['GET', 'POST'],
 };
 const PUBLIC_METHODS = ['GET', 'HEAD', 'OPTIONS'];
 const SCANNER_PATHS = [
