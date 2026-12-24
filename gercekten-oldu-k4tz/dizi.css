@@ -55,3 +55,76 @@ details{margin-top:28px;font-size:.92rem;color:#c6c9ca;max-width:74ch}details .n
 @media (min-aspect-ratio:3/2){#film .dolu,.kay>.dolu{object-position:50% 25%}}
 @media (max-width:760px){#son::before{background:rgba(0,0,0,.62)}.dev.para span{display:block}.dev.para{font-size:clamp(3rem,16vw,6rem)}.ik,.uz{grid-template-columns:1fr}.oy{padding-top:66px}.or{gap:14px}.uc{grid-template-columns:1fr;gap:18px}#film .alty{bottom:17vh}.dolu{object-position:var(--op,50%) 50%}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+
+/* ---- ikinci aşama: kara oda biter, beyaz kâğıt açılır. Basılı söz siyah, öğrencinin sözü mavi tükenmez ---- */
+@font-face{font-family:Kalem;src:url(font/kalem.woff) format("woff");font-weight:700;font-display:block}
+#film .alty.giz{opacity:0}
+.kagit{--mur:#16181b;--kal:#1c3f9f;background:#efeae0 center/cover no-repeat;color:var(--mur);overflow-y:auto;overflow-x:hidden}
+.kagit::before{content:"";position:fixed;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none}.kagit.yak::before{animation:yak 1.4s ease-out both}
+@keyframes yak{0%{opacity:1}22%{opacity:.3}36%{opacity:.66}100%{opacity:0}}
+.kagit :focus-visible{outline-color:var(--mur)}
+.kagit .ic{position:relative;z-index:2;min-height:100%;width:min(1320px,100%);margin:0 auto;padding:84px max(22px,5vw) max(34px,6vh);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,76px);align-items:start;align-content:center}
+.kagit h2{font-size:clamp(2.1rem,5vw,4.4rem)}.kagit p{color:inherit}
+.cum{max-width:none!important;margin:clamp(16px,3vh,30px) 0 0!important;font-size:clamp(1.5rem,2.75vw,2.5rem)!important;line-height:1.24;letter-spacing:-.03em;font-weight:600}
+.bos{display:inline-block;width:min(8.5em,70%);height:.95em;border-bottom:3px dotted var(--kal);vertical-align:-.12em;animation:bos 1.6s ease-in-out infinite alternate}@keyframes bos{to{border-color:transparent}}
+.ely{font-family:Kalem,cursive;font-weight:700;font-size:1.24em;line-height:.95;letter-spacing:0;color:var(--kal);text-decoration:none}
+.w{position:relative;display:inline-block}.yaz .w{animation:yaz .4s calc(var(--i)*.24s) both linear}
+@keyframes yaz{from{clip-path:inset(-40% 100% -40% -20%)}to{clip-path:inset(-40% -30% -40% -20%)}}
+del{text-decoration:none;color:rgba(22,24,27,.42)}del.ely{color:rgba(28,63,159,.4)}del .w::after{content:"";position:absolute;left:-.05em;right:-.3em;top:52%;height:.12em;border-radius:50% 40% 60% 50%/90% 60% 80% 70%;background:var(--kal);transform:rotate(-1.3deg) scaleX(0);transform-origin:0 50%}
+del .w:nth-child(even)::after{transform:rotate(1.1deg) scaleX(0)}del .w:last-child::after{right:-.08em}
+del.on .w::after{transform:rotate(-1.3deg);transition:transform .2s calc(var(--i)*.13s) linear}del.on .w:nth-child(even)::after{transform:rotate(1.1deg)}
+.msj{font-size:clamp(1.08rem,1.6vw,1.35rem)!important;max-width:44ch!important;margin-top:clamp(18px,3vh,30px)!important}
+.is{min-height:11.5rem}.is>*{animation:gel .35s ease-out both}
+.cipler[inert]{opacity:.32}.etk{display:block;line-height:1.02}.etk .ely{display:inline-block;font-size:1.14rem;margin:4px .8em 0 0}
+.cipler{transition:opacity .3s;display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.cipler .d{margin-top:0}
+.cip{border:0;border-radius:2px;background:#fffdf7;color:var(--kal);font:700 clamp(1.4rem,2.1vw,1.85rem)/1 Kalem,cursive;padding:15px 20px 14px;box-shadow:0 1px 1px rgba(60,44,16,.22),0 8px 20px rgba(60,44,16,.16);transform:rotate(-.7deg);transition:transform .15s}.cip:nth-child(even){transform:rotate(.6deg)}.cip:hover{transform:translateY(-3px)}
+.kn.cip{background:none;box-shadow:inset 0 0 0 2px rgba(28,63,159,.4)}
+.kagit .d{background:var(--mur);color:#fff}.kagit .d:hover:not(:disabled){background:#000}.kagit .d.a{background:rgba(22,24,27,.1);color:var(--mur)}.kagit .d.a:hover{background:rgba(22,24,27,.18)}
+.yl{border:0;background:none;padding:12px 8px;text-decoration:underline;text-underline-offset:4px;color:inherit;opacity:.75}
+.ken{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;max-width:640px}.ken .d{margin:0}.ken input{flex:1 1 260px;min-width:0;border:0;border-bottom:3px solid var(--kal);border-radius:0;background:rgba(255,255,255,.62);color:#1c3f9f;font:700 1.75rem/1.2 Kalem,cursive;padding:10px 12px;outline-offset:2px}.ken input::placeholder{color:rgba(28,63,159,.5)}
+.golge .ken input{background:#fffdf7}
+/* iki kapının fotoğrafı: kural tutmazsa polis durur, tutarsa silinir */
+.fot{display:grid;gap:clamp(16px,3vh,30px);justify-items:center}.ft{margin:0;width:min(100%,400px,42vh);background:#fffefb;padding:9px 9px 8px;box-shadow:0 1px 2px rgba(50,36,10,.3),0 16px 38px rgba(50,36,10,.26);transform:rotate(-1.6deg)}.ft.iki{transform:rotate(1.3deg)}
+.fg{position:relative;aspect-ratio:3/2;overflow:hidden;background:#111}.fg i{position:absolute;inset:0;background-size:cover;background-position:center}.fg .b{opacity:0;transition:opacity 1.5s ease-in-out .35s}.ft.iki .b{transition-delay:.95s}.fot.iyi .b{opacity:1}
+.ft figcaption{padding-top:7px;font-size:.92rem;font-weight:600;color:#2a2c30}
+.sars .fg{animation:vur .95s linear}.sars .ft.iki .fg{animation-delay:.04s}@keyframes vur{0%,26%,44%,56%,74%,82%,100%{transform:none}30%,60%,85%{transform:translate(2px,-3px) scale(1.012)}}
+/* itiraz */
+.serit{align-self:flex-start;background:#f3eee3;color:#16181b;--kal:#1c3f9f;padding:12px 18px;max-width:min(760px,100%);margin:0 0 22px;font-weight:600;font-size:clamp(1rem,1.35vw,1.18rem);line-height:1.3;letter-spacing:-.01em;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:rotate(-.5deg)}
+#itiraz .sec{margin-top:22px}#itiraz small{opacity:.85}#itiraz .msj{color:#fff;margin:0!important}
+.bdl{max-width:none!important;font-size:clamp(1.15rem,1.9vw,1.6rem)!important}.bdl span:first-child{font-weight:600}.bdl b{margin-left:.35em}
+.rz{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:16px;font-weight:600;font-size:clamp(1.15rem,1.9vw,1.6rem)}.rz textarea{flex:1 1 270px;min-width:0;max-width:600px;border:0;resize:none;overflow:hidden;display:block;border-bottom:3px dotted var(--kal);border-radius:0;background:none;color:var(--kal);font:700 1.24em/1.15 Kalem,cursive;padding:2px 2px 0;outline:none}.rz textarea:focus{border-bottom-style:solid}.rz textarea::placeholder{font:500 .78em/1.5 Mona,sans-serif;color:rgba(22,24,27,.5);opacity:1}.imzala{opacity:0;transition:opacity .6s}.imzala.g{opacity:1}.rz.eks textarea{animation:sal .4s}@keyframes sal{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.imz{position:relative;margin-top:24px;width:min(520px,100%);border-bottom:2px solid var(--mur)}.imz canvas{display:block;width:100%;height:132px;touch-action:none;cursor:crosshair;background:rgba(255,255,255,.45)}.imz span{position:absolute;left:12px;bottom:8px;font-size:.95rem;opacity:.62;pointer-events:none}
+.kagit .sr{align-items:center}
+/* bedeli ödeyen: bekleyen anne, kapısı yine çalınan kadın ya da henüz tanınmayan biri (boş kare) */
+.fot{position:relative}.fot.k-kapi .ft.iki .b{animation:geri 2.4s 1.5s ease-in-out both}@keyframes geri{from{opacity:1}to{opacity:0}}.izli .fot.k-kapi .ft.iki .b{animation:none;opacity:0}
+.ft.uclu{position:absolute;right:-26px;bottom:-34px;width:min(56%,236px);transform:rotate(-4deg);z-index:2;animation:dus .7s 1.5s cubic-bezier(.2,.9,.3,1) both}@keyframes dus{from{opacity:0;transform:rotate(3deg) translateY(-46px) scale(1.1)}to{opacity:1;transform:rotate(-4deg)}}.izli .ft.uclu{animation:none}
+.ft.uclu .fg i{background-position:44% 50%}.fot.k-bos .uclu .fg{background:#d9d4c8}
+/* iz: anlatıcının cümlesi, altında öğrencinin kendi sözü */
+.izli{align-items:start!important}.izli .fot{position:sticky;top:96px}
+.sat{opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s}.sat.g{opacity:1;transform:none}.sat+.sat{margin-top:clamp(18px,3.2vh,32px)}
+.sat>p:first-child{margin:0;font-size:clamp(1.02rem,1.4vw,1.2rem);max-width:none;opacity:.72}.sat .cum{margin-top:4px!important;font-size:clamp(1.3rem,2.05vw,1.9rem)!important}span.im{height:auto!important;display:inline-block;border-bottom:2px solid;padding:0 .5em}.im{height:2.5em;max-width:min(300px,60%);vertical-align:middle;margin-left:.4em}
+.kagit h2.sat{font-size:clamp(2.5rem,6vw,5.2rem)}
+.krs>.msj{margin:0!important;max-width:none!important;opacity:.72}.krs>.cum{margin-top:6px!important;font-size:clamp(1.5rem,2.75vw,2.5rem)!important}.krs>p.msj.sat{margin-top:clamp(24px,4.4vh,44px)!important;opacity:0}.krs>p.msj.sat.g{opacity:.72}.krs>div.sat{margin-top:clamp(26px,5vh,50px)}.krs .sr{margin-top:16px}
+.kalk .ft{animation:kalk 2.5s ease-in-out}.kalk .ft.iki{animation-delay:.35s}@keyframes kalk{0%,100%{scale:1}28%,72%{scale:1.08}}.yz{transition:opacity .5s}.yz.geri{opacity:.22}
+.nt{background:none;border:0;padding:0 8px;min-height:48px;color:inherit;font:500 1rem/1.2 Mona,sans-serif;text-decoration:underline;text-underline-offset:4px;opacity:.72;cursor:pointer}.nt:hover{opacity:1}.ntl{scroll-margin-top:90px}
+.kagit details{color:#33363b}.kagit details a{color:inherit}.kagit .uc p{color:inherit}.kagit .not{color:inherit!important}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+ .kagit .ic{grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;gap:22px;padding-top:70px}
+ .fot{order:-1;grid-template-columns:1fr 1fr;gap:12px}.ft{padding:6px 6px 5px}.ft figcaption{font-size:.8rem;padding-top:5px}.etk .ely{font-size:1rem;margin:2px .6em 0 0}.imz{margin-top:18px}.imz canvas{height:104px}
+ .fot.k-anne,.fot.k-bos{grid-template-columns:1fr 1fr 1fr;gap:9px}.ft.uclu{position:static;width:100%}.izli .fot{position:static}.is{min-height:0}.cip{padding:14px 16px 13px}
+}
+
+/* ---- her bölümde öğrencinin eliyle yaptığı iş (son.js) ---- */
+.elis .msj{margin-top:clamp(14px,2.4vh,24px)!important;min-height:2.7em}.elis .d{margin-top:16px}.elis .cipler .d{margin-top:0}
+.cip:disabled{opacity:.38;text-decoration:line-through;box-shadow:none}.cip[aria-pressed=true]{background:var(--kal);color:#fffdf7}
+.cip.isl[aria-pressed=false]{background:none;box-shadow:inset 0 0 0 2px rgba(28,63,159,.28);opacity:.6;text-decoration:line-through}
+.kol{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;font-weight:600;margin-top:8px}.elis input[type=range]{width:100%;height:44px;accent-color:var(--kal);cursor:pointer}
+.uclu3{list-style:none;margin:10px 0 0;padding:0;font-size:1.05rem}.uclu3 li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid rgba(22,24,27,.16)}.uclu3 b{white-space:nowrap}.uclu3 .az{color:#a3261b}.uclu3 .cok{color:#8a5a00}.elis .kp{min-height:1.4em}
+.dosya{margin-top:12px}.ds{display:flex;align-items:center;gap:10px;min-height:56px;border-top:1px solid rgba(22,24,27,.16);font-weight:600}.ds span{flex:1}.ds em{font:700 1.45rem/1 Kalem,cursive;color:var(--kal)}.ds button,.etl button{border:0;border-radius:6px;background:rgba(22,24,27,.1);color:inherit;font-weight:600;font-size:1rem;min-height:44px;padding:0 16px}.ds button:disabled{opacity:.45}.ds button:hover:not(:disabled),.etl button:hover{background:rgba(22,24,27,.18)}
+.bsv{margin-top:14px;background:#fffdf7;padding:18px 20px;box-shadow:0 1px 1px rgba(60,44,16,.22),0 8px 20px rgba(60,44,16,.16)}.bsv p{margin:0 0 12px;max-width:none}.bsv label{display:block;font-weight:600}.bsv strong{display:block;font-size:1.5rem;letter-spacing:-.02em;color:#1d6b3a}.bsv strong.red{color:#a3261b}
+.tlf{margin-top:14px;background:#111418;color:#fff;border-radius:22px;padding:26px 24px 24px;max-width:420px;text-align:center}.tlf .msj{margin:0!important;font-size:1.5rem!important;font-weight:600;color:#fff}.kagit .tlf .d{background:#c22a1f}.kagit .tlf .d:hover{background:#a32018}
+.tut{position:relative;overflow:hidden;display:block;width:min(420px,100%);min-height:92px;margin-top:14px;border:0;border-radius:14px;background:rgba(22,24,27,.14);color:var(--mur);font-weight:700;font-size:1.25rem;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.tut i{position:absolute;inset:0 auto 0 0;width:0;background:rgba(28,63,159,.32)}.tut span{position:relative}
+.etl>div{padding:12px 0;border-top:1px solid rgba(22,24,27,.16)}.etl p{margin:0 0 8px;max-width:none;font-weight:600}.etl button{margin:0 8px 6px 0}.etl button[aria-pressed=true]{background:var(--kal);color:#fff}
+.blon{display:inline-block;margin-top:14px;background:#1c3f9f;color:#fff;border-radius:20px 20px 20px 5px;padding:14px 18px;font-weight:500;font-size:1.2rem;max-width:34ch;overflow-wrap:anywhere}
+.fot.k-kapi .ft.uclu{display:none}.nt.bs{text-decoration:none}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){.elis .msj{min-height:0}.ic:has(.elis) .fot,.ic:has(.elis) h2{display:none}.elis .d,.is .d{scroll-margin-bottom:22px}.uclu3{font-size:1rem}.bsv{padding:14px 16px}}
