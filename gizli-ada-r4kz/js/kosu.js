@@ -189,9 +189,9 @@
     let tekrarIste = null; A.tikla(tekrarDugme, () => { if (tekrarIste) tekrarIste(); });
     await k.araYol(1.0);
     // uyarlamalı: iki tam doğru üst basamağa çıkarır, iki yanlış bir alta indirir; her doğruda koşu hızlanır
-    const HAVUZ = { 1: ["y1", "y2", "y3", "y4"], 2: ["y5", "y6", "y7", "y8"], 3: ["y9", "y10"], 4: ["y11", "y12", "y13"], 5: ["y14", "y15", "y16"] };
+    const HAVUZ = { 1: ["y1", "y2", "y3", "y4"], 2: ["y5", "y6", "y7", "y8"], 3: ["y9", "y10"], 4: ["y11", "y12", "y13"], 5: ["y14", "y15", "y16"], 6: ["y17", "y18", "y19"], 7: ["y20", "y21", "y22"] }, EN = 7;
     const kayitli = A.Durum.v.rota || 0, kullanilan = {};
-    let duzey = prm.uyarla ? Math.max(1, Math.min(5, kayitli ? kayitli - 1 : 2)) : 0, ust = 0, alt = 0, enYuksek = 0;
+    let duzey = prm.uyarla ? Math.max(1, Math.min(EN, kayitli ? kayitli - 1 : 2)) : 0, ust = 0, alt = 0, enYuksek = 0;
     const sec = (d) => { const h = HAVUZ[d], bos = h.filter((x) => !kullanilan[x]); const id = (bos.length ? bos : h)[A.rast((bos.length ? bos : h).length)]; kullanilan[id] = 1; return id; };
     const adet = prm.uyarla ? (prm.adet || 8) : prm.liste.length;
     for (let no = 0; no < adet; no++) {
@@ -214,7 +214,7 @@
       olaylar.push({ id, adim: y.sira.length, tur: y.tur || "sira", beklenen: y.sira.join(">"), secilen: secilen.join(">"), tam: tam ? 1 : 0, dogruAdim: dogruS, yasakSecildi: y.yasak && secilen.includes(y.yasak) ? 1 : 0, tekrar, ses: sesVar ? 1 : 0, duzey: buDuzey, hiz: buHiz, ms: A.simdi() - t0, degisim: r.reduce((a, x) => a + x.degisim.length, 0) });
       ctx.ara(olaylar);
       if (prm.uyarla) {
-        if (tam) { enYuksek = Math.max(enYuksek, buDuzey); k.hiz = Math.min(38, k.hiz + 2); alt = 0; if (buDuzey === duzey && ++ust >= 2) { duzey = Math.min(5, duzey + 1); ust = 0; } }
+        if (tam) { enYuksek = Math.max(enYuksek, buDuzey); k.hiz = Math.min(38, k.hiz + 2); alt = 0; if (buDuzey === duzey && ++ust >= 2) { duzey = Math.min(EN, duzey + 1); ust = 0; } }
         else { k.hiz = Math.max(22, k.hiz - 2); ust = 0; if (buDuzey === duzey && ++alt >= 2) { duzey = Math.max(1, duzey - 1); alt = 0; } }
       }
       await k.araYol(1.1);

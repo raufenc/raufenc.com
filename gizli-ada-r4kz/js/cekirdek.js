@@ -1,6 +1,6 @@
 // Gizli Ada — çekirdek: yardımcılar, ses, kayıt, durum
 window.Ada = (() => {
-  const SURUM = 3;
+  const SURUM = 4;
   const ONIZLEME = location.hash === "#onizleme";   // önizleme: her bölge açık, ilerleme saklanmaz
   const sahne = document.getElementById("sahne");
   const $ = (s, r = document) => r.querySelector(s);
@@ -17,7 +17,7 @@ window.Ada = (() => {
     let ctx = null; const tampon = {}; let acik = true; let calan = null;
     const KLIPLER = ["hosgeldin", "tamam", "dinle", "sayi_duz", "sayi_ters", "hikaye", "h1", "h2",
       "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9",
-      "y1", "y2", "y3", "y4", "y5", "y6", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "y14", "y15", "y16"];
+      "y1", "y2", "y3", "y4", "y5", "y6", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "y14", "y15", "y16", "y17", "y18", "y19", "y20", "y21", "y22"];
     function ac() {   // ilk dokunuşta çağrılır
       try { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); } catch (e) {}
       return ctx;

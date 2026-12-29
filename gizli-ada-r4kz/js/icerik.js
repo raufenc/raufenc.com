@@ -9,6 +9,8 @@
     y9: { sira: ["sari"], yasak: "mavi", tur: "olumsuz" }, y10: { sira: ["yesil"], yasak: "kirmizi", tur: "olumsuz" },
     y11: { sira: ["yesil", "kirmizi", "mavi"] }, y12: { sira: ["sari", "mavi", "yesil"] }, y13: { sira: ["kirmizi", "sari", "yesil"] },
     y14: { sira: ["yesil", "sari"], tur: "once" }, y15: { sira: ["mavi", "kirmizi"], tur: "sonra" }, y16: { sira: ["mavi", "kirmizi"], tur: "once" },
+    y17: { sira: ["mavi", "yesil", "kirmizi", "sari"] }, y18: { sira: ["sari", "kirmizi", "mavi", "yesil"] }, y19: { sira: ["yesil", "mavi", "sari", "kirmizi"] },
+    y20: { sira: ["kirmizi", "yesil", "mavi", "sari", "yesil"] }, y21: { sira: ["sari", "mavi", "yesil", "kirmizi", "mavi"] }, y22: { sira: ["mavi", "kirmizi", "sari", "yesil", "kirmizi"] },
   };
 
   // Okuma metinleri. s: soru, c: seçenekler (ilki doğru; ekranda karıştırılır), t: soru türü
