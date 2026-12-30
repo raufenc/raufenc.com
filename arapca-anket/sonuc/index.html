@@ -43,7 +43,7 @@ async function yukle() {
     if (r.status === 401) { ozet.innerHTML = '<p>Bu sayfa yalnız size özel bağlantıyla açılır.</p>'; return; }
     if (!r.ok) throw 0;
     // Aynı kişi iki cihazdan doldurduysa son cevabı sayılır.
-    const m = new Map(); for (const x of (await r.json()).cevaplar) m.set(x.ad.toLocaleLowerCase('tr').replace(/\s+/g, ' '), x);
+    const m = new Map(); for (const x of (await r.json()).cevaplar) if (!x.id.startsWith('deneme')) m.set(x.ad.toLocaleLowerCase('tr').replace(/\s+/g, ' '), x);
     k = [...m.values()]; ciz();
   } catch { ozet.innerHTML = '<p>Cevaplar okunamadı.</p><button class="ana" id="yine">Yeniden dene</button>'; document.getElementById('yine').onclick = yukle; }
 }
