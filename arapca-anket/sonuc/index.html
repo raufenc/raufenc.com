@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anket sonuçları</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<script>
+// Anahtar adresten hemen alınıp silinir: sayaç ve paylaşılan bağlantı onu görmez.
+try { const a = location.hash.slice(1); if (/^[0-9a-f]{32}$/.test(a)) { localStorage.setItem('arapca-anket-anahtar', a); } if (location.hash) history.replaceState(null, '', location.pathname); } catch {}
+</script>
+<link rel="icon" href="/favicon-32x32.png">
+<link rel="stylesheet" href="/lib/fonts/fonts.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@500;700&display=swap">
+<link rel="stylesheet" href="../stil.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+header{background:var(--y);color:#fff;padding:28px 20px}header>div,main{max-width:820px;margin:0 auto}
+header b{font-size:52px;line-height:1;display:block;margin-top:10px}header p{margin:6px 0 0}
+header .ana{background:var(--k);color:var(--i);margin:18px 10px 0 0}main{padding:12px 20px 48px}
+section{padding:24px 0;border-bottom:1px solid var(--c)}h2{font-size:21px;margin-bottom:12px}
+.s{margin:0 0 14px}.s div{display:flex;justify-content:space-between;gap:12px;font-weight:600}.s i{display:block;height:12px;border-radius:6px;background:var(--yk);margin:5px 0;overflow:hidden}
+.s i u{display:block;height:100%;background:var(--y)}.s.en i u{background:var(--m)}.s small{color:var(--g);font-size:14px}
+blockquote{margin:10px 0 0;background:var(--yk);border-radius:12px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}blockquote b{display:block;font-size:14px}
+</style>
+</head>
+<body>
+<header><div><h1>Pre A1 anketi: sonuçlar</h1><div id="ozet" role="status"><p>Cevaplar yükleniyor…</p></div></div></header>
+<main id="liste"></main>
+<script type="module">
+import { SORULAR } from '../sorular.js';
+const kacis = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const yaz = (t) => kacis(t).replace(/[\u0600-\u06ff][\u0600-\u06ff\u0640 ]*[\u0600-\u06ff]|[\u0600-\u06ff]/g, '<bdi class="ar" lang="ar" dir="rtl">$&</bdi>');
+const ozet = document.getElementById('ozet'), liste = document.getElementById('liste');
+let k = []; let anahtar = ''; try { anahtar = localStorage.getItem('arapca-anket-anahtar') || ''; } catch {}
+const kim = (s, i) => k.filter((x) => [].concat(x.c[s.id] ?? []).includes(i)).map((x) => x.ad);
+const sayim = (s) => s.sec.map((t, i) => ({ t, ad: kim(s, i) }));
+
+async function yukle() {
+  try {
+    const r = await fetch('/api/anket/', { headers: { 'x-anahtar': anahtar }, cache: 'no-store' });
+    if (r.status === 401) { ozet.innerHTML = '<p>Bu sayfa yalnız size özel bağlantıyla açılır.</p>'; return; }
+    if (!r.ok) throw 0;
+    // Aynı kişi iki cihazdan doldurduysa son cevabı sayılır.
+    const m = new Map(); for (const x of (await r.json()).cevaplar) m.set(x.ad.toLocaleLowerCase('tr').replace(/\s+/g, ' '), x);
+    k = [...m.values()]; ciz();
+  } catch { ozet.innerHTML = '<p>Cevaplar okunamadı.</p><button class="ana" id="yine">Yeniden dene</button>'; document.getElementById('yine').onclick = yukle; }
+}
+function ciz() {
+  ozet.innerHTML = `<b>${k.length}</b><p>hoca cevapladı</p><p>${kacis(k.map((x) => x.ad).sort((a, b) => a.localeCompare(b, 'tr')).join(', '))}</p><button class="ana" id="kopya">Özeti kopyala</button><button class="ana" id="yine">Yenile</button>`;
+  document.getElementById('yine').onclick = yukle;
+  document.getElementById('kopya').onclick = async (e) => { try { await navigator.clipboard.writeText(duz()); e.target.textContent = 'Kopyalandı'; } catch { e.target.textContent = 'Kopyalanamadı'; } };
+  if (!k.length) { liste.innerHTML = '<section><p>Henüz cevap yok.</p></section>'; return; }
+  const genel = k.filter((x) => x.genel);
+  liste.innerHTML = SORULAR.map((s) => { const v = sayim(s), en = Math.max(...v.map((x) => x.ad.length));
+    return `<section><h2>${yaz(s.soru)}</h2>${v.map((x) => `<div class="s ${en && x.ad.length === en ? 'en' : ''}"><div><span>${yaz(x.t)}</span><span>${x.ad.length}</span></div><i><u style="width:${x.ad.length / k.length * 100}%"></u></i><small>${kacis(x.ad.join(', '))}</small></div>`).join('')}
+      ${k.filter((x) => x.n?.[s.id]).map((x) => `<blockquote><b>${kacis(x.ad)}</b>${yaz(x.n[s.id])}</blockquote>`).join('')}</section>`; }).join('')
+    + (genel.length ? `<section><h2>Eklemek istedikleri</h2>${genel.map((x) => `<blockquote><b>${kacis(x.ad)}</b>${yaz(x.genel)}</blockquote>`).join('')}</section>` : '');
+}
+const duz = () => `Pre A1 anketi: ${k.length} hoca cevapladı\n\n` + SORULAR.map((s) => `${s.soru}\n${sayim(s).map((x) => `- ${x.t}: ${x.ad.length}`).join('\n')}${k.filter((x) => x.n?.[s.id]).map((x) => `\n  Not (${x.ad}): ${x.n[s.id]}`).join('')}`).join('\n\n') + k.filter((x) => x.genel).map((x) => `\n\n${x.ad}: ${x.genel}`).join('');
+yukle();
+</script>
+</body>
+</html>

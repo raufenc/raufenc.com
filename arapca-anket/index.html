@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pre A1 Arapça kitabı: kısa anket</title>
+<meta name="description" content="Pre A1 Arapça kitabı için hocalarımıza kısa anket. 3-4 dakika sürer.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Pre A1 Arapça kitabı: kısa anket">
+<meta property="og:description" content="Kıymetli hocalarım, dokunarak cevaplayın. 3-4 dakika sürer.">
+<link rel="icon" href="/favicon-32x32.png">
+<link rel="stylesheet" href="/lib/fonts/fonts.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@500;700&display=swap">
+<link rel="stylesheet" href="stil.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+body{display:flex;flex-direction:column}
+.ust{background:var(--y);color:#fff}.ust>div,main{width:100%;max-width:680px;margin:0 auto;padding-inline:20px}
+.ust>div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;font-weight:600;font-size:15px}
+.yol{height:6px;background:#083f46}.yol i{display:block;height:100%;width:0;background:var(--k);transition:width .25s}
+main{flex:1;padding-block:24px 32px}
+.giris{background:var(--y);color:#fff;flex:1}.giris main{padding-top:36px}.giris h1{font-size:clamp(30px,8vw,42px)}
+.giris p{font-size:18px;margin:14px 0 26px;max-width:34em}.giris input{border-color:#fff;color:var(--i)}
+.giris .ana{background:var(--k);color:var(--i);width:100%;margin-top:14px;font-size:18px}.giris .ana:disabled{background:#7fa3a7;color:#0b3a41}
+.giris small{display:block;margin-top:16px;font-size:14px;color:#d5e8ea}
+h2{font-size:clamp(23px,6vw,29px)}
+.simdi{display:flex;gap:16px;align-items:center;margin:16px 0 18px;color:var(--g)}.simdi p{margin:0}
+.sayfa{flex:none;width:92px;padding:0;border:1px solid var(--c);border-radius:8px;background:#fff;overflow:hidden;font-size:13px;font-weight:600;color:var(--y)}
+.sayfa img{display:block;width:100%;height:104px;object-fit:cover;object-position:top}.sayfa span{display:block;padding:5px}
+.sec{display:grid;gap:10px}
+.sec button{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:58px;border:2px solid var(--c);border-radius:14px;background:#fff;padding:12px 16px;font-weight:600}
+.sec button::before{content:"";flex:none;width:22px;height:22px;border:2px solid #8aa3a6;border-radius:50%}
+.cok button::before{border-radius:6px}
+.sec button[aria-pressed=true]{border-color:var(--y);background:var(--yk)}
+.sec button[aria-pressed=true]::before{border-color:var(--y);background:var(--y);box-shadow:inset 0 0 0 4px var(--yk)}
+@media(hover:hover){.sec button:hover{border-color:var(--y)}}
+.not{margin-top:16px}
+.alt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+.hata{background:#fde9e5;color:#8c2615;border-radius:12px;padding:12px 16px;font-weight:600;margin:16px 0 0}
+dialog{border:0;padding:0;width:min(96vw,720px);max-width:none;max-height:94dvh;border-radius:12px;overflow:auto}
+dialog::backdrop{background:#06292ecc}dialog img{display:block;width:100%}
+dialog button{position:sticky;top:0;width:100%;border-radius:0;z-index:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="kok" style="display:contents"></div>
+<dialog id="buyuk" aria-label="Kitap sayfası"><button class="ana" type="button">Kapat</button><img alt=""></dialog>
+<noscript><p style="padding:20px">Anketi doldurmak için tarayıcınızda JavaScript açık olmalı.</p></noscript>
+<script type="module">
+import { SORULAR } from './sorular.js';
+const kok = document.getElementById('kok'), buyuk = document.getElementById('buyuk'), AD = 'arapca-anket-v16';
+const kacis = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const yaz = (t) => kacis(t).replace(/[\u0600-\u06ff][\u0600-\u06ff\u0640 ]*[\u0600-\u06ff]|[\u0600-\u06ff]/g, '<bdi class="ar" lang="ar" dir="rtl">$&</bdi>');
+const yeniId = () => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, '0')).join('');
+let d = { id: yeniId(), ad: '', c: {}, n: {}, genel: '', adim: -1, bitti: false };
+try { const e = JSON.parse(localStorage.getItem(AD)); if (e && e.id) d = { ...d, ...e }; } catch {}
+const sakla = () => { try { localStorage.setItem(AD, JSON.stringify(d)); } catch {} };
+const git = (n) => { d.adim = n; sakla(); ciz(); scrollTo(0, 0); kok.querySelector('h1,h2')?.focus({ preventScroll: true }); };
+const SON = SORULAR.length;
+let bekle = 0;
+
+function ciz() {
+  clearTimeout(bekle);
+  if (d.bitti) return tesekkur();
+  if (d.adim < 0) return giris();
+  const son = d.adim >= SON, s = SORULAR[d.adim];
+  const ust = `<header class="ust"><div><span>Pre A1 Arapça kitabı</span><span>${d.adim + 1} / ${SON + 1}</span></div><div class="yol" style="max-width:none;min-height:0;padding:0"><i style="width:${(d.adim + 1) / (SON + 1) * 100}%"></i></div></header>`;
+  if (son) {
+    kok.innerHTML = `${ust}<main><h2 tabindex="-1">Eklemek istediğiniz bir şey var mı?</h2><div class="simdi"><p>İsteğe bağlı. Boş bırakıp gönderebilirsiniz.</p></div>
+      <textarea id="genel" rows="6" maxlength="3000" aria-label="Eklemek istedikleriniz"></textarea><p class="hata" role="alert" hidden></p>
+      <div class="alt"><button class="ince" id="geri">Geri</button><button class="ana" id="gonder">Gönder</button></div></main>`;
+    const g = kok.querySelector('#genel'); g.value = d.genel; g.oninput = () => { d.genel = g.value; sakla(); };
+    kok.querySelector('#geri').onclick = () => git(d.adim - 1);
+    kok.querySelector('#gonder').onclick = gonder; return;
+  }
+  const cok = s.tur === 'cok', secili = () => cok ? (d.c[s.id] || []) : [d.c[s.id]];
+  kok.innerHTML = `${ust}<main><h2 tabindex="-1">${yaz(s.soru)}</h2>
+    <div class="simdi">${s.sayfa ? `<button class="sayfa" type="button"><img src="s/${s.sayfa}.webp" alt="Kitabın ${s.sayfa}. sayfası" width="92" height="104"><span>Sayfayı aç</span></button>` : ''}<p>${yaz(s.simdi)}</p></div>
+    <div class="sec ${cok ? 'cok' : ''}" role="group">${s.sec.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${secili().includes(i)}"><span>${yaz(x)}</span></button>`).join('')}</div>
+    <button class="ince" id="notac">Not yazmak istiyorum</button>
+    <div class="not" hidden><label for="not">Sebebiniz ya da öneriniz (isteğe bağlı)</label><textarea id="not" rows="3" maxlength="1000"></textarea></div>
+    <div class="alt"><button class="ince" id="geri">Geri</button><button class="ana" id="ileri">Devam</button></div></main>`;
+  const q = (x) => kok.querySelector(x), not = q('#not'), ileri = q('#ileri');
+  const notAc = (odak) => { q('.not').hidden = false; q('#notac').hidden = true; if (odak) not.focus(); };
+  not.value = d.n[s.id] || ''; not.oninput = () => { d.n[s.id] = not.value; sakla(); };
+  if (not.value || s.sor?.includes(d.c[s.id])) notAc();
+  ileri.disabled = !cok && d.c[s.id] == null;
+  q('#notac').onclick = () => { clearTimeout(bekle); notAc(true); };
+  q('#geri').onclick = () => git(d.adim - 1);
+  ileri.onclick = () => git(d.adim + 1);
+  q('.sayfa')?.addEventListener('click', () => { const r = buyuk.querySelector('img'); r.src = `s/${s.sayfa}.webp`; r.alt = `Kitabın ${s.sayfa}. sayfası`; clearTimeout(bekle); buyuk.showModal(); buyuk.scrollTop = 0; });
+  kok.querySelectorAll('.sec button').forEach((b) => b.onclick = () => {
+    const i = +b.dataset.i; clearTimeout(bekle);
+    if (cok) { const v = new Set(d.c[s.id] || []); v.has(i) ? v.delete(i) : v.add(i); d.c[s.id] = [...v]; }
+    else d.c[s.id] = i;
+    sakla();
+    kok.querySelectorAll('.sec button').forEach((x) => x.setAttribute('aria-pressed', secili().includes(+x.dataset.i)));
+    ileri.disabled = false;
+    if (cok) return;
+    if (s.sor?.includes(i)) return notAc(true);
+    if (q('.not').hidden) bekle = setTimeout(() => git(d.adim + 1), 380); // not yazılmıyorsa kendiliğinden geçer
+  });
+}
+
+function giris() {
+  kok.innerHTML = `<div class="giris"><main><h1 tabindex="-1">Pre A1 Arapça kitabı için kısa anket</h1>
+    <p>Kıymetli hocalarım, yorumlarınızın hepsini okuduk. Yazım, yönerge ve resim hatalarını düzelteceğiz. Burada yalnız görüşünüze ihtiyaç duyduğumuz ${SON} konu var. Cevaba dokunmanız yeterli, 3-4 dakika sürer.</p>
+    <form><label for="ad">Adınız soyadınız</label><input type="text" id="ad" autocomplete="name" maxlength="80"><button class="ana">${Object.keys(d.c).length ? 'Kaldığım yerden devam et' : 'Başla'}</button></form>
+    <small>Cevaplarınız yalnız kitabın hazırlığında kullanılır.</small></main></div>`;
+  const ad = kok.querySelector('#ad'), b = kok.querySelector('.ana'); ad.value = d.ad;
+  const bak = () => b.disabled = ad.value.trim().length < 3; bak();
+  ad.oninput = () => { d.ad = ad.value; sakla(); bak(); };
+  kok.querySelector('form').onsubmit = (e) => { e.preventDefault(); d.ad = ad.value.trim(); const i = SORULAR.findIndex((s) => s.tur === 'tek' && d.c[s.id] == null); git(i < 0 ? 0 : i); };
+}
+
+async function gonder(e) {
+  const b = e.currentTarget, h = kok.querySelector('.hata');
+  const eksik = SORULAR.findIndex((s) => s.tur === 'tek' && d.c[s.id] == null);
+  if (eksik >= 0) return git(eksik);
+  b.disabled = true; b.textContent = 'Gönderiliyor…'; h.hidden = true;
+  try {
+    const r = await fetch('/api/anket/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: d.id, ad: d.ad, c: d.c, n: d.n, genel: d.genel }) });
+    if (!r.ok) throw new Error(r.status);
+    d.bitti = true; sakla(); ciz(); scrollTo(0, 0);
+  } catch {
+    h.textContent = 'Cevabınız gönderilemedi. Yazdıklarınız bu telefonda duruyor, biraz sonra yeniden deneyin.'; h.hidden = false;
+    b.disabled = false; b.textContent = 'Yeniden gönder';
+  }
+}
+
+function tesekkur() {
+  kok.innerHTML = `<div class="giris"><main><h1 tabindex="-1">Cevabınız ulaştı</h1><p>Emeğinize sağlık ${kacis(d.ad)} Hocam. Bu sayfayı kapatabilirsiniz.</p><button class="ana" id="degis">Cevaplarımı değiştir</button></main></div>`;
+  kok.querySelector('#degis').onclick = () => { d.bitti = false; git(0); };
+}
+buyuk.querySelector('button').onclick = () => buyuk.close();
+buyuk.onclick = (e) => { if (e.target === buyuk) buyuk.close(); };
+ciz();
+</script>
+</body>
+</html>

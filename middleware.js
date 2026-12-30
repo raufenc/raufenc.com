@@ -15,6 +15,7 @@ const API_METHODS = {
   '/api/kitap-kayit': ['GET', 'POST', 'OPTIONS'],
   '/api/arge-bildirim': ['POST', 'OPTIONS'],
   '/api/iletisim': ['POST', 'OPTIONS'],
+  '/api/anket': ['GET', 'POST'],
   '/api/surum': ['GET', 'HEAD'],
   '/api/mor-agac': ['GET', 'POST'],
 };
