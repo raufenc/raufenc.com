@@ -20,7 +20,7 @@
         if (i.duration) v.sure = i.duration;
         if (typeof i.currentTime === "number") { const d = i.currentTime - sn; if (d > 0 && d < 3) top += d; else if (d > 6) ileri++; sn = i.currentTime; }
         if (typeof i.playerState === "number" && i.playerState !== durum) { durum = i.playerState; if (durum === 2) durma++; if (durum === 1) son = 1; if (durum === 0) kapat("bitti"); }
-        if (son && v.sure && sn > v.sure - 1.2) kapat("bitti");
+        if (son && sn > (v.son || v.sure || 1e9) + (v.son ? 0.6 : -1.2)) kapat("bitti");
       };
       window.addEventListener("message", dinle); f.addEventListener("load", () => { yolla({ event: "listening" }); yolla({ event: "command", func: "addEventListener", args: ["onError"] }); });
       const el1 = setInterval(() => { if (!hazir) yolla({ event: "listening" }); }, 700), zam = setTimeout(() => { if (!hazir) kapat("acilmadi"); }, 12000);
@@ -28,27 +28,53 @@
     });
   }
 
+  // Kilitli sandık: önce kendisi dener; takılırsa hoca yalnız o kilidin kısa bölümünü gösterir, sonra yeni sayılarla kendisi açar.
+  // görev türleri: sec (uyan bütün taşları topla), yaz (sayıyı yaz), bosluk (boş kutuya rakam koy), kir (asal çarpanlara ayır)
+  function gorev(kap, v) {
+    let deger = null; const d = {}; const kutu = el("div", "gorev"); kap.appendChild(kutu);
+    if (v.t === "sec") {
+      const sec = new Set(), iz = el("div", "taslar"); A.karistir(v.dogru.map((x) => [x, 1]).concat(v.yanlis.map((x) => [x, 0]))).forEach(([x]) => { const e = el("div", "sayitas", String(x)); A.tikla(e, () => { if (sec.has(x)) { sec.delete(x); e.classList.remove("secili"); } else { sec.add(x); e.classList.add("secili"); } A.Ses.fx("tik"); }); iz.appendChild(e); }); kutu.appendChild(iz);
+      d.dolu = () => sec.size > 0; d.cevap = () => [...sec].join(","); d.bak = () => { const fazla = [...sec].filter((x) => !v.dogru.includes(x)).length, eksik = v.dogru.filter((x) => !sec.has(x)).length; return { ok: !fazla && !eksik, ipucu: fazla ? (fazla === 1 ? "Bir taş uymuyor." : fazla + " taş uymuyor.") : "Hepsi doğru ama toplanacak taş kaldı." }; };
+    } else if (v.t === "kir") {
+      let k = v.n; const c = [], y = el("div", "girilen"), t = el("div", "tuslar"), ciz = () => { y.textContent = v.n + " = " + (c.length ? c.join(" × ") + (k > 1 ? " × …" : "") : "?"); }; ciz(); let hata = 0;
+      [2, 3, 5, 7, 11].forEach((q) => { const e = el("button", "tus", String(q)); A.tikla(e, () => { if (k === 1) return; if (k % q) { hata++; A.Ses.fx("yumusak"); return; } k /= q; c.push(q); A.Ses.fx("pop"); ciz(); }); t.appendChild(e); }); kutu.appendChild(y); kutu.appendChild(t);
+      d.dolu = () => k === 1; d.cevap = () => c.join("x") + (hata ? " (" + hata + " deneme)" : ""); d.bak = () => ({ ok: k === 1, ipucu: "" }); d.dolmadi = "Sonuna kadar kır: hepsi asal olana dek.";
+    } else {
+      const bos = v.t === "bosluk", y = el("div", "girilen yazilan"), t = el("div", "tuslar"); let g = ""; const ciz = () => { y.innerHTML = bos ? v.kalip.replace("_", `<u>${g || "?"}</u>`) : (v.on || "") + `<u>${g || "?"}</u>`; }; ciz(); kutu.appendChild(y);
+      for (let i = 1; i <= 10; i++) { const n = i % 10, e = el("button", "tus", String(n)); A.tikla(e, () => { g = bos ? String(n) : (g.length < 4 ? g + n : g); A.Ses.fx("tik"); ciz(); }); t.appendChild(e); } kutu.appendChild(t);
+      if (!bos) { const si = el("button", "dugme acik kucuk", "Sil"); A.tikla(si, () => { g = g.slice(0, -1); A.Ses.fx("tik"); ciz(); }); kutu.appendChild(si); }
+      d.dolu = () => g !== ""; d.cevap = () => g; d.bak = () => ({ ok: v.dogru.map(String).includes(g), ipucu: v.ipucu || "Kilit kıpırdadı ama açılmadı." });
+    }
+    return d;
+  }
+
   A.oyunlar.ders = async (kap, prm, ctx) => {
-    const d = A.DERS[prm.ders], g = govde(kap), olaylar = []; g.classList.add("dersli");
-    const on = await soruSor(g, { soru: d.on.s, secenekler: d.on.c }); olaylar.push(Object.assign({ asama: "once" }, on));
-    for (const v of (A.DERS_ONAY || A.ONIZLEME ? d.video : [])) {
-      if (ctx.iptal) return asili();
-      g.innerHTML = ""; const y = el("div", "yonerge", "Kısa ders: " + v.ad), kutu = el("div", "video"), s = el("div", "satirdugme"), gec = el("button", "dugme acik kucuk", "Dersi bitirdim"); g.appendChild(y); g.appendChild(kutu); s.appendChild(gec); g.appendChild(s); gec.style.visibility = "hidden"; setTimeout(() => { gec.style.visibility = ""; }, 25000);
-      const is = video(kutu, Object.assign({}, v), ctx); A.tikla(gec, () => video.bitir()); const r = await is; if (r.neden === "cikti") return asili(); olaylar.push(Object.assign({ asama: "video", id: v.id }, r));
+    const d = A.DERS[prm.ders], g = govde(kap), olaylar = []; g.classList.add("dersli"); const N = d.kilit.length;
+    const sandik = (i) => { const s = el("div", "sandikust"); const im = el("img"); im.src = A.Gorsel.yol("hazine"); im.alt = ""; if (i < N) im.className = "kapali"; s.appendChild(im); const k = el("div", "kilitler"); for (let x = 0; x < N; x++) k.appendChild(el("i", x < i ? "ac" : x === i ? "simdi" : "", x < i ? "✓" : String(x + 1))); s.appendChild(k); return s; };
+    for (let i = 0; i < N; i++) {
+      const k = d.kilit[i], kay = { kilit: i + 1, ad: k.ad, deneme: [], hoca: 0, izlenen: 0 }, t0 = A.simdi(); let vi = 0, yanlis = 0, acildi = false, not = "";
+      const videoVar = k.video && (A.DERS_ONAY || A.ONIZLEME);
+      while (!acildi) {
+        if (ctx.iptal) return asili(); const v = k.v[Math.min(vi, k.v.length - 1)];
+        const ne = await new Promise((ok) => {
+          g.innerHTML = ""; g.appendChild(sandik(i)); const y = el("div", "yonerge", v.s); g.appendChild(y); const gr = gorev(g, v), n = el("div", "altyazi", not || "Dene bakalım. Takılırsan hoca gösterir."), s = el("div", "satirdugme"), h = el("button", "dugme acik kucuk", videoVar ? "Hoca göstersin" : "İpucu"), dn = el("button", "dugme", "Kilidi dene"); g.appendChild(n); s.appendChild(h); s.appendChild(dn); g.appendChild(s);
+          A.tikla(h, () => { A.Ses.fx("pop"); ok("hoca"); });
+          A.tikla(dn, async () => { if (!gr.dolu()) { n.textContent = gr.dolmadi || "Önce taşlara dokun."; A.Ses.fx("yumusak"); return; } const r = gr.bak(); kay.deneme.push([vi, gr.cevap(), r.ok ? 1 : 0]); if (r.ok) { A.Ses.fx("ding"); parlat(g.firstChild); dn.style.visibility = h.style.visibility = "hidden"; n.textContent = "Kilit açıldı! " + v.neden; await bekle(2600 + Math.min(1600, v.neden.length * 18)); return ok("acildi"); } yanlis++; A.Ses.fx("yumusak"); if (yanlis >= 2) { n.textContent = r.ipucu + " Birlikte bakalım."; await bekle(1300); return ok("hoca"); } n.textContent = r.ipucu + " Bir daha dene ya da hocaya sor."; });
+        });
+        if (ne === "acildi") { acildi = true; break; }
+        kay.hoca++; yanlis = 0;
+        if (videoVar && kay.hoca <= 2) {
+          g.innerHTML = ""; g.appendChild(el("div", "yonerge", k.bak)); const kutu = el("div", "video"), s = el("div", "satirdugme"), b = el("button", "dugme acik kucuk", "Tamam, ben açarım"); g.appendChild(kutu); g.appendChild(el("div", "altyazi", "Oynat’a dokun. Yalnız bu kilidi anlatan kısım.")); s.appendChild(b); g.appendChild(s); b.style.visibility = "hidden"; setTimeout(() => { b.style.visibility = ""; }, 7000);
+          const is = video(kutu, { id: d.video, ad: d.ad, bas: k.video[0], son: k.video[1] }, ctx); A.tikla(b, () => video.bitir()); const r = await is; if (r.neden === "cikti") return asili(); kay.izlenen += r.izlenen; kay.video = r.neden;
+        }
+        // hocadan sonra kısa kural kartı, sonra aynı işin yeni sayılarla hâli
+        await new Promise((ok) => { g.innerHTML = ""; g.appendChild(el("div", "yonerge", kay.hoca > 2 ? "Bu kilidi birlikte açalım" : "Püf noktası")); const m = el("div", "metin"), ic = el("div", "ic"); ic.appendChild(el("p", "ozetsatir", k.kural)); if (kay.hoca > 1) ic.appendChild(el("p", "ozetsatir", "Örnek: " + v.neden)); m.appendChild(ic); g.appendChild(m); const b = el("button", "dugme", "Şimdi ben açacağım"); A.tikla(b, () => { A.Ses.fx("pop"); ok(); }); g.appendChild(b); });
+        vi++; not = vi < k.v.length ? "Bu kez sayılar değişti." : ""; if (vi >= k.v.length + 1 && kay.hoca > 3) { kay.birlikte = 1; break; }
+      }
+      kay.ms = A.simdi() - t0; kay.acildi = acildi ? 1 : 0; kay.ilk = acildi && !kay.hoca && kay.deneme.length === 1 ? 1 : 0; olaylar.push(kay); ctx.ara(olaylar);
     }
-    const ozet = () => { const k = el("div", "metin"), ic = el("div", "ic"); ic.appendChild(el("h3", "", d.ad)); d.ozet.forEach((o) => ic.appendChild(el("p", "ozetsatir", o))); k.appendChild(ic); return k; };
-    let t0 = A.simdi(); await new Promise((ok) => { g.innerHTML = ""; g.appendChild(el("div", "yonerge", "Aklında kalsın")); g.appendChild(ozet()); const b = el("button", "dugme", "Anladım"); A.tikla(b, ok); g.appendChild(b); }); olaylar.push({ asama: "ozet", ms: A.simdi() - t0 });
-    // sorular: yanlışta özet yeniden gösterilir ve aynı soru bir kez daha gelir
-    for (let i = 0; i < d.sorular.length; i++) {
-      const q = d.sorular[i]; let r = await soruSor(g, { soru: q.s, secenekler: q.c, ilerleme: [i, d.sorular.length] }), ilk = r.dogru;
-      if (!r.dogru) {
-        await new Promise((ok) => { g.innerHTML = ""; g.appendChild(el("div", "yonerge", "Bir de şöyle bak")); const k = el("div", "metin"), ic = el("div", "ic"); ic.appendChild(el("p", "", q.neden)); k.appendChild(ic); g.appendChild(k); const b = el("button", "dugme", "Tekrar dene"); A.tikla(b, ok); g.appendChild(b); });
-        const r2 = await soruSor(g, { soru: q.s, secenekler: q.c, ilerleme: [i, d.sorular.length] }); r = Object.assign(r, { ikinci: r2.dogru, ikinciSecilen: r2.secilen });
-      } else { A.Ses.fx("ding"); }
-      olaylar.push(Object.assign({ asama: "soru", no: i + 1, ilk }, r)); ctx.ara(olaylar);
-    }
-    const so = olaylar.filter((o) => o.asama === "soru"), vi = olaylar.filter((o) => o.asama === "video");
-    return { ozet: { ders: prm.ders, once: on.dogru, soru: so.length, ilkDogru: so.filter((o) => o.ilk).length, sonDogru: so.filter((o) => o.ilk || o.ikinci).length, izlenen: vi.reduce((a, o) => a + o.izlenen, 0), videoSure: vi.reduce((a, o) => a + o.sure, 0), video: vi.map((o) => o.neden).join(",") }, olaylar };
+    g.innerHTML = ""; g.appendChild(sandik(N)); g.appendChild(el("div", "yonerge", "Sandık açıldı! İçinden bir sır kâğıdı çıktı.")); A.Ses.fx("zafer"); parlat(g.firstChild); const m = el("div", "metin"), ic = el("div", "ic"); ic.appendChild(el("h3", "", d.ad)); d.ozet.forEach((o) => ic.appendChild(el("p", "ozetsatir", o))); m.appendChild(ic); g.appendChild(m); const b = el("button", "dugme", "Sırrı aldım"); g.appendChild(b); await new Promise((ok) => A.tikla(b, ok));
+    return { ozet: { ders: prm.ders, kilit: N, hocasiz: olaylar.filter((o) => o.acildi && !o.hoca).length, ilkDenemede: olaylar.filter((o) => o.ilk).length, hoca: olaylar.reduce((a, o) => a + o.hoca, 0), izlenen: olaylar.reduce((a, o) => a + o.izlenen, 0), acilan: olaylar.filter((o) => o.acildi).length }, olaylar };
   };
 
   // ---------- Tarla: N fidanı boşluksuz dikdörtgen olarak diz, bütün yollarını bul ----------
