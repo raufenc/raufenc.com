@@ -1,8 +1,8 @@
 // Gizli Ada — üçüncü ada: 6. sınıf matematik 1. tema (çarpan ve kat, bölünebilme, asal sayılar, ortak kat)
 (() => {
   const A = window.Ada;
-  // Videolar anne-baba izleyip onaylayana kadar çocuğun oyununda atlanır; önizlemede hep görünür.
-  A.DERS_ONAY = false;
+  // false yapılırsa videolar çocuğun oyununda atlanır, yerine yalnız özet gelir; önizlemede hep görünür.
+  A.DERS_ONAY = true;
   A.DERS = {
     carpan: { ad: "Çarpan ve kat", video: [{ id: "1rUVyezxA1k", ad: "Katları ve çarpanları anlayalım" }, { id: "LMsku0qS31E", ad: "Çarpanları ve katları bulma" }],
       on: { s: "12 kurabiyeyi hiç artmadan kaçar kişilik eşit tabaklara koyabilirsin?", c: ["4’erli", "5’erli", "7’şerli", "8’erli"] },
