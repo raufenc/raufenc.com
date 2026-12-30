@@ -238,22 +238,22 @@
   // ---------- Sayı kapıları ----------
   A.oyunlar.sayi = async (kap, prm, ctx) => {
     const k = A.Kosu(kap); ctx.kapat(() => k.bitir()); k.hiz = 22; k.basla();
-    const olaylar = []; let duzey = prm.baslangic || Math.max(2, (A.Durum.v.sayi || 4) - 1), ust = 0, hatasiz = true; k.yumusak = true;
+    const olaylar = []; let duzey = prm.konu ? 1 : prm.baslangic || Math.max(2, (A.Durum.v.sayi || 4) - 1), ust = 0, hatasiz = true; k.yumusak = true;
     await k.araYol(0.9);
     for (let i = 0; i < (prm.adet || 12); i++) {
       if (prm.engelli && i > 0) { const bos = A.rast(3) - 1; [-1, 0, 1].forEach((x) => { if (x !== bos) k.engelKoy(x, 46, A.rast(10) < 4); }); }
-      const s = A.sayiSorusu(duzey), sec = A.karistir([s.a].concat(s.d)), t0 = A.simdi();
-      k.pano(s.q);
-      const r = await k.satir(sec.map((v) => ({ renk: "notr", etiket: String(v) })), k.hiz * (duzey >= 6 ? 8 : duzey >= 3 ? 5.5 : 4.2));
+      const s = prm.konu ? A.konuSorusu(prm.konu === "karisik" ? ["kat", "carpan", "bolunen", "asal", "ortak"][i % 5] : prm.konu, duzey) : A.sayiSorusu(duzey), sec = A.karistir([s.a].concat(s.d)), t0 = A.simdi();
+      k.pano(s.q, !!prm.konu);
+      const r = await k.satir(sec.map((v) => ({ renk: "notr", etiket: String(v) })), k.hiz * (prm.konu ? 5.2 + (prm.konu === "karisik" || duzey > 3 ? 1.4 : 0) : duzey >= 6 ? 8 : duzey >= 3 ? 5.5 : 4.2));
       const secilen = sec[r.serit + 1], dogru = secilen === s.a;
       olaylar.push({ no: i + 1, duzey, q: s.q, a: s.a, secilen, dogru: dogru ? 1 : 0, ms: A.simdi() - t0, degisim: r.degisim.length });
-      if (dogru) { k.kutla(1); ust++; if (ust >= (hatasiz ? 1 : 2)) { duzey = Math.min(10, duzey + 1); ust = 0; } } else { hatasiz = false; duzey = Math.max(1, duzey - 1); ust = 0; }
+      if (dogru) { k.kutla(1); ust++; if (ust >= (hatasiz ? 1 : 2)) { duzey = Math.min(prm.konu ? 6 : 10, duzey + 1); ust = 0; } } else { hatasiz = false; duzey = Math.max(1, duzey - 1); ust = 0; }
       k.pano(null); ctx.ara(olaylar);
       await k.araYol(0.7);
     }
-    k.bitir(); A.Durum.v.sayi = Math.max(1, duzey); A.Durum.sakla();
+    k.bitir(); if (!prm.konu) { A.Durum.v.sayi = Math.max(1, duzey); A.Durum.sakla(); }
     const son6 = olaylar.slice(-6), ort = son6.reduce((a, o) => a + o.duzey, 0) / Math.max(1, son6.length);
-    return { ozet: { engelli: prm.engelli ? 1 : 0, carpisma: k.carpisma, madde: olaylar.length, dogru: olaylar.filter((o) => o.dogru).length, enYuksekDogru: Math.max(0, ...olaylar.filter((o) => o.dogru).map((o) => o.duzey)), sonDuzeyOrt: Math.round(ort * 10) / 10, yildiz: k.yildiz }, olaylar };
+    return { ozet: { konu: prm.konu || "", engelli: prm.engelli ? 1 : 0, carpisma: k.carpisma, madde: olaylar.length, dogru: olaylar.filter((o) => o.dogru).length, enYuksekDogru: Math.max(0, ...olaylar.filter((o) => o.dogru).map((o) => o.duzey)), sonDuzeyOrt: Math.round(ort * 10) / 10, yildiz: k.yildiz }, olaylar };
   };
 
   // ---------- Serbest koşu (ödül) ----------

@@ -58,7 +58,7 @@
     const g = D().gun[b.no]; if (g && !g.tarih) { g.tarih = A.bugun(); A.Durum.sakla(); }
     A.Ses.cal("tamam");
     const son = A.BOLGELER.every(bitti), adaBitti = A.ADALAR.find((a) => a.son === b.no && !son);
-    await A.kartGoster({ rozet: "yildiz", baslik: b.ad + " tamam!", yazi: son ? "Bütün adaları keşfettin. Oyun alanı artık hep açık!" : adaBitti ? "Fenerin ışığı sislerin içinde bir şey gösteriyor… Yarın yeni bir ada açılacak! Oyun alanı açıldı." : "Yarın yeni bir bölge açılacak. Şimdi oyun alanı açıldı!", dugme: "Haritaya dön", bg: b.bg, kiz: true });
+    await A.kartGoster({ rozet: "yildiz", baslik: b.ad + " tamam!", yazi: son ? "Bütün adaları keşfettin. Oyun alanı artık hep açık!" : adaBitti ? (b.no === 5 ? "Fenerin ışığı sislerin içinde bir şey gösteriyor… " : "Kulenin tepesinden ufukta bir ada görünüyor… ") + "Yarın yeni bir ada açılacak! Oyun alanı açıldı." : "Yarın yeni bir bölge açılacak. Şimdi oyun alanı açıldı!", dugme: "Haritaya dön", bg: b.bg, kiz: true });
     harita();
   }
 
@@ -113,8 +113,7 @@
     const e = A.ekran("denizli");
     const h = el("div", "harita"); h.style.setProperty("--harita", `url(${A.Gorsel.yol(ada.harita)})`); e.appendChild(h);
     e.appendChild(el("div", "baslikad", ada.ad));
-    const obur = A.ADALAR[adaNo === 0 ? 1 : 0], oburAcik = acikAda(A.ADALAR.indexOf(obur));
-    if (oburAcik) { const g = el("button", "dugme acik kucuk adagec", adaNo === 0 ? obur.ad + " ›" : "‹ " + obur.ad); A.tikla(g, () => { A.Ses.ac(); A.Ses.fx("pop"); adaNo = A.ADALAR.indexOf(obur); harita(); }); e.appendChild(g); }
+    [[adaNo - 1, "‹ ", "", 84], [adaNo + 1, "", " ›", adaNo ? 146 : 84]].forEach(([i, on, son, yer]) => { if (!A.ADALAR[i] || !acikAda(i)) return; const g = el("button", "dugme acik kucuk adagec", on + A.ADALAR[i].ad + son); g.style.top = `calc(${yer}px + env(safe-area-inset-top,0px))`; A.tikla(g, () => { A.Ses.ac(); A.Ses.fx("pop"); adaNo = i; harita(); }); e.appendChild(g); });
     if (ada.ses && !D()[ada.ses] && !A.ONIZLEME) { D()[ada.ses] = 1; A.Durum.sakla(); setTimeout(() => A.Ses.cal(ada.ses), 500); }
     const altYazi = el("div", "baslikalt", A.ONIZLEME ? "Önizleme: kayıt tutulmuyor" : "Merhaba " + AD + "! Parlayan bölgeye dokun."); e.appendChild(altYazi);
     ustBar(e, () => {}).firstChild.style.visibility = "hidden";

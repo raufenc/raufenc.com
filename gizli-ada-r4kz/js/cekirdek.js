@@ -1,6 +1,6 @@
 // Gizli Ada — çekirdek: yardımcılar, ses, kayıt, durum
 window.Ada = (() => {
-  const SURUM = 5;
+  const SURUM = 6;
   const ONIZLEME = location.hash === "#onizleme";   // önizleme: her bölge açık, ilerleme saklanmaz
   const sahne = document.getElementById("sahne");
   const $ = (s, r = document) => r.querySelector(s);
@@ -10,6 +10,9 @@ window.Ada = (() => {
   const rast = (n) => Math.floor(Math.random() * n);
   const karistir = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rast(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const bugun = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  // sayılara doğru ek: 3’ün, 6’nın, 40’ın · 3’e, 6’ya, 9’a
+  const SAYIEK = (n) => { n = Math.abs(n); const b = n % 10, o = (n % 100) - b; if (n === 0) return ["ın", "a"]; if (b) return [["in", "e"], ["nin", "ye"], ["ün", "e"], ["ün", "e"], ["in", "e"], ["nın", "ya"], ["nin", "ye"], ["in", "e"], ["un", "a"]][b - 1]; if (o) return [["un", "a"], ["nin", "ye"], ["un", "a"], ["ın", "a"], ["nin", "ye"], ["ın", "a"], ["in", "e"], ["in", "e"], ["ın", "a"]][o / 10 - 1]; return n % 1000 ? ["ün", "e"] : ["in", "e"]; };
+  const ek = { nin: (n) => n + "’" + SAYIEK(n)[0], e: (n) => n + "’" + SAYIEK(n)[1] };
   const tikla = (e, f) => { e.addEventListener("pointerdown", (ev) => { ev.preventDefault(); f(ev); }); return e; };
 
   // ---------- ses ----------
@@ -17,7 +20,7 @@ window.Ada = (() => {
     let ctx = null; const tampon = {}; let acik = true; let calan = null;
     const KLIPLER = ["hosgeldin", "tamam", "dinle", "sayi_duz", "sayi_ters", "hikaye", "h1", "h2",
       "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9",
-      "y1", "y2", "y3", "y4", "y5", "y6", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "y14", "y15", "y16", "y17", "y18", "y19", "y20", "y21", "y22", "h3", "h4", "ada2", "mesaj"];
+      "y1", "y2", "y3", "y4", "y5", "y6", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "y14", "y15", "y16", "y17", "y18", "y19", "y20", "y21", "y22", "h3", "h4", "ada2", "ada3", "mesaj"];
     function ac() {   // ilk dokunuşta çağrılır
       try { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); } catch (e) {}
       return ctx;
@@ -160,7 +163,7 @@ window.Ada = (() => {
         for (let i = 0; i < n; i++) ist[i] = !!(a.ist[i] || (b.ist || [])[i]);
         d.gun[g] = { ist, tarih: a.tarih || b.tarih || "" };
       });
-      d.kristal = Math.max(d.kristal || 0, u.kristal || 0); d.enIyi = Math.max(d.enIyi || 0, u.enIyi || 0); ["rota", "sayi", "varil", "plan", "kim", "ada2"].forEach((x) => { d[x] = Math.max(d[x] || 0, u[x] || 0); }); d.esarp = d.esarp || u.esarp || "";
+      d.kristal = Math.max(d.kristal || 0, u.kristal || 0); d.enIyi = Math.max(d.enIyi || 0, u.enIyi || 0); ["rota", "sayi", "varil", "plan", "kim", "ada2", "ada3"].forEach((x) => { d[x] = Math.max(d[x] || 0, u[x] || 0); }); d.esarp = d.esarp || u.esarp || "";
       d.ilk = d.ilk && u.ilk ? Math.min(d.ilk, u.ilk) : (d.ilk || u.ilk || 0);
     }
     function sakla() {
@@ -177,7 +180,7 @@ window.Ada = (() => {
     const depo = {}, yol = (ad) => "gorsel/" + ad + (ad.indexOf("bg_") === 0 ? ".jpg" : ".webp");
     const al = (ad) => { if (!depo[ad]) { const i = new Image(); i.src = yol(ad); depo[ad] = i; } return depo[ad]; };
     const hazir = (ad) => { const i = al(ad); return i.complete && i.naturalWidth > 0 ? i : null; };
-    const onYukle = () => ["bg_acilis", "bg_harita", "bg_kosu", "bg_kumsal", "bg_orman", "bg_magara", "bg_tepe", "bg_fener", "kiz_on", "kiz_arka", "kapi", "yildiz", "kaya", "palmiye", "kristal", "tas", "papagan", "atesbocegi", "yarasa", "kabuk", "parsomen", "tahta", "bg_harita2", "bg_kosu2", "bg_batik", "bg_carsi", "bg_selale", "bg_yanardag", "bg_saat", "marti", "kaplumbaga", "yengec", "ahtapot", "varil", "sise", "hazine", "miknatis", "kalkan", "kartarka", "cicek", "pusula"].forEach(al);
+    const onYukle = () => ["bg_acilis", "bg_harita", "bg_kosu", "bg_kumsal", "bg_orman", "bg_magara", "bg_tepe", "bg_fener", "kiz_on", "kiz_arka", "kapi", "yildiz", "kaya", "palmiye", "kristal", "tas", "papagan", "atesbocegi", "yarasa", "kabuk", "parsomen", "tahta", "bg_harita2", "bg_kosu2", "bg_batik", "bg_carsi", "bg_selale", "bg_yanardag", "bg_saat", "marti", "kaplumbaga", "yengec", "ahtapot", "varil", "sise", "hazine", "miknatis", "kalkan", "kartarka", "cicek", "pusula", "bg_harita3", "bg_bahce", "bg_kopru", "bg_ocak", "bg_fenerler", "bg_kapi"].forEach(al);
     return { yol, al, hazir, onYukle };
   })();
 
@@ -218,5 +221,5 @@ window.Ada = (() => {
     });
   }
 
-  return { SURUM, ONIZLEME, sahne, $, el, bekle, simdi, rast, karistir, bugun, tikla, Ses, Gorsel, Kayit, Durum, temizle, ekran, parla, kartGoster, ESARP, kiz, kizResmi, oyunlar: {} };
+  return { SURUM, ONIZLEME, sahne, $, el, bekle, simdi, rast, karistir, bugun, ek, tikla, Ses, Gorsel, Kayit, Durum, temizle, ekran, parla, kartGoster, ESARP, kiz, kizResmi, oyunlar: {} };
 })();

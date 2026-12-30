@@ -96,7 +96,7 @@
     return enIyi;
   }
   A.oyunlar.plan = async (kap, prm, ctx) => {
-    const g = govde(kap), olaylar = [], ADET = prm.adet || 6; let duzey = Math.max(1, Math.min(7, (A.Durum.v.plan || 3) - 1)), dus = 0;
+    const g = govde(kap), olaylar = [], ADET = prm.adet || 6; let duzey = Math.max(1, Math.min(7, (A.Durum.v.plan || 3) - 1)), dus = 0; g.classList.add("planli");
     for (let no = 0; no < ADET; no++) {
       if (ctx.iptal) return asili();
       const m = planKur(duzey), t0 = A.simdi(), EN = m.enKisa + 3; let prog = [], deneme = 0, yuruyor = false, ilkMs = 0, sebep = [], gosterildi = 0;
@@ -111,7 +111,7 @@
       Object.keys(YON).forEach((d) => { const b = el("button", "tus yon", okSvg(d)); b.setAttribute("aria-label", d); A.tikla(b, () => { if (yuruyor || prog.length >= EN) return; prog.push(d); A.Ses.fx("tik"); ciz(); }); tuslar.appendChild(b); });
       const sil = el("button", "dugme acik kucuk", "Sil"), yuru = el("button", "dugme kucuk", "Yürü!"); A.tikla(sil, () => { if (yuruyor) return; prog.pop(); A.Ses.fx("tik"); ciz(); }); islem.appendChild(sil); islem.appendChild(yuru);
       let zam = null; const gizle = () => { if (m.gizli) { clearTimeout(zam); tahta.classList.remove("sakli"); zam = setTimeout(() => tahta.classList.add("sakli"), m.gizli * 1000); } };
-      if (m.gizli) { const bak = el("button", "dugme acik kucuk", "Haritaya bak"); A.tikla(bak, () => { if (yuruyor || !tahta.classList.contains("sakli")) return; gosterildi++; tahta.classList.remove("sakli"); gizle(); }); islem.insertBefore(bak, yuru); y.textContent += " Kayalar birazdan sise girecek."; gizle(); }
+      if (m.gizli) { const bak = el("button", "dugme acik kucuk", "Haritaya bak"); A.tikla(bak, () => { if (yuruyor || !tahta.classList.contains("sakli")) return; gosterildi++; tahta.classList.remove("sakli"); gizle(); }); islem.insertBefore(bak, yuru); y.textContent += " Kayalar sise girecek."; gizle(); }
       ciz();
       const tamam = await new Promise((ok) => {
         A.tikla(yuru, async () => {
@@ -202,7 +202,7 @@
     const s = el("div", "satirdugme"), gec = el("button", "dugme acik kucuk", "Şimdi değil"), yolla = el("button", "dugme", "Şişeyi denize bırak"); s.appendChild(gec); s.appendChild(yolla); g.appendChild(s);
     const t0 = A.simdi(); let ilk = 0, silme = 0; yolla.style.visibility = "hidden";
     ta.addEventListener("input", (e) => { if (!ilk) ilk = A.simdi() - t0; if (e.inputType && e.inputType.indexOf("delete") === 0) silme++; yolla.style.visibility = ta.value.trim().length >= 12 ? "" : "hidden"; });
-    A.Ses.cal("mesaj");
+    if (!prm.sessiz) A.Ses.cal("mesaj");
     const yollandi = await new Promise((ok) => { A.tikla(gec, () => ok(false)); A.tikla(yolla, () => { if (ta.value.trim().length >= 12) ok(true); }); });
     ta.blur(); A.Ses.sus(); const yazi = ta.value.trim().slice(0, 3000), ms = A.simdi() - t0;
     if (yollandi) { g.innerHTML = ""; const si = resimEl("sise", "figur yuzen"); g.appendChild(si); g.appendChild(el("div", "yonerge", "Martı Kaptan mektubunu aldı. Teşekkür ediyor!")); A.Ses.fx("zafer"); await bekle(2300); }
