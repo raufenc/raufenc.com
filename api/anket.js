@@ -1,6 +1,7 @@
 /* ============================================================
    /api/anket  —  Pre A1 Arapça kitabı hoca anketi (raufenc.com/arapca-anket/)
-   POST { id, ad, c: { soruId: sıra | [sıralar] }, n: { soruId: not }, genel } → cevabı yazar; aynı id üzerine yazar.
+   POST { id, ad, c: { soruId: sıra | [sıralar] }, n: { soruId: not }, genel, bitti } → cevabı yazar; aynı id üzerine yazar.
+        bitti:false → hoca henüz göndermedi, sayfa ilerledikçe kaydediyor; eksik soru kabul edilir.
    GET  başlıkta x-anahtar (yalnız Rauf'ta) → bütün cevaplar.
    Depo: Vercel Blob, gizli (KITAP_KAYIT_READ_WRITE_TOKEN), ön ek anket/prea1-v16/. Anahtarın kendisi değil özeti burada durur.
    ============================================================ */
@@ -13,6 +14,7 @@ const IZINLI = ['https://raufenc.com', 'https://www.raufenc.com'];
 const ON_EK = 'anket/prea1-v16/';
 const EN_COK = 300; // kötüye kullanıma karşı toplam cevap sınırı
 const VURUS = new Map();
+const BILINEN = new Set(); // depoda olduğu bilinen kayıtlar: her kayıtta liste çekilmesin (Blob işlem kotası)
 const token = () => process.env.KITAP_KAYIT_READ_WRITE_TOKEN || '';
 const json = (v, d = 200) => new Response(JSON.stringify(v), { status: d, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 const metin = (s, n) => String(s ?? '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, n);
@@ -30,14 +32,15 @@ function dogrula(g) {
   if (!g || typeof g !== 'object' || !/^[a-z0-9]{16,40}$/.test(g.id || '')) return null;
   const ad = metin(g.ad, 80).replace(/\s+/g, ' ');
   if (ad.length < 3) return null;
-  const c = {}, n = {};
+  const c = {}, n = {}, bitti = g.bitti !== false;
   for (const s of SORULAR) {
     const v = g.c?.[s.id], gecerli = (x) => Number.isInteger(x) && x >= 0 && x < s.sec.length;
-    if (s.tur === 'cok') c[s.id] = [...new Set(Array.isArray(v) ? v.filter(gecerli) : [])].sort((a, b) => a - b);
+    if (!bitti && (s.tur === 'cok' ? !Array.isArray(v) : !gecerli(v))) { /* yarım kayıtta boş soru atlanır */ }
+    else if (s.tur === 'cok') c[s.id] = [...new Set(Array.isArray(v) ? v.filter(gecerli) : [])].sort((a, b) => a - b);
     else { if (!gecerli(v)) return null; c[s.id] = v; }
     const not = metin(g.n?.[s.id], 1000); if (not) n[s.id] = not;
   }
-  return { id: g.id, ad, c, n, genel: metin(g.genel, 3000) };
+  return { id: g.id, ad, bitti, c, n, genel: metin(g.genel, 3000) };
 }
 
 export async function POST(req) {
@@ -45,16 +48,20 @@ export async function POST(req) {
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'yok';
   const simdi = Date.now(), v = (VURUS.get(ip) || []).filter((t) => simdi - t < 60_000);
   v.push(simdi); VURUS.set(ip, v); if (VURUS.size > 5000) VURUS.clear();
-  if (v.length > 40) return json({ hata: 'cok_sik' }, 429); // hocalar aynı ağdan girebilir: sınır geniş
+  if (v.length > 400) return json({ hata: 'cok_sik' }, 429); // hocalar aynı ağdan girebilir: sınır geniş
   let g;
   try { g = JSON.parse(await govdeOku(req, 80_000)); } catch (_) { return json({ hata: 'bozuk' }, 400); }
   const k = dogrula(g);
   if (!k) return json({ hata: 'eksik' }, 400);
   if (!token()) return json({ hata: 'depo' }, 503);
   try {
-    const yol = `${ON_EK}${k.id}.json`, var_ = await adlar();
-    if (!var_.includes(yol) && var_.length >= EN_COK) return json({ hata: 'dolu' }, 429);
+    const yol = `${ON_EK}${k.id}.json`;
+    if (!BILINEN.has(yol)) {
+      const var_ = await adlar(); var_.forEach((a) => BILINEN.add(a));
+      if (!BILINEN.has(yol) && var_.length >= EN_COK) return json({ hata: 'dolu' }, 429);
+    }
     await put(yol, JSON.stringify({ zaman: new Date().toISOString(), ...k }), { access: 'private', token: token(), contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true });
+    BILINEN.add(yol);
     return json({ ok: true });
   } catch (e) { console.error('anket yazılamadı', e?.message); return json({ hata: 'yazilamadi' }, 502); }
 }

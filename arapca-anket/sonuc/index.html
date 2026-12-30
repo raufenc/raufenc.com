@@ -22,6 +22,7 @@ header .ana{background:var(--k);color:var(--i);margin:18px 10px 0 0}main{padding
 section{padding:24px 0;border-bottom:1px solid var(--c)}h2{font-size:21px;margin-bottom:12px}
 .s{margin:0 0 14px}.s div{display:flex;justify-content:space-between;gap:12px;font-weight:600}.s i{display:block;height:12px;border-radius:6px;background:var(--yk);margin:5px 0;overflow:hidden}
 .s i u{display:block;height:100%;background:var(--y)}.s.en i u{background:var(--m)}.s small{color:var(--g);font-size:14px}
+.yarim{color:var(--g);font-size:15px;margin:4px 0 0}
 blockquote{margin:10px 0 0;background:var(--yk);border-radius:12px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}blockquote b{display:block;font-size:14px}
 </style>
 </head>
@@ -33,8 +34,10 @@ import { SORULAR } from '../sorular.js';
 const kacis = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const yaz = (t) => kacis(t).replace(/[\u0600-\u06ff][\u0600-\u06ff\u0640 ]*[\u0600-\u06ff]|[\u0600-\u06ff]/g, '<bdi class="ar" lang="ar" dir="rtl">$&</bdi>');
 const ozet = document.getElementById('ozet'), liste = document.getElementById('liste');
-let k = []; let anahtar = ''; try { anahtar = localStorage.getItem('arapca-anket-anahtar') || ''; } catch {}
+let k = [], y = []; let anahtar = ''; try { anahtar = localStorage.getItem('arapca-anket-anahtar') || ''; } catch {}
 const kim = (s, i) => k.filter((x) => [].concat(x.c[s.id] ?? []).includes(i)).map((x) => x.ad);
+const yarim = (s) => y.filter((x) => [].concat(x.c[s.id] ?? []).length).map((x) => ({ ad: x.ad, t: [].concat(x.c[s.id]).map((i) => s.sec[i]).join('; ') }));
+const kac = (x) => SORULAR.filter((s) => x.c[s.id] != null).length;
 const sayim = (s) => s.sec.map((t, i) => ({ t, ad: kim(s, i) }));
 
 async function yukle() {
@@ -42,23 +45,23 @@ async function yukle() {
     const r = await fetch('/api/anket/', { headers: { 'x-anahtar': anahtar }, cache: 'no-store' });
     if (r.status === 401) { ozet.innerHTML = '<p>Bu sayfa yalnız size özel bağlantıyla açılır.</p>'; return; }
     if (!r.ok) throw 0;
-    // Aynı kişi iki cihazdan doldurduysa son cevabı sayılır.
-    const m = new Map(); for (const x of (await r.json()).cevaplar) if (!x.id.startsWith('deneme')) m.set(x.ad.toLocaleLowerCase('tr').replace(/\s+/g, ' '), x);
-    k = [...m.values()]; ciz();
+    // Aynı kişi iki cihazdan doldurduysa son cevabı sayılır; gönderilmiş cevap yarım olana yeğlenir.
+    const m = new Map(); for (const x of (await r.json()).cevaplar) if (!x.id.startsWith('deneme')) { const a = x.ad.toLocaleLowerCase('tr').replace(/\s+/g, ' '); if (x.bitti !== false || m.get(a)?.bitti !== true) m.set(a, { ...x, bitti: x.bitti !== false }); }
+    k = [...m.values()].filter((x) => x.bitti); y = [...m.values()].filter((x) => !x.bitti); ciz();
   } catch { ozet.innerHTML = '<p>Cevaplar okunamadı.</p><button class="ana" id="yine">Yeniden dene</button>'; document.getElementById('yine').onclick = yukle; }
 }
 function ciz() {
-  ozet.innerHTML = `<b>${k.length}</b><p>hoca cevapladı</p><p>${kacis(k.map((x) => x.ad).sort((a, b) => a.localeCompare(b, 'tr')).join(', '))}</p><button class="ana" id="kopya">Özeti kopyala</button><button class="ana" id="yine">Yenile</button>`;
+  ozet.innerHTML = `<b>${k.length}</b><p>hoca tamamladı</p><p>${kacis(k.map((x) => x.ad).sort((a, b) => a.localeCompare(b, 'tr')).join(', '))}</p>${y.length ? `<p><strong>${y.length} hoca yarım bıraktı:</strong> ${kacis(y.map((x) => `${x.ad} (${kac(x)}/${SORULAR.length})`).join(', '))}</p>` : ''}<button class="ana" id="kopya">Özeti kopyala</button><button class="ana" id="yine">Yenile</button>`;
   document.getElementById('yine').onclick = yukle;
   document.getElementById('kopya').onclick = async (e) => { try { await navigator.clipboard.writeText(duz()); e.target.textContent = 'Kopyalandı'; } catch { e.target.textContent = 'Kopyalanamadı'; } };
-  if (!k.length) { liste.innerHTML = '<section><p>Henüz cevap yok.</p></section>'; return; }
-  const genel = k.filter((x) => x.genel);
+  if (!k.length && !y.length) { liste.innerHTML = '<section><p>Henüz cevap yok.</p></section>'; return; }
+  const hepsi = [...k, ...y], genel = hepsi.filter((x) => x.genel);
   liste.innerHTML = SORULAR.map((s) => { const v = sayim(s), en = Math.max(...v.map((x) => x.ad.length));
-    return `<section><h2>${yaz(s.soru)}</h2>${v.map((x) => `<div class="s ${en && x.ad.length === en ? 'en' : ''}"><div><span>${yaz(x.t)}</span><span>${x.ad.length}</span></div><i><u style="width:${x.ad.length / k.length * 100}%"></u></i><small>${kacis(x.ad.join(', '))}</small></div>`).join('')}
-      ${k.filter((x) => x.n?.[s.id]).map((x) => `<blockquote><b>${kacis(x.ad)}</b>${yaz(x.n[s.id])}</blockquote>`).join('')}</section>`; }).join('')
+    return `<section><h2>${yaz(s.soru)}</h2>${v.map((x) => `<div class="s ${en && x.ad.length === en ? 'en' : ''}"><div><span>${yaz(x.t)}</span><span>${x.ad.length}</span></div><i><u style="width:${k.length ? x.ad.length / k.length * 100 : 0}%"></u></i><small>${kacis(x.ad.join(', '))}</small></div>`).join('')}
+      ${yarim(s).length ? `<p class="yarim"><strong>Yarım bırakanlar (sayıya girmez):</strong> ${yarim(s).map((x) => `${kacis(x.ad)}: ${yaz(x.t)}`).join(' · ')}</p>` : ''}${hepsi.filter((x) => x.n?.[s.id]).map((x) => `<blockquote><b>${kacis(x.ad)}</b>${yaz(x.n[s.id])}</blockquote>`).join('')}</section>`; }).join('')
     + (genel.length ? `<section><h2>Eklemek istedikleri</h2>${genel.map((x) => `<blockquote><b>${kacis(x.ad)}</b>${yaz(x.genel)}</blockquote>`).join('')}</section>` : '');
 }
-const duz = () => `Pre A1 anketi: ${k.length} hoca cevapladı\n\n` + SORULAR.map((s) => `${s.soru}\n${sayim(s).map((x) => `- ${x.t}: ${x.ad.length}`).join('\n')}${k.filter((x) => x.n?.[s.id]).map((x) => `\n  Not (${x.ad}): ${x.n[s.id]}`).join('')}`).join('\n\n') + k.filter((x) => x.genel).map((x) => `\n\n${x.ad}: ${x.genel}`).join('');
+const duz = () => `Pre A1 anketi: ${k.length} hoca tamamladı${y.length ? `, ${y.length} hoca yarım bıraktı (${y.map((x) => x.ad).join(', ')})` : ''}\n\n` + SORULAR.map((s) => `${s.soru}\n${sayim(s).map((x) => `- ${x.t}: ${x.ad.length}`).join('\n')}${yarim(s).map((x) => `\n  Yarım (${x.ad}): ${x.t}`).join('')}${[...k, ...y].filter((x) => x.n?.[s.id]).map((x) => `\n  Not (${x.ad}): ${x.n[s.id]}`).join('')}`).join('\n\n') + [...k, ...y].filter((x) => x.genel).map((x) => `\n\n${x.ad}: ${x.genel}`).join('');
 yukle();
 </script>
 </body>

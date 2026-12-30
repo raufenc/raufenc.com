@@ -53,10 +53,16 @@ const kok = document.getElementById('kok'), buyuk = document.getElementById('buy
 const kacis = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const yaz = (t) => kacis(t).replace(/[\u0600-\u06ff][\u0600-\u06ff\u0640 ]*[\u0600-\u06ff]|[\u0600-\u06ff]/g, '<bdi class="ar" lang="ar" dir="rtl">$&</bdi>');
 const yeniId = () => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, '0')).join('');
-let d = { id: yeniId(), ad: '', c: {}, n: {}, genel: '', adim: -1, bitti: false };
+let d = { id: yeniId(), ad: '', c: {}, n: {}, genel: '', adim: -1, bitti: false, gonderildi: false };
 try { const e = JSON.parse(localStorage.getItem(AD)); if (e && e.id) d = { ...d, ...e }; } catch {}
-const sakla = () => { try { localStorage.setItem(AD, JSON.stringify(d)); } catch {} };
-const git = (n) => { d.adim = n; sakla(); ciz(); scrollTo(0, 0); kok.querySelector('h1,h2')?.focus({ preventScroll: true }); };
+let kirli = false, sira = Promise.resolve();
+const sakla = () => { kirli = true; try { localStorage.setItem(AD, JSON.stringify(d)); } catch {} };
+const yolla = (bitti) => { kirli = false; return fetch('/api/anket/', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: d.id, ad: d.ad, c: d.c, n: d.n, genel: d.genel, bitti }) }).then((r) => { if (!r.ok) throw new Error(r.status); }).catch((e) => { kirli = true; throw e; }); };
+// İlerledikçe kaydeder: soru geçilince ve sayfadan çıkılınca. Hata olursa sessiz kalır, sonraki kayıt hepsini yollar.
+const kaydet = () => { if (!kirli || d.bitti || d.adim < 0 || d.ad.trim().length < 3) return; sira = sira.then(() => kirli && !d.bitti && yolla(d.gonderildi)).catch(() => {}); };
+addEventListener('visibilitychange', () => { if (document.hidden) kaydet(); });
+addEventListener('pagehide', kaydet);
+const git = (n) => { d.adim = n; sakla(); kaydet(); ciz(); scrollTo(0, 0); kok.querySelector('h1,h2')?.focus({ preventScroll: true }); };
 const SON = SORULAR.length;
 let bekle = 0;
 
@@ -107,7 +113,7 @@ function giris() {
   kok.innerHTML = `<div class="giris"><main><h1 tabindex="-1">Pre A1 Arapça kitabı için kısa anket</h1>
     <p>Kıymetli hocalarım, yorumlarınızın hepsini okuduk. Yazım, yönerge ve resim hatalarını düzelteceğiz. Burada yalnız görüşünüze ihtiyaç duyduğumuz ${SON} konu var. Cevaba dokunmanız yeterli, 3-4 dakika sürer.</p>
     <form><label for="ad">Adınız soyadınız</label><input type="text" id="ad" autocomplete="name" maxlength="80"><button class="ana">${Object.keys(d.c).length ? 'Kaldığım yerden devam et' : 'Başla'}</button></form>
-    <small>Cevaplarınız yalnız kitabın hazırlığında kullanılır.</small></main></div>`;
+    <small>Cevaplarınız siz ilerledikçe kaydedilir, yalnız kitabın hazırlığında kullanılır.</small></main></div>`;
   const ad = kok.querySelector('#ad'), b = kok.querySelector('.ana'); ad.value = d.ad;
   const bak = () => b.disabled = ad.value.trim().length < 3; bak();
   ad.oninput = () => { d.ad = ad.value; sakla(); bak(); };
@@ -120,9 +126,9 @@ async function gonder(e) {
   if (eksik >= 0) return git(eksik);
   b.disabled = true; b.textContent = 'Gönderiliyor…'; h.hidden = true;
   try {
-    const r = await fetch('/api/anket/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: d.id, ad: d.ad, c: d.c, n: d.n, genel: d.genel }) });
-    if (!r.ok) throw new Error(r.status);
-    d.bitti = true; sakla(); ciz(); scrollTo(0, 0);
+    await sira; // süren ara kayıt, son hâlin üzerine yazmasın
+    await yolla(true);
+    d.bitti = d.gonderildi = true; sakla(); ciz(); scrollTo(0, 0);
   } catch {
     h.textContent = 'Cevabınız gönderilemedi. Yazdıklarınız bu telefonda duruyor, biraz sonra yeniden deneyin.'; h.hidden = false;
     b.disabled = false; b.textContent = 'Yeniden gönder';
