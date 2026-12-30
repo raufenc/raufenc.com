@@ -1,6 +1,6 @@
 // Gizli Ada — çekirdek: yardımcılar, ses, kayıt, durum
 window.Ada = (() => {
-  const SURUM = 4;
+  const SURUM = 5;
   const ONIZLEME = location.hash === "#onizleme";   // önizleme: her bölge açık, ilerleme saklanmaz
   const sahne = document.getElementById("sahne");
   const $ = (s, r = document) => r.querySelector(s);
@@ -17,7 +17,7 @@ window.Ada = (() => {
     let ctx = null; const tampon = {}; let acik = true; let calan = null;
     const KLIPLER = ["hosgeldin", "tamam", "dinle", "sayi_duz", "sayi_ters", "hikaye", "h1", "h2",
       "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9",
-      "y1", "y2", "y3", "y4", "y5", "y6", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "y14", "y15", "y16", "y17", "y18", "y19", "y20", "y21", "y22"];
+      "y1", "y2", "y3", "y4", "y5", "y6", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "y14", "y15", "y16", "y17", "y18", "y19", "y20", "y21", "y22", "h3", "h4", "ada2", "mesaj"];
     function ac() {   // ilk dokunuşta çağrılır
       try { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); } catch (e) {}
       return ctx;
@@ -160,7 +160,7 @@ window.Ada = (() => {
         for (let i = 0; i < n; i++) ist[i] = !!(a.ist[i] || (b.ist || [])[i]);
         d.gun[g] = { ist, tarih: a.tarih || b.tarih || "" };
       });
-      d.kristal = Math.max(d.kristal || 0, u.kristal || 0); d.enIyi = Math.max(d.enIyi || 0, u.enIyi || 0); d.rota = Math.max(d.rota || 0, u.rota || 0);
+      d.kristal = Math.max(d.kristal || 0, u.kristal || 0); d.enIyi = Math.max(d.enIyi || 0, u.enIyi || 0); ["rota", "sayi", "varil", "plan", "kim", "ada2"].forEach((x) => { d[x] = Math.max(d[x] || 0, u[x] || 0); }); d.esarp = d.esarp || u.esarp || "";
       d.ilk = d.ilk && u.ilk ? Math.min(d.ilk, u.ilk) : (d.ilk || u.ilk || 0);
     }
     function sakla() {
@@ -177,11 +177,29 @@ window.Ada = (() => {
     const depo = {}, yol = (ad) => "gorsel/" + ad + (ad.indexOf("bg_") === 0 ? ".jpg" : ".webp");
     const al = (ad) => { if (!depo[ad]) { const i = new Image(); i.src = yol(ad); depo[ad] = i; } return depo[ad]; };
     const hazir = (ad) => { const i = al(ad); return i.complete && i.naturalWidth > 0 ? i : null; };
-    const onYukle = () => ["bg_acilis", "bg_harita", "bg_kosu", "bg_kumsal", "bg_orman", "bg_magara", "bg_tepe", "bg_fener", "kiz_on", "kiz_arka", "kapi", "yildiz", "kaya", "palmiye", "kristal", "tas", "papagan", "atesbocegi", "yarasa", "kabuk", "parsomen", "tahta"].forEach(al);
+    const onYukle = () => ["bg_acilis", "bg_harita", "bg_kosu", "bg_kumsal", "bg_orman", "bg_magara", "bg_tepe", "bg_fener", "kiz_on", "kiz_arka", "kapi", "yildiz", "kaya", "palmiye", "kristal", "tas", "papagan", "atesbocegi", "yarasa", "kabuk", "parsomen", "tahta", "bg_harita2", "bg_kosu2", "bg_batik", "bg_carsi", "bg_selale", "bg_yanardag", "bg_saat", "marti", "kaplumbaga", "yengec", "ahtapot", "varil", "sise", "hazine", "miknatis", "kalkan", "kartarka", "cicek", "pusula"].forEach(al);
     return { yol, al, hazir, onYukle };
   })();
 
   // ---------- arayüz yardımcıları ----------
+  // Eşarp rengi: seçilen renge göre kızın resmini boyar (yalnız turkuaz tonlar değişir)
+  const ESARP = [["", "Turkuaz", 0, "#1B7A86"], ["mercan", "Mercan", 5, "#D9482F"], ["mor", "Menekşe", 8, "#7A4FC0"], ["pembe", "Gül", 12, "#D2558F"], ["altin", "Altın", 16, "#C98A12"], ["yesil", "Zümrüt", 20, "#2B8F4E"], ["mavi", "Safir", 26, "#2C62C9"], ["gece", "Gece", 32, "#3A3F55"]];
+  const kizDepo = {};
+  function kiz(ad) {
+    const im = Gorsel.hazir(ad), sec = (Durum.v.esarp || ""); if (!im || !sec) return im; const a = ad + sec; if (kizDepo[a]) return kizDepo[a];
+    const renk = (ESARP.find((e) => e[0] === sec) || ESARP[0])[3], hr = [1, 3, 5].map((i) => parseInt(renk.slice(i, i + 2), 16));
+    try {
+      const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); const v = x.getImageData(0, 0, c.width, c.height), p = v.data;
+      for (let i = 0; i < p.length; i += 4) {
+        const r = p[i], g = p[i + 1], b = p[i + 2]; if (p[i + 3] < 8) continue; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), f = mx - mn; if (f < 14 || mx === r) continue;
+        const ton = mx === g ? 60 * (2 + (b - r) / f) : 60 * (4 + (r - g) / f); if (ton < 158 || ton > 208) continue;
+        const l = mx / 134; for (let k = 0; k < 3; k++) p[i + k] = Math.min(255, hr[k] * l + (l > 1.1 ? (l - 1.1) * 60 : 0));
+      }
+      x.putImageData(v, 0, 0); kizDepo[a] = c; return c;
+    } catch (e) { return im; }
+  }
+  function kizResmi(ad) { const k = kiz(ad), i = el("img"); i.alt = ""; i.src = k && k.toDataURL ? k.toDataURL() : Gorsel.yol(ad); return i; }
+
   function temizle() { Ses.sus(); sahne.innerHTML = ""; }
   function ekran(cls, bg) { temizle(); const e = el("div", "ekran " + (cls || "") + (bg ? " sahneli" : "")); if (bg) e.style.backgroundImage = "url(" + Gorsel.yol(bg) + ")"; sahne.appendChild(e); return e; }
   function parla(x, y) { const p = el("div", "parla"); p.style.left = x + "px"; p.style.top = y + "px"; sahne.appendChild(p); setTimeout(() => p.remove(), 800); }
@@ -190,7 +208,7 @@ window.Ada = (() => {
     return new Promise((ok) => {
       const e = ekran("orta", o.bg);
       const k = el("div", "kart");
-      if (o.kiz) { const kz = el("img", "kiz"); kz.src = Gorsel.yol("kiz_on"); kz.alt = ""; k.appendChild(kz); }
+      if (o.kiz) { const kz = kizResmi("kiz_on"); kz.className = "kiz"; k.appendChild(kz); }
       if (o.rozet) k.appendChild(el("div", "rozet", `<img src="${Gorsel.yol(o.rozet)}" alt="">`));
       k.appendChild(el("h2", "", o.baslik));
       if (o.yazi) k.appendChild(el("p", "", o.yazi));
@@ -200,5 +218,5 @@ window.Ada = (() => {
     });
   }
 
-  return { SURUM, ONIZLEME, sahne, $, el, bekle, simdi, rast, karistir, bugun, tikla, Ses, Gorsel, Kayit, Durum, temizle, ekran, parla, kartGoster, oyunlar: {} };
+  return { SURUM, ONIZLEME, sahne, $, el, bekle, simdi, rast, karistir, bugun, tikla, Ses, Gorsel, Kayit, Durum, temizle, ekran, parla, kartGoster, ESARP, kiz, kizResmi, oyunlar: {} };
 })();

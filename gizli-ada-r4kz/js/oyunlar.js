@@ -51,12 +51,14 @@
     });
   }
 
+  A.ic = { govde, asili, noktalar, soruSor, siraSor };
+
   // ---------- Işık Taşları: görsel sıra belleği ----------
   A.oyunlar.isik = async (kap, prm, ctx) => {
     const g = govde(kap), y = el("div", "yonerge", "İzle…"), iz = el("div", "izgara"), taslar = [];
     for (let i = 0; i < 9; i++) { const t = el("div", "tas"); taslar.push(t); iz.appendChild(t); }
     g.appendChild(y); g.appendChild(iz);
-    const olaylar = []; let uzunluk = 2, deneme = 0, hata = 0, enUzun = 0, bekleyen = null;
+    const olaylar = []; let uzunluk = prm.baslangic || 2, deneme = 0, hata = 0, enUzun = 0, bekleyen = null;
     taslar.forEach((t, i) => A.tikla(t, () => { if (!bekleyen) return; t.classList.add("bas"); setTimeout(() => t.classList.remove("bas"), 160); A.Ses.fx("tik"); bekleyen(i); }));
     await bekle(500);
     while (uzunluk <= 8) {
@@ -171,12 +173,13 @@
   };
 
   // ---------- Kelime Avı: farklı olan + benzetme ----------
-  A.oyunlar.kelime = async (kap) => {
-    const g = govde(kap), olaylar = [], N = A.FARKLI.length + A.BENZET.length;
-    for (let i = 0; i < A.FARKLI.length; i++) { const r = await soruSor(g, { soru: "Hangisi ötekilere benzemiyor?", secenekler: A.FARKLI[i], iki: true, ilerleme: [i, N] }); olaylar.push(Object.assign({ no: i + 1, tur: "farkli" }, r)); }
-    for (let i = 0; i < A.BENZET.length; i++) { const b = A.BENZET[i], r = await soruSor(g, { soru: b[0], secenekler: b.slice(1), iki: true, ilerleme: [A.FARKLI.length + i, N] }); olaylar.push(Object.assign({ no: A.FARKLI.length + i + 1, tur: "benzetme" }, r)); }
+  A.oyunlar.kelime = async (kap, prm) => {
+    const FARKLI = prm.set === 2 ? A.FARKLI2 : A.FARKLI, BENZET = prm.set === 2 ? A.BENZET2 : A.BENZET;
+    const g = govde(kap), olaylar = [], N = FARKLI.length + BENZET.length;
+    for (let i = 0; i < FARKLI.length; i++) { const r = await soruSor(g, { soru: "Hangisi ötekilere benzemiyor?", secenekler: FARKLI[i], iki: true, ilerleme: [i, N] }); olaylar.push(Object.assign({ no: i + 1, tur: "farkli" }, r)); }
+    for (let i = 0; i < BENZET.length; i++) { const b = BENZET[i], r = await soruSor(g, { soru: b[0], secenekler: b.slice(1), iki: true, ilerleme: [FARKLI.length + i, N] }); olaylar.push(Object.assign({ no: FARKLI.length + i + 1, tur: "benzetme" }, r)); }
     const say = (t) => olaylar.filter((o) => o.tur === t && o.dogru).length;
-    return { ozet: { farkliDogru: say("farkli"), farkliSoru: A.FARKLI.length, benzetmeDogru: say("benzetme"), benzetmeSoru: A.BENZET.length }, olaylar };
+    return { ozet: { farkliDogru: say("farkli"), set: prm.set || 1, farkliSoru: FARKLI.length, benzetmeDogru: say("benzetme"), benzetmeSoru: BENZET.length }, olaylar };
   };
 
   // ---------- Şekil Şifresi: örüntü ----------
@@ -192,12 +195,12 @@
     }
     return `<svg viewBox="0 0 100 100" width="78%" height="78%" aria-hidden="true">${ic}</svg>`;
   }
-  A.oyunlar.oruntu = async (kap) => {
-    const g = govde(kap), olaylar = [];
-    for (let i = 0; i < A.ORUNTU.length; i++) {
-      const o = A.ORUNTU[i];
+  A.oyunlar.oruntu = async (kap, prm) => {
+    const g = govde(kap), olaylar = [], LISTE = prm.set === 2 ? A.ORUNTU2 : A.ORUNTU;
+    for (let i = 0; i < LISTE.length; i++) {
+      const o = LISTE[i];
       const r = await new Promise((ok) => {
-        g.innerHTML = ""; g.appendChild(noktalar(A.ORUNTU.length, i));
+        g.innerHTML = ""; g.appendChild(noktalar(LISTE.length, i));
         g.appendChild(el("div", "soru", "Sıradaki hangisi?"));
         const dz = el("div", "sekiller"); o.dizi.forEach((p) => dz.appendChild(el("div", "sekil", sekilSvg(p)))); dz.appendChild(el("div", "sekil soru2", "?")); g.appendChild(dz);
         const sc = el("div", "sekiller"), t0 = A.simdi(); let bitti = false; sc.style.marginTop = "10px";
@@ -206,7 +209,7 @@
       });
       olaylar.push(Object.assign({ no: i + 1 }, r));
     }
-    return { ozet: { soru: olaylar.length, dogru: olaylar.filter((o) => o.dogru).length, ilkBesDogru: olaylar.slice(0, 5).filter((o) => o.dogru).length, sonBesDogru: olaylar.slice(5).filter((o) => o.dogru).length }, olaylar };
+    return { ozet: { set: prm.set || 1, soru: olaylar.length, dogru: olaylar.filter((o) => o.dogru).length, ilkBesDogru: olaylar.slice(0, 5).filter((o) => o.dogru).length, sonBesDogru: olaylar.slice(5).filter((o) => o.dogru).length }, olaylar };
   };
 
   // ---------- Düello: iki kişilik ----------

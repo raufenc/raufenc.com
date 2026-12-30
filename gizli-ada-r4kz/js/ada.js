@@ -1,7 +1,7 @@
 // Gizli Ada — açılış, harita, bölge akışı, ödüller ve kayıt
 (() => {
   const A = window.Ada, el = A.el, AD = "Ayşe";
-  let kapatList = [], aktif = null;
+  let kapatList = [], aktif = null, adaNo = -1;
   const cihaz = () => ({ ua: navigator.userAgent.slice(0, 70), ekran: innerWidth + "x" + innerHeight, tam: !!(navigator.standalone || matchMedia("(display-mode: standalone)").matches) });
   const D = () => A.Durum.v;
   const gunD = (no) => D().gun[no] || { ist: [], tarih: "" };
@@ -57,8 +57,8 @@
     }
     const g = D().gun[b.no]; if (g && !g.tarih) { g.tarih = A.bugun(); A.Durum.sakla(); }
     A.Ses.cal("tamam");
-    const son = A.BOLGELER.every(bitti);
-    await A.kartGoster({ rozet: "yildiz", baslik: b.ad + " tamam!", yazi: son ? "Bütün adayı keşfettin. Oyun alanı artık hep açık!" : "Yarın yeni bir bölge açılacak. Şimdi oyun alanı açıldı!", dugme: "Haritaya dön", bg: b.bg, kiz: true });
+    const son = A.BOLGELER.every(bitti), adaBitti = A.ADALAR.find((a) => a.son === b.no && !son);
+    await A.kartGoster({ rozet: "yildiz", baslik: b.ad + " tamam!", yazi: son ? "Bütün adaları keşfettin. Oyun alanı artık hep açık!" : adaBitti ? "Fenerin ışığı sislerin içinde bir şey gösteriyor… Yarın yeni bir ada açılacak! Oyun alanı açıldı." : "Yarın yeni bir bölge açılacak. Şimdi oyun alanı açıldı!", dugme: "Haritaya dön", bg: b.bg, kiz: true });
     harita();
   }
 
@@ -75,10 +75,25 @@
   }
   function ikiKisilik() {
     const e = A.ekran("orta", "bg_kumsal"); ustBar(e, harita);
-    const k = el("div", "kart"); k.appendChild(el("h2", "", "İki kişilik oyunlar")); k.appendChild(el("p", "", "Tableti aranıza koyun. Biri üstten, biri alttan oynar."));
-    const s = el("div"); s.style.cssText = "display:flex;gap:12px;flex-wrap:wrap;justify-content:center";
-    [["hizli", "Hızlı Parmak"], ["halat", "Halat Çekme"]].forEach(([mod, ad]) => { const b = el("button", "dugme deniz", ad); A.tikla(b, () => duello(mod)); s.appendChild(b); });
-    k.appendChild(s); e.appendChild(k);
+    const k = el("div", "kart"); k.appendChild(el("h2", "", "Arkadaşla oyna"));
+    const satir = (yazi, liste) => { k.appendChild(el("p", "", yazi)); const s = el("div", "satirdugme"); liste.forEach(([ad, f]) => { const b = el("button", "dugme deniz kucuk", ad); A.tikla(b, () => { A.Ses.fx("pop"); f(); }); s.appendChild(b); }); k.appendChild(s); };
+    satir("İki kişi, tableti aranıza koyun:", [["Hızlı Parmak", () => duello("hizli")], ["Halat Çekme", () => duello("halat")]]);
+    satir("Eşini Bul:", [["1 kişi", () => masa("eslesme", 1)], ["2 kişi", () => masa("eslesme", 2)], ["3 kişi", () => masa("eslesme", 3)]]);
+    satir("Zincir:", [["1 kişi", () => masa("zincir", 1)], ["2 kişi", () => masa("zincir", 2)], ["3 kişi", () => masa("zincir", 3)]]);
+    e.appendChild(k);
+  }
+  async function masa(oyun, kisi) {
+    const e = A.ekran("", oyun === "zincir" ? "bg_kumsal" : "bg_orman"), t0 = A.simdi(); let cikti = false; const ctx = { iptal: false, kapat: (f) => kapatList.push(f), ara() {} };
+    ustBar(e, () => { cikti = true; ctx.iptal = true; kapat(); ikiKisilik(); });
+    const r = await A.oyunlar[oyun](e, { kisi, cift: kisi === 1 ? 8 : 10 }, ctx); if (cikti) return; kapat();
+    A.Kayit.yaz("kayitlar/" + oyun + "-" + t0, { tur: "masa", oyun, t0, tarih: A.bugun(), ozet: r.ozet }); ikiKisilik();
+  }
+  // eşarp rengi: kristal sayısı arttıkça yeni renkler açılır
+  function dolap() {
+    const e = A.ekran("orta", "bg_acilis"); ustBar(e, harita); const k = el("div", "kart dolap"), kr = D().kristal || 0; k.appendChild(el("h2", "", "Eşarp dolabı"));
+    const orta = el("div", "dolapic"), bebek = el("div", "bebek"), renkler = el("div", "renkler"), not = el("p", "", "Kristal topladıkça yeni renkler açılır.");
+    const ciz = () => { bebek.innerHTML = ""; bebek.appendChild(A.kizResmi("kiz_on")); renkler.innerHTML = ""; A.ESARP.forEach(([ad, isim, gerek, renk]) => { const acik = A.ONIZLEME || kr >= gerek, b = el("div", "renk" + (acik ? "" : " kapali") + ((D().esarp || "") === ad ? " secili" : ""), `<i style="background:${renk}"></i><b>${isim}</b><small>${acik ? "" : gerek + " kristal"}</small>`); A.tikla(b, () => { if (!acik) { A.Ses.fx("yumusak"); not.textContent = isim + " için " + (gerek - kr) + " kristal daha gerek."; return; } A.Ses.fx("ding"); D().esarp = ad; A.Durum.sakla(); not.textContent = isim + " çok yakıştı!"; ciz(); }); renkler.appendChild(b); }); };
+    ciz(); orta.appendChild(bebek); orta.appendChild(renkler); k.appendChild(orta); k.appendChild(not); e.appendChild(k);
   }
   async function duello(mod) {
     const e = A.ekran(), t0 = A.simdi(); let cikti = false;
@@ -92,12 +107,18 @@
   // ---- harita
   function harita() {
     kapat();
+    const acikAda = (i) => A.ONIZLEME || i === 0 || (bitti(A.BOLGELER[A.ADALAR[i].bas - 1]) && bolgeDurumu(A.BOLGELER[A.ADALAR[i].bas]) !== "yarin");
+    if (adaNo < 0) { adaNo = 0; A.ADALAR.forEach((_, i) => { if (acikAda(i) && !A.ONIZLEME) adaNo = i; }); }
+    const ada = A.ADALAR[adaNo];
     const e = A.ekran("denizli");
-    const h = el("div", "harita"); e.appendChild(h);
-    e.appendChild(el("div", "baslikad", "Gizli Ada"));
+    const h = el("div", "harita"); h.style.setProperty("--harita", `url(${A.Gorsel.yol(ada.harita)})`); e.appendChild(h);
+    e.appendChild(el("div", "baslikad", ada.ad));
+    const obur = A.ADALAR[adaNo === 0 ? 1 : 0], oburAcik = acikAda(A.ADALAR.indexOf(obur));
+    if (oburAcik) { const g = el("button", "dugme acik kucuk adagec", adaNo === 0 ? obur.ad + " ›" : "‹ " + obur.ad); A.tikla(g, () => { A.Ses.ac(); A.Ses.fx("pop"); adaNo = A.ADALAR.indexOf(obur); harita(); }); e.appendChild(g); }
+    if (ada.ses && !D()[ada.ses] && !A.ONIZLEME) { D()[ada.ses] = 1; A.Durum.sakla(); setTimeout(() => A.Ses.cal(ada.ses), 500); }
     const altYazi = el("div", "baslikalt", A.ONIZLEME ? "Önizleme: kayıt tutulmuyor" : "Merhaba " + AD + "! Parlayan bölgeye dokun."); e.appendChild(altYazi);
     ustBar(e, () => {}).firstChild.style.visibility = "hidden";
-    A.BOLGELER.forEach((b) => {
+    A.BOLGELER.slice(ada.bas, ada.son).forEach((b) => {
       const d = bolgeDurumu(b), n = el("div", "bolge " + d); n.style.left = b.x + "%"; n.style.top = b.y + "%";
       n.appendChild(el("div", "ad", b.ad));
       n.appendChild(el("div", "top", d === "kilit" || d === "yarin" ? "🔒" : d === "bitti" ? "✓" : String(b.no)));
@@ -110,10 +131,11 @@
       h.appendChild(n);
     });
     const alt = el("div", "altbar"), acik = A.ONIZLEME || bugunBitti();
-    const k = el("button", "dugme" + (acik ? "" : " kilitli"), "Serbest Koşu"), du = el("button", "dugme deniz" + (acik ? "" : " kilitli"), "İki Kişilik");
+    const k = el("button", "dugme" + (acik ? "" : " kilitli"), "Serbest Koşu"), du = el("button", "dugme deniz" + (acik ? "" : " kilitli"), "Arkadaşla"), dl = el("button", "dugme acik", "Dolap");
+    A.tikla(dl, () => { A.Ses.ac(); A.Ses.fx("pop"); dolap(); });
     const ipucu = () => { A.Ses.fx("yumusak"); altYazi.textContent = "Bugünün bölgesini bitir, oyun alanı açılsın!"; };
     A.tikla(k, () => { A.Ses.ac(); if (acik) serbest(); else ipucu(); }); A.tikla(du, () => { A.Ses.ac(); if (acik) ikiKisilik(); else ipucu(); });
-    alt.appendChild(k); alt.appendChild(du); e.appendChild(alt);
+    alt.appendChild(k); alt.appendChild(du); alt.appendChild(dl); e.appendChild(alt);
   }
 
   // ---- açılış
@@ -135,6 +157,6 @@
 
   A.Gorsel.onYukle();
   // buluttaki ilerleme gelince harita açıksa yenilenir
-  A.Durum.buluttanAl().then(() => { if (document.querySelector(".harita")) harita(); });
+  A.Durum.buluttanAl().then(() => { if (document.querySelector(".harita")) { adaNo = -1; harita(); } });
   acilis();
 })();
