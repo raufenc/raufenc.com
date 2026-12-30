@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Seminerler — Rauf Enç</title>
-  <meta name="description" content="Rauf Enç’in öğretmenlerle ve gençlerle buluştuğu salonlar: Aksaray, Sultanahmet, Ataşehir, Ankara. NöroTerbiye Atölyesi ve diğer seminerler; kurumunuza davet formu." />
+  <meta name="description" content="Rauf Enç’in öğretmenlerle ve gençlerle buluştuğu salonlar: Aksaray, Sultanahmet, Ataşehir, Ankara. İlk Zilden Önce, Öğretmenin Beyindeki İzi, Sanatın Beyindeki İzi, Oda Arkadaşı ve kısa konuşmalar." />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
@@ -79,20 +79,45 @@
     .sayi { display: block; margin-top: 22px; font: 700 clamp(44px, 5vw, 64px)/1 var(--font-display); font-variant-numeric: lining-nums; color: var(--warm); }
     .sayi + span { font-size: 15px; color: var(--text-secondary); }
     blockquote { margin-top: 22px; font: italic 500 20px/1.5 var(--font-display); }
-    .sirada { margin-top: 112px; padding: 56px; border-radius: 24px; background: #15151f; color: #fff; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; }
+    .resmi { margin-top: 22px; }
+    .resmi blockquote { margin: 0; }
+    .resmi figcaption { margin-top: 8px; font-size: 14.5px; color: var(--text-secondary); }
+    .resmi a, .kaynak a { color: var(--warm); }
+    .seminer-adi { margin-bottom: 4px; font: 600 21px/1.35 var(--font-display); }
+    .sirada { margin-top: 112px; border-radius: 24px; overflow: hidden; background: #15151f; color: #fff; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+    .sirada > div { padding: 52px 56px; }
     .sirada .tarih { color: var(--altin); }
-    .sirada h3 { font: 700 clamp(48px, 9vw, 104px)/.95 var(--font-display); letter-spacing: -.03em; margin-top: 8px; }
-    .sirada p:last-child { max-width: 20em; font-size: 18px; color: #dedee9; }
-    .sirada b { color: #fff; }
+    .sirada h3 { font: 700 clamp(48px, 8vw, 92px)/.95 var(--font-display); letter-spacing: -.03em; margin: 8px 0 18px; }
+    .sirada .kurum { color: #dedee9; }
+    .sirada ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 26px; }
+    .sirada li { font-size: 15px; color: #dedee9; }
+    .sirada li b { display: block; font: 700 40px/1.1 var(--font-display); font-variant-numeric: lining-nums; color: var(--altin); }
+    .sirada > img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; object-position: 72% 50%; }
+    .kaynak { margin-top: 28px; max-width: 62em; font-size: 14px; color: var(--muted2); }
 
-    /* Seminerler */
-    .konular { background: var(--bg-elevated); }
-    .liste { list-style: none; margin-top: 44px; border-top: 1px solid var(--border); }
-    .liste li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2.4fr); gap: 8px 32px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid var(--border); }
-    .liste h3 { font: 700 26px/1.2 var(--font-display); }
-    .liste p { color: var(--text-secondary); }
-    .liste .kime { font-size: 14.5px; }
-    .liste .kime b { display: block; color: var(--text); }
+    /* SEN filmi: kâğıt zemin iki temada da aynı */
+    .film { background: #ecebd9; color: #1b1d33; }
+    .film .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: center; }
+    .film img { width: 100%; border-radius: 16px; box-shadow: 0 18px 50px rgba(60,50,20,.2); }
+    .film h2 em { color: #a8620a; }
+    .film p { margin-top: 18px; font-size: 18px; color: #3a3c50; }
+
+    /* Seminer afişleri: yazı her zaman koyu tarafın üstünde */
+    .afis { position: relative; display: flex; align-items: flex-end; min-height: 600px; margin-top: 28px; border-radius: 24px; overflow: hidden; background: #0c0f1e; color: #fff; }
+    .afis > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .afis::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,10,22,.93) 0%, rgba(8,10,22,.8) 34%, rgba(8,10,22,.12) 66%, transparent 100%); }
+    .afis > div { position: relative; z-index: 1; width: min(540px, 100%); padding: 52px; }
+    .afis h3 { font: 700 clamp(36px, 4.8vw, 58px)/1.04 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+    .afis .kanca { margin-top: 16px; font: italic 500 22px/1.42 var(--font-display); color: #f0d3a0; }
+    .afis p { margin-top: 14px; color: #e2e2ec; }
+    .afis .kime { font-weight: 600; color: #fff; }
+    .afis .btn { margin-top: 24px; }
+
+    .kisa { background: var(--bg-elevated); }
+    .kisa ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 26px; margin-top: 48px; }
+    .kisa img { width: 100%; border-radius: 14px; }
+    .kisa h3 { margin-top: 14px; font: 700 20px/1.3 var(--font-display); }
+    .kisa li p { margin-top: 4px; font-size: 15px; color: var(--text-secondary); }
 
     /* Davet */
     .davet { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 72px; }
@@ -101,7 +126,7 @@
     .tam { grid-column: 1 / -1; }
     label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
     label span { font-weight: 400; color: var(--muted2); }
-    input, textarea { width: 100%; min-height: 48px; padding: 12px 16px; border: 1px solid var(--border-hover); border-radius: 12px; background: var(--surface); color: var(--text); font: 400 16px/1.4 var(--font-sans); }
+    input, textarea, select { width: 100%; min-height: 48px; padding: 12px 16px; border: 1px solid var(--border-hover); border-radius: 12px; background: var(--surface); color: var(--text); font: 400 16px/1.4 var(--font-sans); }
     textarea { min-height: 110px; resize: vertical; }
     .bal { position: absolute; left: -9999px; }
     #durum { font-size: 15px; }
@@ -110,6 +135,13 @@
     footer { padding: 32px 0 48px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted2); }
     footer a { color: var(--text); }
 
+    /* Işıklar kapanır, söz başlar: sayfanın tek hareketi */
+    @media (prefers-reduced-motion: no-preference) {
+      .kapak > img { animation: isik 2.2s ease-out both; }
+      .kapak .wrap { animation: soz .9s .7s ease-out both; }
+      @keyframes isik { from { filter: brightness(1.9) saturate(.8); transform: scale(1.05); } to { filter: none; transform: none; } }
+      @keyframes soz { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    }
     @media (max-width: 820px) {
       .bolum { padding: 72px 0; }
       .kapak .wrap { padding-bottom: 44px; }
@@ -117,10 +149,17 @@
       .durak { margin-top: 64px; }
       .durak:nth-of-type(even) .foto { order: 0; }
       .foto .ikinci, .durak:nth-of-type(even) .foto .ikinci { position: static; width: 100%; border: 0; margin-top: 12px; border-radius: 18px; }
-      .sirada { margin-top: 72px; padding: 36px 26px; }
-      .liste li { grid-template-columns: minmax(0, 1fr); }
+      .sirada, .film .wrap { grid-template-columns: minmax(0, 1fr); }
+      .sirada { margin-top: 72px; }
+      .sirada > div { padding: 36px 26px; }
+      .sirada > img { min-height: 0; aspect-ratio: 16/9; }
+      .afis { display: block; min-height: 0; }
+      .afis > img { position: static; height: auto; aspect-ratio: 16/10; object-position: 70% 50%; }
+      .afis::after { display: none; }
+      .afis > div { padding: 26px 24px 32px; }
+      .kisa ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 520px) { form { grid-template-columns: minmax(0, 1fr); } .dugmeler .btn { flex: 1 1 100%; } }
+    @media (max-width: 520px) { .kisa ul { grid-template-columns: minmax(0, 1fr); } form { grid-template-columns: minmax(0, 1fr); } .dugmeler .btn { flex: 1 1 100%; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
   </style>
 </head>
@@ -129,7 +168,7 @@
   <img src="img/atasehir-salon-2000.webp" srcset="img/atasehir-salon-1000.webp 1000w, img/atasehir-salon-2000.webp 2000w" sizes="100vw" width="2000" height="1320" fetchpriority="high" alt="Ataşehir’de ışıkları kapanmış, dolu bir salon; Rauf Enç sahnede konuşuyor." />
   <div class="wrap">
     <h1>Salondan <em>salona</em></h1>
-    <p>NöroTerbiye kitapta başladı, salonlarda devam ediyor. Aralık ayında üç Millî Eğitim Akademisi’nde öğretmenlerimizle buluştuk.</p>
+    <p>NöroTerbiye kitapta başladı, salonlarda devam ediyor. Aksaray’da 595, Sultanahmet’te 800 kadar öğretmenimizle buluştuk; ardından Ataşehir geldi, sırada Ankara var.</p>
     <div class="dugmeler"><a class="btn btn-altin" href="#davet">Kurumunuza davet edin</a><a class="btn btn-cam" href="#duraklar">Durakları gezin</a></div>
   </div>
 </header>
@@ -138,7 +177,7 @@
   <section class="bolum" id="duraklar">
     <div class="wrap">
       <h2>Bir ayda <em>dört durak</em></h2>
-      <p class="giris">Kendi sınıfına hazırlanan öğretmenlerimizle hem kendi nefsimizi hem talebelerimizin nefsini konuştuk.</p>
+      <p class="giris">Üç Millî Eğitim Akademisi bizi “Akademide Kültür ve Sanat Uygulamaları” dersinde misafir etti. Buluşmaları kendi sitelerinde şöyle anlattılar.</p>
 
       <article class="durak">
         <div class="foto">
@@ -148,9 +187,9 @@
         <div>
           <p class="tarih">16 Aralık 2026</p>
           <h3>Aksaray</h3>
-          <p class="kurum">Aksaray Millî Eğitim Akademisi<br />NöroTerbiye Atölyesi</p>
+          <p class="seminer-adi">NöroTerbiye Atölyesi</p><p class="kurum">Aksaray Millî Eğitim Akademisi</p>
           <b class="sayi">595</b><span>sınıf öğretmeni</span>
-          <blockquote>“Hem kendilerinin hem de talebelerinin nöroterbiyesini konuştuk.”</blockquote>
+          <figure class="resmi"><blockquote>“Beynin çalışma prensipleri ile eğitim süreçleri arasındaki ilişki ele alınarak alışkanlık kazanımı, dikkat ve irade eğitimi gibi konular üzerine kapsamlı paylaşımlar yapıldı.”</blockquote><figcaption><a href="https://aksarayakademi.meb.gov.tr/www/egitimci-yazar-sayin-rauf-enc-ogretmen-adaylarimizla-bulustu/icerik/33/tr" target="_blank" rel="noopener">Millî Eğitim Akademisi Aksaray, resmî haber</a></figcaption></figure>
         </div>
       </article>
 
@@ -160,42 +199,89 @@
           <img class="ikinci" src="img/sultanahmet-sahne-640.webp" width="640" height="422" loading="lazy" alt="Rauf Enç büyük perdenin önünde; perdede “Kalem artık sende” yazıyor." />
         </div>
         <div>
-          <p class="tarih">Aralık 2026</p>
+          <p class="tarih">23 Aralık 2026</p>
           <h3>Sultanahmet</h3>
-          <p class="kurum">İstanbul Millî Eğitim Akademisi<br />Çemberlitaş Gençlik Merkezi</p>
-          <b class="sayi">800</b><span>kadar yeni öğretmen</span>
-          <blockquote>“NöroTerbiye konuştuk. Çok da güzel oldu.”</blockquote>
+          <p class="seminer-adi">Nöroterbiye Ekseninde İnsan</p><p class="kurum">Sultanahmet Millî Eğitim Akademisi, Çemberlitaş Gençlik Merkezi</p>
+          <b class="sayi">800</b><span>kadar öğretmen: Türkçe, sosyal bilgiler, edebiyat, tarih, felsefe, coğrafya</span>
+          <figure class="resmi"><blockquote>“İnsan tabiatı, öğrenme süreçleri ve eğitimin insanın iç dünyasındaki yeri üzerine ufuk açıcı değerlendirmelerde bulunuldu.”</blockquote><figcaption><a href="https://sultanahmetakademi.meb.gov.tr/www/akademide-kultur-ve-sanat-uygulamalari-rauf-enc-ile-quotnoroterbiye-ekseninde-insanquot-soylesisi/icerik/31/tr" target="_blank" rel="noopener">Millî Eğitim Akademisi Sultanahmet, resmî haber</a></figcaption></figure>
         </div>
       </article>
 
       <article class="durak">
         <div class="foto">
           <img src="img/atasehir-sahne-945.webp" srcset="img/atasehir-sahne-640.webp 640w, img/atasehir-sahne-945.webp 945w" sizes="(max-width: 820px) 100vw, 620px" width="945" height="603" loading="lazy" alt="Ataşehir’de kırmızı perdeli büyük sahne ve arkadan görünen dolu salon." />
+          <img class="ikinci" src="img/atasehir-perde-640.webp" width="640" height="421" loading="lazy" alt="Perdede “Ne değişti?” yazıyor; Rauf Enç sahnenin ortasında." />
         </div>
         <div>
-          <p class="tarih">Aralık 2026</p>
+          <p class="tarih">29 Aralık 2026</p>
           <h3>Ataşehir</h3>
-          <p class="kurum">Zübeyde Hanım Millî Eğitim Akademisi</p>
-          <blockquote>“Genç öğretmenlerimizle buluştuk.”</blockquote>
+          <p class="seminer-adi">Öğretmenin Beyindeki İzi</p><p class="kurum">Ataşehir Zübeyde Hanım Millî Eğitim Akademisi</p>
+          <b class="sayi">910</b><span>kişilik merkez, sekiz branş</span>
+          <figure class="resmi"><blockquote>“Nörobilim, teknoloji ve değerler eğitimini harmanlayan ufuk açıcı paylaşımları, öğretmen adaylarımız için ilham verici bir deneyim sundu.”</blockquote><figcaption><a href="https://zubeydehanimakademi.meb.gov.tr/www/akademide-kultur-ve-sanat-uygulamalarinda-bu-hafta/icerik/41/tr" target="_blank" rel="noopener">Millî Eğitim Akademisi Zübeyde Hanım, resmî haber</a></figcaption></figure>
         </div>
       </article>
 
       <div class="sirada">
-        <div><p class="tarih">Sıradaki durak, 31 Aralık 2026</p><h3>Ankara</h3></div>
-        <p><b>Sanatın Beyindeki İzi</b></p>
+        <div>
+          <p class="tarih">Sıradaki durak, 31 Aralık 2026</p>
+          <h3>Ankara</h3>
+          <p class="seminer-adi">Sanatın Beyindeki İzi</p>
+          <p class="kurum">Ankara Millî Eğitim Akademisi’nin sanat öğretmeni adaylarıyla</p>
+          <ul><li><b>121</b>müzik</li><li><b>41</b>görsel sanatlar</li><li><b>2</b>tiyatro</li></ul>
+        </div>
+        <img src="img/afis-sanat-960.webp" width="960" height="540" loading="lazy" alt="Şefin havada duran eli; karşısında başlamayı bekleyen çocuk korosu." />
+      </div>
+      <p class="kaynak">Aksaray ve Sultanahmet sayıları salondaki öğretmenlerimizdir. Ataşehir ve Ankara sayıları merkezlerin Ocak 2026 kontenjanıdır: <a href="https://www.kamudanhaber.net/milli-egitim-akademisi-istanbul-kontenjanlari-belli-oldu-14-bransta-egitim-verilecek" target="_blank" rel="noopener">İstanbul</a>, <a href="https://www.kamudanhaber.net/milli-egitim-akademisi-ankara-kontenjanlari-belli-oldu-4-merkezde-17-bransta-egitim" target="_blank" rel="noopener">Ankara</a>.</p>
+    </div>
+  </section>
+
+  <section class="bolum film">
+    <div class="wrap">
+      <img src="img/sen-1280.webp" srcset="img/sen-640.webp 640w, img/sen-1280.webp 1280w" sizes="(max-width: 820px) 100vw, 620px" width="1280" height="720" loading="lazy" alt="Küçük çizimlerden oluşan tek bir çizgi “Sen” yazıyor. Altında: O iki saniye… artık sende." />
+      <div>
+        <h2>Şu an bir koltukta oturuyorsun. <em>Buraya nasıl geldin?</em></h2>
+        <p>SEN, salondaki öğretmenin hayatını tek bir çizgiyle anlatan beş buçuk dakikalık çizgi film. Sultanahmet, Ataşehir ve Ankara için ayrı ayrı çizildi; her salon kendi hikâyesini seyrediyor.</p>
       </div>
     </div>
   </section>
 
-  <section class="bolum konular" id="seminerler">
+  <section class="bolum" id="seminerler">
     <div class="wrap">
-      <h2>Salonunuza <em>göre</em></h2>
-      <p class="giris">Her seminer dinleyicisine göre yeniden hazırlanır; süresi programınıza göre kısalır, uzar.</p>
-      <ul class="liste">
-        <li><h3>NöroTerbiye Atölyesi</h3><p>Sınıfta otuz çocuk, otuz nefs var; bir de öğretmeninki. İlk zilden önce bilinmesi gerekenler, beynin ve nefsin lisanıyla.</p><p class="kime"><b>Öğretmenler</b>50 dakika – 2 saat</p></li>
-        <li><h3>Oda Arkadaşı</h3><p>Herkesin seçmediği bir oda arkadaşı var: nefsi. Onu kovamazsın, terbiye edersin.</p><p class="kime"><b>Üniversite öğrencileri</b>50 dakika – 2 saat</p></li>
-        <li><h3>Yapayın Zekâsı</h3><p>Öğretmenler için yapay zekâ semineri.</p><p class="kime"><b>Öğretmenler</b>Süre programa göre</p></li>
-        <li><h3>Sahne Senin</h3><p>Yedi dakikada unutulmayan sunum: cümle, salon, saat.</p><p class="kime"><b>Sunum yapan herkes</b>12 dakika, uzatılabilir</p></li>
+      <h2>Her salona <em>kendi semineri</em></h2>
+      <p class="giris">Aynı sunum iki kere yapılmaz. Dinleyen kimse, örnekler, hikâyeler ve oyunlar ona göre hazırlanır.</p>
+      <article class="afis">
+        <img src="img/afis-ilk-zil-960.webp" srcset="img/afis-ilk-zil-960.webp 960w, img/afis-ilk-zil-1920.webp 1920w" sizes="(max-width: 1120px) 100vw, 1072px" width="1920" height="1080" loading="lazy" alt="Bir öğretmen güneş dolu sınıfının kapısından içeri giriyor." style="object-position:100% 50%" />
+        <div><h3>İlk Zilden Önce</h3><p class="kanca">Kapının ardında otuz çocuk yok, otuz nefs var. Bir de sizinki.</p><p>Kural neden tutmaz, dikkat neden dağılır, “tembel” dediğimiz çocuk aslında ne yaşar? Salon yedi satırlık tahtayı birlikte yazar, ilk yılın on iki derdinden dilediğini kendisi açtırır.</p><p class="kime">Sınıf öğretmenleri ve adayları, 50&nbsp;dakika – 2&nbsp;saat</p><a class="btn btn-altin" href="#davet" data-seminer="İlk Zilden Önce">Bu semineri davet edin</a></div>
+      </article>
+      <article class="afis">
+        <img src="img/afis-ogretmen-960.webp" srcset="img/afis-ogretmen-960.webp 960w, img/afis-ogretmen-1920.webp 1920w" sizes="(max-width: 1120px) 100vw, 1072px" width="1920" height="1080" loading="lazy" alt="Karanlık koridorda, altından ışık sızan kapalı bir sınıf kapısı." style="object-position:60% 60%;left:24%" />
+        <div><h3>Öğretmenin Beyindeki İzi</h3><p class="kanca">Söyleyenin iki saniyesi, duyanın otuz yılı.</p><p>Keyif, stres, kıymet ve güven: dört his bir çocuğun beyninde nasıl iz bırakır? Bir çift bayram ayakkabısı, direkten dönen bir top, bir aslan ve üç çiçekle.</p><p class="kime">Bütün branşlardan öğretmenler, yaklaşık 1&nbsp;saat</p><a class="btn btn-altin" href="#davet" data-seminer="Öğretmenin Beyindeki İzi">Bu semineri davet edin</a></div>
+      </article>
+      <article class="afis">
+        <img src="img/afis-sanat-960.webp" srcset="img/afis-sanat-960.webp 960w, img/afis-sanat-1920.webp 1920w" sizes="(max-width: 1120px) 100vw, 1072px" width="1920" height="1080" loading="lazy" alt="Şefin havada duran eli; karşısında başlamayı bekleyen çocuk korosu." style="object-position:100% 50%" />
+        <div><h3>Sanatın Beyindeki İzi</h3><p class="kanca">Söz kapıda bekler. Renk, ses ve insan içeri girer.</p><p>Söylenmeyen son nota, fırçanın ucunda bekleyen damla, aralanan perde. Sanat dersinin çocuğun beyninde açtığı yol ve “Bu dersin matematiğe faydası var mı?” sorusunun cevabı.</p><p class="kime">Müzik, görsel sanatlar ve tiyatro öğretmenleri, yaklaşık 1&nbsp;saat</p><a class="btn btn-altin" href="#davet" data-seminer="Sanatın Beyindeki İzi">Bu semineri davet edin</a></div>
+      </article>
+      <article class="afis">
+        <img src="img/afis-oda-960.webp" srcset="img/afis-oda-960.webp 960w, img/afis-oda-1920.webp 1920w" sizes="(max-width: 1120px) 100vw, 1072px" width="1920" height="1080" loading="lazy" alt="Gece vakti bir yurt odası: bir genç yatakta telefonuna bakıyor, öbür yatak boş." style="object-position:80% 40%" />
+        <div><h3>Oda Arkadaşı</h3><p class="kanca">Kaç kişiyiz? Kaç saydıysanız, iki katı.</p><p>Herkesin seçmediği bir oda arkadaşı var: nefsi. Kovulmaz, terbiye edilir. Gece üçteki son videodan vize haftasına, oda arkadaşından yol arkadaşına.</p><p class="kime">Üniversite öğrencileri, 50&nbsp;dakika – 2&nbsp;saat</p><a class="btn btn-altin" href="#davet" data-seminer="Oda Arkadaşı">Bu semineri davet edin</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="bolum kisa" id="kisa-konusmalar">
+    <div class="wrap">
+      <h2>On iki dakikalık <em>konuşmalar</em></h2>
+      <p class="giris">Okul programları, veli buluşmaları ve hizmet içi eğitimler için. Soru-cevapla yarım saate uzar.</p>
+      <ul>
+        <li><img src="img/kisa-calistim.webp" width="768" height="432" loading="lazy" alt="Çalıştım Ama Olmadı konuşmasının kapağı" /><h3>Çalıştım Ama Olmadı</h3><p>Tekrar okumak çalışmak değildir: ders çalışmanın bilimi.</p><p><b>Öğrenciler ve veliler</b></p></li>
+        <li><img src="img/kisa-odev.webp" width="768" height="432" loading="lazy" alt="Ödevi Kim Yaptı? konuşmasının kapağı" /><h3>Ödevi Kim Yaptı?</h3><p>Çocuğum ve yapay zekâ: yasak da değil, serbest de değil.</p><p><b>Veliler ve öğretmenler</b></p></li>
+        <li><img src="img/kisa-bir-varmis.webp" width="768" height="432" loading="lazy" alt="Bir Varmış… konuşmasının kapağı" /><h3>Bir Varmış…</h3><p>Nasihatin giremediği kapıdan hikâye girer.</p><p><b>Anne babalar ve öğretmenler</b></p></li>
+        <li><img src="img/kisa-ibre.webp" width="768" height="432" loading="lazy" alt="İbre Ortada konuşmasının kapağı" /><h3>İbre Ortada</h3><p>Güzel huyların ayarı: azı, fazlası, kararı.</p><p><b>Öğretmenler, veliler, gençler</b></p></li>
+        <li><img src="img/kisa-sahne.webp" width="768" height="432" loading="lazy" alt="Sahne Senin konuşmasının kapağı" /><h3>Sahne Senin</h3><p>Yedi dakikada unutulmayan sunum: cümle, salon, saat.</p><p><b>Sunum yapan herkes</b></p></li>
+        <li><img src="img/kisa-kaynak.webp" width="768" height="432" loading="lazy" alt="Kaynak? konuşmasının kapağı" /><h3>Kaynak?</h3><p>Bir sözün yolculuğu: kim, kimden, güvenilir mi?</p><p><b>Gençler ve öğretmenler</b></p></li>
+        <li><img src="img/kisa-aruz.webp" width="768" height="432" loading="lazy" alt="Hece Sayar, Aruz Tartar konuşmasının kapağı" /><h3>Hece Sayar, Aruz Tartar</h3><p>Şiirin ritmini kulağınız zaten biliyor.</p><p><b>Edebiyat öğretmenleri, şiirseverler</b></p></li>
+        <li><img src="img/kisa-gokyuzu.webp" width="768" height="432" loading="lazy" alt="Cepteki Gökyüzü konuşmasının kapağı" /><h3>Cepteki Gökyüzü</h3><p>Usturlab: bin yıl önceki akıllı cihaz.</p><p><b>Lise ve üniversite öğrencileri</b></p></li>
+        <li><img src="img/kisa-bir-gun.webp" width="768" height="432" loading="lazy" alt="Bir Gün konuşmasının kapağı" /><h3>Bir Gün</h3><p>Arapça neden kalmıyor? Kelime listesinden yaşanan güne.</p><p><b>Arapça öğretmenleri</b></p></li>
       </ul>
     </div>
   </section>
@@ -215,6 +301,7 @@
         <div><label for="d-sehir">Şehir</label><input id="d-sehir" name="sehir" autocomplete="address-level2" maxlength="80" required /></div>
         <div><label for="d-tarih">Düşündüğünüz tarih <span>(isteğe bağlı)</span></label><input id="d-tarih" name="tarih" maxlength="80" /></div>
         <div><label for="d-kisi">Kişi sayısı <span>(yaklaşık)</span></label><input id="d-kisi" name="kisi" inputmode="numeric" maxlength="20" /></div>
+        <div class="tam"><label for="d-seminer">Seminer <span>(isteğe bağlı)</span></label><select id="d-seminer" name="seminer"><option value="">Birlikte seçelim</option><option>İlk Zilden Önce</option><option>Öğretmenin Beyindeki İzi</option><option>Sanatın Beyindeki İzi</option><option>Oda Arkadaşı</option><option>Çalıştım Ama Olmadı</option><option>Ödevi Kim Yaptı?</option><option>Bir Varmış…</option><option>İbre Ortada</option><option>Sahne Senin</option><option>Kaynak?</option><option>Hece Sayar, Aruz Tartar</option><option>Cepteki Gökyüzü</option><option>Bir Gün</option></select></div>
         <div class="tam"><label for="d-mesaj">Dinleyicileriniz kimler, ne konuşalım?</label><textarea id="d-mesaj" name="message" minlength="10" maxlength="4000" required></textarea></div>
         <div class="tam"><button class="btn btn-altin" type="submit">Daveti gönder</button></div>
         <p class="tam" id="durum" role="status" aria-live="polite"></p>
@@ -230,13 +317,14 @@
   var dugme = f.querySelector('button'), acilis = Date.now();
   var adres = ['raufenc', 'gmail.com'].join('@');
   var bag = '<a href="mailto:' + adres + '">' + adres + '</a>';
+  document.querySelectorAll('[data-seminer]').forEach(function (a) { a.addEventListener('click', function () { f.elements.seminer.value = a.dataset.seminer; }); });
   f.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var e = f.elements, al = function (ad) { return e[ad].value.trim(); };
     if (al('website')) return;
     var v = {
       name: al('name'), email: al('email'), subject: 'seminer', website: '', t: Date.now() - acilis,
-      message: ['Kurum: ' + al('kurum'), 'Şehir: ' + al('sehir'), 'Tarih: ' + (al('tarih') || '-'), 'Kişi sayısı: ' + (al('kisi') || '-'), '', al('message')].join('\n')
+      message: ['Seminer: ' + (al('seminer') || 'Birlikte seçilecek'), 'Kurum: ' + al('kurum'), 'Şehir: ' + al('sehir'), 'Tarih: ' + (al('tarih') || '-'), 'Kişi sayısı: ' + (al('kisi') || '-'), '', al('message')].join('\n')
     };
     dugme.disabled = true; dugme.textContent = 'Gönderiliyor…'; durum.textContent = '';
     fetch('/api/iletisim/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) })
