@@ -815,6 +815,18 @@
     }
     html.js .reveal.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
 
+    /* ── SEMİNERLER ── */
+    .smn { padding: 40px 0 100px; position: relative; }
+    .smn-kart { position: relative; display: flex; align-items: flex-end; min-height: 540px; border-radius: 26px; overflow: hidden; background: #0a0a0f; color: #fff; text-decoration: none; }
+    .smn-kart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 30%; transition: transform 1.2s var(--ease-lux); }
+    .smn-kart:hover img { transform: scale(1.03); }
+    .smn-kart::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,15,0.05) 25%, rgba(10,10,15,0.9) 82%); }
+    .smn-ic { position: relative; z-index: 1; padding: 44px; }
+    .smn-ic h2 { color: #fff; }
+    .smn-ic p { max-width: 36em; margin: 12px 0 24px; color: #dedee9; font-size: 16px; }
+    .smn-kart:focus-visible { outline: 3px solid var(--warm); outline-offset: 4px; }
+    @media (max-width: 640px) { .smn { padding: 20px 0 72px; } .smn-kart { min-height: 500px; } .smn-ic { padding: 26px; } }
+
     /* ── HAKKINDA ── */
     .journey-grid {
       display: grid;
@@ -1982,6 +1994,7 @@
   <a href="#hakkinda" onclick="closeMobileMenu()">Hakkında</a>
   <a href="#kitap" onclick="closeMobileMenu()">Eserler</a>
   <a href="#projeler" onclick="closeMobileMenu()">Projeler</a>
+  <a href="/seminerler/" onclick="closeMobileMenu()">Seminerler</a>
   <a href="/videolar/" onclick="closeMobileMenu()">Videolar</a>
   <a href="#iletisim" onclick="closeMobileMenu()">İletişim</a>
   <div class="mm-divider">Öne Çıkanlar</div>
@@ -2006,6 +2019,7 @@
         <a href="#hakkinda">Hakkında</a>
         <a href="#kitap">Eserler</a>
         <a href="#projeler">Projeler</a>
+        <a href="/seminerler/">Seminerler</a>
         <a href="/videolar/">Videolar</a>
         <a href="#iletisim">İletişim</a>
       </div>
@@ -2325,6 +2339,20 @@
   </div>
 </section>
 
+
+<!-- SEMİNERLER -->
+<section id="seminerler" class="smn reveal" aria-labelledby="smn-baslik">
+  <div class="wrap">
+    <a class="smn-kart" href="/seminerler/">
+      <img src="/seminerler/img/atasehir-salon-1000.webp" srcset="/seminerler/img/atasehir-salon-1000.webp 1000w, /seminerler/img/atasehir-salon-2000.webp 2000w" sizes="(max-width: 1120px) 100vw, 1072px" width="2000" height="1320" loading="lazy" decoding="async" alt="Ataşehir’de dolu bir salon; Rauf Enç sahnede konuşuyor." />
+      <div class="smn-ic">
+        <h2 class="section-title" id="smn-baslik">Salondan <em style="--warm:#c8a46e;--warm-hi:#e0c08a">salona</em></h2>
+        <p>Aksaray, Sultanahmet, Ataşehir, Ankara. Öğretmenlerimizle NöroTerbiye buluşmaları.</p>
+        <span class="btn btn-warm">Seminerleri görün</span>
+      </div>
+    </a>
+  </div>
+</section>
 
 <!-- VITRIN: BENTO -->
 <section id="vitrin" class="bento-section reveal">

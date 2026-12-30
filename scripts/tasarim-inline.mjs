@@ -25,6 +25,7 @@ const vitrinler = readdirSync(join(KOK, 'vitrin'), { withFileTypes: true })
 const HEDEFLER = [
   { dosya: 'index.html', parcalar: TAM },
   { dosya: 'videolar/index.html', parcalar: TAM.slice(0, 2) },
+  { dosya: 'seminerler/index.html', parcalar: TAM.slice(0, 2) },
   ...vitrinler.map(dosya => ({ dosya, parcalar: TAM })),
 ];
 

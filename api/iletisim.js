@@ -21,6 +21,7 @@ const KONULAR = {
   '': 'Genel',
   genel: 'Genel mesaj',
   isbirligi: 'İş birliği teklifi',
+  seminer: 'Seminer daveti',
   'geri-bildirim': 'Geri bildirim',
   hata: 'Hata bildirimi',
 };
