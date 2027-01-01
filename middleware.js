@@ -18,6 +18,7 @@ const API_METHODS = {
   '/api/anket': ['GET', 'POST'],
   '/api/surum': ['GET', 'HEAD'],
   '/api/mor-agac': ['GET', 'POST'],
+  '/api/marti': ['POST', 'OPTIONS'],
 };
 const PUBLIC_METHODS = ['GET', 'HEAD', 'OPTIONS'];
 const SCANNER_PATHS = [
