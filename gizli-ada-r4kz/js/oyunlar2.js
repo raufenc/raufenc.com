@@ -123,11 +123,12 @@
             c = n; koy(c); A.Ses.fx("tik"); if (m.kr.includes(c)) { al.add(c); const q = kare[c].firstChild; if (q) q.style.opacity = 0.15; A.Ses.fx("pop"); }
             await bekle(230); if (c === m.son && al.size === m.kr.length) { son = "vardi"; break; }
           }
+          if (son === "eksik" && c === m.son && al.size < m.kr.length) { son = "kristalsiz"; m.kr.forEach((q) => { if (!al.has(q)) { kare[q].classList.add("parlakare"); setTimeout(() => kare[q].classList.remove("parlakare"), 2600); } }); }
           sebep.push(son);
           if (son === "vardi") { A.Ses.fx("ding"); parlat(kare[m.son]); y.textContent = prog.length === m.enKisa ? "En kısa yol! Harika." : "Sandığı buldun!"; await bekle(850); return ok(true); }
           A.Ses.fx("yumusak"); await bekle(420); koy(m.bas); m.kr.forEach((q) => { if (kare[q].firstChild) kare[q].firstChild.style.opacity = 1; }); ciz(); yuruyor = false;
           if (deneme >= 5) { y.textContent = "Yeni harita geliyor…"; await bekle(700); return ok(false); }
-          y.textContent = son === "kaya" ? "Orada kaya var. Yolu düzelt!" : son === "kenar" ? "Adanın kenarı! Yolu düzelt." : "Biraz daha adım gerek."; gizle();
+          y.textContent = son === "kristalsiz" ? "Sandık kilitli! Önce kristali al." : son === "kaya" ? "Orada kaya var. Yolu düzelt!" : son === "kenar" ? "Adanın kenarı! Yolu düzelt." : "Biraz daha adım gerek."; gizle();
         });
       });
       clearTimeout(zam);
