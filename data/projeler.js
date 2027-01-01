@@ -5,6 +5,7 @@
  * satis: basılı eserin doğrudan satış sayfası (kartta "Satın al" düğmesi olarak çıkar)
  */
 var PROJELER = [
+  { emoji: '\u{1F514}', title: 'Zil Çaldı', desc: 'Bugün 5-B sizin. Beş çocuğun ışığını akşam ziline kadar yakabilir misiniz? Maarif Modeli’ni okuyarak değil, bir okul gününü yaşayarak öğreten hikâyeli oyun.', tag: 'Oyun', href: '/zil/', kategori: 'sinif', featured: true },
   { emoji: '\u{1F9F6}', title: 'İlmek İlmek Maarif', desc: 'Türkiye Yüzyılı Maarif Modeli Ortak Metni, 187 kavramıyla: resmî tanım, sade anlatım, hayattan örnek, İngilizcesi ve dünyadaki benzerleri. Öğrendikçe kendi kilimini doku.', tag: 'Rehber', href: '/ilmek/', kategori: 'sinif', featured: true },
   { emoji: '\u{1F319}', title: 'Mahya — Sevdiğine Bir Söz As', desc: 'İki minarenin arasında karanlıkta bir söz asılı. Parmağını gezdir, kandilleri yak, oku. Sonra annene, babana, dostuna bir mahya as; ne yazdığını kandilleri yakınca görsün.', tag: 'Uygulama', href: '/mahya/', kategori: 'tarih', featured: true },
   { emoji: '\u{2328}\u{FE0F}', title: 'On Kalem — On Parmak Yazma', desc: 'Dev taş kelimeleri yazarak kır, on parmak yazmayı oynarken öğren. Türkçe Q klavye, beş oyun çeşidi, altın sözler defteri, âyet meâlleri ve hadîs-i şerîfler.', tag: 'Oyun', href: '/on-kalem/', kategori: 'sinif', featured: true },
