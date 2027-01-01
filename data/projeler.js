@@ -6,6 +6,7 @@
  */
 var PROJELER = [
   { emoji: '\u{1F9F6}', title: 'İlmek İlmek Maarif', desc: 'Türkiye Yüzyılı Maarif Modeli Ortak Metni, 187 kavramıyla: resmî tanım, sade anlatım, hayattan örnek, İngilizcesi ve dünyadaki benzerleri. Öğrendikçe kendi kilimini doku.', tag: 'Rehber', href: '/ilmek/', kategori: 'sinif', featured: true },
+  { emoji: '\u{1F319}', title: 'Mahya — Sevdiğine Bir Söz As', desc: 'İki minarenin arasında karanlıkta bir söz asılı. Parmağını gezdir, kandilleri yak, oku. Sonra annene, babana, dostuna bir mahya as; ne yazdığını kandilleri yakınca görsün.', tag: 'Uygulama', href: '/mahya/', kategori: 'tarih', featured: true },
   { emoji: '\u{2328}\u{FE0F}', title: 'On Kalem — On Parmak Yazma', desc: 'Dev taş kelimeleri yazarak kır, on parmak yazmayı oynarken öğren. Türkçe Q klavye, beş oyun çeşidi, altın sözler defteri, âyet meâlleri ve hadîs-i şerîfler.', tag: 'Oyun', href: '/on-kalem/', kategori: 'sinif', featured: true },
   {"emoji": "🖼️", "title": "NöroTerbiye — Duvar Kâğıtları", "desc": "50 yazısız resim. Kaydır, seç; telefonuna veya bilgisayarına indir, paylaş.", "tag": "Koleksiyon", "href": "/noroterbiye/duvar-kagitlari/", "kategori": "noroterbiye", "video": "noroterbiye-duvar-kagitlari"},
   {"emoji": "📖", "title": "Beyit Defteri", "desc": "Rauf Enç’in şiirleri, gazelleri ve ilk denemeleri. Mektûbât’tan elli gazel; beyitler, kelimeler ve aruzun ahengi.", "tag": "Şiir", "href": "/beyitdefteri/", "kategori": "dil", "featured": true, "video": "beyitdefteri"},
