@@ -314,11 +314,11 @@
   const GUC = [["miknatis", "Mıknatıs", "Yıldızları çeker"], ["kalkan", "Kalkan", "Bir çarpmayı siler"], ["yildiz", "Çift yıldız", "Yıldızlar iki sayılır"]];
   const BOLGE = [["kum", "Sahil"], ["deniz", "Deniz iskelesi"], ["aksam", "Gün batımı"], ["gece", "Ateş böcekleri"]], BOLGE_M = 700;
   A.oyunlar.serbest = async (kap, prm, ctx) => {
-    const HK = "ada-hayalet-v1"; let hay = null, iptal = false, eski = null, son = null; try { hay = JSON.parse(localStorage.getItem(HK)); } catch (e) {} ctx.kapat(() => { iptal = true; });
+    const HK = "ada-hayalet-v1"; let hay = null, iptal = false, eski = null, son = null; try { localStorage.removeItem(HK); } catch (e) {} ctx.kapat(() => { iptal = true; });
     const panel = () => new Promise((ok) => {
       const p = A.el("div", "kosupanel"), ic = A.el("div", "kosukart"); p.appendChild(ic);
-      if (son) { ic.appendChild(A.el("h2", "", son.mesafe + " metre!")); const kal = son.enIyi - son.mesafe; ic.appendChild(A.el("p", son.rekor ? "rekor" : "", son.rekor ? "Yeni rekor! Hayaletin artık bu koşu." : son.yeniHay ? "Hayaletini geçtin! Artık onun yerine bu koşu koşacak." : kal <= 250 ? "Az kaldı! Rekora yalnız " + kal + " metre." : "Rekorun: " + son.enIyi + " metre")); if (!son.rekor && son.enIyi) { const c = A.el("div", "rekorcubuk"), b = A.el("i"); b.style.width = Math.max(4, Math.min(100, son.mesafe / son.enIyi * 100)) + "%"; c.appendChild(b); ic.appendChild(c); } ic.appendChild(A.el("p", "ufak", son.yildiz + " yıldız · en uzun seri " + son.seri + (son.hayalet ? " · " + son.hayalet : ""))); ic.appendChild(A.el("p", "", "Bir daha! Gücünü seç:")); }
-      else { ic.appendChild(A.el("h2", "", "Gücünü seç!")); ic.appendChild(A.el("p", "", hay ? "Saydam koşan, senin en iyi koşun. Onu geç!" : "Ne kadar uzağa gidebilirsin?")); }
+      if (son) { ic.appendChild(A.el("h2", "", son.mesafe + " metre!")); const kal = son.enIyi - son.mesafe; ic.appendChild(A.el("p", son.rekor ? "rekor" : "", son.rekor ? "Yeni rekor!" : kal <= 250 ? "Az kaldı! Rekora yalnız " + kal + " metre." : "Rekorun: " + son.enIyi + " metre")); if (!son.rekor && son.enIyi) { const c = A.el("div", "rekorcubuk"), b = A.el("i"); b.style.width = Math.max(4, Math.min(100, son.mesafe / son.enIyi * 100)) + "%"; c.appendChild(b); ic.appendChild(c); } ic.appendChild(A.el("p", "ufak", son.yildiz + " yıldız · en uzun seri " + son.seri + (son.hayalet ? " · " + son.hayalet : ""))); ic.appendChild(A.el("p", "", "Bir daha! Gücünü seç:")); }
+      else { ic.appendChild(A.el("h2", "", "Gücünü seç!")); ic.appendChild(A.el("p", "", "Ne kadar uzağa gidebilirsin?")); }
       const s = A.el("div", "gucler"); GUC.forEach(([g, ad, ne]) => { const b = A.el("button", "guckart", `<img src="${A.Gorsel.yol(g)}" alt=""><b>${ad}</b><small>${ne}</small>`); A.tikla(b, () => { A.Ses.ac(); A.Ses.fx("zafer"); p.remove(); ok(g); }); s.appendChild(b); }); ic.appendChild(s); kap.appendChild(p);
     });
     const tur = (guc) => new Promise((ok) => {
@@ -328,8 +328,8 @@
       const kat = () => (seri >= 40 ? 4 : seri >= 20 ? 3 : seri >= 8 ? 2 : 1), komCiz = () => { kom.innerHTML = seri >= 4 ? `<b>${seri}</b> seri${kat() > 1 ? ` <i>x${kat()}</i>` : ""}` : ""; kom.classList.remove("zip"); void kom.offsetWidth; kom.classList.add("zip"); };
       k.topla = (n) => { const o = kat(); seri++; enSeri = Math.max(enSeri, seri); puan += (n.deger || 1) * kat() * (cift > k.zaman ? 2 : 1); A.Ses.fx("pop", 1 + Math.min(seri, 24) * 0.035); if (n.deger === 3) risk++; if (kat() > o) { A.Ses.fx("ding"); haber("Yıldızlar x" + kat() + "!"); } if (n.ozel) { k.super = 9; A.Ses.fx("zafer"); haber("Durdurulamaz!"); } komCiz(); };
       k.kacti = () => { if (seri >= 4) { seri = Math.floor(seri / 2); komCiz(); } else seri = 0; }; k.kilPayi = () => { kil++; seri += 2; enSeri = Math.max(enSeri, seri); haber("Kıl payı!"); A.Ses.fx("ding", 1.3); komCiz(); };
-      const hk = hay && Array.isArray(hay.y) ? hay : null; if (hk) k.hayalet = { d: 0, s: 1 };
-      k.carpma = () => { if (bitti) return; bitti = true; kom.remove(); k.pano(null); setTimeout(() => { const m = Math.round(k.yol); ok({ ozet: { mesafe: m, yildiz: puan, seri: enSeri, guc, kilPayi: kil, risk, sn: Math.round(k.zaman), hayaletFarki: hk ? Math.round(k.yol - (hk.y[Math.min(hk.y.length - 1, Math.floor(k.zaman * 2))] || 0)) : null }, iz: { y: iz.map((x) => x[0]), s: iz.map((x) => x[1]).join("") } }); }, 850); };
+      const hk = null; 
+      k.carpma = () => { if (bitti) return; bitti = true; kom.remove(); k.pano(null); setTimeout(() => { const m = Math.round(k.yol); ok({ ozet: { mesafe: m, yildiz: puan, seri: enSeri, guc, kilPayi: kil, risk, sn: Math.round(k.zaman), fark: hk ? Math.round(k.yol - (hk.y[Math.min(hk.y.length - 1, Math.floor(k.zaman * 2))] || 0)) : null }, iz: { y: iz.map((x) => x[0]), s: iz.map((x) => x[1]).join("") } }); }, 850); };
       (async () => {
         while (!bitti && !iptal) {
           await k.sure(0.12); if (bitti || iptal) return; const z = k.zaman;
@@ -352,8 +352,8 @@
     });
     while (!iptal) {
       const guc = await panel(); if (iptal) return; const r = await tur(guc); if (iptal) return; const e = ctx.kaydet ? ctx.kaydet(r.ozet) : { rekor: true, enIyi: r.ozet.mesafe };
-      const gectiHay = !hay || !hay.y || r.ozet.mesafe > hay.y[hay.y.length - 1]; if (gectiHay) { hay = r.iz; try { localStorage.setItem(HK, JSON.stringify(hay)); } catch (x) {} }
-      son = Object.assign({ rekor: e.rekor, enIyi: e.enIyi, yeniHay: gectiHay, hayalet: r.ozet.hayaletFarki == null || e.rekor ? "" : r.ozet.hayaletFarki >= 0 ? "hayaletinden " + r.ozet.hayaletFarki + " m öndeydin" : "hayaletin " + -r.ozet.hayaletFarki + " m öndeydi" }, { mesafe: r.ozet.mesafe, yildiz: r.ozet.yildiz, seri: r.ozet.seri });
+      const gectiHay = !hay || !hay.y || r.ozet.mesafe > hay.y[hay.y.length - 1]; if (gectiHay) { hay = r.iz; }
+      son = Object.assign({ rekor: e.rekor, enIyi: e.enIyi, yeniHay: gectiHay, hayalet: "" }, { mesafe: r.ozet.mesafe, yildiz: r.ozet.yildiz, seri: r.ozet.seri });
     }
   };
 })();

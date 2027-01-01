@@ -1,6 +1,6 @@
 // Gizli Ada — çekirdek: yardımcılar, ses, kayıt, durum
 window.Ada = (() => {
-  const SURUM = 9;
+  const SURUM = 10;
   const ONIZLEME = location.hash === "#onizleme";   // önizleme: her bölge açık, ilerleme saklanmaz
   const sahne = document.getElementById("sahne");
   const $ = (s, r = document) => r.querySelector(s);
@@ -53,7 +53,7 @@ window.Ada = (() => {
         o.start(t); o.stop(t + N[2] + .08);
       } catch (e) {}
     }
-    return { ac, cal, sus, fx, onYukle, sure, get hazir() { return !!ctx; } };
+    return { ac, cal, sus, fx, hazirla: (ad) => { yukle(ad); }, onYukle, sure, get hazir() { return !!ctx; } };
   })();
 
   // ---------- kayıt ----------
@@ -171,7 +171,7 @@ window.Ada = (() => {
         for (let i = 0; i < n; i++) ist[i] = !!(a.ist[i] || (b.ist || [])[i]);
         d.gun[g] = { ist, tarih: a.tarih || b.tarih || "" };
       });
-      d.kristal = Math.max(d.kristal || 0, u.kristal || 0); d.enIyi = Math.max(d.enIyi || 0, u.enIyi || 0); ["rota", "sayi", "varil", "plan", "kim", "ada2", "ada3"].forEach((x) => { d[x] = Math.max(d[x] || 0, u[x] || 0); }); d.esarp = d.esarp || u.esarp || ""; ["kayik", "degson"].forEach((x) => { if (!d[x] && u[x]) d[x] = u[x]; }); d.tuzak = Math.max(d.tuzak || 0, u.tuzak || 0);
+      d.kristal = Math.max(d.kristal || 0, u.kristal || 0); d.enIyi = Math.max(d.enIyi || 0, u.enIyi || 0); ["rota", "sayi", "varil", "plan", "kim", "ada2", "ada3"].forEach((x) => { d[x] = Math.max(d[x] || 0, u[x] || 0); }); d.esarp = d.esarp || u.esarp || ""; ["kayik", "degson"].forEach((x) => { if (!d[x] && u[x]) d[x] = u[x]; }); d.tuzak = Math.max(d.tuzak || 0, u.tuzak || 0); if (u.kara) d.kara = Object.assign({}, u.kara, d.kara); if (u.sefer) d.sefer = Object.assign({}, u.sefer, d.sefer); if (u.kel) { d.kel = d.kel || {}; Object.keys(u.kel).forEach((w) => { const a = d.kel[w] || [0, 0], b = u.kel[w]; if (b[0] + b[1] > a[0] + a[1]) d.kel[w] = b; }); }
       d.ilk = d.ilk && u.ilk ? Math.min(d.ilk, u.ilk) : (d.ilk || u.ilk || 0);
     }
     function sakla() {
