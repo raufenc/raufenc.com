@@ -48,7 +48,7 @@ ${govde}
 <footer class="ayak"><div class="w">
 <div><h3>Kaynak</h3><p>Tanımların tamamı Millî Eğitim Bakanlığının <a href="${KAYNAK}" rel="noopener">Türkiye Yüzyılı Maarif Modeli Öğretim Programları Ortak Metni (2025)</a> belgesinden, sayfa numarasıyla alınmıştır. Sade anlatımlar, örnekler ve karşılaştırmalar bu site için yazılmıştır.</p><p>Bu sayfa bağımsız bir öğrenme çalışmasıdır; Bakanlığın resmî yayını değildir.</p></div>
 <div><h3>Dünya kaynakları</h3><ul>${D.DUNYA.map(d => `<li><a href="${d.u}" rel="noopener">${d.ad}: ${d.belge}</a></li>`).join('')}<li><a href="https://eurydice.eacea.ec.europa.eu/news/turkiye-new-holistic-skills-based-curriculum-framework" rel="noopener">Eurydice: Century of Türkiye Education Model</a></li></ul></div>
-<div><h3>Hazırlayan</h3><p><a href="/">Rauf Enç</a>. Ücretsiz, üyeliksiz, reklamsız. İlerlemeniz yalnız kendi cihazınızda saklanır.</p><p><a href="/maarif/">Maarif Modeli platformu</a> · <a href="/kok-atlasi/">Kök Atlası</a></p></div>
+<div><h3>Hazırlayan</h3><p><a href="/">Rauf Enç</a>. Ücretsiz, üyeliksiz, reklamsız. İlerlemeniz yalnız kendi cihazınızda saklanır.</p><p>Okumak yerine yaşamak isteyene: <a href="/zil/">Zil Çaldı</a>, aynı kavramlarla kurulmuş hikâyeli oyun.</p><p><a href="/maarif/">Maarif Modeli platformu</a> · <a href="/kok-atlasi/">Kök Atlası</a></p></div>
 </div></footer>
 <script src="${v['veri.js']}"></script>
 <script src="${v['ilmek.js']}"></script>

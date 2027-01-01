@@ -71,3 +71,11 @@ Maarif Modeli Ortak Metni'ni öğreten bölüm. `ilmek/index.html`, `ilmek/sozlu
 - Kavramların `r` alanı resmî metinden AYNEN alıntıdır, `s` basılı sayfa numarasıdır. Yayından önce `python3 scripts/ilmek/dogrula.py <ortak-metin.pdf>` çalıştır; 0 sorun olmalı. PDF: mufredat.meb.gov.tr (Ortak Metin 2025, 158 sayfa).
 - Ortak Metin yenilenirse önce PDF'i değiştirip denetimi çalıştır; bulunamayan alıntıları yeni metne göre düzelt.
 - Alt bilgideki "Bakanlığın resmî yayını değildir" notu ve kaynak bağlantısı kalır; MEB amblemi kullanılmaz.
+
+## Zil Çaldı (`/zil/`)
+
+Maarif Modeli'ni bir okul gününü yaşatarak öğreten hikâyeli oyun. `/ilmek/` ders kitabı olarak kalır; ikisi ayrıdır.
+
+- `zil/motor.js` (sahne, konuşma, ses, kart, defter), `zil/sahneler.js` (sekiz sahne ve son), `zil/seksek.js` (seksek ve giriş ekranı). Kavram verisi `/ilmek/veri.js` dosyasından gelir; o dosya taşınırsa oyun açılmaz.
+- Kural: kavramın adı her sahnede EN SON söylenir; önce yaşanır, sonra adı gelir. Konuşmalar kısa tutulur.
+- Deneme: `?sahne=4` o sahneden başlatır, `?hiz=5` hızlandırır. Dosya değişince `zil/index.html` içindeki `?v=` sayısını artır.
