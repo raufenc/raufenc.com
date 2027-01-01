@@ -1,6 +1,6 @@
 // Gizli Ada — çekirdek: yardımcılar, ses, kayıt, durum
 window.Ada = (() => {
-  const SURUM = 7;
+  const SURUM = 8;
   const ONIZLEME = location.hash === "#onizleme";   // önizleme: her bölge açık, ilerleme saklanmaz
   const sahne = document.getElementById("sahne");
   const $ = (s, r = document) => r.querySelector(s);
@@ -171,7 +171,7 @@ window.Ada = (() => {
         for (let i = 0; i < n; i++) ist[i] = !!(a.ist[i] || (b.ist || [])[i]);
         d.gun[g] = { ist, tarih: a.tarih || b.tarih || "" };
       });
-      d.kristal = Math.max(d.kristal || 0, u.kristal || 0); d.enIyi = Math.max(d.enIyi || 0, u.enIyi || 0); ["rota", "sayi", "varil", "plan", "kim", "ada2", "ada3"].forEach((x) => { d[x] = Math.max(d[x] || 0, u[x] || 0); }); d.esarp = d.esarp || u.esarp || "";
+      d.kristal = Math.max(d.kristal || 0, u.kristal || 0); d.enIyi = Math.max(d.enIyi || 0, u.enIyi || 0); ["rota", "sayi", "varil", "plan", "kim", "ada2", "ada3"].forEach((x) => { d[x] = Math.max(d[x] || 0, u[x] || 0); }); d.esarp = d.esarp || u.esarp || ""; ["kayik", "degson"].forEach((x) => { if (!d[x] && u[x]) d[x] = u[x]; }); d.tuzak = Math.max(d.tuzak || 0, u.tuzak || 0);
       d.ilk = d.ilk && u.ilk ? Math.min(d.ilk, u.ilk) : (d.ilk || u.ilk || 0);
     }
     function sakla() {
@@ -201,8 +201,11 @@ window.Ada = (() => {
   const ESARP = [["", "Turkuaz", 0, "#1B7A86"], ["mercan", "Mercan", 5, "#D9482F"], ["mor", "Menekşe", 8, "#7A4FC0"], ["pembe", "Gül", 12, "#D2558F"], ["altin", "Altın", 16, "#C98A12"], ["yesil", "Zümrüt", 20, "#2B8F4E"], ["mavi", "Safir", 26, "#2C62C9"], ["gece", "Gece", 32, "#3A3F55"]];
   const kizDepo = {};
   function kiz(ad) {
-    const im = Gorsel.hazir(ad), sec = (Durum.v.esarp || ""); if (!im || !sec) return im; const a = ad + sec; if (kizDepo[a]) return kizDepo[a];
-    const renk = (ESARP.find((e) => e[0] === sec) || ESARP[0])[3], hr = [1, 3, 5].map((i) => parseInt(renk.slice(i, i + 2), 16));
+    const sec = (Durum.v.esarp || ""); return sec ? boya(ad, (ESARP.find((e) => e[0] === sec) || ESARP[0])[3]) : Gorsel.hazir(ad);
+  }
+  function boya(ad, renk) {   // turkuaz tonları verilen renge çevirir
+    const im = Gorsel.hazir(ad); if (!im) return im; const a = ad + renk; if (kizDepo[a]) return kizDepo[a];
+    const hr = [1, 3, 5].map((i) => parseInt(renk.slice(i, i + 2), 16));
     try {
       const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); const v = x.getImageData(0, 0, c.width, c.height), p = v.data;
       for (let i = 0; i < p.length; i += 4) {
@@ -233,5 +236,5 @@ window.Ada = (() => {
     });
   }
 
-  return { SURUM, ONIZLEME, sahne, $, el, bekle, simdi, rast, karistir, bugun, ek, tikla, Ses, Gorsel, Kayit, Durum, temizle, ekran, parla, kartGoster, ESARP, kiz, kizResmi, ayar: (k, y) => Durum.ayar(k, y), oyunlar: {} };
+  return { SURUM, ONIZLEME, sahne, $, el, bekle, simdi, rast, karistir, bugun, ek, tikla, Ses, Gorsel, Kayit, Durum, temizle, ekran, parla, kartGoster, ESARP, kiz, boya, kizResmi, ayar: (k, y) => Durum.ayar(k, y), oyunlar: {} };
 })();

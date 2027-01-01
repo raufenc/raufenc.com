@@ -11,9 +11,17 @@
     if (A.ONIZLEME || b.no === 1) return "acik";
     const once = A.BOLGELER[b.no - 2];
     if (!bitti(once)) return "kilit";
-    return gunD(once.no).tarih < A.bugun() ? "acik" : "yarin";
+    if (gunD(once.no).tarih >= A.bugun()) return "yarin";
+    const v = vakaDurumu(); return v && v.zorunlu ? "bekler" : "acik";   // vaka sürerken bölgeler bekler
   }
-  const bugunBitti = () => A.BOLGELER.some((b) => bitti(b) && gunD(b.no).tarih === A.bugun()) || A.BOLGELER.every(bitti);
+  // Değirmen vakası: her gün bir adım; babası onaylayınca ve günü gelince açılır
+  const VK = A.DEGIRMEN;
+  function vakaDurumu() {
+    if (!VK || !(A.ONIZLEME || (VK.acik && A.bugun() >= VK.bas))) return null;
+    const i = VK.gunler.findIndex((b) => !bitti(b)), once = i > 0 ? VK.gunler[i - 1] : null;
+    return { i, durum: i < 0 ? "bitti" : once && !A.ONIZLEME && gunD(once.no).tarih >= A.bugun() ? "yarin" : "acik", zorunlu: !A.ONIZLEME && i >= 0 && i < 5 };
+  }
+  const bugunBitti = () => VK && VK.gunler.some((b) => bitti(b) && gunD(b.no).tarih === A.bugun()) || A.BOLGELER.some((b) => bitti(b) && gunD(b.no).tarih === A.bugun()) || A.BOLGELER.every(bitti);
 
   function kapat() { kapatList.forEach((f) => { try { f(); } catch (e) {} }); kapatList = []; }
   function ustBar(e, cikis) {
@@ -28,8 +36,8 @@
   function oyna(b, i, kazandi) {
     return new Promise(async (bitir) => {
       const ist = b.ist[i];
-      await A.kartGoster({ rozet: kazandi ? "kristal" : null, baslik: ist.ad, yazi: (kazandi ? "+1 kristal! Sıradaki: " : "") + ist.yazi, dugme: "Başla", bg: b.bg, kiz: true });
-      const e = A.ekran("", b.bg), t0 = A.simdi(), yol = "kayitlar/g" + b.no + "i" + (i + 1) + "-" + t0;
+      await A.kartGoster({ rozet: kazandi ? "kristal" : null, baslik: ist.ad, yazi: (kazandi ? "+1 kristal! Sıradaki: " : "") + ist.yazi, dugme: "Başla", bg: ist.bg || b.bg, kiz: true });
+      const e = A.ekran("", ist.bg || b.bg), t0 = A.simdi(), yol = "kayitlar/g" + b.no + "i" + (i + 1) + "-" + t0;
       const temel = { tur: "istasyon", gun: b.no, ist: i + 1, oyun: ist.oyun, ad: ist.ad, prm: ist.prm, t0, tarih: A.bugun(), surum: A.SURUM, cihaz: cihaz() };
       let sonAra = 0, sonOlay = [], cikti = false;
       A.Kayit.yaz(yol, Object.assign({ durum: "basladi" }, temel));
@@ -52,10 +60,11 @@
     for (let i = 0; i < b.ist.length; i++) {
       if (gunD(b.no).ist[i]) continue;
       const tamam = await oyna(b, i, kazandi);
-      if (!tamam) return harita();
+      if (!tamam) return b.vaka ? dosya() : harita();
       kazandi = true;
     }
     const g = D().gun[b.no]; if (g && !g.tarih) { g.tarih = A.bugun(); A.Durum.sakla(); }
+    if (b.vaka) { await A.kartGoster({ rozet: "yildiz", baslik: VK.gunler.indexOf(b) + 1 + ". gün tamam!", yazi: b.kapanis, dugme: "Dosyaya dön", bg: b.bg, kiz: true }); return dosya(); }
     A.Ses.cal("tamam");
     const son = A.BOLGELER.every(bitti), adaBitti = A.ADALAR.find((a) => a.son === b.no && !son);
     await A.kartGoster({ rozet: "yildiz", baslik: b.ad + " tamam!", yazi: son ? "Bütün adaları keşfettin. Oyun alanı artık hep açık!" : adaBitti ? (b.no === 5 ? "Fenerin ışığı sislerin içinde bir şey gösteriyor… " : "Kulenin tepesinden ufukta bir ada görünüyor… ") + "Yarın yeni bir ada açılacak! Oyun alanı açıldı." : "Yarın yeni bir bölge açılacak. Şimdi oyun alanı açıldı!", dugme: "Haritaya dön", bg: b.bg, kiz: true });
@@ -126,6 +135,25 @@
     });
   }
 
+  // ---- vaka dosyası: günler ve not defteri
+  function dosya() {
+    kapat(); const e = A.ekran("", "bg_degirmen"), v = vakaDurumu(); ustBar(e, harita); if (!v) return harita(); const g = el("div", "govde vakali dosyali"); e.appendChild(g); g.appendChild(el("div", "yonerge", VK.ad));
+    const t = el("div", "celiski"), sol = el("div", "kol"), sag = el("div", "kol defter"); sol.appendChild(el("div", "kolad", "Günler")); sag.appendChild(el("div", "kolad", "Not defteri")); const not = el("div", "altyazi", v.durum === "yarin" ? "Vakanın devamı yarın." : v.durum === "bitti" ? "Vaka çözüldü!" : "Seni bekliyorlar, dedektif.");
+    VK.gunler.forEach((b, i) => {
+      const d = bitti(b) ? "bitti" : i === v.i ? v.durum : "kilit", ac = d === "acik" || A.ONIZLEME, gor = d === "bitti" || ac, s = el("button", "gunsatir " + d); s.appendChild(el("i", "", d === "bitti" ? "✓" : ac ? "▶" : "🔒")); s.appendChild(el("b", "", (i + 1) + ". gün" + (gor ? ": " + b.ad : ""))); if (d === "acik" && !A.ONIZLEME) s.classList.add("parlak");
+      A.tikla(s, () => { A.Ses.ac(); if (ac && !(A.ONIZLEME && d === "bitti")) { A.Ses.fx("pop"); return bolgeOyna(b); } if (A.ONIZLEME) { D().gun[b.no] = { ist: [], tarih: "" }; A.Ses.fx("pop"); return bolgeOyna(b); } A.Ses.fx("yumusak"); not.textContent = d === "bitti" ? "Bu günü tamamladın." : i === v.i ? "Vakanın devamı yarın." : "Sırası gelince açılacak."; }); sol.appendChild(s);
+    });
+    const var_ = Object.values(A.IPUCU).filter((x) => bitti(VK.gunler[x.gun - 1]) || (x.gun === 2 && x !== A.IPUCU.ayak && gunD(102).ist[0]) || (x === A.IPUCU.ayak && gunD(102).ist[1])); const kutu = el("div", "defteric"); if (!var_.length) kutu.appendChild(el("p", "", "Henüz boş. İlk ipucu değirmende."));
+    var_.forEach((x) => { const q = el("div", "not"); q.appendChild(el("b", "", x.ad)); q.appendChild(el("p", "", x.yazi)); kutu.appendChild(q); }); if (gunD(103).ist[0]) Object.keys(A.IFADE).forEach((k) => { const q = el("div", "not"); q.appendChild(el("b", "", A.KISI[k].ad)); q.appendChild(el("p", "", "“" + A.IFADE[k] + "”")); kutu.appendChild(q); });
+    sag.appendChild(kutu); t.appendChild(sol); t.appendChild(sag); g.appendChild(t); g.appendChild(not);
+    if (v.durum === "bitti" && !A.ONIZLEME) { const b = el("button", "dugme kucuk", "Yeni tuzak kur"); A.tikla(b, async () => { A.Ses.fx("pop"); await oyna(VK.gunler[5], 0, false); dosya(); }); g.appendChild(b); }
+    if (D().tuzak && !A.ONIZLEME) A.Kayit.al("durum/tuzakcevap").then((c) => { if (!not.isConnected) return; not.textContent = c && c.tuzak === D().tuzak ? `Baban vakanı çözdü! Çuvalları ${(c.sayi || []).length}. denemede, suçluyu ${(c.kim || []).length}. denemede buldu.` : "Tuzağın kurulu. Baban henüz çözemedi!"; });
+  }
+  function vakaKapisi(e, altYazi) {
+    const v = vakaDurumu(); if (!v) return; const b = el("button", "buro degirmen" + (v.durum === "acik" && v.zorunlu ? " parlak" : "")), r = el("i"), y = el("span"); r.style.backgroundImage = `url(${A.Gorsel.yol("bg_degirmen")})`; y.appendChild(el("b", "", "Değirmen")); y.appendChild(el("small", "", v.durum === "bitti" ? "Vaka çözüldü" : v.durum === "yarin" ? "Devamı yarın" : v.i === 0 ? "Yeni vaka: mektup var!" : (v.i + 1) + ". gün seni bekliyor")); b.appendChild(r); b.appendChild(y); A.tikla(b, () => { A.Ses.ac(); A.Ses.fx("pop"); dosya(); }); e.appendChild(b);
+    if (v.durum === "acik" && v.zorunlu) altYazi.textContent = "Merhaba " + AD + "! Değirmende seni bekleyen bir vaka var.";
+  }
+
   // ---- harita
   function harita() {
     kapat();
@@ -138,19 +166,22 @@
     [[adaNo - 1, "‹ ", "", 84], [adaNo + 1, "", " ›", adaNo ? 146 : 84]].forEach(([i, on, son, yer]) => { if (!A.ADALAR[i] || !acikAda(i)) return; const g = el("button", "dugme acik kucuk adagec", on + A.ADALAR[i].ad + son); g.style.top = `calc(${yer}px + env(safe-area-inset-top,0px))`; A.tikla(g, () => { A.Ses.ac(); A.Ses.fx("pop"); adaNo = i; harita(); }); e.appendChild(g); });
     if (ada.ses && !D()[ada.ses] && !A.ONIZLEME) { D()[ada.ses] = 1; A.Durum.sakla(); setTimeout(() => A.Ses.cal(ada.ses), 500); }
     const altYazi = el("div", "baslikalt", A.ONIZLEME ? "Önizleme: kayıt tutulmuyor" : "Merhaba " + AD + "! Parlayan bölgeye dokun."); e.appendChild(altYazi);
-    ustBar(e, () => {}).firstChild.style.visibility = "hidden"; buroKapisi(e, altYazi);
+    ustBar(e, () => {}).firstChild.style.visibility = "hidden"; buroKapisi(e, altYazi); vakaKapisi(e, altYazi);
     A.BOLGELER.slice(ada.bas, ada.son).forEach((b) => {
       const d = bolgeDurumu(b), n = el("div", "bolge " + d); n.style.left = b.x + "%"; n.style.top = b.y + "%";
       n.appendChild(el("div", "ad", b.ad));
-      n.appendChild(el("div", "top", d === "kilit" || d === "yarin" ? "🔒" : d === "bitti" ? "✓" : String(b.no)));
+      n.appendChild(el("div", "top", d === "kilit" || d === "yarin" || d === "bekler" ? "🔒" : d === "bitti" ? "✓" : String(b.no)));
       A.tikla(n, () => {
         A.Ses.ac();
         if (d === "acik") { A.Ses.fx("pop"); bolgeOyna(b); }
         else if (d === "bitti" && A.ONIZLEME) { D().gun[b.no] = { ist: [], tarih: "" }; bolgeOyna(b); }
-        else { A.Ses.fx("yumusak"); altYazi.textContent = d === "yarin" ? "Bu bölge yarın açılacak." : d === "bitti" ? "Bu bölgeyi keşfettin!" : "Önce parlayan bölgeyi bitir."; }
+        else { A.Ses.fx("yumusak"); altYazi.textContent = d === "bekler" ? "Bu bölge seni bekliyor. Önce değirmenin vakası!" : d === "yarin" ? "Bu bölge yarın açılacak." : d === "bitti" ? "Bu bölgeyi keşfettin!" : "Önce parlayan bölgeyi bitir."; }
       });
       h.appendChild(n);
     });
+    if (D().kayik && D().kayik.ad) {   // ada hatırlıyor: kızın boyadığı kayık
+      const k = el("div", "kayigim"), yer = [[23, 84], [50, 93], [50, 93]][adaNo] || [50, 93]; k.style.left = yer[0] + "%"; k.style.top = yer[1] + "%"; const ciz = () => { k.innerHTML = ""; k.appendChild(A.kayikResmi(D().kayik.renk)); const ad = el("b"); ad.textContent = D().kayik.ad; k.appendChild(ad); }; A.Gorsel.al("kayik"); ciz(); setTimeout(() => { if (k.isConnected) ciz(); }, 700); A.tikla(k, () => { A.Ses.fx("pop"); altYazi.textContent = D().kayik.ad + " iskelede. Yunus her sabah suyunu boşaltıyormuş."; }); h.appendChild(k);
+    }
     const alt = el("div", "altbar"), acik = A.ONIZLEME || bugunBitti();
     const k = el("button", "dugme" + (acik ? "" : " kilitli"), "Serbest Koşu"), du = el("button", "dugme deniz" + (acik ? "" : " kilitli"), "Arkadaşla"), dl = el("button", "dugme acik", "Dolap");
     A.tikla(dl, () => { A.Ses.ac(); A.Ses.fx("pop"); dolap(); });
@@ -176,6 +207,7 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden && aktif) aktif.yaz("arkaplan"); });
   window.addEventListener("pagehide", () => { if (aktif) aktif.yaz("arkaplan"); });
 
+  if (location.hash === "#baba") { A.babaEkrani(); return; }   // babanın ekranı: kızın kurduğu vakayı çözer
   A.Gorsel.onYukle();
   // buluttaki ilerleme gelince harita açıksa yenilenir
   A.Durum.buluttanAl().then(() => { if (document.querySelector(".harita")) { adaNo = -1; harita(); } });
