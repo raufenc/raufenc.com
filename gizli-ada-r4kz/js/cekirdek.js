@@ -100,6 +100,14 @@ window.Ada = (() => {
       if (r.status === 401 && tok) tok.son = 0;   // giriş eskimiş olabilir; sonraki denemede yenilenir
       if (!r.ok) throw new Error(r.status);
     }
+    // Dedektif Bürosu: numara, kızın kendi Dedektif sayfasındakiyle aynıdır. Dosyaların yalnız özeti okunur, oraya hiçbir şey yazılmaz
+    async function buro() {
+      if (!fbVar) return null; const k = "aysek4m7";
+      const t = await token(), q = "&orderBy=" + encodeURIComponent('"$key"') + "&startAt=" + encodeURIComponent('"' + k + '-"') + "&endAt=" + encodeURIComponent('"' + k + '-~"');
+      const r = await fetch(FB.db + "/do-odalar/kusturlap/kisiler.json?auth=" + t + q); if (!r.ok) return null;
+      const d = {}; Object.entries(await r.json() || {}).forEach(([a, v]) => { if (/-[b-o]?ozet$/.test(a)) try { const o = JSON.parse(v.m); d[o.dosya] = { as: o.asama, t: o.t }; } catch (e) {} });
+      return { d };
+    }
     async function fbAl(yol) {
       const t = await token(), a = anahtar(yol);
       const q = "&orderBy=" + encodeURIComponent('"$key"') + "&startAt=" + encodeURIComponent('"' + a + '-"') + "&endAt=" + encodeURIComponent('"' + a + '-~"');
@@ -147,7 +155,7 @@ window.Ada = (() => {
       } catch (e) { return null; }
     }
     window.addEventListener("online", akit);
-    return { yaz, al, hazir, get bagli() { return !!db || fbVar; } };
+    return { yaz, al, buro, hazir, get bagli() { return !!db || fbVar; } };
   })();
 
   // ---------- durum (ilerleme) ----------

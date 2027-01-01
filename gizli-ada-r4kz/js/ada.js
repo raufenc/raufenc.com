@@ -104,6 +104,28 @@
     ikiKisilik();
   }
 
+  // ---- Dedektif Bürosu: Dedektif Ayşe'nin vakalarına kapı. İlerleme buluttaki numarayla gelir; kalınan vaka açılır.
+  const DOSYA = ["Kayıp Usturlap", "Kayıp Lale", "Kayıp Yolcu", "Zehirli Bal", "Kilitli Mağara", "Yalancı Ay", "Kırık Zincir", "Fenerdeki Patlama", "Tüccarın Defteri", "Kindî'nin Anahtarı", "Erken Ezan", "Batık Altınlar", "Sahte Vasiyet", "Cezerî'nin Kapısı", "Üç Harfin Sırrı"];
+  let buroV = null; try { buroV = JSON.parse(localStorage.getItem("ada-buro-v1")); } catch (e) {}
+  const buroSor = async () => { const v = await A.Kayit.buro().catch(() => null); if (v) { buroV = v; try { localStorage.setItem("ada-buro-v1", JSON.stringify(v)); } catch (e) {} } return v; };
+  function siradaki() {   // en son oynanan bitmemiş vaka; yoksa çözülenlerin ardından gelen
+    const d = (buroV && buroV.d) || {}, n = Object.keys(d).map(Number).filter((x) => DOSYA[x - 1]), ac = n.filter((x) => d[x].as < 4 && x === Math.max(...n)).sort((a, b) => d[b].t - d[a].t)[0];
+    if (ac) return { n: ac, yazi: "devam ediyor" }; const s = Math.max(0, ...n.filter((x) => d[x].as >= 4)) + 1; return DOSYA[s - 1] ? { n: s, yazi: "yeni vaka" } : { n: DOSYA.length, yazi: "bütün vakalar çözüldü" };
+  }
+  function buroKapisi(e, altYazi) {
+    const b = el("button", "buro"), r = el("i"), y = el("span"); b.appendChild(r); b.appendChild(y); e.appendChild(b);
+    const ciz = () => { const s = siradaki(); r.style.backgroundImage = `url(/kayip-usturlap-7hq2/img/s${s.n === 1 ? "" : s.n}_kapak.jpg)`; y.innerHTML = "<b>Dedektif Bürosu</b>"; y.appendChild(el("small", "", buroV ? DOSYA[s.n - 1] + " · " + s.yazi : "Vakalar seni bekliyor")); }; ciz();
+    if (!A.ONIZLEME) buroSor().then((v) => { if (v && b.isConnected) ciz(); });
+    let gidiyor = false;
+    A.tikla(b, async () => {
+      A.Ses.ac(); if (gidiyor) return; if (A.ONIZLEME) { A.Ses.fx("yumusak"); altYazi.textContent = "Önizlemede büro kapalı: kızının vakasına karışmasın."; return; }
+      gidiyor = true; A.Ses.fx("pop"); altYazi.textContent = "Büro açılıyor…"; if (!buroV) await buroSor();
+      if (!buroV) { gidiyor = false; altYazi.textContent = "Büronun kapısı açılmadı. İnternete bağlanınca bir daha dene."; return; }
+      const s = siradaki(); A.Kayit.yaz("kayitlar/buro-" + A.simdi(), { tur: "buro", dosya: s.n, t0: A.simdi(), tarih: A.bugun() }); await A.bekle(350);
+      location.href = "/dedektif-ayse-k8wd/?vaka=" + s.n + "&ada=1";
+    });
+  }
+
   // ---- harita
   function harita() {
     kapat();
@@ -116,7 +138,7 @@
     [[adaNo - 1, "‹ ", "", 84], [adaNo + 1, "", " ›", adaNo ? 146 : 84]].forEach(([i, on, son, yer]) => { if (!A.ADALAR[i] || !acikAda(i)) return; const g = el("button", "dugme acik kucuk adagec", on + A.ADALAR[i].ad + son); g.style.top = `calc(${yer}px + env(safe-area-inset-top,0px))`; A.tikla(g, () => { A.Ses.ac(); A.Ses.fx("pop"); adaNo = i; harita(); }); e.appendChild(g); });
     if (ada.ses && !D()[ada.ses] && !A.ONIZLEME) { D()[ada.ses] = 1; A.Durum.sakla(); setTimeout(() => A.Ses.cal(ada.ses), 500); }
     const altYazi = el("div", "baslikalt", A.ONIZLEME ? "Önizleme: kayıt tutulmuyor" : "Merhaba " + AD + "! Parlayan bölgeye dokun."); e.appendChild(altYazi);
-    ustBar(e, () => {}).firstChild.style.visibility = "hidden";
+    ustBar(e, () => {}).firstChild.style.visibility = "hidden"; buroKapisi(e, altYazi);
     A.BOLGELER.slice(ada.bas, ada.son).forEach((b) => {
       const d = bolgeDurumu(b), n = el("div", "bolge " + d); n.style.left = b.x + "%"; n.style.top = b.y + "%";
       n.appendChild(el("div", "ad", b.ad));
