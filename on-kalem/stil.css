@@ -24,6 +24,7 @@ h1{padding-top:.08em;font-size:clamp(50px,min(11vw,15.5vh),150px);line-height:.8
 .ev #ilk{display:block;left:0;right:0;top:calc(max(20px,env(safe-area-inset-top)) + min(11vw,15.5vh) + 74px);text-align:center;font-size:clamp(19px,2.7vh,28px);font-weight:900;animation:soluk 1.5s ease-in-out infinite alternate;pointer-events:none}
 @keyframes soluk{from{opacity:.55}}
 .ev #menu,.sahnesiz #menu{display:flex;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:0 14px}
+.ev #menu::before{content:"";position:absolute;z-index:-1;inset:-90px 0 -30px;background:linear-gradient(transparent,var(--dis) 78%);pointer-events:none}
 #menu button{min-height:52px;padding:0 20px;font-size:21px;background:rgba(18,6,10,.78);border-radius:6px}
 #menu button:hover{background:var(--kara);color:var(--v)}
 .ana,#menu .ana{min-height:58px;padding:0 38px;font-size:27px;background:var(--fil);color:var(--kara);border-radius:6px;text-align:center}

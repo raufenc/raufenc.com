@@ -35,7 +35,7 @@ async function kur() {
 }
 const olcu = () => S.boyut(innerWidth, innerHeight);
 function uyan() { if (dongu === -1) return; if (!document.hidden && !dongu) { son = performance.now(); dongu = requestAnimationFrame(kare); } else if (document.hidden && dongu) { cancelAnimationFrame(dongu); dongu = 0; ses.dur(); } }
-function kare(t) { dongu = requestAnimationFrame(kare); const dt = Math.min(.1, (t - son) / 1000); son = t; akis(dt); S.adim(dt); S.hizOlc(dt, innerWidth, innerHeight); }
+function kare(t) { dongu = requestAnimationFrame(kare); const dt = Math.min(.1, Math.max(0, (t - son) / 1000)); son = Math.max(son, t); akis(dt); S.adim(dt); S.hizOlc(dt, innerWidth, innerHeight); }
 
 // Ana ekran: KALEM ayakta bekler, K'ye basınca oyun o an başlar. Dokunulmazsa kendi kendine oynar.
 function evde() { M = null; demo = null; bosta = 0; S.temizle(); S.kapakta = true; S.vakur = false; S.kor = false; S.sis = 0; S.kademe(0); S.cilt(ben().cilt); S.kelimeKoy('KALEM', true); S.sonraki('K'); document.body.className = 'hazir ev'; ses.dur(); $('#ilk').hidden = false; }

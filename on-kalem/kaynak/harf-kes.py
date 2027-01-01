@@ -9,7 +9,7 @@ from shapely.affinity import scale
 
 HARFLER = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZQWX"
 fontlar = [TTFont(p) for p in sys.argv[1:3]]
-N = 5  # eğri bölme sayısı
+N = 10  # eğri bölme sayısı
 
 def konturlar(f, ad):
     pen = DecomposingRecordingPen(f.getGlyphSet()); f.getGlyphSet()[ad].draw(pen)
@@ -71,7 +71,7 @@ veri = {}
 for h in HARFLER:
     f = next(f for f in fontlar if ord(h) in f.getBestCmap()); ad = f.getBestCmap()[ord(h)]
     buyuk = f['OS/2'].sCapHeight or 637
-    g = scale(cokgen(konturlar(f, ad)), 1/buyuk, 1/buyuk, origin=(0,0)).simplify(0.003)
+    g = scale(cokgen(konturlar(f, ad)), 1/buyuk, 1/buyuk, origin=(0,0)).simplify(0.0012)
     en = f['hmtx'][ad][0] / buyuk; rnd = random.Random(ord(h) * 7)
     kenar = unary_union([p.boundary for p in parcala(g)]); parca = []
     for q in [q for p in parcala(g) for q in (bol(p, rnd) if p.area > .2 else [p])]:
