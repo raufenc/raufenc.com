@@ -1,6 +1,6 @@
 // Gizli Ada — çekirdek: yardımcılar, ses, kayıt, durum
 window.Ada = (() => {
-  const SURUM = 6;
+  const SURUM = 7;
   const ONIZLEME = location.hash === "#onizleme";   // önizleme: her bölge açık, ilerleme saklanmaz
   const sahne = document.getElementById("sahne");
   const $ = (s, r = document) => r.querySelector(s);
@@ -172,7 +172,11 @@ window.Ada = (() => {
       Kayit.yaz(BULUT, Object.assign({ t: simdi(), surum: SURUM }, d));
     }
     async function buluttanAl() { const u = await Kayit.al(BULUT); if (u) { birlestir(u); try { localStorage.setItem(ANAHTAR, JSON.stringify(d)); } catch (e) {} } return d; }
-    return { get v() { return d; }, sakla, buluttanAl };
+    // Günlük takibin bıraktığı başlangıç düzeyleri: durum/ayar = { oyun: düzey, t }. Yalnız bilinen oyunlar ve küçük sayılar geçer.
+    const ayarlar = {}; const SINIR = { rota: 7, sayi: 10, varil: 7, plan: 7, kim: 5 };
+    Kayit.al("durum/ayar").then((u) => { if (!u) return; Object.keys(SINIR).forEach((k) => { const n = u[k]; if (Number.isInteger(n) && n >= 1 && n <= SINIR[k] && (u.t || 0) > (d.t_ayar && d.t_ayar[k] || 0)) ayarlar[k] = [n, u.t]; }); }).catch(() => {});
+    const ayar = (k, yedek) => { const a = ayarlar[k]; if (!a) return yedek; delete ayarlar[k]; d.t_ayar = Object.assign({}, d.t_ayar, { [k]: a[1] }); return a[0]; };   // her ayar bir kez kullanılır
+    return { get v() { return d; }, sakla, buluttanAl, ayar };
   })();
 
   // ---------- görseller ----------
@@ -221,5 +225,5 @@ window.Ada = (() => {
     });
   }
 
-  return { SURUM, ONIZLEME, sahne, $, el, bekle, simdi, rast, karistir, bugun, ek, tikla, Ses, Gorsel, Kayit, Durum, temizle, ekran, parla, kartGoster, ESARP, kiz, kizResmi, oyunlar: {} };
+  return { SURUM, ONIZLEME, sahne, $, el, bekle, simdi, rast, karistir, bugun, ek, tikla, Ses, Gorsel, Kayit, Durum, temizle, ekran, parla, kartGoster, ESARP, kiz, kizResmi, ayar: (k, y) => Durum.ayar(k, y), oyunlar: {} };
 })();

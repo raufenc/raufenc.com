@@ -63,7 +63,7 @@
 
   // yarınki bölgelere yeni oyunlar
   A.BOLGELER[3].ist = [
-    { oyun: "varil", ad: "Varil Avı", yazi: "Sudaki sayılardan doğru ikiliyi yakala. Hızlandıkça zorlaşır!", prm: { sn: 100 } },
+    { oyun: "varil", ad: "Varil Avı", yazi: "Sudaki sayılardan doğru ikiliyi yakala. Doğru buldukça sayılar büyür!", prm: { tur: 14 } },
     { oyun: "rakam", ad: "Ters Papağan", yazi: "Papağan sayıları söyleyecek. Sen tersten dokun: son söylenen ilk.", prm: { ters: true } },
     { oyun: "dinle", ad: "Tepedeki Ses", yazi: "Yeni bir hikâye var. İyi dinle, sonra Martı Kaptan’a sen anlatacaksın.", prm: { ses: "h2" } },
     { oyun: "mesaj", ad: "Martıya Mektup", yazi: "Martı Kaptan geç kaldı, kuş yemliği hikâyesini kaçırdı.", prm: { hikaye: "h2" } },
@@ -78,7 +78,7 @@
   A.BOLGELER.push(
     { no: 6, ad: "Batık Gemi", bg: "bg_batik", x: 23.4, y: 44, ist: [
       { oyun: "rota", ad: "Güverte Koşusu", yazi: "Sesi dinle, kapılardan söylenen sırayla geç.", prm: { uyarla: true, adet: 8 } },
-      { oyun: "varil", ad: "Varil Avı", yazi: "Gemiden dökülen variller! Doğru sayıları yakala.", prm: { sn: 110 } },
+      { oyun: "varil", ad: "Varil Avı", yazi: "Gemiden dökülen variller! Doğru sayıları yakala.", prm: { tur: 14 } },
       { oyun: "dinle", ad: "Paslı Anahtar", yazi: "Gemide bir hikâye saklı. İyi dinle, sonra sen anlatacaksın.", prm: { ses: "h3" } },
       { oyun: "mesaj", ad: "Şişedeki Mektup", yazi: "Martı Kaptan paslı anahtarın hikâyesini merak ediyor.", prm: { hikaye: "h3" } },
     ] },
@@ -94,7 +94,7 @@
     ] },
     { no: 9, ad: "Yanardağ", bg: "bg_yanardag", x: 61.5, y: 27.8, ist: [
       { oyun: "sayi", ad: "Lav Koşusu", yazi: "Engeller hızlandı. Doğru kapıyı kaçırma!", prm: { adet: 16, engelli: true } },
-      { oyun: "varil", ad: "Kızgın Variller", yazi: "Bu kez süre daha uzun. Seriyi bozma!", prm: { sn: 130 } },
+      { oyun: "varil", ad: "Kızgın Variller", yazi: "Seriyi bozmadan kaç tane yakalarsın?", prm: { tur: 14 } },
       { oyun: "oku", ad: "Kırık Kürek", yazi: "Kayalara kazınmış bir hikâye. Oku, sonra sen anlatacaksın.", prm: { metin: "e" } },
       { oyun: "mesaj", ad: "Dumanlı Mektup", yazi: "Martı Kaptan kürek yarışını kaçırdı.", prm: { hikaye: "e" } },
     ] },

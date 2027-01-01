@@ -31,45 +31,44 @@
     return { hedef, p, adet, carp, sayi: A.karistir(sayi), elde: !carp && adet === 2 && (p[0] % 10) + (p[1] % 10) >= 10 ? 1 : 0 };
   }
   A.oyunlar.varil = async (kap, prm, ctx) => {
-    const g = govde(kap); g.classList.add("varilli");
-    const pano = el("div", "yonerge", ""), sure = el("div", "surec"), dolgu = el("i"), alan = el("div", "variller"), alt = el("div", "altyazi", "");
-    sure.appendChild(dolgu); g.appendChild(pano); g.appendChild(sure); g.appendChild(alan); g.appendChild(alt);
-    const olaylar = [], SN = prm.sn || 100, t0 = performance.now(); let duzey = Math.max(2, Math.min(7, (A.Durum.v.varil || 4) - 1)), ust = 0, dus = 0, sandik = 0, seri = 0, enSeri = 0;
-    const kalan = () => SN - (performance.now() - t0) / 1000;
-    const saat = setInterval(() => { dolgu.style.width = Math.max(0, kalan() / SN * 100) + "%"; }, 200); ctx.kapat(() => clearInterval(saat));
-    while (kalan() > 0) {
-      if (ctx.iptal) return asili();
-      const v = varilTuru(duzey), ts = A.simdi(), denemeler = [];
+    // Süre yok: TUR kadar hedef. İlk varil seçilince "54 + ? = 62" görünür; iki yanlıştan sonra doğru varillerden biri parlar.
+    const g = govde(kap); g.classList.add("varilli"); const TUR = prm.tur || 14;
+    const pano = el("div", "yonerge", ""), sure = el("div", "surec"), dolgu = el("i"), alan = el("div", "variller"), yardim = el("div", "girilen toplam", ""), alt = el("div", "altyazi", "");
+    sure.appendChild(dolgu); g.appendChild(pano); g.appendChild(sure); g.appendChild(alan); g.appendChild(yardim); g.appendChild(alt);
+    const olaylar = []; let duzey = Math.max(1, Math.min(7, A.ayar("varil", A.Durum.v.varil || 1))), ust = 0, dus = 0, sandik = 0, seri = 0, enSeri = 0;
+    for (let no = 0; no < TUR; no++) {
+      if (ctx.iptal) return asili(); dolgu.style.width = (no / TUR * 100) + "%";
+      const v = varilTuru(duzey), ts = A.simdi(), denemeler = [], isaret = v.carp ? " × " : " + "; let ipucu = 0;
       pano.innerHTML = (v.carp ? "Çarpımı " : "Toplamı ") + `<b class="hedefsayi">${v.hedef}</b> olan ${v.adet === 3 ? "üç" : "iki"} varil`;
-      alan.innerHTML = ""; let sec = [], kilit = false;
+      alan.innerHTML = ""; let sec = [], kilit = false; const kutular = [];
+      const yaz = () => { const l = sec.map((x) => x.n); while (l.length < v.adet) l.push("?"); yardim.textContent = l.join(isaret) + " = " + v.hedef; }; yaz();
       const tamam = await new Promise((ok) => {
-        const bitis = setInterval(() => { if (ctx.iptal || kalan() <= 0) { clearInterval(bitis); ok(false); } }, 250);
         v.sayi.forEach((n, i) => {
-          const b = el("div", "varil"); b.style.animationDelay = (-i * 0.7) + "s"; b.appendChild(resimEl("varil")); b.appendChild(el("span", "", String(n)));
+          const b = el("div", "varil"); b.style.animationDelay = (-i * 0.7) + "s"; b.appendChild(resimEl("varil")); b.appendChild(el("span", "", String(n))); kutular.push([b, n]);
           A.tikla(b, async () => {
-            if (kilit) return; const k = sec.findIndex((s) => s.b === b);
-            if (k >= 0) { sec.splice(k, 1); b.classList.remove("secili"); A.Ses.fx("tik"); return; }
-            sec.push({ b, n }); b.classList.add("secili"); A.Ses.fx("tik");
-            if (sec.length < v.adet) return;
-            kilit = true; const l = sec.map((s) => s.n), s = v.carp ? l[0] * l[1] : l.reduce((x, y) => x + y, 0); denemeler.push({ l, fark: s - v.hedef }); await bekle(140);
-            if (s === v.hedef) { A.Ses.fx("ding"); sec.forEach((x) => { parlat(x.b); x.b.classList.add("patla"); }); await bekle(330); clearInterval(bitis); ok(true); }
-            else { A.Ses.fx("yumusak"); sec.forEach((x) => x.b.classList.remove("secili")); sec = []; kilit = false; if (denemeler.length >= 3) { clearInterval(bitis); ok(false); } }
+            if (kilit) return; const k = sec.findIndex((x) => x.b === b);
+            if (k >= 0) { sec.splice(k, 1); b.classList.remove("secili"); A.Ses.fx("tik"); yaz(); return; }
+            sec.push({ b, n }); b.classList.add("secili"); A.Ses.fx("tik"); yaz(); if (sec.length < v.adet) return;
+            kilit = true; const l = sec.map((x) => x.n), t = v.carp ? l[0] * l[1] : l.reduce((x, y) => x + y, 0); denemeler.push({ l, fark: t - v.hedef });
+            if (t === v.hedef) { yardim.textContent = l.join(isaret) + " = " + t; await bekle(140); A.Ses.fx("ding"); sec.forEach((x) => { parlat(x.b); x.b.classList.add("patla"); }); await bekle(330); return ok(true); }
+            A.Ses.fx("yumusak"); yardim.textContent = l.join(isaret) + " = " + t + (t > v.hedef ? ", biraz fazla" : ", biraz az"); await bekle(1100);
+            sec.forEach((x) => x.b.classList.remove("secili")); sec = []; yaz();
+            if (denemeler.length >= 2) { ipucu = 1; kutular.forEach(([q, m]) => q.classList.toggle("parlayan", m === Math.max(...v.p))); }
+            if (denemeler.length >= 5) { yardim.textContent = v.p.join(isaret) + " = " + v.hedef; await bekle(1700); return ok(false); } kilit = false;
           });
           alan.appendChild(b);
         });
       });
       const ilk = tamam && denemeler.length === 1;
-      if (tamam || denemeler.length) olaylar.push({ duzey, hedef: v.hedef, p: v.p.join("+"), elde: v.elde, tamam: tamam ? 1 : 0, ilk: ilk ? 1 : 0, deneme: denemeler, ms: A.simdi() - ts, kesildi: kalan() <= 0 ? 1 : 0 });
+      olaylar.push({ duzey, hedef: v.hedef, p: v.p.join("+"), elde: v.elde, tamam: tamam ? 1 : 0, ilk: ilk ? 1 : 0, ipucu, deneme: denemeler, ms: A.simdi() - ts });
       if (tamam) { sandik++; seri = ilk ? seri + 1 : 0; enSeri = Math.max(enSeri, seri); }
-      if (kalan() > 0) {
-        if (ilk) { dus = 0; if (++ust >= 2) { duzey = Math.min(7, duzey + 1); ust = 0; } } else { ust = 0; seri = 0; if (++dus >= 2) { duzey = Math.max(1, duzey - 1); dus = 0; } }
-      }
-      alt.textContent = sandik + " varil çifti" + (seri >= 3 ? "  ·  " + seri + " seri!" : ""); ctx.ara(olaylar);
+      if (ilk) { dus = 0; if (++ust >= 2) { duzey = Math.min(7, duzey + 1); ust = 0; } } else if (!tamam || denemeler.length > 2) { ust = 0; if (++dus >= 2 || !tamam) { duzey = Math.max(1, duzey - 1); dus = 0; } }
+      alt.textContent = sandik + " kez yakaladın" + (seri >= 3 ? "  ·  " + seri + " seri!" : ""); ctx.ara(olaylar);
     }
-    clearInterval(saat); A.Durum.v.varil = duzey; A.Durum.sakla();
-    alan.innerHTML = ""; pano.textContent = "Süre doldu! " + sandik + " kez yakaladın."; alan.appendChild(resimEl("hazine", "figur")); A.Ses.fx("zafer"); await bekle(1700);
-    const el2 = olaylar.filter((o) => o.elde && !o.kesildi), el0 = olaylar.filter((o) => !o.elde && !o.kesildi);
-    return { ozet: { tur: olaylar.length, tamam: sandik, ilkDenemede: olaylar.filter((o) => o.ilk).length, enSeri, sonDuzey: duzey, eldeli: [el2.filter((o) => o.ilk).length, el2.length], eldesiz: [el0.filter((o) => o.ilk).length, el0.length], ondaKayan: olaylar.reduce((a, o) => a + o.deneme.filter((d) => Math.abs(d.fark) === 10).length, 0) }, olaylar };
+    A.Durum.v.varil = duzey; A.Durum.sakla(); dolgu.style.width = "100%";
+    alan.innerHTML = ""; yardim.remove(); pano.textContent = sandik + " kez yakaladın!"; alan.appendChild(resimEl("hazine", "figur")); A.Ses.fx("zafer"); await bekle(1700);
+    const el2 = olaylar.filter((o) => o.elde), el0 = olaylar.filter((o) => !o.elde);
+    return { ozet: { bicim: 2, tur: olaylar.length, tamam: sandik, ilkDenemede: olaylar.filter((o) => o.ilk).length, ipuclu: olaylar.filter((o) => o.ipucu).length, enSeri, sonDuzey: duzey, eldeli: [el2.filter((o) => o.ilk).length, el2.length], eldesiz: [el0.filter((o) => o.ilk).length, el0.length], ondaKayan: olaylar.reduce((x, o) => x + o.deneme.filter((d) => Math.abs(d.fark) === 10).length, 0) }, olaylar };
   };
 
   // ---------- Hazine Haritası: önce bütün yolu planla, sonra yürüt ----------
@@ -96,7 +95,7 @@
     return enIyi;
   }
   A.oyunlar.plan = async (kap, prm, ctx) => {
-    const g = govde(kap), olaylar = [], ADET = prm.adet || 6; let duzey = Math.max(1, Math.min(7, (A.Durum.v.plan || 3) - 1)), dus = 0; g.classList.add("planli");
+    const g = govde(kap), olaylar = [], ADET = prm.adet || 6; let duzey = Math.max(1, Math.min(7, A.ayar("plan", (A.Durum.v.plan || 3) - 1))), dus = 0; g.classList.add("planli");
     for (let no = 0; no < ADET; no++) {
       if (ctx.iptal) return asili();
       const m = planKur(duzey), t0 = A.simdi(), EN = m.enKisa + 3; let prog = [], deneme = 0, yuruyor = false, ilkMs = 0, sebep = [], gosterildi = 0;
@@ -165,7 +164,7 @@
     return kimKur(1);
   }
   A.oyunlar.kim = async (kap, prm, ctx) => {
-    const g = govde(kap), olaylar = [], ADET = prm.adet || 5; let duzey = Math.max(1, Math.min(5, (A.Durum.v.kim || 2) - 0));
+    const g = govde(kap), olaylar = [], ADET = prm.adet || 5; let duzey = Math.max(1, Math.min(5, A.ayar("kim", A.Durum.v.kim || 2)));
     for (let no = 0; no < ADET; no++) {
       if (ctx.iptal) return asili();
       const m = kimKur(duzey), t0 = A.simdi(), yer = Array(m.n).fill(null); let deneme = 0, elde = null, hamle = 0; const yanlis = [];
@@ -205,8 +204,25 @@
     if (!prm.sessiz) A.Ses.cal("mesaj");
     const yollandi = await new Promise((ok) => { A.tikla(gec, () => ok(false)); A.tikla(yolla, () => { if (ta.value.trim().length >= 12) ok(true); }); });
     ta.blur(); A.Ses.sus(); const yazi = ta.value.trim().slice(0, 3000), ms = A.simdi() - t0;
-    if (yollandi) { g.innerHTML = ""; const si = resimEl("sise", "figur yuzen"); g.appendChild(si); g.appendChild(el("div", "yonerge", "Martı Kaptan mektubunu aldı. Teşekkür ediyor!")); A.Ses.fx("zafer"); await bekle(2300); }
-    return { ozet: { hikaye: prm.hikaye, yollandi: yollandi ? 1 : 0, kelime: yazi ? yazi.split(/\s+/).length : 0, cumle: yazi ? yazi.split(/[.!?\n]+/).filter((x) => x.trim()).length : 0, ilkMs: ilk, ms, silme }, olaylar: [{ yazi }] };
+    const yazisma = []; let cevapDurum = yollandi ? "hazir" : "";
+    if (yollandi) {
+      // Mektup şişeyle gider; cevap bu sırada istenir. 22 saniyede gelmezse hazır cümle gösterilir.
+      const sor = async (o) => { if (A.ONIZLEME === "sessiz") return null; const c = new AbortController(), z = setTimeout(() => c.abort(), 22000); try { const q = await fetch("/api/marti/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o), signal: c.signal }); if (!q.ok) return null; const v = await q.json(); return v && typeof v.cevap === "string" && v.cevap ? v : null; } catch (e) { return null; } finally { clearTimeout(z); } };
+      const yolda = async (is) => { g.innerHTML = ""; g.appendChild(resimEl("sise", "figur salin")); const y = el("div", "yonerge", "Şişe Martı Kaptan’a doğru yüzüyor…"); g.appendChild(y); A.Ses.fx("pop"); const z = setTimeout(() => { y.textContent = "Martı Kaptan gözlüğünü taktı, okuyor…"; }, 2600), [v] = await Promise.all([is, bekle(2200)]); clearTimeout(z); return v; };
+      const goster = (v, soruVar) => new Promise((ok) => {
+        g.innerHTML = ""; const u = el("div", "mesajust"); u.appendChild(resimEl("marti", "figur")); u.appendChild(el("div", "yonerge", "Martı Kaptan’dan cevap var!")); g.appendChild(u); A.Ses.fx("zafer");
+        const m = el("div", "metin mektup cevap"), ic = el("div", "ic"), p1 = el("p"); p1.textContent = v.cevap; ic.appendChild(p1); if (soruVar) { const p2 = el("p", "kaptansoru"); p2.textContent = v.soru; ic.appendChild(p2); } m.appendChild(ic); g.appendChild(m);
+        const d = el("div", "satirdugme"); if (!soruVar) { const b = el("button", "dugme", "Devam"); A.tikla(b, () => ok("")); d.appendChild(b); g.appendChild(d); return; }
+        const t = el("textarea", "kisayanit"); t.setAttribute("rows", "2"); t.placeholder = "İstersen cevap yaz…"; g.appendChild(t); const b1 = el("button", "dugme acik kucuk", "Devam"), b2 = el("button", "dugme kucuk", "Cevabı yolla"); b2.style.visibility = "hidden"; t.addEventListener("input", () => { b2.style.visibility = t.value.trim().length >= 2 ? "" : "hidden"; }); A.tikla(b1, () => { t.blur(); ok(""); }); A.tikla(b2, () => { const x = t.value.trim(); if (x.length < 2) return; t.blur(); ok(x.slice(0, 1200)); }); d.appendChild(b1); d.appendChild(b2); g.appendChild(d);
+      });
+      const v1 = await yolda(sor({ hikaye: prm.hikaye, mektup: yazi }));
+      if (!v1) { await goster({ cevap: "Mektubunu aldım, teşekkür ederim! Şimdi kamarama çekilip baştan okuyacağım." }, false); }
+      else {
+        cevapDurum = v1.hassas ? "hassas" : "cevap"; yazisma.push({ kim: "marti", yazi: v1.cevap, soru: v1.soru || "", hassas: v1.hassas ? 1 : 0 }); const yanit = await goster(v1, !!v1.soru);
+        if (yanit) { yazisma.push({ kim: "cocuk", yazi: yanit }); const v2 = await yolda(sor({ hikaye: prm.hikaye, mektup: yazi, onceki: v1.cevap + "\n" + v1.soru, yanit })); const son = v2 || { cevap: "Cevabını da okudum, teşekkür ederim! Rüzgâr çıktı, yelkenlere koşmam gerek. Görüşürüz!" }; yazisma.push({ kim: "marti", yazi: son.cevap, hazir: v2 ? 0 : 1, hassas: son.hassas ? 1 : 0 }); if (son.hassas) cevapDurum = "hassas"; await goster(son, false); }
+      }
+    }
+    return { ozet: { hikaye: prm.hikaye, yollandi: yollandi ? 1 : 0, cevap: cevapDurum, karsilik: yazisma.filter((x) => x.kim === "cocuk").length, kelime: yazi ? yazi.split(/\s+/).length : 0, cumle: yazi ? yazi.split(/[.!?\n]+/).filter((x) => x.trim()).length : 0, ilkMs: ilk, ms, silme }, olaylar: [{ yazi }].concat(yazisma) };
   };
 
   // ---------- Eş Taşlar: 1, 2 ya da 3 kişi ----------

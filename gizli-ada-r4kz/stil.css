@@ -184,3 +184,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 @media (max-width:760px){.dersli .yonerge{font-size:21px}.sandikust img{height:70px}.kilitler i{width:38px;height:38px;font-size:19px}.yazilan{font-size:38px;min-height:58px}.dersli .altyazi{font-size:16px}}
 .dersli .tuslar{width:min(80vw,50vh,520px)}
 @media (max-width:760px),(max-height:800px){.govde.dersli{gap:8px}.dersli .tus{font-size:30px}.dersli .yazilan{min-height:50px;font-size:36px;padding:4px 20px}.dersli .sandikust img{height:62px}.dersli .altyazi{font-size:15px}.dersli .satirdugme .dugme{min-height:50px;padding:12px 24px;font-size:21px}}
+
+.toplam{font-size:34px;letter-spacing:1px;min-height:58px;padding:6px 24px}.varil.parlayan{filter:drop-shadow(0 0 18px #7BE08F) brightness(1.18)}
+.mektup.cevap .ic{max-height:46dvh}.mektup.cevap p{white-space:pre-line}.kaptansoru{margin-top:12px!important;color:var(--mercan2)!important}.kisayanit{flex:none;width:min(94vw,700px);border:4px solid #B89A62;border-radius:18px;background:#FFF8E6;padding:12px 18px;font-family:'Nunito';font-weight:700;font-size:22px;line-height:1.4;color:var(--murekkep);resize:none;outline:0;-webkit-user-select:text;user-select:text}
+@media (max-width:760px){.toplam{font-size:25px;min-height:46px}.kisayanit{font-size:19px}.mektup.cevap .ic{max-height:34dvh;overflow:auto}}

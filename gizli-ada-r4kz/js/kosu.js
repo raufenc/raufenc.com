@@ -200,7 +200,7 @@
     // uyarlamalı: iki tam doğru üst basamağa çıkarır, iki yanlış bir alta indirir; her doğruda koşu hızlanır
     const HAVUZ = { 1: ["y1", "y2", "y3", "y4"], 2: ["y5", "y6", "y7", "y8"], 3: ["y9", "y10"], 4: ["y11", "y12", "y13"], 5: ["y14", "y15", "y16"], 6: ["y17", "y18", "y19"], 7: ["y20", "y21", "y22"] }, EN = 7;
     const kayitli = A.Durum.v.rota || 0, kullanilan = {};
-    let duzey = prm.uyarla ? Math.max(1, Math.min(EN, kayitli ? kayitli - 1 : 2)) : 0, ust = 0, alt = 0, enYuksek = 0;
+    let duzey = prm.uyarla ? Math.max(1, Math.min(EN, A.ayar("rota", kayitli ? kayitli - 1 : 2))) : 0, ust = 0, alt = 0, enYuksek = 0;
     const sec = (d) => { const h = HAVUZ[d], bos = h.filter((x) => !kullanilan[x]); const id = (bos.length ? bos : h)[A.rast((bos.length ? bos : h).length)]; kullanilan[id] = 1; return id; };
     const adet = prm.uyarla ? (prm.adet || 8) : prm.liste.length;
     for (let no = 0; no < adet; no++) {
@@ -238,7 +238,7 @@
   // ---------- Sayı kapıları ----------
   A.oyunlar.sayi = async (kap, prm, ctx) => {
     const k = A.Kosu(kap); ctx.kapat(() => k.bitir()); k.hiz = 22; k.basla();
-    const olaylar = []; let duzey = prm.konu ? 1 : prm.baslangic || Math.max(2, (A.Durum.v.sayi || 4) - 1), ust = 0, hatasiz = true; k.yumusak = true;
+    const olaylar = []; let duzey = prm.konu ? 1 : prm.baslangic || A.ayar("sayi", Math.max(2, (A.Durum.v.sayi || 4) - 1)), ust = 0, hatasiz = true; k.yumusak = true;
     await k.araYol(0.9);
     for (let i = 0; i < (prm.adet || 12); i++) {
       if (prm.engelli && i > 0) { const bos = A.rast(3) - 1; [-1, 0, 1].forEach((x) => { if (x !== bos) k.engelKoy(x, 46, A.rast(10) < 4); }); }

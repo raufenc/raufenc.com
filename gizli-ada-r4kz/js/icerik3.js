@@ -67,7 +67,7 @@
     { no: 12, ad: "Asma Köprü", bg: "bg_kopru", x: 0, y: 0, ist: [
       { oyun: "ders", ad: "Köprünün Kilitleri", yazi: "Köprünün dört kilidi var. Bölme yapmadan açmanın yolu gizli.", prm: { ders: "bolunme" } },
       { oyun: "sayi", ad: "Kural Koşusu", yazi: "Tabelaya uyan kapıdan geç. Bölme yapma, kuralı kullan!", prm: { konu: "bolunen", adet: 16 } },
-      { oyun: "varil", ad: "Köprü Altı Varilleri", yazi: "Köprünün altından variller geçiyor. Yakala!", prm: { sn: 100 } },
+      { oyun: "varil", ad: "Köprü Altı Varilleri", yazi: "Köprünün altından variller geçiyor. Yakala!", prm: { tur: 14 } },
     ] },
     { no: 13, ad: "Elmas Ocağı", bg: "bg_ocak", x: 0, y: 0, ist: [
       { oyun: "ders", ad: "Elmas Sandığı", yazi: "Sandığı yalnız gerçek elmasları tanıyan açabilir. Tuzaklara dikkat!", prm: { ders: "asal" } },
