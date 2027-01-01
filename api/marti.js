@@ -93,7 +93,7 @@ export async function POST(req) {
       max_tokens: 4000,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
-      system: nora ? NORA : SISTEM,
+      system: nora ? NORA + (g.duzey === 'ilk' ? '\n\nÇok önemli: kız daha ilk haftasında, yirmi kadar kelime biliyor. cevap en çok 14 kelime olsun; cümleler 2–4 kelime. Yalnız şu düzeyde kelimeler kullan: hello, thank you, I am, you are, I like, my, your, friend, happy, boat, star, cat, renkler, bye-bye.' : '') : SISTEM,
       messages,
       output_config: { effort: 'low', format: { type: 'json_schema', schema: nora ? NSEMA : SEMA } },
     });

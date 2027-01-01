@@ -1,6 +1,6 @@
 // Gizli Ada — çekirdek: yardımcılar, ses, kayıt, durum
 window.Ada = (() => {
-  const SURUM = 10;
+  const SURUM = 11;
   const ONIZLEME = location.hash === "#onizleme";   // önizleme: her bölge açık, ilerleme saklanmaz
   const sahne = document.getElementById("sahne");
   const $ = (s, r = document) => r.querySelector(s);
@@ -27,7 +27,7 @@ window.Ada = (() => {
     }
     async function yukle(ad) {
       if (tampon[ad] || !ctx) return tampon[ad];
-      try { const r = await fetch("ses/" + ad + ".mp3"); const a = await r.arrayBuffer(); tampon[ad] = await new Promise((ok, hata) => ctx.decodeAudioData(a, ok, hata)); } catch (e) { tampon[ad] = null; }
+      try { const r = await fetch("ses/" + ad + ".mp3"); if (!r.ok) throw new Error(r.status); const a = await r.arrayBuffer(); tampon[ad] = await new Promise((ok, hata) => { const z = ctx.decodeAudioData(a, ok, hata); if (z && z.catch) z.catch(() => {}); }); } catch (e) { tampon[ad] = null; }
       return tampon[ad];
     }
     function onYukle() { if (ctx) KLIPLER.forEach((k) => yukle(k)); }
