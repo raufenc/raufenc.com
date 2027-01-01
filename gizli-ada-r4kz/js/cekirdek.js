@@ -1,6 +1,6 @@
 // Gizli Ada — çekirdek: yardımcılar, ses, kayıt, durum
 window.Ada = (() => {
-  const SURUM = 8;
+  const SURUM = 9;
   const ONIZLEME = location.hash === "#onizleme";   // önizleme: her bölge açık, ilerleme saklanmaz
   const sahne = document.getElementById("sahne");
   const $ = (s, r = document) => r.querySelector(s);
@@ -43,12 +43,12 @@ window.Ada = (() => {
     function sus() { try { if (calan) { calan.onended = null; calan.stop(); calan = null; } } catch (e) {} }
     function sure(ad) { return tampon[ad] ? tampon[ad].duration : 0; }
     // küçük efektler: sentezlenir
-    function fx(tur) {
+    function fx(tur, kat) { kat = kat || 1;
       if (!ctx || !acik) return;
       try {
         const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.connect(g); g.connect(ctx.destination);
         const N = { ding: [880, 1320, .18, "sine"], pop: [520, 700, .09, "triangle"], yumusak: [300, 260, .12, "sine"], tik: [660, 660, .05, "square"], zafer: [660, 1320, .5, "triangle"] }[tur] || [600, 600, .1, "sine"];
-        o.type = N[3]; o.frequency.setValueAtTime(N[0], t); o.frequency.exponentialRampToValueAtTime(N[1], t + N[2]);
+        o.type = N[3]; o.frequency.setValueAtTime(N[0] * kat, t); o.frequency.exponentialRampToValueAtTime(N[1] * kat, t + N[2]);
         g.gain.setValueAtTime(tur === "tik" ? .04 : .12, t); g.gain.exponentialRampToValueAtTime(.001, t + N[2] + .05);
         o.start(t); o.stop(t + N[2] + .08);
       } catch (e) {}
@@ -192,7 +192,7 @@ window.Ada = (() => {
     const depo = {}, yol = (ad) => "gorsel/" + ad + (ad.indexOf("bg_") === 0 ? ".jpg" : ".webp");
     const al = (ad) => { if (!depo[ad]) { const i = new Image(); i.src = yol(ad); depo[ad] = i; } return depo[ad]; };
     const hazir = (ad) => { const i = al(ad); return i.complete && i.naturalWidth > 0 ? i : null; };
-    const onYukle = () => ["bg_acilis", "bg_harita", "bg_kosu", "bg_kumsal", "bg_orman", "bg_magara", "bg_tepe", "bg_fener", "kiz_on", "kiz_arka", "kapi", "yildiz", "kaya", "palmiye", "kristal", "tas", "papagan", "atesbocegi", "yarasa", "kabuk", "parsomen", "tahta", "bg_harita2", "bg_kosu2", "bg_batik", "bg_carsi", "bg_selale", "bg_yanardag", "bg_saat", "marti", "kaplumbaga", "yengec", "ahtapot", "varil", "sise", "hazine", "miknatis", "kalkan", "kartarka", "cicek", "pusula", "bg_harita3", "bg_bahce", "bg_kopru", "bg_ocak", "bg_fenerler", "bg_kapi"].forEach(al);
+    const onYukle = () => ["bg_acilis", "bg_harita", "bg_kosu", "kiz_kos", "bg_d_tahta", "bg_d_kum", "bg_d_su", "kayik", "cicek", "bg_kumsal", "bg_orman", "bg_magara", "bg_tepe", "bg_fener", "kiz_on", "kiz_arka", "kapi", "yildiz", "kaya", "palmiye", "kristal", "tas", "papagan", "atesbocegi", "yarasa", "kabuk", "parsomen", "tahta", "bg_harita2", "bg_kosu2", "bg_batik", "bg_carsi", "bg_selale", "bg_yanardag", "bg_saat", "marti", "kaplumbaga", "yengec", "ahtapot", "varil", "sise", "hazine", "miknatis", "kalkan", "kartarka", "cicek", "pusula", "bg_harita3", "bg_bahce", "bg_kopru", "bg_ocak", "bg_fenerler", "bg_kapi"].forEach(al);
     return { yol, al, hazir, onYukle };
   })();
 

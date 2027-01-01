@@ -73,14 +73,10 @@
 
   // ---- ödül oyunları: serbest koşu ve iki kişilik oyunlar
   async function serbest() {
-    const e = A.ekran(), t0 = A.simdi(); let cikti = false;
-    ustBar(e, () => { cikti = true; kapat(); harita(); });
-    const r = await A.oyunlar.serbest(e, {}, { kapat: (f) => kapatList.push(f), ara() {} });
-    if (cikti) return; kapat();
-    const rekor = r.ozet.mesafe > (D().enIyi || 0); if (rekor) { D().enIyi = r.ozet.mesafe; A.Durum.sakla(); }
-    A.Kayit.yaz("kayitlar/serbest-" + t0, { tur: "serbest", t0, tarih: A.bugun(), ozet: r.ozet });
-    await A.kartGoster({ rozet: "yildiz", baslik: r.ozet.mesafe + " metre!", yazi: rekor ? "Yeni rekor!" : "En iyin: " + (D().enIyi || 0) + " metre", dugme: "Bir daha", bg: "bg_kumsal", kiz: true });
-    serbest();
+    const e = A.ekran("", "bg_kosu"); let cikti = false; ustBar(e, () => { cikti = true; kapat(); harita(); });
+    await A.oyunlar.serbest(e, {}, { kapat: (f) => kapatList.push(f), ara() {}, kaydet: (o) => {
+      const rekor = o.mesafe > (D().enIyi || 0); if (rekor) { D().enIyi = o.mesafe; A.Durum.sakla(); } const t0 = A.simdi() - o.sn * 1000; if (!cikti) A.Kayit.yaz("kayitlar/serbest-" + t0, { tur: "serbest", t0, tarih: A.bugun(), ozet: o }); return { rekor, enIyi: D().enIyi || 0 };
+    } });
   }
   function ikiKisilik() {
     const e = A.ekran("orta", "bg_kumsal"); ustBar(e, harita);
