@@ -1,10 +1,11 @@
 /**
  * Tek kaynak proje manifest'i + kategori meta.
  * Tum sayfalarda proje listesi, sayac ve kart icin bu dosya kullanilir.
- * Son guncelleme: 2026-11-22
+ * Son guncelleme: 2027-01-01
  * satis: basılı eserin doğrudan satış sayfası (kartta "Satın al" düğmesi olarak çıkar)
  */
 var PROJELER = [
+  { emoji: '\u{2328}\u{FE0F}', title: 'On Kalem — On Parmak Yazma', desc: 'Kelimeyi yaz, taştan harfler kırılsın. Türkçe Q klavyede on parmak yazmayı oyunla öğreten üç boyutlu dünya: 441 seçilmiş kelime, 15 basamak, âyet meâlleri, hadîs-i şerîfler ve atasözleri.', tag: 'Oyun', href: '/on-kalem/', kategori: 'sinif', featured: true },
   {"emoji": "🖼️", "title": "NöroTerbiye — Duvar Kâğıtları", "desc": "50 yazısız resim. Kaydır, seç; telefonuna veya bilgisayarına indir, paylaş.", "tag": "Koleksiyon", "href": "/noroterbiye/duvar-kagitlari/", "kategori": "noroterbiye", "video": "noroterbiye-duvar-kagitlari"},
   {"emoji": "📖", "title": "Beyit Defteri", "desc": "Rauf Enç’in şiirleri, gazelleri ve ilk denemeleri. Mektûbât’tan elli gazel; beyitler, kelimeler ve aruzun ahengi.", "tag": "Şiir", "href": "/beyitdefteri/", "kategori": "dil", "featured": true, "video": "beyitdefteri"},
   { emoji: '\u{1F5FA}\u{FE0F}', title: 'Hazreti Hatice — Okuma Atlası', desc: 'Türkçeye kazandırmakla şereflendiğim kitabın dijital eşliği: kitapta geçen yerler, sayfa numaralarıyla harita üzerinde. Mekke’den Hira’ya, Şam diyarından Hacûn’a 17 durak.', tag: 'Uygulama', href: '/hazretihatice/', kategori: 'peygamberim', featured: true, satis: 'https://www.kitapyurdu.com/kitap/islamda-kadinin-izzeti-hz-hatice-ra/778773.html?publisher_id=1723' },

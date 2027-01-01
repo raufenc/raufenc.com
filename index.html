@@ -704,6 +704,20 @@
     }
 
     /* ── STATS — asimetrik şerit ── */
+    @font-face { font-family: 'Rowdies'; font-weight: 700; font-display: swap; src: url('/on-kalem/rowdies-latin.woff2') format('woff2'); }
+    /* ── ON KALEM TANITIMI ── */
+    .onkalem { padding: 76px 0 10px; }
+    .onkalem-kart { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.35fr); overflow: hidden; border-radius: 22px; background: #0b1538; color: #f1e9d8; text-decoration: none; border: 1px solid rgba(200,164,110,0.38); transition: border-color 0.3s, transform 0.3s; }
+    .onkalem-kart:hover { border-color: rgba(200,164,110,0.8); transform: translateY(-3px); }
+    .onkalem-yazi { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(26px, 3.6vw, 48px); }
+    .onkalem-yazi h2 { font: 700 clamp(38px, 5vw, 60px)/1 'Rowdies', var(--font-sans); letter-spacing: -0.01em; }
+    .onkalem-yazi p { margin: 16px 0 24px; font-size: clamp(16px, 1.5vw, 18.5px); line-height: 1.6; color: #d3dbf6; text-wrap: pretty; }
+    .onkalem-yazi .btn { pointer-events: none; }
+    .onkalem-yazi small { margin-top: 14px; font-size: 13px; color: #aebbe6; }
+    .onkalem-film { position: relative; min-height: 360px; background: #0b1538 url('/on-kalem/film.jpg') center/cover; }
+    .onkalem-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 860px) { .onkalem { padding-top: 44px; } .onkalem-kart { grid-template-columns: 1fr; } .onkalem-film { order: -1; min-height: 0; aspect-ratio: 16/9; } }
+
     .stats-bar {
       position: relative; z-index: 2;
       padding: 38px 0 8px;
@@ -2118,6 +2132,28 @@
   </div>
 </div>
 
+<!-- ON KALEM -->
+<section class="onkalem reveal" id="on-kalem" aria-label="Yeni oyun: On Kalem">
+  <div class="wrap">
+    <a class="onkalem-kart" href="/on-kalem/" data-sayac="on-kalem-tanitim">
+      <div class="onkalem-yazi">
+        <h2>On Kalem</h2>
+        <p>Kelimeyi yaz, taştan harfler kırılsın. Türkçe klavyede on parmak yazmayı oyunla öğren; küçük de oynar, büyük de. Anne, ekmek, kitap gibi kıymetli kelimeler ise kırılmaz, altın olur.</p>
+        <span class="btn btn-warm">Yazmaya başla</span>
+        <small>Ücretsiz. Üyelik ve reklam yok.</small>
+      </div>
+      <div class="onkalem-film"><video loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="/on-kalem/film.mp4" type="video/mp4"></video></div>
+    </a>
+  </div>
+</section>
+<script>
+  (function () {
+    var v = document.querySelector('.onkalem-film video');
+    if (!v || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce), (hover: none), (max-width: 900px)').matches || (navigator.connection && navigator.connection.saveData)) return;
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }, { threshold: 0.3 }).observe(v);
+  })();
+</script>
+
 <!-- HAKKINDA -->
 <section id="hakkinda" class="reveal">
   <div class="section-ghost" aria-hidden="true"><span class="ghost-word" data-speed="0.35">YOLCULUK</span></div>
@@ -2473,9 +2509,9 @@
           <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
         </div>
         <div class="bento-content">
-          <span class="bento-tag">5 proje</span>
+          <span class="bento-tag">6 proje</span>
           <h3 class="bento-title">Sınıf Atölyesi</h3>
-          <p class="bento-desc">İHO Arapça oyunları, Değer Oyunları, Maarif rehberi ve Basma!.</p>
+          <p class="bento-desc">On Kalem, İHO Arapça oyunları, Değer Oyunları, Maarif rehberi ve Basma!.</p>
         </div>
       </a>
 
@@ -2688,7 +2724,7 @@
 </footer>
 
 <script src="/lib/error-logger.js"></script>
-<script src="/data/projeler.js?v=video-20261006"></script>
+<script src="/data/projeler.js?v=20270101"></script>
 <script src="/lib/video-tanitim.js?v=20261019"></script>
 <script>
 (function() {

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>On Kalem: Türkçe on parmak yazma oyunu (Q klavye) | Rauf Enç</title>
+<meta name="description" content="Dev taş harfleri yazarak kır, on parmak yazmayı oyunla öğren. Türkçe Q klavye, 440 seçilmiş kelime, âyet meâlleri, hadîs-i şerîfler ve atasözleri. Ücretsiz, üyeliksiz, reklamsız.">
+<link rel="canonical" href="https://raufenc.com/on-kalem/">
+<meta name="theme-color" content="#0b1538">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Rauf Enç">
+<meta property="og:url" content="https://raufenc.com/on-kalem/">
+<meta property="og:title" content="On Kalem: on parmağın, on kalemin olsun">
+<meta property="og:description" content="Dev taş harfleri yazarak kır, on parmak yazmayı oyunla öğren. Türkçe Q klavye, ücretsiz.">
+<meta property="og:image" content="https://raufenc.com/on-kalem/paylas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="ikon.png">
+<link rel="apple-touch-icon" href="ikon.png">
+<link rel="preload" href="rowdies-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"On Kalem","url":"https://raufenc.com/on-kalem/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"tr","isAccessibleForFree":true,"description":"Türkçe Q klavyede on parmak yazmayı öğreten üç boyutlu oyun.","author":{"@type":"Person","name":"Rauf Enç","url":"https://raufenc.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<canvas id="tuval" tabindex="-1" aria-label="Oyun sahnesi: taş harfler ve klavye"></canvas>
+
+<div class="ust">
+  <a class="site" href="/">rauf<b>enç</b></a>
+  <div class="ust-sag">
+    <button class="duz" data-ses aria-pressed="true">Ses açık</button>
+    <button class="duz" data-ayar aria-expanded="false" aria-controls="ayar"><span id="kim">Misafir</span> · Ayarlar</button>
+  </div>
+</div>
+
+<div id="ayar" hidden>
+  <h2>Kim yazıyor?</h2>
+  <div id="kisiler" class="secenek"></div>
+  <form id="kisi-form"><input id="kisi-ad" maxlength="20" autocomplete="off" placeholder="İsim ekle" aria-label="İsim ekle"><button>Ekle</button></form>
+  <p>Herkesin zorlandığı harfler ayrı tutulur. Kayıtlar yalnız bu cihazda kalır.</p>
+  <h2>Kelimeler</h2>
+  <div class="boy"><label><input type="radio" name="boy" value="kisa">Kısa</label><label><input type="radio" name="boy" value="karisik">Karışık</label><label><input type="radio" name="boy" value="uzun">Uzun</label></div>
+  <label class="onay"><input type="checkbox" id="kalem-ac">Kalemler parmağımı göstersin</label>
+</div>
+
+<div id="oyun" aria-live="off">
+  <div class="sol"><button class="duz" id="bitir">Bitir <kbd>Esc</kbd></button><span id="mod"></span><button class="duz" id="sirada">Sıradaki basamak</button></div>
+  <div class="orta"><div id="kuyruk"></div><div id="metin"></div></div>
+  <div class="sag"><span class="sure"><b id="kalan">60</b> saniye</span><span id="seri"><b>0</b> seri</span><span id="adet"><b>0</b> kelime</span><span id="hiz"><b>–</b> kelime/dk</span></div>
+  <div id="parmak"></div>
+  <div id="ipucu" hidden>Ekrandaki tuşlara dokunarak da oynanır. On parmak öğrenmek için tablete bir klavye bağla.</div>
+</div>
+
+<div id="sonuc" hidden role="dialog" aria-modal="true" aria-label="Tur sonucu">
+  <div class="kart">
+    <div class="sayilar"><div><b id="s-hiz"></b>kelime/dk</div><div><b id="s-dog"></b>doğruluk</div><div><b id="s-seri"></b>en uzun seri</div><div><b id="s-kel"></b>kelime</div></div>
+    <p id="s-not"></p>
+    <p id="s-niyet">Niyetin: <span></span></p>
+    <blockquote id="s-soz"></blockquote>
+    <div class="dugmeler"><button class="ana" id="s-devam">Devam et</button><button class="ana" id="s-yeni">Yeni tur</button><button class="duz" id="s-cik">Ana ekrana dön</button></div>
+  </div>
+</div>
+
+<main>
+<header id="kapak">
+  <div class="baslik">
+    <h1>On Kalem</h1>
+    <p>Yaz, taş kırılsın. Türkçe klavyede on parmak yazmayı öğreten oyun.</p>
+    <div class="dugmeler"><button class="ana" data-basla="serbest">Yazmaya başla</button><a class="duz" href="#yollar">Nereden başlasam?</a></div>
+    <small>Üyelik yok, reklam yok, ücretsiz. Bir harfe basman da yeter.</small>
+  </div>
+</header>
+
+<div class="sayfa">
+<section id="yollar">
+  <h2>Nereden istersen oradan başla</h2>
+  <p class="giris">Kilitli bölüm, geçilmesi gereken sınav yok. Hepsi açık; canın hangisini isterse onu yaz, istediğin yerde bırak.</p>
+  <div class="iki">
+    <button class="yol" data-basla="serbest"><b>Serbest yazış</b><span>Seçilmiş kelimeler, sonu yok. Takıldığın harfleri fark eder, onları biraz daha sık getirir.</span></button>
+    <button class="yol" data-basla="dakika"><b>Bir dakika</b><span>Hızını merak edersen. Süre ilk tuşla başlar, yarışın yalnız kendinle.</span></button>
+  </div>
+  <p class="kural"><span aria-hidden="true">EKMEK</span> Taş, duvar, karpuz kırılır. Anne, ekmek, kitap, vatan kırılmaz; kabuğu dökülür, altından altın çıkar.</p>
+</section>
+
+<section id="adimlar">
+  <h2>Basamak basamak öğrenmek istersen</h2>
+  <p class="giris">Hiç bilmeyen ilk basamaktan başlasın: iki tuş, iki parmak. Her basamak iki üç yeni harf açar. Sırayı atlamak serbest.</p>
+  <div id="basamaklar"></div>
+</section>
+
+<section id="hikmet">
+  <h2>Güzel söz yazmak istersen</h2>
+  <p class="giris">Yazdığın söz elinden geçerken aklında da kalır. Bu metinlerde harfler kırılmaz, kelimeler altın olup yükselir. Kelime aralarında boşluk tuşuna baş parmağınla bas.</p>
+  <div id="metinler"></div>
+  <form id="kendi"><label for="kendi-metin">Kendi metnin</label><p>Ezberlemek istediğin bir şiiri, ders notunu, bir mektubu yapıştır; onunla çalış.</p><textarea id="kendi-metin" rows="4" maxlength="4000"></textarea><p id="kendi-uyari" hidden>Önce bir şeyler yaz.</p><button class="ana">Bunu yaz</button></form>
+</section>
+
+<section id="nicin">
+  <h2>Niçin on parmak?</h2>
+  <div class="yazi">
+    <p class="ilk">Kalem artık on parmağımıza dağıldı. Ödevi, dilekçeyi, mektubu, bir dosta hâl hatır sormayı tuşlarla yazıyoruz. Tuşa bakarak yazanın gözü elinde kalır; söyleyeceği söz, aradığı harfin arkasında bekler. On parmak yazan harf aramaz. Eli yazar, gözü ekranda, gönlü sözünde olur.</p>
+    <h3>Dünyası</h3>
+    <p>Günde bin kelime yazan birini düşün. Dakikada yirmi kelimeyle bu iş elli dakika sürer, elli kelimeyle yirmi dakika. Aradaki yarım saat her gün sana kalır: aileye, kitaba, uykuya, ibadete. Üstelik bir kere öğrenilir. Talebenin ödevinde, memurun evrakında, yazarın kitabında ömür boyu işe yarar.</p>
+    <h3>Âhireti</h3>
+    <p>Tuşa basmak kendi başına ibadet değildir. Bir işi kıymetlendiren, hangi niyetle yapıldığıdır. Peygamber Efendimiz <span class="s">(sallallahü aleyhi ve sellem)</span> buyuruyor ki:</p>
+    <blockquote>Ameller niyetlere göredir.<cite>Buhârî, Bed’ü’l-vahy, 1; Müslim, İmâre, 155</cite></blockquote>
+    <p>İlim öğrenmek, ailesine helâlinden kazanmak, bir gönül almak niyetiyle klavyenin başına oturan, o vakti boşa harcamamış olur. Hem yazı, yazanın ardından da okunur. Yâsîn sûresinin on ikinci âyet-i kerîmesinde meâlen buyuruluyor ki:</p>
+    <blockquote>Onların yaptıkları her işi, bıraktıkları her izi yazarız.<cite>Yâsîn sûresi, 12</cite></blockquote>
+    <p>Hadîs-i şerîfte, ölümden sonra da sevabı kesilmeyen üç amelden biri olarak faydalanılan ilim sayılıyor. Bir talebenin işine yarayan ders notu, birini hayra çağıran üç satır, Allahü teâlânın izniyle bu kapıdan girebilir.</p>
+    <p>Aynı tuşlar kırıcı sözü de yazar, o da iz bırakır. On kalemin de bir edebi var: doğruyu yaz, güzel yaz, yazdığında pişman olacağını yazma.</p>
+  </div>
+  <div class="niyet">
+    <h3>Sen niçin öğreniyorsun?</h3>
+    <p>İstersen birini seç, istersen kendin yaz. Her turun sonunda sana hatırlatırız.</p>
+    <div id="niyetler" class="secenek"></div>
+    <input id="niyet-yaz" maxlength="90" autocomplete="off" placeholder="Kendi niyetin" aria-label="Kendi niyetin">
+  </div>
+</section>
+
+<section id="sorular">
+  <h2>Merak edilenler</h2>
+  <details><summary>Ne kadar çalışmalıyım?</summary><p>Az ve devamlı olan yerleşir. Günde on dakika, haftada bir gün iki saatten iyidir. Yorulunca bırak.</p></details>
+  <details><summary>Hızlanamıyorum, ne yapayım?</summary><p>Yavaşla. Yanlışsız yazmaya bak, hız arkadan gelir. Klavyeye bakmamaya çalış; kalemler hangi parmağı kullanacağını ekranda gösteriyor.</p></details>
+  <details><summary>Tablette ya da telefonda olur mu?</summary><p>Ekrandaki tuşlara dokunarak oynanır. On parmak öğrenmek için tablete bir klavye bağlamak ya da bilgisayarda açmak gerekir.</p></details>
+  <details><summary>Klavyem İngilizce ayarlı, çalışır mı?</summary><p>Çalışır. Ş, ğ, ü, ö, ç, ı, i harflerini tuşun yerinden tanır; Türkçe Q klavyede nerede olmaları gerekiyorsa oraya bas.</p></details>
+  <details><summary>F klavye var mı?</summary><p>Şimdilik yalnız Türkçe Q klavye var. Büyük harf, noktalama ve rakam çalışması da henüz yok.</p></details>
+  <details><summary>Kelimeler ve kaynaklar nereden?</summary><p>Kelimeler tek tek seçildi ve yazımları TDK Güncel Türkçe Sözlük ile karşılaştırıldı. Âyet-i kerîmelerin meâlleri kısaltılarak verildi; sûre ve âyet numaraları ile hadîs-i şerîflerin kaynakları altlarında yazılı.</p></details>
+</section>
+
+<footer><button class="ana" data-basla="serbest">Yazmaya başla</button><p><a href="/">raufenc.com</a> · <a href="/gizlilik/">Gizlilik</a></p></footer>
+</div>
+</main>
+<script type="module" src="oyun.js?v=1"></script>
+</body>
+</html>
