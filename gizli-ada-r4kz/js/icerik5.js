@@ -131,6 +131,6 @@
     { ad: "Büyük Sorgu", yazi: "Babana ya da annene üç soru sor. Biri şu olsun: “Çocukken korkup sakladığın bir hatan oldu mu?”", sor: "En ilginç cevap neydi?", tip: "yazi" },
     { ad: "Kelime Etiketi", yazi: "Beş küçük kâğıda İngilizce kelime yaz: book, lantern, bowl, radio, boots… Evdeki eşyalara yapıştır.", sor: "Hangilerini yapıştırdın?", tip: "yazi" },
     { ad: "Akşam Anlatıcısı", yazi: "Akşam herkes otururken Yunus’un hikâyesini baştan sona anlat. Sonunu söylemeden önce dur, “Sizce kim?” diye sor.", sor: "Kim bildi?", tip: "yazi" },
-    { ad: "Hafta Sonu Keşfi", yazi: "Bir çay bardağı, bir su bardağı al. Kaç çay bardağı su, bir su bardağını doldurur? Önce tahmin et.", sor: "Kaç çay bardağı doldurdu?", tip: "sayi" },
+    { ad: "Bardak Keşfi", yazi: "Bir çay bardağı, bir su bardağı al. Kaç çay bardağı su, bir su bardağını doldurur? Önce tahmin et.", sor: "Kaç çay bardağı doldurdu?", tip: "sayi" },
   ];
 })();

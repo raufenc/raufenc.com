@@ -24,8 +24,8 @@
   };
   const g = (no, ad, bg, kapanis, ist) => ({ no, ad, bg, kapanis, ist, vaka: true });
   A.DEGIRMEN = {
-    acik: false,            // babası onaylayınca true
-    bas: "2027-01-04",
+    acik: true,             // babası 1 Ocak 2027’de onayladı
+    bas: "2027-01-02",
     ad: "Değirmenin Kayıp Unu",
     gunler: [
       g(101, "Mektup", "bg_degirmen", "Dört çuval kayıp! Depoda ıslak bir iz var. Yarın fenerini al, karanlık depoya ineceğiz.", [
