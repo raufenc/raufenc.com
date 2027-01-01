@@ -1,5 +1,5 @@
 {
-  "functions": { "api/kitap-esle.js": { "maxDuration": 120 }, "api/kitap-kayit.js": { "maxDuration": 60 }, "api/marti.js": { "maxDuration": 45 } },
+  "functions": { "api/kitap-esle.js": { "maxDuration": 120 }, "api/kitap-kayit.js": { "maxDuration": 60 }, "api/marti.js": { "maxDuration": 45 }, "api/sorgu.js": { "maxDuration": 40 } },
   "buildCommand": "node scripts/verify-book-qr.mjs",
   "outputDirectory": ".",
   "trailingSlash": true,
