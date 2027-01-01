@@ -3,7 +3,7 @@
    Çocuğun oyunda yazdığı mektuba, oyun kişisinin ağzından tek bir kısa cevap verir.
    Açık uçlu sohbet değildir: en çok iki tur (mektup → cevap+soru → cevabı → kapanış).
    Gönderilen: yalnız mektup metni ve hikâye adı. İsim, cihaz, adres gönderilmez, günlüğe yazılmaz.
-   Anahtar: MARTI_ANAHTAR, yoksa ANTHROPIC_API_KEY. Model: MARTI_MODEL (varsayılan claude-opus-5-6).
+   Anahtar: MARTI_ANAHTAR, yoksa KITAP_CLAUDE_ANAHTAR (kitap işi artık kullanmıyor). Model: MARTI_MODEL (varsayılan claude-opus-5-6).
    Anahtar yoksa ya da hata olursa { hata } döner; oyun hazır cümlesini gösterir.
    ============================================================ */
 import Anthropic from '@anthropic-ai/sdk';
@@ -66,7 +66,7 @@ export async function OPTIONS(req) { return new Response(null, { status: izinliM
 
 export async function POST(req) {
   if (!izinliMi(req)) return json({ hata: 'koken' }, 403);
-  const anahtar = process.env.MARTI_ANAHTAR || process.env.ANTHROPIC_API_KEY || '';
+  const anahtar = process.env.MARTI_ANAHTAR || process.env.KITAP_CLAUDE_ANAHTAR || '';
   if (!anahtar) return json({ hata: 'kapali' }, 503);
   if (sinirda((req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'yok')) return json({ hata: 'cok_sik' }, 429);
   let g;
