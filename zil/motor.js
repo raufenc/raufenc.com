@@ -15,7 +15,7 @@ const OLCU = {"kerem":[[0.9811,0.601],[1.0,0.498],[1.1279,0.608],[0.9722,0.561]]
 const KISI = { kerem: { ad: 'Kerem', x: 10, r: '#2c4a73', ses: 210 }, ayse: { ad: 'Ayşe', x: 30, r: '#b9820f', ses: 330 }, omer: { ad: 'Ömer', x: 50, r: '#5d7a4c', ses: 250 }, zeynep: { ad: 'Zeynep', x: 70, r: '#6b3a66', ses: 370 }, yusuf: { ad: 'Yusuf', x: 90, r: '#c03a2b', ses: 190 } };
 const SIRA = Object.keys(KISI), POZ = { sonuk: 0, sakin: 1, parlak: 2, dusunen: 3 };
 /* ——— kayıt ——— */
-const AD = 'zil.v1', BOS = () => ({ s: 0, i: {}, k: [], r: 0, b: 0 });
+const AD = 'zil.v1', BOS = () => ({ s: 0, i: {}, k: [], r: 0, b: 0, m: 0 });
 let D = (() => { try { return { ...BOS(), ...JSON.parse(localStorage.getItem(AD)) } } catch { return BOS() } })();
 const kaydet = () => { try { localStorage.setItem(AD, JSON.stringify(D)) } catch {} };
 const isikTop = k => Math.min(3, Object.values(D.i).reduce((a, s) => a + (s[k] || 0), 0)), isikHep = () => SIRA.reduce((a, k) => a + isikTop(k), 0);
@@ -73,10 +73,16 @@ function sec(bas, liste) { // liste: [metin,...] → seçilenin özgün sırası
   return new Promise(r => $$('button', e).forEach(b => b.onclick = () => { Ses.dokun(); e.remove(); r(+b.dataset.n) }));
 }
 const alanAc = h => { sus(); alan.innerHTML = h; return alan.firstElementChild }, alanKapa = () => alan.innerHTML = '';
+const kapa = el => { if (el.isConnected) alanKapa() }, asili = () => new Promise(() => {}); // geçilen oyunun arkada kalan adımları ekrana dokunmasın
+function oyunla(f, yerine) { // her küçük oyun geçilebilir; kimse takılıp kalmaz
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'gec'; b.className = 'etiket'; b.textContent = 'Geç ›'; $('#oyun').append(b);
+  return new Promise(r => { let bit = false; const son = v => { if (bit) return; bit = true; b.remove(); r(v) }; b.onclick = () => { Ses.kagit(); sayac('gecti', D.s + 1); $('#secim')?.remove(); sus(); alanKapa(); son(yerine) }; f().then(son) });
+}
+function konfeti(x, y, n = 26) { if (az) return; for (let i = 0; i < n; i++) { const p = document.createElement('i'), a = Math.random() * 6.3, h = 70 + Math.random() * 190; p.className = 'kf'; p.style.cssText = `left:${x}px;top:${y}px;background:${['#f5b62e', '#dc4f36', '#2f7f8f', '#4d7a45', '#fbf7ec'][i % 5]};width:${7 + rast(9)}px;height:${9 + rast(10)}px`; $('#oyun').append(p); p.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${Math.cos(a) * h}px,${Math.sin(a) * h - 90}px) rotate(${rast(500)}deg)`, opacity: 1, offset: .45 }, { transform: `translate(${Math.cos(a) * h * 1.25}px,${Math.sin(a) * h + 210}px) rotate(${rast(1100)}deg)`, opacity: 0 }], { duration: 1300 + rast(600), easing: 'cubic-bezier(.2,.7,.5,1)' }).onfinish = () => p.remove() } }
 const dugme = (h, s = alan) => new Promise(r => { s.insertAdjacentHTML('beforeend', `<button type="button" class="ana">${h}</button>`); const b = s.lastElementChild; b.onclick = () => { Ses.dokun(); b.remove(); r() } });
 /* ——— ışık ve kart ——— */
 function isik(k, ad = 'a') { // her ışık sahne içinde bir kez sayılır
-  const s = D.i[D.s + ad] ||= {}; if (!s[k]) { s[k] = 1; kaydet() } Ses.isik(); yuzYaz(); const e = $(`[data-k=${k}]`, yuz); e.classList.remove('art'); void e.offsetWidth; e.classList.add('art');
+  const s = D.i[D.s + ad] ||= {}; if (!s[k]) { s[k] = 1; kaydet() } Ses.isik(); yuzYaz(); { const q = KISI[k].e, yk = q.classList.contains('yok'), b = (yk ? $(`[data-k=${k}]`, yuz) : $('img.on', q)).getBoundingClientRect(); konfeti(b.left + b.width / 2, b.top + b.height * (yk ? .5 : .3)) } const e = $(`[data-k=${k}]`, yuz); e.classList.remove('art'); void e.offsetWidth; e.classList.add('art');
 }
 const kartEkle = l => { let n = 0; for (const i of l) if (Kid[i] && !D.k.includes(i)) { D.k.push(i); n++ } kaydet(); $('#defterd b').textContent = D.k.length; return n };
 const sadeAd = k => k.ad.replace(/ \((değer|eğilim|profil)\)/, '');
