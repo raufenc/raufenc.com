@@ -1,35 +1,31 @@
 // On Kalem: kelimeler, basamaklar, metinler.
 // Seçim kuralları: TDK yazımı, günlük ve her yaşa uygun, şapkasız, yalın hâl.
-// KIYMETLI listesindekiler oyunda kırılmaz, altın olur. Kırılanlara insan, hayvan ve hürmet edilen kelime konmaz.
+// KIYMETLI listesindekiler oyunda kırılmaz, altın olur. Kırılanlara insan, hayvan, çiçek, yiyecek (nimet), kişi adı ve hürmet edilen kelime konmaz.
 const b = s => s.trim().split(/\s+/);
 
 export const KIRILAN = b(`
-taş kaya buz kum toz çakıl tuğla kiremit beton mermer granit tebeşir kireç maden demir bakır çelik cam
+taş kaya buz kum toz çakıl tuğla kiremit beton mermer granit tebeşir kireç maden demir bakır çelik cam kil disk asfalt
+meteor krater gayzer girdap kasırga kıvılcım alev lav kristal elmas zümrüt safir kuvars bazalt sarkıt dikit fosil
+labirent hazine define roket uydu galaksi gezegen yörünge lazer radar hologram helikopter paraşüt zeplin denizaltı periskop
+mikroskop teleferik lunapark bumerang kaykay gökdelen mancınık lokomotif jeneratör vinç buldozer
 duvar kule köprü kemer sütun basamak merdiven çatı baca pencere kapı kilit anahtar zil koridor balkon bodrum
 masa sandalye koltuk dolap çekmece raf ayna halı perde yastık yorgan battaniye lamba avize saat takvim vazo
 kaşık çatal tabak bardak tencere tava kepçe süzgeç sürahi fincan çaydanlık tepsi kavanoz şişe kapak
-karpuz kavun kabak patlıcan domates biber havuç turp lahana ıspanak pırasa soğan sarımsak patates fasulye
-elma armut erik kiraz vişne üzüm incir nar ayva muz çilek portakal limon kayısı şeftali dut ceviz fındık
-badem fıstık kestane leblebi şeker tuz reçel peynir zeytin yoğurt ayran çorba pilav köfte makarna börek
-kurabiye pasta dondurma çikolata helva lokum baklava
-ceket kazak gömlek pantolon etek çorap eldiven atkı bere şapka kemer çizme terlik düğme fermuar cep kumaş
-ip iplik iğne makas çekiç çivi testere pense vida tornavida kürek kazma balta fırça boya rulo kova hortum
+ceket kazak gömlek pantolon etek çorap eldiven atkı bere şapka çizme terlik düğme fermuar cep kumaş
+ip iplik iğne makas çekiç çivi testere pense vida tornavida kürek balta fırça boya kova hortum
 araba otobüs kamyon bisiklet tren uçak gemi vapur kayık yelken çapa pusula direk motor tekerlek fren korna
 bagaj bilet durak garaj baraj plaj liman tünel kavşak kaldırım
 top balon uçurtma misket topaç salıncak kaydırak kızak satranç domino yapboz kukla maske davul düdük flüt
-piyano gitar keman kemençe zurna jeton pijama jöle ajanda projektör jimnastik masaj jaluzi viraj jant
-yağmur kar dolu sis rüzgar fırtına şimşek bulut gökkuşağı deniz dalga göl nehir şelale ada yarımada sahil
+piyano gitar keman kemençe zurna jeton pijama jöle projektör jimnastik jant
+kar dolu sis fırtına şimşek bulut gökkuşağı dalga göl nehir şelale ada yarımada sahil
 dağ tepe vadi ova orman bozkır çöl buzul mağara yanardağ volkan uçurum gölge çamur
-yaprak dal kök gövde kabuk çalı diken yosun saman ot sarmaşık papatya lale menekşe karanfil sümbül nilüfer
-kutu çanta bavul sepet çuval torba paket zarf pul cetvel silgi kalemtıraş pergel pano tahta dosya
+dal kök gövde kabuk çalı diken yosun saman sarmaşık kutu çanta bavul sepet çuval torba paket zarf pul cetvel silgi pergel
 telefon ekran klavye kablo pil fener mercek dürbün teleskop mikrofon hoparlör radyo televizyon robot
-mıknatıs termometre terazi kantar huni şemsiye baston çadır hamak mangal fırın soba ocak kazan kömür odun
-zıpla koş atla tırman yuvarla fırlat topla çarp böl çıkar kır dök sars salla devir
-hızlı yavaş büyük küçük uzun kısa kalın ince sert yumuşak sıcak soğuk ılık parlak mat ağır hafif derin
-kırmızı sarı mavi yeşil turuncu mor pembe siyah gri lacivert
-üçgen kare daire silindir küp koni piramit çember açı kenar köşe
-dal kil disk asfalt kalas salkım şal şaka kaliks
-`).filter(k => k !== 'kaliks');
+mıknatıs termometre terazi huni şemsiye baston çadır hamak mangal fırın soba ocak kazan kömür
+hızlı yavaş büyük küçük uzun kısa ince sert yumuşak sıcak soğuk parlak ağır hafif derin
+kırmızı sarı mavi yeşil turuncu mor pembe siyah gri lacivert üçgen kare daire silindir küp koni piramit çember köşe
+salkım şal şaka
+`);
 
 export const KIYMETLI = b(`
 anne baba dede nine kardeş aile evlat komşu dost arkadaş misafir öğretmen talebe
@@ -42,9 +38,9 @@ ezan cami oruç bayram ramazan seher rahmet nur
 
 // Her basamak yeni harfler açar. Hepsi baştan açıktır; sıra yalnız tavsiyedir.
 export const BASAMAKLAR = [
-  { h: 'FJ',  ad: 'İşaret parmakları', not: 'Çıkıntılı iki tuş. Bütün yolculuk buradan başlar.' },
+  { h: 'FJ',  ad: 'İşaret parmakları', not: 'Çıkıntılı iki tuş. Parmakların yeri burası.' },
   { h: 'DK',  ad: 'Orta parmaklar', not: 'Ellerin yerinden kalkmadan.' },
-  { h: 'SL',  ad: 'Yüzük parmakları', not: 'En tembel parmaklar; acele ettirme.' },
+  { h: 'SL',  ad: 'Yüzük parmakları', not: 'Bu parmaklar zor alışır, yavaş yaz.' },
   { h: 'AŞİ', ad: 'Serçe parmaklar', not: 'Temel sıra tamam. İlk kelimeler geliyor.' },
   { h: 'GH',  ad: 'İçe uzanış', not: 'İşaret parmakları bir tuş içeri.' },
   { h: 'EI',  ad: 'Üst sıraya çıkış', not: 'I noktasız, sağ orta parmakta.' },
@@ -112,14 +108,10 @@ export function metniBol(m) {
 const kiy = new Set(KIYMETLI.map(buyut));
 export const HEPSI = [...new Set([...KIRILAN, ...KIYMETLI])].map(k => { const h = buyut(k); return { h, altin: kiy.has(h) }; });
 
-const rast = a => a[Math.random() * a.length | 0];
-function dizi(yeni, eski) { // henüz kelime kurulamayan basamaklarda ritimli harf dizisi
-  const n = 3 + (Math.random() * 3 | 0); let s = '';
-  for (let i = 0; i < n; i++) { let c; do c = Math.random() < .7 || !eski ? rast(yeni) : rast(eski); while (s.endsWith(c + c)); s += c; }
-  return s;
-}
+// Derste kelimenin yalnız öğrenilen harfleri yazılır; ötekiler kendiliğinden çatlar. Böylece ilk dersten itibaren gerçek kelime kırılır.
 export function basamakHavuzu(i) {
-  const yeni = BASAMAKLAR[i].h, eski = BASAMAKLAR.slice(0, i).map(x => x.h).join(''), bilinen = new Set(yeni + eski);
-  const kel = HEPSI.filter(w => [...w.h].every(c => bilinen.has(c)) && [...w.h].some(c => yeni.includes(c)));
-  return { kel, uret: () => ({ h: dizi(yeni, eski), altin: false }) };
+  const yeni = BASAMAKLAR[i].h, bilinen = new Set(BASAMAKLAR.slice(0, i + 1).map(x => x.h).join('')); const tas = HEPSI.filter(w => !w.altin);
+  const puan = w => { const n = [...w.h].filter(c => bilinen.has(c)).length, y = [...w.h].filter(c => yeni.includes(c)).length; return n / w.h.length * 2 + y * .6; };
+  return { bilinen, sec(k, once) { const c = yeni[k % yeni.length]; let a = tas.filter(w => w.h.includes(c) && !once.includes(w.h)); if (i === 14 || !a.length) return { h: dizi(yeni) }; a = a.map(w => [w, puan(w) + Math.random() * .8]).sort((x, y) => y[1] - x[1]).slice(0, 14); return a[Math.random() * a.length | 0][0]; } };
 }
+function dizi(h) { let s = ''; while (s.length < 4) { const c = h[Math.random() * h.length | 0]; if (!s.endsWith(c)) s += c; } return s; }

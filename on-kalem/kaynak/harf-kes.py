@@ -1,10 +1,10 @@
-"""Rowdies Bold harflerini 3B için çokgenlere çevirir ve kırılma parçalarına böler -> harfler.json
-Kullanım: python3 harf-kes.py <rowdies-latin-700.woff2> <rowdies-latin-ext-700.woff2>"""
+"""Alegreya Sans Black harflerini 3B için çokgenlere çevirir ve kırılma parçalarına böler -> harfler.json
+Kullanım: python3 harf-kes.py <alegreya-sans-latin-900.woff2> <alegreya-sans-latin-ext-900.woff2>"""
 import sys, json, random, math
 from fontTools.ttLib import TTFont
 from fontTools.pens.recordingPen import DecomposingRecordingPen
-from shapely.geometry import Polygon, MultiPoint, Point
-from shapely.ops import unary_union, voronoi_diagram
+from shapely.geometry import Polygon, Point, LineString
+from shapely.ops import split, unary_union
 from shapely.affinity import scale
 
 HARFLER = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZQWX"
@@ -44,29 +44,44 @@ def cokgen(ks):
 def yuvarla(r): return [[round(x,3), round(y,3)] for x, y in list(r.coords)[:-1]]
 def parcala(g): return [g] if g.geom_type == 'Polygon' else [q for q in getattr(g,'geoms',[]) if q.geom_type == 'Polygon']
 
+# Kırılma: kamış kalem ağzının eğimiyle (35 derece) inen, tırtıklı birkaç büyük çatlak.
+def catlak(rnd, cx, cy, aci):
+    dx, dy = math.cos(aci), math.sin(aci); pts = []; t = -1.6
+    while t < 1.6:
+        k = rnd.uniform(-.05, .05); pts.append((cx + dx*t - dy*k, cy + dy*t + dx*k)); t += rnd.uniform(.10, .24)
+    return LineString(pts)
+def bol(g, rnd):
+    x0, y0, x1, y1 = g.bounds; en, iyi = x1-x0, None
+    for _ in range(60):
+        a = math.radians(35); ls = [catlak(rnd, rnd.uniform(x0+.25*en, x1-.25*en), rnd.uniform(.28, .72), a + rnd.uniform(-.2, .2)), catlak(rnd, (x0+x1)/2+rnd.uniform(-.2, .2)*en, rnd.uniform(.35, .65), a + math.pi/2 + rnd.uniform(-.35, .35))]
+        if en > .6: ls.append(catlak(rnd, rnd.uniform(x0+.1*en, x1-.1*en), rnd.uniform(.15, .85), a + rnd.uniform(-.25, .25)))
+        ps = [g]
+        for l in ls: ps = [q for p in ps for q in split(p, l).geoms]
+        # kırpıntıları komşusuna geri kat
+        ps.sort(key=lambda p: p.area)
+        while len(ps) > 3 and ps[0].area < .035:
+            k = ps.pop(0); j = max(range(len(ps)), key=lambda i: ps[i].buffer(1e-4).intersection(k.buffer(1e-4)).area); u = unary_union([ps[j].buffer(1e-4), k.buffer(1e-4)]).buffer(-1e-4)
+            if u.geom_type != 'Polygon': ps.append(k); break
+            ps[j] = u; ps.sort(key=lambda p: p.area)
+        puan = -abs(len(ps) - 5) - (max(p.area for p in ps) / g.area) * 3 + min(p.area for p in ps) * 8
+        if iyi is None or puan > iyi[0]: iyi = (puan, ps)
+    return iyi[1]
+
 veri = {}
 for h in HARFLER:
-    f = next(f for f in fontlar if ord(h) in f.getBestCmap())
-    ad = f.getBestCmap()[ord(h)]
-    buyuk = f['OS/2'].sCapHeight or 700
-    g = scale(cokgen(konturlar(f, ad)), 1/buyuk, 1/buyuk, origin=(0,0)).simplify(0.004)
-    en = f['hmtx'][ad][0] / buyuk
-    rnd = random.Random(ord(h)); x0, y0, x1, y1 = g.bounds
-    nokta = []
-    hedef = 9 if g.area < .45 else 12
-    while len(nokta) < hedef:
-        p = Point(rnd.uniform(x0,x1), rnd.uniform(y0,y1))
-        if g.contains(p) and all(p.distance(q) > .17 for q in nokta): nokta.append(p)
-        elif rnd.random() < .004: break
-    parca = []
-    for hucre in voronoi_diagram(MultiPoint(nokta), envelope=g.envelope.buffer(.5)).geoms:
-        for q in parcala(g.intersection(hucre)):
-            if q.area < .0015: continue
-            halkalar = [q.exterior, *q.interiors]
-            def dis(r):  # 1: harfin kendi kenarı, 0: kırık yüzey
-                c = list(r.coords); return [1 if g.boundary.distance(Point((a[0]+b[0])/2,(a[1]+b[1])/2)) < .004 else 0 for a, b in zip(c, c[1:])]
-            parca.append({'h': [yuvarla(r) for r in halkalar], 'd': [dis(r) for r in halkalar],
-                          'm': [round(q.centroid.x,3), round(q.centroid.y,3)]})
-    veri[h] = {'en': round(en,3), 'b': [[yuvarla(p.exterior), *[yuvarla(i) for i in p.interiors]] for p in parcala(g)], 'p': parca}
-json.dump(veri, open('harfler.json','w'), ensure_ascii=False, separators=(',',':'))
-print(len(veri), 'harf', sum(len(v['p']) for v in veri.values()), 'parça')
+    f = next(f for f in fontlar if ord(h) in f.getBestCmap()); ad = f.getBestCmap()[ord(h)]
+    buyuk = f['OS/2'].sCapHeight or 637
+    g = scale(cokgen(konturlar(f, ad)), 1/buyuk, 1/buyuk, origin=(0,0)).simplify(0.003)
+    en = f['hmtx'][ad][0] / buyuk; rnd = random.Random(ord(h) * 7)
+    kenar = unary_union([p.boundary for p in parcala(g)]); parca = []
+    for q in [q for p in parcala(g) for q in (bol(p, rnd) if p.area > .2 else [p])]:
+        for q in parcala(q):
+            if q.area < .002: continue
+            hk = [q.exterior, *q.interiors]
+            def dis(r):
+                c = list(r.coords); return [1 if kenar.distance(Point((a[0]+b[0])/2, (a[1]+b[1])/2)) < .005 else 0 for a, b in zip(c, c[1:])]
+            parca.append({'h': [yuvarla(r) for r in hk], 'd': [dis(r) for r in hk], 'm': [round(q.centroid.x, 3), round(q.centroid.y, 3)], 'a': round(q.area, 3)})
+    dis_hat = [[yuvarla(p.exterior), *[yuvarla(i) for i in p.interiors if Polygon(i).area > .004]] for p in parcala(g.buffer(.055, join_style=1, quad_segs=3).simplify(.008))]
+    veri[h] = {'en': round(en, 3), 'k': dis_hat, 'b': [[yuvarla(p.exterior), *[yuvarla(i) for i in p.interiors]] for p in parcala(g)], 'p': parca}
+json.dump(veri, open('harfler.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+print(len(veri), 'harf', sum(len(v['p']) for v in veri.values()), 'parça', {h: len(v['p']) for h, v in veri.items()})
