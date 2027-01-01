@@ -62,3 +62,12 @@ Sitenin her sayfası Vercel Web Analytics ile sayılır; her karekod okutması d
   - Basılmış bir `/k/` adı silinmez, değiştirilmez; yalnız hedefi değişebilir. `verifyKarekodPages` yayın kontrolü bunu korur.
 - **vercel.json'da dış adrese yönlendirme kuralı ile karekod yapma**: sayfa açılmadığı için sayılamaz. (Üç eski NöroTerbiye adresi de bu yüzden 3 Aralık'ta sayaç sayfasına çevrildi.)
 - **Sayım raporu:** `python3 scripts/karekod-sayim.py [gün]`; `/k/` sayfaları ile basılı kitap adreslerini (NöroTerbiye üçlüsü, masal, iyilik, 52beyit, `/aruz/?kitap` → `/k/sair-s108`) listeler. Hobby planı yalnız son 31 günü verir; anahtar eskiyse önce `vercel whoami`.
+
+## İlmek İlmek Maarif (`/ilmek/`)
+
+Maarif Modeli Ortak Metni'ni öğreten bölüm. `ilmek/index.html`, `ilmek/sozluk/`, `ilmek/tekrar/` ve `ilmek/veri.js` üretilir, elle düzenlenmez.
+
+- İçerik: `scripts/ilmek/kavramlar-1.mjs`, `kavramlar-2.mjs` (187 kavram) ve `duraklar.mjs` (sorular, oyunlar, dünya karşılaştırması). Değişiklikten sonra `node scripts/ilmek/kur.mjs`.
+- Kavramların `r` alanı resmî metinden AYNEN alıntıdır, `s` basılı sayfa numarasıdır. Yayından önce `python3 scripts/ilmek/dogrula.py <ortak-metin.pdf>` çalıştır; 0 sorun olmalı. PDF: mufredat.meb.gov.tr (Ortak Metin 2025, 158 sayfa).
+- Ortak Metin yenilenirse önce PDF'i değiştirip denetimi çalıştır; bulunamayan alıntıları yeni metne göre düzelt.
+- Alt bilgideki "Bakanlığın resmî yayını değildir" notu ve kaynak bağlantısı kalır; MEB amblemi kullanılmaz.
