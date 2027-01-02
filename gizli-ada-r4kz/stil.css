@@ -261,3 +261,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 @media (max-height:800px){.soruresim img{height:110px}.kelkart b{font-size:46px}}
 @media (max-width:760px){.vakali>.metin.mektup:not(.cevap) textarea{height:min(20vh,150px)}.vakali .cipler{gap:6px}}
 .kare.parlakare{box-shadow:inset 0 0 0 4px #FFD35A,0 0 22px 8px rgba(255,211,90,.9);border-radius:12px;position:relative;z-index:2}
+
+.kipler{display:flex;gap:10px;justify-content:center;margin:0 0 12px}.kipsec{flex:1;max-width:220px;border:4px solid #B89A62;border-radius:20px;background:#EBDDB4;padding:8px 10px 9px;cursor:pointer;color:var(--murekkep);opacity:.72;display:flex;flex-direction:column;align-items:center}.kipsec b{font-family:'Baloo 2';font-size:24px;line-height:1.05}.kipsec small{font-family:'Nunito';font-weight:800;font-size:14px}.kipsec.secili{opacity:1;color:#fff;border-color:#FFD35A;box-shadow:0 0 0 3px #FFD35A}.kipsec.sahil.secili{background:linear-gradient(#35B5C9,#0E6E7C)}.kipsec.firtina.secili{background:linear-gradient(#4A5B93,#1C2547)}
+@media (max-width:760px){.kipsec b{font-size:19px}.kipsec small{font-size:12px}}

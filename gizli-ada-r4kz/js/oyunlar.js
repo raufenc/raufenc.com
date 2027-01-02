@@ -196,16 +196,16 @@
     return `<svg viewBox="0 0 100 100" width="78%" height="78%" aria-hidden="true">${ic}</svg>`;
   }
   A.oyunlar.oruntu = async (kap, prm) => {
-    const g = govde(kap), olaylar = [], LISTE = prm.set === 2 ? A.ORUNTU2 : A.ORUNTU;
+    const g = govde(kap), olaylar = [], LISTE = prm.set === 3 ? A.ORUNTU3 : prm.set === 2 ? A.ORUNTU2 : A.ORUNTU;
     for (let i = 0; i < LISTE.length; i++) {
       const o = LISTE[i];
       const r = await new Promise((ok) => {
         g.innerHTML = ""; g.appendChild(noktalar(LISTE.length, i));
         g.appendChild(el("div", "soru", "Sıradaki hangisi?"));
         const dz = el("div", "sekiller"); o.dizi.forEach((p) => dz.appendChild(el("div", "sekil", sekilSvg(p)))); dz.appendChild(el("div", "sekil soru2", "?")); g.appendChild(dz);
-        const sc = el("div", "sekiller"), t0 = A.simdi(); let bitti = false; sc.style.marginTop = "10px";
-        A.karistir(o.c.map((p, k) => ({ p, k }))).forEach((x) => { const b = el("div", "sekil sec", sekilSvg(x.p)); A.tikla(b, async () => { if (bitti) return; bitti = true; b.classList.add("secili"); A.Ses.fx("pop"); const ms = A.simdi() - t0; await bekle(380); ok({ dogru: x.k === 0 ? 1 : 0, secilen: x.k, ms }); }); sc.appendChild(b); });
-        g.appendChild(sc);
+        const sc = el("div", "sekiller"), ipu = el("div", "altyazi", "&nbsp;"), t0 = A.simdi(), yan = []; let bitti = false; sc.style.marginTop = "10px"; ipu.style.visibility = "hidden";
+        A.karistir(o.c.map((p, k) => ({ p, k }))).forEach((x) => { const b = el("div", "sekil sec", sekilSvg(x.p)); A.tikla(b, async () => { if (bitti) return; if (x.k !== 0) { yan.push(x.k); A.Ses.fx("yumusak"); b.style.opacity = 0.35; b.style.pointerEvents = "none"; ipu.textContent = o.ip || "Sırayla bak: şekil, sayı, renk, yön. Hangisi nasıl değişiyor?"; ipu.style.visibility = ""; return; } bitti = true; b.classList.add("secili"); A.Ses.fx(yan.length ? "pop" : "ding"); const ms = A.simdi() - t0; await bekle(450); ok({ dogru: yan.length ? 0 : 1, secilen: yan.length ? yan[0] : 0, deneme: yan.length + 1, ms }); }); sc.appendChild(b); });
+        g.appendChild(sc); g.appendChild(ipu);
       });
       olaylar.push(Object.assign({ no: i + 1 }, r));
     }
