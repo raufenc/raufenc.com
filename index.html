@@ -717,6 +717,23 @@
     .onkalem-kart:hover .onkalem-oyna { background: #16e0cc; }
     @media (max-width: 860px) { .onkalem { padding-top: 0; } .onkalem-kart { aspect-ratio: auto; } .onkalem-film { position: relative; aspect-ratio: 16/10; } .onkalem-yazi { position: static; flex-direction: column; align-items: stretch; padding: 4px 22px 24px; background: none; } .onkalem-oyna { text-align: center; } }
 
+    /* ── MAHYA TANITIMI ── (resimler: /mahya/ sahnesinden) */
+    @font-face { font-family: 'Marcellus'; font-display: swap; src: url('/mahya/marcellus-latin-400.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+    @font-face { font-family: 'Marcellus'; font-display: swap; src: url('/mahya/marcellus-latin-ext-400.woff2') format('woff2'); unicode-range: U+0100-0130, U+0132-02AF; }
+    .mahya-tanitim { padding: 20px 0 70px; }
+    .mahya-kart { position: relative; display: block; overflow: hidden; border-radius: 14px; background: #0b1730; color: #f6e7cc; text-decoration: none; aspect-ratio: 21/9; }
+    .mahya-kart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+    .mahya-yanik { transition: opacity 2.4s ease 0.5s; }
+    html.js .mahya-kart:not(.yandi) .mahya-yanik { opacity: 0; }
+    .mahya-yazi { position: absolute; inset: 0 auto 0 0; width: 47%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 0 0 clamp(22px, 3.6vw, 52px); text-shadow: 0 1px 16px rgba(5,12,28,0.75); }
+    .mahya-yazi h2 { font: 400 clamp(40px, 5vw, 66px)/1 Marcellus, var(--font-display); letter-spacing: 0; color: inherit; }
+    .mahya-yazi p { margin: 12px 0 22px; text-wrap: balance; max-width: 21em; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5; color: inherit; }
+    .mahya-as { padding: 15px 30px; border-radius: 28px; background: #ffc978; color: #2a1504; font-weight: 700; font-size: 17px; line-height: 1.2; text-shadow: none; transition: background 0.15s; }
+    .mahya-kart:hover .mahya-as { background: #ffdba3; }
+    @media (max-width: 860px) { .mahya-tanitim { padding-bottom: 48px; } .mahya-kart { aspect-ratio: auto; } .mahya-resim { position: relative; aspect-ratio: 16/10; } .mahya-kart img { object-position: 74% 30%; } .mahya-yazi { position: static; width: auto; padding: 20px 22px 24px; align-items: stretch; } .mahya-yazi p { margin-bottom: 18px; max-width: none; } .mahya-as { text-align: center; } }
+    @media (max-width: 560px) { .mahya-resim { aspect-ratio: 5/5.2; } .mahya-kart img { object-position: 78% 30%; } }
+    @media (prefers-reduced-motion: reduce) { .mahya-yanik { transition: none; } }
+
     .stats-bar {
       position: relative; z-index: 2;
       padding: 38px 0 8px;
@@ -2623,6 +2640,32 @@
     var v = document.querySelector('.onkalem-film video');
     if (!v || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce), (hover: none), (max-width: 900px)').matches || (navigator.connection && navigator.connection.saveData)) return;
     new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }, { threshold: 0.3 }).observe(v);
+  })();
+</script>
+
+
+<!-- MAHYA -->
+<section class="mahya-tanitim reveal" id="mahya" aria-label="Mahya: sevdiğine bir söz as">
+  <div class="wrap">
+    <a class="mahya-kart" href="/mahya/" data-sayac="mahya-tanitim">
+      <div class="mahya-resim">
+        <img src="/mahya/tanitim-sonuk.webp" alt="" width="1860" height="860" loading="lazy" decoding="async">
+        <img class="mahya-yanik" src="/mahya/tanitim-yanik.webp" alt="İki minare arasında kandillerle yazılmış “Canım annem”; suyun üstünde iki kayık arasında Zeynep adı yanıyor" width="1860" height="860" loading="lazy" decoding="async">
+      </div>
+      <div class="mahya-yazi">
+        <h2>Mahya</h2>
+        <p>Annene, babana, dostuna iki minare arasından bir söz gönder. Kandilleri yaktıkça okusun.</p>
+        <span class="mahya-as">Sevdiğine mahya as</span>
+      </div>
+    </a>
+  </div>
+</section>
+<script>
+  (function () {
+    var k = document.querySelector('.mahya-kart'); if (!k) return;
+    if (!('IntersectionObserver' in window)) { k.classList.add('yandi'); return; }
+    var g = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { k.classList.add('yandi'); g.disconnect(); } }, { threshold: 0.45 });
+    g.observe(k);
   })();
 </script>
 
