@@ -12,7 +12,7 @@
     const once = A.BOLGELER[b.no - 2];
     if (!bitti(once)) return "kilit";
     if (gunD(once.no).tarih >= A.bugun()) return "yarin";
-    const v = vakaDurumu(); return v && v.zorunlu ? "bekler" : "acik";   // vaka sürerken bölgeler bekler
+    const v = vakaDurumu(), n = noraDurumu(); return v && v.zorunlu && (v.durum === "acik" || n.durum === "acik") ? "bekler" : "acik";   // bölge, o günün seferi bitince açılır
   }
   // Değirmen vakası: her gün bir adım; babası onaylayınca ve günü gelince açılır
   const VK = A.DEGIRMEN;
@@ -172,7 +172,7 @@
   }
   function vakaKapisi(e, altYazi) {
     const v = vakaDurumu(); if (!v) return; const n = noraDurumu(), k = karaDurumu(), kalan = [v, n, k].filter((x) => x.durum === "acik").length, b = el("button", "buro degirmen" + (kalan && v.zorunlu ? " parlak" : "")), r = el("i"), y = el("span"); r.style.backgroundImage = `url(${A.Gorsel.yol("p_nora")})`; y.appendChild(el("b", "", "Günün Seferi")); y.appendChild(el("small", "", !kalan ? "Bugün tamam ✓" : v.i === 0 && n.i === 0 ? "Yeni: mektup ve misafir!" : kalan + " iş seni bekliyor")); b.appendChild(r); b.appendChild(y); A.tikla(b, () => { A.Ses.ac(); A.Ses.fx("pop"); sefer(); }); e.appendChild(b);
-    if (kalan && v.zorunlu) { const d = karaD(), son = Object.keys(d).map(Number).sort((a, c) => c - a)[0]; altYazi.textContent = son === 1 && d[1].t < A.bugun() ? "Merhaba " + AD + "! Ayağın " + d[1].c + " santimmiş, dedektif." : "Merhaba " + AD + "! Bugünün seferi hazır."; }
+    if (kalan && v.zorunlu && !bugunBitti()) { const d = karaD(), son = Object.keys(d).map(Number).sort((a, c) => c - a)[0]; altYazi.textContent = son === 1 && d[1].t < A.bugun() ? "Merhaba " + AD + "! Ayağın " + d[1].c + " santimmiş, dedektif." : "Merhaba " + AD + "! Bugünün seferi hazır."; }
   }
 
   // ---- harita
@@ -184,9 +184,9 @@
     const e = A.ekran("denizli");
     const h = el("div", "harita"); h.style.setProperty("--harita", `url(${A.Gorsel.yol(ada.harita)})`); e.appendChild(h);
     e.appendChild(el("div", "baslikad", ada.ad));
-    [[adaNo - 1, "‹ ", "", 84], [adaNo + 1, "", " ›", adaNo ? 146 : 84]].forEach(([i, on, son, yer]) => { if (!A.ADALAR[i] || !acikAda(i)) return; const g = el("button", "dugme acik kucuk adagec", on + A.ADALAR[i].ad + son); g.style.top = `calc(${yer}px + env(safe-area-inset-top,0px))`; A.tikla(g, () => { A.Ses.ac(); A.Ses.fx("pop"); adaNo = i; harita(); }); e.appendChild(g); });
+    [[adaNo - 1, "‹ ", "", 84], [adaNo + 1, "", " ›", adaNo ? 146 : 84]].forEach(([i, on, son, yer]) => { if (!A.ADALAR[i] || !acikAda(i)) return; const g = el("button", "dugme acik kucuk adagec" + (on ? " once" : ""), on + A.ADALAR[i].ad + son); g.style.top = `calc(${yer}px + var(--us,env(safe-area-inset-top,0px)))`; A.tikla(g, () => { A.Ses.ac(); A.Ses.fx("pop"); adaNo = i; harita(); }); e.appendChild(g); });
     if (ada.ses && !D()[ada.ses] && !A.ONIZLEME) { D()[ada.ses] = 1; A.Durum.sakla(); setTimeout(() => A.Ses.cal(ada.ses), 500); }
-    const altYazi = el("div", "baslikalt", A.ONIZLEME ? "Önizleme: kayıt tutulmuyor" : "Merhaba " + AD + "! Parlayan bölgeye dokun."); e.appendChild(altYazi);
+    const altYazi = el("div", "baslikalt", A.ONIZLEME ? "Önizleme: kayıt tutulmuyor" : "Merhaba " + AD + (A.BOLGELER.slice(ada.bas, ada.son).some((b) => bolgeDurumu(b) === "acik") ? "! Parlayan bölgeye dokun." : bugunBitti() ? (A.BOLGELER.some((b) => bolgeDurumu(b) === "acik") ? "! Öbür adada yeni bir bölge açıldı." : "! Bugünlük bölgeler tamam. Koşu alanı senin!") : "! Bugünün seferi hazır.")); e.appendChild(altYazi);
     ustBar(e, () => {}).firstChild.style.visibility = "hidden"; buroKapisi(e, altYazi); vakaKapisi(e, altYazi);
     A.BOLGELER.slice(ada.bas, ada.son).forEach((b) => {
       const d = bolgeDurumu(b), n = el("div", "bolge " + d); n.style.left = b.x + "%"; n.style.top = b.y + "%";

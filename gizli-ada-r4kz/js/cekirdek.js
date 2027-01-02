@@ -197,6 +197,13 @@ window.Ada = (() => {
   })();
 
   // ---------- arayüz yardımcıları ----------
+  // Ana ekrandan açılınca iPad saat satırının yüksekliğini 0 bildiriyor: ekran boyundan hesaplanır
+  function ustBosluk() {
+    const k = document.documentElement.style; k.removeProperty("--us"); if (!navigator.standalone) return;
+    const o = document.createElement("div"); o.style.cssText = "position:fixed;top:0;height:env(safe-area-inset-top,0px);visibility:hidden"; document.body.appendChild(o); const e = o.offsetHeight; o.remove();
+    const b = (innerWidth > innerHeight ? Math.min : Math.max)(screen.width, screen.height) - innerHeight; if (e < 5 && b >= 15 && b <= 64) k.setProperty("--us", b + "px");
+  }
+  if (document.body) ustBosluk(); else document.addEventListener("DOMContentLoaded", ustBosluk); addEventListener("resize", () => setTimeout(ustBosluk, 60));
   // Eşarp rengi: seçilen renge göre kızın resmini boyar (yalnız turkuaz tonlar değişir)
   const ESARP = [["", "Turkuaz", 0, "#1B7A86"], ["mercan", "Mercan", 5, "#D9482F"], ["mor", "Menekşe", 8, "#7A4FC0"], ["pembe", "Gül", 12, "#D2558F"], ["altin", "Altın", 16, "#C98A12"], ["yesil", "Zümrüt", 20, "#2B8F4E"], ["mavi", "Safir", 26, "#2C62C9"], ["gece", "Gece", 32, "#3A3F55"]];
   const kizDepo = {};
@@ -219,7 +226,7 @@ window.Ada = (() => {
   function kizResmi(ad) { const k = kiz(ad), i = el("img"); i.alt = ""; i.src = k && k.toDataURL ? k.toDataURL() : Gorsel.yol(ad); return i; }
 
   function temizle() { Ses.sus(); sahne.innerHTML = ""; }
-  function ekran(cls, bg) { temizle(); const e = el("div", "ekran " + (cls || "") + (bg ? " sahneli" : "")); if (bg) e.style.backgroundImage = "url(" + Gorsel.yol(bg) + ")"; sahne.appendChild(e); return e; }
+  function ekran(cls, bg) { temizle(); document.documentElement.style.background = document.body.style.background = /denizli/.test(cls || "") ? "#026e82" : ""; const e = el("div", "ekran " + (cls || "") + (bg ? " sahneli" : "")); if (bg) e.style.backgroundImage = "url(" + Gorsel.yol(bg) + ")"; sahne.appendChild(e); return e; }
   function parla(x, y) { const p = el("div", "parla"); p.style.left = x + "px"; p.style.top = y + "px"; sahne.appendChild(p); setTimeout(() => p.remove(), 800); }
   // başlık + tek cümle + düğme; düğmeye basılınca çözülür
   function kartGoster(o) {
