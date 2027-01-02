@@ -211,7 +211,7 @@ export function sahneKur(tuval, ayar) {
     sonW = w; sonH = h; r.setSize(w, h, false); r.getDrawingBufferSize(U.ekran.value); kam.aspect = w / h; portre = w / h < .95; temelFov = kam.fov = portre ? 48 : 38; const yari = Math.tan(kam.fov * Math.PI / 360), genis = 12.7, gz = genis / 2 / (yari * kam.aspect), dz = Math.max(portre ? 0 : 9.4, gz);
     kamZ = 6.3 + dz; kamY = portre ? 6 + dz * .2 : 5.1; if (!portre && kam.aspect < 1.5) kamY += (1.5 - kam.aspect) * 4;
     const egim = Math.atan((kamY - .1) / (kamZ - 7.35)), bak = y => kamY - Math.tan(egim - Math.atan(y * yari)) * kamZ, dar = kam.aspect < .62; bakY = bak(dar ? .56 : portre ? .8 : .95); bakK = bak(dar ? .30 : portre ? .55 : 1.34) - bakY;
-    if (api.kale?.acik) { const y = kam.aspect < .95 ? (dar ? .60 : .74) : .97; kamY = portre ? 6.4 : 5; bakY = kamY - Math.tan(Math.atan((kamY - .1) / (kamZ - 7.35)) - Math.atan(y * yari)) * kamZ; bakK = kamY - Math.tan(Math.atan((kamY - .1) / (kamZ - 7.35)) - Math.atan((portre ? .62 : 1.25) * yari)) * kamZ - bakY; }
+    if (api.kale?.acik) { api.kale.ovaSec(); const y = kam.aspect < .95 ? (dar ? .60 : .74) : .97; kamY = portre ? 6.4 : 5; bakY = kamY - Math.tan(Math.atan((kamY - .1) / (kamZ - 7.35)) - Math.atan(y * yari)) * kamZ; bakK = kamY - Math.tan(Math.atan((kamY - .1) / (kamZ - 7.35)) - Math.atan((portre ? .62 : 1.25) * yari)) * kamZ - bakY; }
     const uz = kamZ - HZ, gy = 2 * uz * yari; W = gy * kam.aspect * (portre ? .9 : .8); Hmax = gy * (portre ? .17 : .275); kam.updateProjectionMatrix();
   }
 
