@@ -17,7 +17,7 @@
   const s = (n, tr, sec) => ({ n: E(n), tr, sec: sec && sec.map(([t, ok, tepki]) => [E(t), ok, tepki ? E(tepki) : ""]) });
 
   // ---- Birinci hafta: sıfırdan. Günde 3–5 kelime, 1–2 kalıp. Cümleler 1–4 kelime; Türkçesi altında.
-  const GOR = (w) => E(`I see ${ad(w)}.`), mer = (yeni, tekrar, tur) => { const c = {}; yeni.concat(tekrar).forEach((w) => { E(w); c[w] = GOR(w); }); return { yeni, tekrar, tur, cumle: c }; };
+  const GOR = (w) => E(`I see ${ad(w)}.`), mer = (yeni, tekrar, tur, ekstra) => { const c = {}; yeni.concat(tekrar, ekstra || []).forEach((w) => { E(w); c[w] = GOR(w); }); return { yeni, tekrar, tur, ekstra: ekstra || [], cumle: c }; };   // ekstra: yalnız önceki günleri kolay geçtiyse açılır
   const k1 = (n, tr, sec) => ({ n: E(n), tr, sec: sec.map(([t, ttr, ok, tepki, ttr2]) => [E(t), ok, tepki ? E(tepki) : "", ttr, ttr2 || ""]) });
   const G1 = [
     g(201, "Hello!", "İlk dört kelimen cebinde: boat, star, cat, radio. Yarın Nora senden bir şey isteyecek!", [
@@ -40,7 +40,7 @@
         k1("Are you happy?", "Mutlu musun?", [["Yes, I am happy!", "Evet, mutluyum!", 1], ["No, I am sad.", "Hayır, üzgünüm.", 1]]),
         k1("Rope, please!", "Halat, lütfen!", [["Here you are!", "Buyur!", 1], ["Thank you!", "Teşekkürler!", 0, "No, no! I say thank you!", "Yok yok! Teşekkürü ben ederim!"]]),
       ] } },
-      { oyun: "enmerdiven", ad: "Nora’nın Sandığı", yazi: "Sandıkta dört yeni şey var. Dünküler de karıştı!", prm: mer(["rope", "book", "bottle", "shell"], ["boat", "star", "cat", "radio"], 18) },
+      { oyun: "enmerdiven", ad: "Nora’nın Sandığı", yazi: "Sandıkta dört yeni şey var. Dünküler de karıştı!", prm: mer(["rope", "book", "bottle", "shell"], ["boat", "star", "cat", "radio"], 18, ["lantern", "barrel", "bowl"]) },
       { oyun: "encumle", ad: "İlk Cümlelerin", yazi: "Kelimeleri sıraya diz. Nora duysun!", prm: { tur: [["Merhaba Nora!", "Hello, Nora!"], ["Ben Ayşe.", "I am Ayşe."], ["Buyur!", "Here you are!"], ["Ben mutluyum.", "I am happy."]].map(([t, e]) => [t, E(e)]) } },
     ]),
     g(203, "Colours", "Beş renk öğrendin! Nora’nın ipucunu da duydun: değirmende bir ışık…", [
@@ -50,7 +50,7 @@
         k1("There! At the mill!", "Orada! Değirmende!", [["Thank you, Nora!", "Teşekkürler Nora!", 1], ["I am a boat.", "Ben bir tekneyim.", 0, "You? A boat? Ha ha!", "Sen mi? Tekne mi? Ha ha!"]]),
       ] } },
       { oyun: "enboya", ad: "Paint It!", yazi: "Nora hangi rengi söylerse tekneyi o renge boya.", prm: { basit: 1, tur: 10, renk: [["red", "#D9322B"], ["blue", "#2C5FCB"], ["yellow", "#E3AE10"], ["green", "#2B8F4E"], ["pink", "#DE5A98"]].map(([w, h]) => { E(w); return [w, h, E(w[0].toUpperCase() + w.slice(1) + ", please!")]; }), sev: [E("Yes!"), E("Super!"), E("Thank you!")] } },
-      { oyun: "enmerdiven", ad: "Nora’nın Sandığı", yazi: "Üç yeni kelime. Eskileri de unutma!", prm: mer(["flower", "compass", "boots"], ["rope", "book", "bottle", "shell", "boat", "star", "cat"], 16) },
+      { oyun: "enmerdiven", ad: "Nora’nın Sandığı", yazi: "Üç yeni kelime. Eskileri de unutma!", prm: mer(["flower", "compass", "boots"], ["rope", "book", "bottle", "shell", "boat", "star", "cat"], 16, ["treasure", "magnet", "honey"]) },
     ]),
     g(204, "One, Two, Three", "Beşe kadar sayıyorsun! Yarın motor çalışacak.", [
       { oyun: "enkonus", ad: "A Sad Boy", yazi: "Nora o geceden bir şey daha hatırladı.", prm: { destek: 2, satir: [
@@ -59,7 +59,7 @@
         k1("I don't know.", "Bilmiyorum.", [["Thank you, Nora!", "Teşekkürler Nora!", 1], ["Bye-bye!", "Güle güle!", 1]]),
       ] } },
       { oyun: "ensay", ad: "Kaç Tane?", yazi: "Dokundukça Nora sayar. İstediği kadar ver.", prm: { basit: 1, sayi: [E("one"), E("two"), E("three"), E("four"), E("five")], tur: [["star", 2, "Two stars, please!"], ["shell", 3, "Three shells, please!"], ["flower", 1, "One flower, please!"], ["star", 4, "Four stars, please!"], ["shell", 5, "Five shells, please!"], ["flower", 3, "Three flowers, please!"]].map(([w, n, t]) => [w, n, E(t)]) } },
-      { oyun: "enmerdiven", ad: "Nora’nın Sandığı", yazi: "Bu kez sandıktan hayvanlar çıkıyor!", prm: mer(["crab", "turtle", "parrot"], ["flower", "compass", "boots", "rope", "book", "bottle", "shell", "radio"], 16) },
+      { oyun: "enmerdiven", ad: "Nora’nın Sandığı", yazi: "Bu kez sandıktan hayvanlar çıkıyor!", prm: mer(["crab", "turtle", "parrot"], ["flower", "compass", "boots", "rope", "book", "bottle", "shell", "radio"], 16, ["octopus", "seagull", "bat"]) },
     ]),
     g(205, "My Friend", "Tekne onarıldı! Pazartesi Nora seni kendi adasına götürecek.", [
       { oyun: "enkonus", ad: "My Boat Is OK!", yazi: "Motor sesi geliyor! Koş, Nora seni çağırıyor.", prm: { destek: 1, satir: [
