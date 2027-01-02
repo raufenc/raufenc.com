@@ -19,6 +19,7 @@ const API_METHODS = {
   '/api/surum': ['GET', 'HEAD'],
   '/api/mor-agac': ['GET', 'POST'],
   '/api/marti': ['POST', 'OPTIONS'],
+  '/api/mahya-ad': ['POST', 'OPTIONS'],
   '/api/sorgu': ['POST', 'OPTIONS'],
 };
 const PUBLIC_METHODS = ['GET', 'HEAD', 'OPTIONS'];

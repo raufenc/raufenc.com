@@ -3,7 +3,7 @@ import { camiGeo, pencereGeo, sehir, kayikGeo, yamac, MX, MZ, SEREFE } from './c
 import * as B from './boya.js';
 import { diz, HARF } from './harfler.js';
 import { SOZLER, gunun } from './sozler.js';
-import { yaz, oku, temizle } from './hediye.js';
+import { yaz, oku, temizle, denetle, bildirAd } from './hediye.js';
 import { ses } from './ses.js';
 
 const $ = id => document.getElementById(id), tuval = $('gece');
@@ -91,9 +91,11 @@ function kontrol(bek = 0) { if (durum !== 'hazir') return; if (yanan < K.length 
 const dok = matchMedia('(pointer: coarse)').matches, say_ = (a, b) => window.sayac?.olay(a, b), ADRES = 'https://raufenc.com/mahya/';
 let hediye = null, gelen = null, prova = false, uyardi = false, zaman = 0; const kimden = $('kimden');
 const goster = (id, a) => { $(id).classList.toggle('gizli', !a); if (a) olc(); }, ipucu = a => { goster('ipucu', a); if (a) $('ipucu').classList.remove('az'); };
-function karsila() { const h = hediye; $('hitap').textContent = h.kime ? h.kime + ',' : ''; $('hitap').hidden = !h.kime; $('davet').textContent = h.kimden ? h.kimden + ' sana bir mahya astı.' : 'Sana bir mahya asıldı.'; ipucu(true); }
-function masaAc() { clearTimeout(zaman); ipucu(false); goster('son', false); masa = true; prova = false; hediye = null; $('bas').textContent = gelen ? 'Şimdi sen birine mahya as' : 'Sevdiğine bir mahya as'; $('haber').hidden = !gelen; $('prova').hidden = !!gelen; grupAc(SOZLER[soz].grup); { const e = $('soz-' + SOZLER[soz].id); e.checked = true; } kaydir(); adYaz(kimden.value); guncel(); goster('masa', true); }
-function bitti() { if (masa) return; ipucu(false); const s = SOZLER[soz]; $('soz').textContent = s.ad; $('not').textContent = s.not; $('sira').textContent = prova ? 'Göndermeye dön' : 'Sen de birine as'; adYaz(hediye?.kimden || ''); goster('son', true); if (!prova) { gelen = { ...hediye, ad: s.ad }; say_('hediye-acildi', s.id); } zaman = setTimeout(masaAc, 9000); }
+async function karsila() { const h = hediye, ham = h.kimden; if (ham && !prova) { h.kimden = ''; const soru = denetle(ham, h.muhur), ilk = await Promise.race([soru, new Promise(r => setTimeout(r, 1800, 0))]); if (hediye !== h) return;
+    if (ilk) { if (ilk.tamam) h.kimden = ham; } else soru.then(v => { if (!v?.tamam || hediye !== h) return; h.kimden = ham; if (durum === 'tamam') adYaz(ham); else $('davet').textContent = ham + ' sana bir mahya astı.'; }); }
+  if (durum === 'tamam') return; $('hitap').textContent = h.kime ? h.kime + ',' : ''; $('hitap').hidden = !h.kime; $('davet').textContent = h.kimden ? h.kimden + ' sana bir mahya astı.' : 'Sana bir mahya asıldı.'; ipucu(true); }
+function masaAc() { clearTimeout(zaman); ipucu(false); goster('son', false); masa = true; prova = false; hediye = null; $('bas').textContent = gelen ? 'Şimdi sen birine mahya as' : 'Sevdiğine bir mahya as'; $('haber').hidden = !gelen; $('prova').hidden = !!gelen; grupAc(SOZLER[soz].grup); { const e = $('soz-' + SOZLER[soz].id); e.checked = true; } kaydir(); adYaz(onay?.ad || ''); guncel(); goster('masa', true); }
+function bitti() { if (masa) return; ipucu(false); const s = SOZLER[soz]; $('soz').textContent = s.ad; $('not').textContent = s.not; $('sira').textContent = prova ? 'Göndermeye dön' : 'Sen de birine as'; adYaz(hediye?.kimden || ''); goster('son', true); if (!prova) { gelen = { ...hediye, ad: s.ad, id: s.id }; $('bildir').hidden = !gelen.kimden; say_('hediye-acildi', s.id); } zaman = setTimeout(masaAc, 9000); }
 function degis(i) { gelB = simdi; gelY = -1; durum = 'gidiyor'; K.forEach(k => { k.h = 0; }); clearTimeout(degis.z); degis.z = setTimeout(() => as(i), sakin ? 150 : masa ? 480 : 1900); }
 $('sira').onclick = masaAc; $('bilgi').onclick = () => $('nedir').showModal(); $('hepsi').onclick = () => hepsi();
 const GUN = gunun(), GRUP = [...new Set(SOZLER.map(s => s.grup))]; let grup = '';
@@ -102,17 +104,26 @@ function grupAc(ad) { if (ad === grup) return; grup = ad; for (const b of $('gru
   $('sozs').replaceChildren(...l.map(([s, i]) => { const e = document.createElement('label'), g = document.createElement('input'), t = document.createElement('span'); g.type = 'radio'; g.name = 'soz'; g.id = 'soz-' + s.id; g.checked = i === soz; g.onchange = () => { soz = i; ses.ac(); degis(i); guncel(); kaydir(); }; t.textContent = s.ad; e.append(g, t); return e; })); $('sozs').scrollLeft = 0; if (masa) olc(); }
 $('gruplar').replaceChildren(...GRUP.map(ad => { const b = document.createElement('button'); b.type = 'button'; b.textContent = ad; b.onclick = () => { grupAc(ad); kaydir(); const c = $('gruplar'); c.scrollTo({ left: b.offsetLeft - (c.clientWidth - b.offsetWidth) / 2, behavior: sakin ? 'auto' : 'smooth' }); }; return b; }));
 const kaydir = () => { const c = $('sozs'), l = c.querySelector('input:checked')?.parentNode; if (l) c.scrollTo({ left: l.offsetLeft - (c.clientWidth - l.offsetWidth) / 2, behavior: sakin ? 'auto' : 'smooth' }); };
-try { kimden.value = localStorage.getItem('mahya-ad') || ''; } catch (e) {}
-const ileti = () => ({ yazi: 'Sana bir mahya astım. Ne yazdığını görmek için kandilleri yak:', bag: ADRES + '#' + yaz(SOZLER[soz].id, '', kimden.value) });
+// Ad önce denetlenir, sonra yanar. onay: kandilleri yanan ad ve mührü.
+let onay = null, denZ = 0, sira = 0; const sakla = v => { try { v ? localStorage.setItem('mahya-ad', JSON.stringify(v)) : localStorage.removeItem('mahya-ad'); } catch (e) {} };
+try { const v = JSON.parse(localStorage.getItem('mahya-ad') || 'null'); if (v?.ad && v.muhur) { onay = { ad: temizle(v.ad), muhur: String(v.muhur) }; kimden.value = onay.ad; } } catch (e) { sakla(null); }
+const ileti = () => ({ yazi: 'Sana bir mahya astım. Ne yazdığını görmek için kandilleri yak:', bag: ADRES + '#' + yaz(SOZLER[soz].id, '', onay?.ad || '', onay?.muhur || '') });
 function guncel() { const m = ileti(); $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(m.yazi + '\n' + m.bag); if (gelen) $('haber').href = 'https://wa.me/?text=' + encodeURIComponent(`Astığın mahyanın kandillerini yaktım: “${gelen.ad}” 🌙`); }
-kimden.oninput = () => { adYaz(kimden.value); guncel(); try { localStorage.setItem('mahya-ad', temizle(kimden.value)); } catch (e) {} if (temizle(kimden.value)) $('bas').textContent = 'Güzel. Şimdi gönder.'; };
+const soyle = t => { $('bas').textContent = t; };
+async function sor() { clearTimeout(denZ); const ham = kimden.value, t = temizle(ham), no = ++sira; if (!ham.trim()) { onay = null; adYaz(''); guncel(); sakla(null); return; } if (onay && onay.ad === t) return;
+  soyle('Kandiller adın için hazırlanıyor…'); kimden.setAttribute('aria-busy', 'true'); const v = await denetle(t); if (no !== sira) return; kimden.removeAttribute('aria-busy');
+  if (v?.tamam) { onay = { ad: t, muhur: v.muhur }; uyardi = false; sakla(onay); if (masa) adYaz(t); soyle('Güzel. Şimdi gönder.'); say_('ad', 'yandi'); }
+  else { onay = null; adYaz(''); uyardi = false; soyle(v ? 'Bunu yakamıyoruz. Adını ya da mahlasını yazar mısın?' : 'Adına şu an bakamadık. Adsız da gönderebilirsin.'); if (!v) uyardi = true; say_('ad', v ? 'yanmadi' : 'denetim-yok'); } guncel(); }
+kimden.oninput = () => { sira++; clearTimeout(denZ); if (onay && onay.ad !== temizle(kimden.value)) { onay = null; adYaz(''); guncel(); } denZ = setTimeout(sor, kimden.value.trim() ? 1100 : 0); };
+kimden.addEventListener('change', () => { if (kimden.value.trim()) sor(); });
 $('gform').onsubmit = e => { e.preventDefault(); kimden.blur(); };
-const adsiz = e => { if (temizle(kimden.value) || uyardi) return false; uyardi = true; e.preventDefault(); $('bas').textContent = 'Adını yaz ki kimden geldiğini bilsin.'; kimden.focus(); return true; };
+const adsiz = e => { if (onay || uyardi) return false; e.preventDefault(); if (kimden.getAttribute('aria-busy')) return true; uyardi = true; if (kimden.value.trim()) { sor(); return true; } soyle('Adını yaz ki kimden geldiğini bilsin.'); kimden.focus(); return true; };
 const gitti = y => { say_('asildi', SOZLER[soz].id); say_('yol', y); };
 $('wa').onclick = e => { if (!adsiz(e)) gitti('whatsapp'); };
 $('baska').textContent = navigator.share ? 'Başka yoldan' : 'Bağlantıyı kopyala';
 $('baska').onclick = async e => { if (adsiz(e)) return; const m = ileti(), b = $('baska'); try { if (navigator.share) await navigator.share({ text: m.yazi, url: m.bag }); else { await navigator.clipboard.writeText(m.yazi + '\n' + m.bag); b.textContent = 'Kopyalandı'; setTimeout(() => { b.textContent = 'Bağlantıyı kopyala'; }, 2200); } gitti('baska'); } catch (x) {} };
-$('prova').onclick = () => { prova = true; masa = false; goster('masa', false); hediye = { kimden: temizle(kimden.value) }; adYaz(''); degis(soz); setTimeout(karsila, 1900); };
+$('prova').onclick = () => { prova = true; masa = false; goster('masa', false); hediye = { kimden: onay?.ad || '' }; adYaz(''); degis(soz); setTimeout(karsila, 1900); };
+$('bildir').onclick = async () => { const b = $('bildir'); b.disabled = true; b.textContent = await bildirAd(gelen.kimden, gelen.id) ? 'Bildirildi, teşekkür ederiz.' : 'Şu an bildirilemedi.'; };
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('.kapat')) d.close(); }));
 $('sesd').onclick = () => { const a = ses.cevir(); $('sesd').setAttribute('aria-pressed', a); $('sesd').textContent = a ? 'Ses açık' : 'Ses kapalı'; };
 
