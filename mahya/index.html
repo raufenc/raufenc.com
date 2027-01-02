@@ -42,7 +42,8 @@ nav{display:flex;gap:20px}nav button{font-size:16px;opacity:.86;text-shadow:0 1p
 #sira{margin-top:14px;padding:0 26px;min-height:50px;border-radius:25px;background:#ffc978;color:#2a1504;font-weight:700;text-shadow:none}
 #masa{padding-inline:0;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#071120d9 34%)}
 #bas{font:400 20px/1.25 Marcellus,Georgia,serif;padding:0 16px}
-#sozs{-webkit-mask:linear-gradient(90deg,transparent,#000 18px calc(100% - 18px),transparent);mask:linear-gradient(90deg,transparent,#000 18px calc(100% - 18px),transparent);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;pointer-events:auto;position:relative}#sozs::-webkit-scrollbar{display:none}
+#gruplar{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:0 16px;pointer-events:auto;position:relative}#gruplar::-webkit-scrollbar{display:none}#gruplar button{flex:none;min-height:44px;font-size:16px;opacity:.72;white-space:nowrap;border-bottom:2px solid transparent}#gruplar button[aria-pressed=true]{opacity:1;color:#ffd48a;font-weight:700;border-color:#ffc978}
+#sozs{-webkit-mask:linear-gradient(90deg,transparent,#000 18px calc(100% - 18px),transparent);mask:linear-gradient(90deg,transparent,#000 18px calc(100% - 18px),transparent);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 16px 10px;pointer-events:auto;position:relative}#sozs::-webkit-scrollbar{display:none}
 #sozs label{position:relative;flex:none}#sozs input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 #sozs span{display:block;padding:11px 16px;border-radius:22px;line-height:20px;white-space:nowrap;background:#14233dd9;border:1px solid #f6e7cc3d;text-shadow:none}
 #sozs input:checked+span{background:#ffc978;border-color:#ffc978;color:#2a1504;font-weight:700}#sozs input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
@@ -50,6 +51,7 @@ nav{display:flex;gap:20px}nav button{font-size:16px;opacity:.86;text-shadow:0 1p
 #kimden{flex:1 1 38%;width:38%;height:50px;border-radius:25px;border:1.5px solid #ffc978;background:#fff6e4;color:#2a1a0a;font:17px "Alegreya Sans",sans-serif;padding:0 16px;user-select:text;-webkit-user-select:text}#kimden::placeholder{color:#6d5638}
 #wa{flex:1 1 62%;min-height:50px;border-radius:25px;background:#137a43;color:#fff;font-weight:700;text-decoration:none;display:grid;place-items:center;white-space:nowrap;padding:0 10px}
 #diger{display:flex;justify-content:center;gap:4px 20px;pointer-events:auto;margin-top:2px;flex-wrap:wrap}#diger>*{font-size:16px;color:inherit;min-height:44px;line-height:44px;padding:0;text-decoration:underline;text-decoration-color:#f6e7cc59;text-underline-offset:4px}#diger [hidden]{display:none}
+@media(min-width:620px){#gruplar{justify-content:center}}
 @media(min-width:900px){#sozs{flex-wrap:wrap;justify-content:center;max-width:1000px;margin:0 auto}}
 .gizli{opacity:0;transform:translateY(12px);visibility:hidden;transition:opacity .5s,transform .5s,visibility 0s .5s}
 dialog{margin:auto;width:min(500px,calc(100% - 28px));max-height:calc(100% - 40px);overflow:auto;padding:24px 26px 22px;border:0;border-radius:22px;background:#f4e6cb;color:#33200f;user-select:text;-webkit-user-select:text}
@@ -58,8 +60,8 @@ dialog h2{font-size:29px;line-height:1.1;margin-bottom:12px}dialog p+p{margin-to
 .altlik{display:flex;justify-content:space-between;gap:12px;margin-top:10px}.altlik button{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#33200f66}
 .yok #ipucu,.yok header{display:none}#olmadi{display:none}.yok #olmadi{display:block;position:fixed;inset:40% 24px auto;text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(min-width:1500px){body{font-size:22px}nav button,#ipucu button,#diger>*{font-size:20px}h1{font-size:34px}#bas{font-size:27px}#sozs{max-width:1420px}#kimden,#wa,#sira{min-height:58px;height:58px;font-size:21px;border-radius:29px}#gform{max-width:640px}}
-@media(max-height:480px){.alt{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}#ipucu,#son{display:flex;gap:18px;justify-content:center;align-items:center}#ipucu p,#son p{margin:0}#hitap,#nasil,#bas,#diger{display:none}#ipucu button,#sira{margin:0}#not{font-size:20px}#masa{display:flex;align-items:center;gap:4px;padding-right:max(12px,env(safe-area-inset-right,0px))}#sozs{flex:1 1 50%;flex-wrap:nowrap;justify-content:flex-start;padding:6px 12px}#gform{flex:1 1 46%;padding:0}#masa.gizli,#son.gizli,#ipucu.gizli{pointer-events:none}}
+@media(min-width:1500px){body{font-size:22px}nav button,#ipucu button,#diger>*,#gruplar button{font-size:20px}h1{font-size:34px}#bas{font-size:27px}#sozs{max-width:1420px}#kimden,#wa,#sira{min-height:58px;height:58px;font-size:21px;border-radius:29px}#gform{max-width:640px}}
+@media(max-height:480px){.alt{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}#ipucu,#son{display:flex;gap:18px;justify-content:center;align-items:center}#ipucu p,#son p{margin:0}#hitap,#nasil,#bas,#diger{display:none}#ipucu button,#sira{margin:0}#not{font-size:20px}#masa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;padding-right:max(12px,env(safe-area-inset-right,0px))}#gform{grid-area:1/2/3/3}#gruplar{justify-content:flex-start;padding:0 12px}#gruplar button{min-height:34px}#sozs{flex-wrap:nowrap;justify-content:flex-start;padding:6px 12px}#gform{flex:1 1 46%;padding:0}#masa.gizli,#son.gizli,#ipucu.gizli{pointer-events:none}}
 </style>
 </head>
 <body>
@@ -68,11 +70,12 @@ dialog h2{font-size:29px;line-height:1.1;margin-bottom:12px}dialog p+p{margin-to
 <section class="alt gizli" id="ipucu"><p id="hitap" hidden></p><p id="davet"></p><p id="nasil">Parmağını gökte gezdir, kandilleri yak ve oku.</p><button id="hepsi">Hepsini birden yak</button></section>
 <section class="alt gizli" id="son" aria-live="polite"><p id="soz"></p><p id="not"></p><button id="sira">Sen de birine as</button></section>
 <section class="alt gizli" id="masa" aria-label="Mahya as ve gönder"><p id="bas" aria-live="polite"></p>
+<div id="gruplar" role="group" aria-label="Söz başlıkları"></div>
 <div id="sozs" role="radiogroup" aria-label="Asılacak söz"></div>
-<form id="gform"><input id="kimden" maxlength="16" autocomplete="given-name" enterkeyhint="done" placeholder="Adını yaz" aria-label="Senin adın"><a id="wa" href="#" target="_blank" rel="noopener">WhatsApp’tan gönder</a></form>
+<form id="gform"><input id="kimden" maxlength="22" autocomplete="name" enterkeyhint="done" placeholder="Adını yaz" aria-label="Senin adın"><a id="wa" href="#" target="_blank" rel="noopener">WhatsApp’tan gönder</a></form>
 <div id="diger"><button id="baska">Başka yoldan</button><button id="prova">O ne görecek?</button><button id="resim" hidden>Resmini al</button><a id="haber" href="#" target="_blank" rel="noopener" hidden>Ona haber ver</a></div></section>
 <dialog id="nedir"><h2>Mahya nedir?</h2><p>Ramazan ve kandil gecelerinde, camilerin iki minaresi arasına gerilen iplere ışıkla yazılan yazıdır. Ustasına mahyacı denir; bu hüner çoğu zaman babadan oğula geçmiştir.</p><p>Eskiden ampul değil, yağ kandili vardı. Ana ipe makaralı düşey ipler bağlanır, kandiller bu iplere tek tek asılırdı.</p><p>Buradaki cami belli bir cami değildir; selâtin camilerinden ilhamla çizildi.</p><p class="altlik"><button class="kapat">Kapat</button></p></dialog>
 <p id="olmadi">Bu cihaz üç boyutlu sahneyi açamadı. Başka bir tarayıcıyla deneyebilirsin.</p>
-<script type="module" src="mahya.js?v=2"></script>
+<script type="module" src="mahya.js?v=3"></script>
 </body>
 </html>

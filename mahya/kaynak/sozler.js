@@ -1,19 +1,51 @@
-// Yalnız burada yazan sözler asılabilir; serbest yazı bilerek yok.
-// not: alan kişi kandilleri yakınca çıkan cümle (söz karşıdakine söylenir).
+// Yalnız burada yazan sözler asılabilir; serbest söz bilerek yok. Kimlik (id) bağlantılarda yaşar: silme, değiştirme.
+// not: alan kişi kandilleri yakınca çıkan cümle.
+const g = (ad, ...s) => s.map(([id, a, satir, not]) => ({ id, ad: a, satir: satir.split('/'), not, grup: ad }));
 export const SOZLER = [
-  { id: 'ramazan', ad: 'Hoş geldin Ramazan', satir: ['HOŞ GELDİN', 'RAMAZAN'], not: 'On bir ayın sultanı geldi.' },
-  { id: 'kandil', ad: 'Hayırlı kandiller', satir: ['HAYIRLI', 'KANDİLLER'], not: 'Bu gece mübarek olsun.' },
-  { id: 'annem', ad: 'Canım annem', satir: ['CANIM', 'ANNEM'], not: 'Duan üstümden eksik olmasın.' },
-  { id: 'babam', ad: 'Canım babam', satir: ['CANIM', 'BABAM'], not: 'Duan üstümden eksik olmasın.' },
-  { id: 'dua', ad: 'Duamdasın', satir: ['DUAMDASIN'], not: 'Bu gece adını andım.' },
-  { id: 'helal', ad: 'Hakkını helâl et', satir: ['HAKKINI', 'HELÂL ET'], not: 'Bilerek, bilmeyerek kırdıysam.' },
-  { id: 'iftar', ad: 'İftara bekleriz', satir: ['İFTARA', 'BEKLERİZ'], not: 'Soframızda yerin hazır.' },
-  { id: 'iyiki', ad: 'İyi ki varsın', satir: ['İYİ Kİ', 'VARSIN'], not: 'Bunu söylemek istedim.' },
-  { id: 'komsu', ad: 'Komşunu unutma', satir: ['KOMŞUNU', 'UNUTMA'], not: 'Bu akşam bir kapıyı çal.' },
-  { id: 'gonul', ad: 'Gönül kırma', satir: ['GÖNÜL', 'KIRMA'], not: 'Kırdığın biri varsa, bu gece ara.' },
-  { id: 'sabir', ad: 'Sabır ve şükür', satir: ['SABIR', 'VE ŞÜKÜR'], not: 'Darlıkta sabır, bollukta şükür.' },
-  { id: 'bayram', ad: 'Hayırlı bayramlar', satir: ['HAYIRLI', 'BAYRAMLAR'], not: 'Bayram sofranız bereketli olsun.' },
+  ...g('Mübarek günler',
+    ['cuma', 'Hayırlı cumalar', 'HAYIRLI/CUMALAR', 'Cuman mübarek olsun.'],
+    ['ramazan', 'Hoş geldin Ramazan', 'HOŞ GELDİN/RAMAZAN', 'On bir ayın sultanı geldi.'],
+    ['kandil', 'Hayırlı kandiller', 'HAYIRLI/KANDİLLER', 'Bu gece mübarek olsun.'],
+    ['iftarlar', 'Hayırlı iftarlar', 'HAYIRLI/İFTARLAR', 'Allah kabul etsin.'],
+    ['bayram', 'Hayırlı bayramlar', 'HAYIRLI/BAYRAMLAR', 'Bayram sofranız bereketli olsun.'],
+    ['elveda', 'Elvedâ Ramazan', 'ELVEDÂ/RAMAZAN', 'Yine kavuşmak duasıyla.']),
+  ...g('Ailem',
+    ['annem', 'Canım annem', 'CANIM/ANNEM', 'Duan üstümden eksik olmasın.'],
+    ['babam', 'Canım babam', 'CANIM/BABAM', 'Duan üstümden eksik olmasın.'],
+    ['dedem', 'Canım dedem', 'CANIM/DEDEM', 'Ellerinden öperim.'],
+    ['ninem', 'Canım ninem', 'CANIM/NİNEM', 'Ellerinden öperim.'],
+    ['kardes', 'Canım kardeşim', 'CANIM/KARDEŞİM', 'İyi ki kardeşimsin.'],
+    ['hocam', 'Kıymetli hocam', 'KIYMETLİ/HOCAM', 'Emeğini unutmadım.']),
+  ...g('Gönül alma',
+    ['helal', 'Hakkını helâl et', 'HAKKINI/HELÂL ET', 'Bilerek, bilmeyerek kırdıysam.'],
+    ['affet', 'Affet beni', 'AFFET/BENİ', 'Seni kırdığıma üzgünüm.'],
+    ['gozum', 'Gözüm yolda', 'GÖZÜM/YOLDA', 'Gelmeni bekliyorum.'],
+    ['iyiki', 'İyi ki varsın', 'İYİ Kİ/VARSIN', 'Bunu söylemek istedim.'],
+    ['kapimiz', 'Kapımız açık', 'KAPIMIZ/AÇIK', 'Ne zaman istersen gel.'],
+    ['gonlun', 'Gönlün şen olsun', 'GÖNLÜN/ŞEN OLSUN', 'Yüzün hep gülsün.']),
+  ...g('Dua',
+    ['dua', 'Duamdasın', 'DUAMDASIN', 'Bu gece adını andım.'],
+    ['duani', 'Duanı beklerim', 'DUANI/BEKLERİM', 'Beni de duanda unutma.'],
+    ['razi', 'Allah razı olsun', 'ALLAH RAZI/OLSUN', 'Yaptığın iyiliği unutmadım.'],
+    ['gecmis', 'Geçmiş olsun', 'GEÇMİŞ/OLSUN', 'Allah şifa versin.'],
+    ['yolun', 'Yolun açık olsun', 'YOLUN AÇIK/OLSUN', 'Hayırla git, hayırla dön.'],
+    ['hayirli', 'Hayırlı olsun', 'HAYIRLI/OLSUN', 'Sevincine ortağım.']),
+  ...g('Davet',
+    ['iftar', 'İftara bekleriz', 'İFTARA/BEKLERİZ', 'Soframızda yerin hazır.'],
+    ['sahur', 'Sahura bekleriz', 'SAHURA/BEKLERİZ', 'Gece birlikte kalkalım.'],
+    ['bayrama', 'Bayrama bekleriz', 'BAYRAMA/BEKLERİZ', 'Sensiz bayram eksik kalır.'],
+    ['cay', 'Çaya bekleriz', 'ÇAYA/BEKLERİZ', 'Demlik ocakta.'],
+    ['duaya', 'Duaya bekleriz', 'DUAYA/BEKLERİZ', 'Birlikte el açalım.'],
+    ['buyur', 'Bize de buyur', 'BİZE DE/BUYUR', 'Uzun zaman oldu.']),
+  ...g('Öğüt',
+    ['komsu', 'Komşunu unutma', 'KOMŞUNU/UNUTMA', 'Bu akşam bir kapıyı çal.'],
+    ['gonul', 'Gönül kırma', 'GÖNÜL/KIRMA', 'Kırdığın biri varsa, bu gece ara.'],
+    ['selam', 'Selâm ver', 'SELÂM/VER', 'Tanıdığına da, tanımadığına da.'],
+    ['veren', 'Veren el ol', 'VEREN/EL OL', 'Az da olsa, bugünden başla.'],
+    ['sabir', 'Sabır ve şükür', 'SABIR/VE ŞÜKÜR', 'Darlıkta sabır, bollukta şükür.'],
+    ['iyilik', 'İyilik et', 'İYİLİK/ET', 'Kimse görmese de olur.']),
 ];
-// Kendi gelen ziyaretçiye günün sözü (2027; kandil geceleri ve bayramlar)
-export function gunun(d = new Date()) { const t = (d.getMonth() + 1) * 100 + d.getDate(), y = d.getFullYear(); if (y !== 2027) return 'ramazan';
-  if ((t >= 102 && t <= 104) || (t >= 121 && t <= 122) || (t >= 304 && t <= 305) || (t >= 812 && t <= 813)) return 'kandil'; if ((t >= 308 && t <= 311) || (t >= 515 && t <= 519)) return 'bayram'; return 'ramazan'; }
+// Kendi gelen ziyaretçiye günün sözü: kandil geceleri ve bayramlar (2027), perşembe akşamı ve cuma günü, Ramazan.
+export function gunun(d = new Date()) { const t = (d.getMonth() + 1) * 100 + d.getDate(), y = d.getFullYear(), ar = (a, b) => t >= a && t <= b;
+  if (y === 2027) { if (ar(102, 104) || ar(121, 122) || ar(304, 305) || ar(812, 813)) return 'kandil'; if (ar(308, 311) || ar(515, 519)) return 'bayram'; }
+  if (d.getDay() === 5 || (d.getDay() === 4 && d.getHours() >= 16)) return 'cuma'; return y === 2027 && ar(125, 307) ? 'ramazan' : 'dua'; }
