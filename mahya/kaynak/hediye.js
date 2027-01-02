@@ -11,5 +11,5 @@ export function oku(h) { try { const m = /^#?h-([a-z]+)-([\w-]*)$/.exec(h || '')
 // Ad denetimi: yanıt { tamam, muhur } | { tamam: false } | null (denetim şu an çalışmıyor)
 const gorulen = new Map();
 export async function denetle(ad, muhur = '', bekle = 14000) { const t = temizle(ad); if (!t) return { tamam: false }; if (gorulen.has(t)) return gorulen.get(t);
-  try { const y = await fetch('/api/mahya-ad', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ad: t, muhur }), signal: AbortSignal.timeout(bekle) }); const v = await y.json(); if (typeof v.tamam !== 'boolean') return null; gorulen.set(t, v); return v; } catch (e) { return null; } }
-export const bildirAd = (ad, soz) => fetch('/api/mahya-ad', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ bildir: 1, ad, soz }) }).then(r => r.ok, () => false);
+  try { const y = await fetch('/api/mahya-ad/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ad: t, muhur }), signal: AbortSignal.timeout(bekle) }); const v = await y.json(); if (typeof v.tamam !== 'boolean') return null; gorulen.set(t, v); return v; } catch (e) { return null; } }
+export const bildirAd = (ad, soz) => fetch('/api/mahya-ad/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ bildir: 1, ad, soz }) }).then(r => r.ok, () => false);
