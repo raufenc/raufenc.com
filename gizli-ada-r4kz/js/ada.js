@@ -103,12 +103,22 @@
     const r = await A.oyunlar[oyun](e, { kisi, cift: kisi === 1 ? 8 : 10 }, ctx); if (cikti) return; kapat();
     A.Kayit.yaz("kayitlar/" + oyun + "-" + t0, { tur: "masa", oyun, t0, tarih: A.bugun(), ozet: r.ozet }); ikiKisilik();
   }
-  // eşarp rengi: kristal sayısı arttıkça yeni renkler açılır
+  // dolap: eşarp, ceket ve etek; kristal arttıkça ve fırtınada koştukça yenileri açılır
   function dolap() {
-    const e = A.ekran("orta", "bg_acilis"); ustBar(e, harita); const k = el("div", "kart dolap"), kr = D().kristal || 0; k.appendChild(el("h2", "", "Eşarp dolabı"));
-    const orta = el("div", "dolapic"), bebek = el("div", "bebek"), renkler = el("div", "renkler"), not = el("p", "", "Kristal topladıkça yeni renkler açılır.");
-    const ciz = () => { bebek.innerHTML = ""; bebek.appendChild(A.kizResmi("kiz_on")); renkler.innerHTML = ""; A.ESARP.forEach(([ad, isim, gerek, renk]) => { const acik = A.ONIZLEME || kr >= gerek, b = el("div", "renk" + (acik ? "" : " kapali") + ((D().esarp || "") === ad ? " secili" : ""), `<i style="background:${renk}"></i><b>${isim}</b><small>${acik ? "" : gerek + " kristal"}</small>`); A.tikla(b, () => { if (!acik) { A.Ses.fx("yumusak"); not.textContent = isim + " için " + (gerek - kr) + " kristal daha gerek."; return; } A.Ses.fx("ding"); D().esarp = ad; A.Durum.sakla(); not.textContent = isim + " çok yakıştı!"; ciz(); }); renkler.appendChild(b); }); };
-    ciz(); orta.appendChild(bebek); orta.appendChild(renkler); k.appendChild(orta); k.appendChild(not); e.appendChild(k);
+    const e = A.ekran("orta", "bg_acilis"); const k = el("div", "kart dolap"), kr = D().kristal || 0; k.appendChild(el("h2", "", "Dolabın"));
+    const RAF = [["esarp", "Eşarp", A.ESARP], ["ceket", "Ceket", A.CEKET], ["etek", "Etek", A.ETEK]], orta = el("div", "dolapic"), bebek = el("div", "bebek"), sag = el("div", "dolapsag"), sekme = el("div", "sekmeler"), renkler = el("div", "renkler"), not = el("p", "", "Kristal topladıkça yenileri açılır."), tuval = el("canvas", "kosanbebek"), g = tuval.getContext("2d"); let raf = 0, kare = null, t0 = 0;
+    const acikMi = (x) => A.ONIZLEME || (x[5] ? (D().firtina || 0) >= x[5] : kr >= x[2]);
+    const giy = () => { const i = A.kizResmi("kiz_on"); bebek.innerHTML = ""; bebek.appendChild(i); bebek.appendChild(tuval); setTimeout(() => { if (!k.isConnected) return; kare = A.kiz("kiz_kos"); A.kiz("kiz_arka"); }, 40); };
+    const don = (t) => { if (!k.isConnected) return; if (kare && t - t0 > 52) { t0 = t; const W = kare.naturalWidth || kare.width, H = kare.naturalHeight || kare.height, w = W / 9, h = H / 2, n = Math.floor(t / 52) % 16; if (tuval.width !== Math.round(w)) { tuval.width = Math.round(w); tuval.height = Math.round(h); } g.clearRect(0, 0, tuval.width, tuval.height); g.drawImage(kare, (n % 9) * w, n > 8 ? h : 0, w, h, 0, 0, tuval.width, tuval.height); } else if (!kare) kare = A.kiz("kiz_kos"); requestAnimationFrame(don); };
+    const kumas = (x) => { const c = el("canvas"); c.width = c.height = 76; A.kumasCiz(c, x); return c; };
+    const ciz = () => {
+      sekme.innerHTML = ""; RAF.forEach(([, ad, L], i) => { const b = el("button", "sekme" + (i === raf ? " secili" : ""), ad); A.tikla(b, () => { raf = i; A.Ses.fx("pop"); ciz(); }); sekme.appendChild(b); });
+      const [alan, , L] = RAF[raf]; renkler.innerHTML = ""; renkler.className = "renkler" + (L.length > 9 ? " uclu" : "");
+      L.forEach((x) => { const acik = acikMi(x), b = el("div", "renk" + (acik ? "" : " kapali") + ((D()[alan] || "") === x[0] ? " secili" : ""), `<i></i><b>${x[1]}</b><small>${acik ? "" : x[5] ? "Fırtına " + x[5] + " m" : x[2] + " kristal"}</small>`); b.firstChild.appendChild(kumas(x));
+        A.tikla(b, () => { if (!acik) { A.Ses.fx("yumusak"); not.textContent = x[5] ? "Fırtına Koşusu’nda " + x[5] + " metreyi geç, bu senin." : x[1] + " için " + (x[2] - kr) + " kristal daha gerek."; return; } A.Ses.fx("ding"); D()[alan] = x[0]; A.Durum.sakla(); not.textContent = x[1] + " çok yakıştı!"; ciz(); giy(); }); renkler.appendChild(b); });
+    };
+    const sur = el("button", "dugme acik kucuk", "Şaşırt beni"); A.tikla(sur, () => { RAF.forEach(([alan, , L]) => { const u = L.filter(acikMi); D()[alan] = u[A.rast(u.length)][0]; }); A.Durum.sakla(); A.Ses.fx("zafer"); not.textContent = "İşte yeni kıyafetin!"; ciz(); giy(); });
+    ustBar(e, harita); ciz(); giy(); sag.appendChild(sekme); sag.appendChild(renkler); orta.appendChild(bebek); orta.appendChild(sag); k.appendChild(orta); k.appendChild(not); k.appendChild(sur); e.appendChild(k); requestAnimationFrame(don);
   }
   async function duello(mod) {
     const e = A.ekran(), t0 = A.simdi(); let cikti = false;

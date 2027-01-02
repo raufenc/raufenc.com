@@ -1,6 +1,6 @@
 // Gizli Ada — çekirdek: yardımcılar, ses, kayıt, durum
 window.Ada = (() => {
-  const SURUM = 12;
+  const SURUM = 13;
   const ONIZLEME = location.hash === "#onizleme";   // önizleme: her bölge açık, ilerleme saklanmaz
   const sahne = document.getElementById("sahne");
   const $ = (s, r = document) => r.querySelector(s);
@@ -171,7 +171,7 @@ window.Ada = (() => {
         for (let i = 0; i < n; i++) ist[i] = !!(a.ist[i] || (b.ist || [])[i]);
         d.gun[g] = { ist, tarih: a.tarih || b.tarih || "" };
       });
-      d.kristal = Math.max(d.kristal || 0, u.kristal || 0); d.enIyi = Math.max(d.enIyi || 0, u.enIyi || 0); ["rota", "sayi", "varil", "plan", "kim", "ada2", "ada3", "firtina"].forEach((x) => { d[x] = Math.max(d[x] || 0, u[x] || 0); }); d.esarp = d.esarp || u.esarp || ""; ["kayik", "degson"].forEach((x) => { if (!d[x] && u[x]) d[x] = u[x]; }); d.tuzak = Math.max(d.tuzak || 0, u.tuzak || 0); if (u.kara) d.kara = Object.assign({}, u.kara, d.kara); if (u.sefer) d.sefer = Object.assign({}, u.sefer, d.sefer); if (u.kel) { d.kel = d.kel || {}; Object.keys(u.kel).forEach((w) => { const a = d.kel[w] || [0, 0], b = u.kel[w]; if (b[0] + b[1] > a[0] + a[1]) d.kel[w] = b; }); }
+      d.kristal = Math.max(d.kristal || 0, u.kristal || 0); d.enIyi = Math.max(d.enIyi || 0, u.enIyi || 0); ["rota", "sayi", "varil", "plan", "kim", "ada2", "ada3", "firtina"].forEach((x) => { d[x] = Math.max(d[x] || 0, u[x] || 0); }); ["esarp", "ceket", "etek"].forEach((x) => { d[x] = d[x] || u[x] || ""; }); ["kayik", "degson"].forEach((x) => { if (!d[x] && u[x]) d[x] = u[x]; }); d.tuzak = Math.max(d.tuzak || 0, u.tuzak || 0); if (u.kara) d.kara = Object.assign({}, u.kara, d.kara); if (u.sefer) d.sefer = Object.assign({}, u.sefer, d.sefer); if (u.kel) { d.kel = d.kel || {}; Object.keys(u.kel).forEach((w) => { const a = d.kel[w] || [0, 0], b = u.kel[w]; if (b[0] + b[1] > a[0] + a[1]) d.kel[w] = b; }); }
       d.ilk = d.ilk && u.ilk ? Math.min(d.ilk, u.ilk) : (d.ilk || u.ilk || 0);
     }
     function sakla() {
@@ -206,9 +206,49 @@ window.Ada = (() => {
   if (document.body) ustBosluk(); else document.addEventListener("DOMContentLoaded", ustBosluk); addEventListener("resize", () => setTimeout(ustBosluk, 60));
   // Eşarp rengi: seçilen renge göre kızın resmini boyar (yalnız turkuaz tonlar değişir)
   const ESARP = [["", "Turkuaz", 0, "#1B7A86"], ["mercan", "Mercan", 5, "#D9482F"], ["mor", "Menekşe", 8, "#7A4FC0"], ["pembe", "Gül", 12, "#D2558F"], ["altin", "Altın", 16, "#C98A12"], ["yesil", "Zümrüt", 20, "#2B8F4E"], ["mavi", "Safir", 26, "#2C62C9"], ["gece", "Gece", 32, "#3A3F55"]];
-  const kizDepo = {};
+  // ceket ve etek: [ad, isim, gereken kristal, renk, desen, koşuda gereken metre]
+  const CEKET = [["", "Hardal", 0, "#CF8F17"], ["kiremit", "Kiremit", 6, "#B4492C"], ["zeytin", "Zeytin", 10, "#76803A"], ["gulkurusu", "Gül kurusu", 14, "#BE7482"], ["krem", "Krem", 18, "#DCCBA6"], ["orman", "Orman", 22, "#2F7150"], ["kot", "Kot", 26, "#4C73A6"], ["lila", "Lila", 34, "#9474C4"], ["komur", "Kömür", 42, "#4A4E60"]];
+  const ETEK = [["", "Lacivert", 0, "#2C3560"], ["bordo", "Bordo", 6, "#7E2438"], ["cam", "Çam", 10, "#1F6650"], ["murdum", "Mürdüm", 14, "#5E3676"], ["kahve", "Kahve", 18, "#70492F"], ["puan", "Puantiyeli", 20, "#2C3560", "puan"], ["cicek", "Çiçekli", 24, "#7E2438", "cicek"], ["kum", "Kum", 28, "#BFA274"], ["yildiz", "Yıldızlı", 34, "#2A2456", "yildiz"], ["ekose", "Ekose", 40, "#2C6252", "ekose"], ["firtina", "Fırtına", 0, "#39456E", "simsek", 1500], ["kristal", "Kristal", 50, "#177F92", "kristal"]];
+  const kizDepo = {}, onalti = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), yumus = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const kirp = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const KREM = [250, 238, 212], ALTIN = [255, 205, 84];
+  const DESEN = {   // (u, v): kızın boyuna göre konum; [örtme, renk] döner
+    puan: (u, v) => { const a = 0.042, j = Math.floor(v / a), x = ((u + (j % 2) * a / 2) % a) - a / 2, y = (v % a) - a / 2; return [1 - yumus(0.0078, 0.0098, Math.hypot(x, y)), KREM]; },
+    cicek: (u, v) => { const a = 0.062, j = Math.floor(v / a), uu = u + (j % 2) * a / 2, i = Math.floor(uu / a), h = kirp(i, j), x = uu - (i + 0.5) * a - (h - 0.5) * 0.014, y = v - (j + 0.5) * a - (kirp(j, i) - 0.5) * 0.014, r = Math.hypot(x, y); if (r < 0.0055) return [1, ALTIN]; const s = (h < 0.5 ? 0.0205 : 0.016) * (0.62 + 0.38 * Math.abs(Math.cos(2.5 * Math.atan2(y, x) + h * 6))); return [1 - yumus(s - 0.002, s, r), h < 0.5 ? [255, 190, 200] : KREM]; },
+    yildiz: (u, v) => { const a = 0.056, j = Math.floor(v / a), uu = u + (j % 2) * a / 2, i = Math.floor(uu / a), h = kirp(i, j), x = uu - (i + 0.5) * a - (h - 0.5) * 0.02, y = v - (j + 0.5) * a - (kirp(j, i) - 0.5) * 0.02, r = Math.hypot(x, y), R = h < 0.45 ? 0.0165 : 0.0095, t = Math.abs(((Math.atan2(y, x) / (Math.PI * 2) * 5 + h + 10) % 1) - 0.5) * 2, s = R * (0.42 + 0.58 * Math.pow(t, 1.5)); return [1 - yumus(s - 0.0016, s + 0.0006, r), ALTIN]; },
+    ekose: (u, v) => { const a = 0.07, x = (u % a) / a, y = (v % a) / a, ac = (x > 0.1 && x < 0.38 ? 0.34 : 0) + (y > 0.1 && y < 0.38 ? 0.34 : 0), ince = (x > 0.68 && x < 0.74) || (y > 0.68 && y < 0.74); return ince ? [0.85, ALTIN] : [ac, [196, 60, 54]]; },
+    simsek: (u, v) => { const a = 0.088, j = Math.floor(v / a), uu = u + (j % 2) * a / 2, i = Math.floor(uu / a), h = kirp(i, j), x = (uu - (i + 0.5) * a) / 0.034 - (h - 0.5) * 0.5, y = (v - (j + 0.5) * a) / 0.034 + 0.5; if (y < -0.35 || y > 1.35) return [0, KREM]; const ust = y < 0.52, mer = ust ? 0.28 - (y + 0.35) * 0.42 : 0.3 - (y - 0.42) * 0.52, en = ust ? 0.2 : 0.2 * (1.35 - y) / 0.9; return [1 - yumus(en - 0.05, en + 0.03, Math.abs(x - mer)), ALTIN]; },
+    kristal: (u, v) => { const a = 0.05, b = 0.075, p = u / a + v / b, q = u / a - v / b, fp = p - Math.floor(p), fq = q - Math.floor(q), ken = Math.min(fp, 1 - fp, fq, 1 - fq); if (ken < 0.05) return [0.8, [214, 250, 255]]; return [0.16 + 0.34 * kirp(Math.floor(p), Math.floor(q)), fp > fq ? [120, 235, 245] : [40, 90, 190]]; },
+  };
+  const bul = (L, ad) => L.find((e) => e[0] === ad) || L[0];
   function kiz(ad) {
-    const sec = (Durum.v.esarp || ""); return sec ? boya(ad, (ESARP.find((e) => e[0] === sec) || ESARP[0])[3]) : Gorsel.hazir(ad);
+    const v = Durum.v; return v.esarp || v.ceket || v.etek ? giydir(ad, bul(ESARP, v.esarp || ""), bul(CEKET, v.ceket || ""), bul(ETEK, v.etek || "")) : Gorsel.hazir(ad);
+  }
+  function giydir(ad, es, ce, et) {   // eşarbı, ceketi ve eteği ayrı ayrı boyar; gölgeler kalır
+    const im = Gorsel.hazir(ad); if (!im) return im; const a = es[0] + "/" + ce[0] + "/" + et[0]; if (kizDepo[ad] && kizDepo[ad].a === a) return kizDepo[ad].c;
+    try {
+      const c = document.createElement("canvas"), W = c.width = im.naturalWidth, H = c.height = im.naturalHeight, x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); const veri = x.getImageData(0, 0, W, H), p = veri.data;
+      const kos = ad === "kiz_kos", kw = kos ? W / 9 : W, kh = kos ? H / 2 : H, boy = ad === "kiz_on" ? H * 1.9 : kh, E = es[0] ? onalti(es[3]) : null, C = ce[0] ? onalti(ce[3]) : null, T = et[0] ? onalti(et[3]) : null, D = et[4] ? DESEN[et[4]] : null, R = [0, 0, 0];
+      for (let i = 0, n = 0; i < p.length; i += 4, n++) {
+        if (p[i + 3] < 8) continue; const r = p[i], g = p[i + 1], b = p[i + 2], mx = Math.max(r, g, b), f = mx - Math.min(r, g, b); if (f < 8) continue;
+        if (mx === r) {   // ceket: doygun hardal (ten ve çanta dışarıda kalır)
+          if (!C || g < b) continue; const ton = 60 * (g - b) / f, s = f / mx, ag = yumus(21, 26, ton) * (1 - yumus(46, 52, ton)) * yumus(0.6, 0.74, s); if (ag < 0.02) continue;
+          const l = Math.pow(mx / 200, 0.9), ek = l > 1.08 ? (l - 1.08) * 80 : 0; for (let k = 0; k < 3; k++) p[i + k] = Math.min(255, p[i + k] * (1 - ag) + (C[k] * l + ek) * ag); continue;
+        }
+        const ton = mx === g ? 60 * (2 + (b - r) / f) : 60 * (4 + (r - g) / f);
+        if (ton >= 158 && ton <= 205) { if (!E || f < 14) continue; const l = mx / 134; for (let k = 0; k < 3; k++) p[i + k] = Math.min(255, E[k] * l + (l > 1.1 ? (l - 1.1) * 60 : 0)); continue; }
+        if (!T || ton < 205 || ton > 262) continue; const ag = yumus(0.08, 0.2, f / mx); if (ag < 0.02) continue;
+        const l = Math.pow(mx / 92, 0.85); R[0] = T[0]; R[1] = T[1]; R[2] = T[2];
+        if (D) { const px = n % W, py = (n / W) | 0, k2 = (l - 1) * 0.011, d = D((px % kw) / boy + 1 + k2, (py % kh) / boy + 1 + k2 * 0.6); for (let k = 0; k < 3; k++) R[k] += (d[1][k] - R[k]) * d[0]; }
+        const ek = l > 1.15 ? (l - 1.15) * 46 : 0; for (let k = 0; k < 3; k++) p[i + k] = Math.min(255, p[i + k] * (1 - ag) + (R[k] * l + ek) * ag);
+      }
+      x.putImageData(veri, 0, 0); kizDepo[ad] = { a, c }; return c;
+    } catch (e) { return im; }
+  }
+  function kumasCiz(c, x) {   // dolaptaki kumaş parçası
+    const g = c.getContext("2d"), W = c.width, v = g.createImageData(W, W), T = onalti(x[3]), D = x[4] ? DESEN[x[4]] : null;
+    for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) { const n = (j * W + i) * 4, d = D ? D(1 + i / W * 0.13, 1 + j / W * 0.13) : null, l = 1.06 - 0.16 * j / W + 0.06 * Math.sin(i / W * 9); for (let k = 0; k < 3; k++) v.data[n + k] = Math.min(255, (d ? T[k] + (d[1][k] - T[k]) * d[0] : T[k]) * l); v.data[n + 3] = 255; }
+    g.putImageData(v, 0, 0);
   }
   function boya(ad, renk) {   // turkuaz tonları verilen renge çevirir
     const im = Gorsel.hazir(ad); if (!im) return im; const a = ad + renk; if (kizDepo[a]) return kizDepo[a];
@@ -243,5 +283,5 @@ window.Ada = (() => {
     });
   }
 
-  return { SURUM, ONIZLEME, sahne, $, el, bekle, simdi, rast, karistir, bugun, ek, tikla, Ses, Gorsel, Kayit, Durum, temizle, ekran, parla, kartGoster, ESARP, kiz, boya, kizResmi, ayar: (k, y) => Durum.ayar(k, y), oyunlar: {} };
+  return { SURUM, ONIZLEME, sahne, $, el, bekle, simdi, rast, karistir, bugun, ek, tikla, Ses, Gorsel, Kayit, Durum, temizle, ekran, parla, kartGoster, ESARP, CEKET, ETEK, kumasCiz, kiz, boya, kizResmi, ayar: (k, y) => Durum.ayar(k, y), oyunlar: {} };
 })();
