@@ -101,9 +101,9 @@ void main(){
   gl_FragColor=vec4(uSon>.5?son(c):c,1.);
 }`;
 export const kanV = /* glsl */`
-attribute vec4 aK; attribute vec3 aY; attribute float aI; varying vec2 vU; varying float vI,vS,vG; uniform float uT,uPiks,uGel,uBoy; uniform vec3 uRuz; uniform float uMX;
+attribute vec4 aK; attribute vec3 aY; attribute float aI; varying vec2 vU; varying float vI,vS,vG; uniform float uT,uPiks,uGel,uBoy; uniform vec3 uRuz,uOt; uniform float uMX;
 void main(){ vU=position.xy; vI=aI; vS=aK.w; float s=clamp((uGel*1.55-aY.y*.55),0.,1.); s=s*s*(3.-2.*s);
-  vec3 p=aK.xyz; float L=aY.x-p.y; float sal=(sin(uT*.9+p.x*.13)*.6+sin(uT*1.7+p.x*.21)*.25)*uRuz.x + exp(-pow((p.x-uRuz.y)*.22,2.))*uRuz.z*sin(uT*5.); p.x+=sal*L*.012; p.x=mix(uMX,p.x,s); p.y=mix(aY.x-.4+p.y*0.,p.y,smoothstep(.55,1.,s)); p.y+=(1.-s)*0.; vG=smoothstep(.0,.08,s);
+  vec3 p=aK.xyz; float L=aY.x-p.y; float sal=(sin(uT*.9+p.x*.13)*.6+sin(uT*1.7+p.x*.21)*.25)*uRuz.x + exp(-pow((p.x-uRuz.y)*.22,2.))*uRuz.z*sin(uT*5.); p.x+=sal*L*.012; p.x=mix(uMX,p.x,s); p.y=mix(aY.x-.4+p.y*0.,p.y,smoothstep(.55,1.,s)); p+=uOt; vG=smoothstep(.0,.08,s);
   vec4 v=viewMatrix*vec4(p,1.); float piks=uPiks*-v.z; float b=max(uBoy*(.55+.45*min(aI,1.15)), piks*7.); v.xy+=position.xy*b; gl_Position=projectionMatrix*v; }`;
 export const kanF = /* glsl */`
 varying vec2 vU; varying float vI,vS,vG; uniform float uT,uSon,uPiks; 

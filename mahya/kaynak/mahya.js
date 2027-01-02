@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { camiGeo, pencereGeo, sehir, kayikGeo, yamac, MX, MZ, SEREFE } from './cami.js';
 import * as B from './boya.js';
-import { diz } from './harfler.js';
+import { diz, HARF } from './harfler.js';
 import { SOZLER, gunun } from './sozler.js';
 import { yaz, oku, temizle } from './hediye.js';
 import { ses } from './ses.js';
@@ -11,6 +11,7 @@ const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let R; try { R = new T.WebGLRenderer({ canvas: tuval, antialias: true, powerPreference: 'high-performance' }); } catch (e) { document.body.classList.add('yok'); throw e; }
 R.outputColorSpace = T.LinearSRGBColorSpace; R.autoClear = false;
 const CAM = new T.Vector3(0, 6.2, 150), cam = new T.PerspectiveCamera(), yan = new T.PerspectiveCamera();
+const yum = (a, b, h, dt) => a + (b - a) * (1 - Math.exp(-h * dt));
 const ust = new T.Scene(), ark = new T.Scene(), suS = new T.Scene(), isk = new T.Scene();
 const U = { uT: { value: 0 }, uGece: { value: 0 }, uYan: { value: 0 }, uCam: { value: new T.Vector3() }, uAy: { value: new T.Vector2() }, uSon: { value: 1 }, uKad: { value: new T.Vector4() }, uKadY: { value: new T.Vector4() }, uPx: { value: .001 }, uPiks: { value: .001 },
   uFener: { value: [0, 1, 2].map(() => new T.Vector3(0, -99, 0)) }, uHalka: { value: Array.from({ length: 6 }, () => new T.Vector4(0, 0, -99, 0)) } };
@@ -26,7 +27,7 @@ pen(1, 0, 0, 0);
 for (const [k, x, y, z] of [[.66, -148, 27, -190], [.56, 176, 29, -205]]) { const m = new T.Mesh(camiGeo, yapi); m.scale.setScalar(k); m.position.set(x, y, z); ust.add(m); pen(k, x, y, z); }
 const sh = sehir(); ust.add(new T.Mesh(sh.geo, yapi)); { const m = new T.Mesh(pencereGeo(sh.ev), mat(B.penV, B.penF, { uKay: { value: new T.Vector3() }, uOlcek: { value: 1 } })); m.frustumCulled = false; ust.add(m); }
 // kayıklar
-const kg = kayikGeo(), KAYIK = [[-17, 70, .55, 1], [34, 44, -.42, -1], [-62, 52, .3, 1]].map(([x, z, v, y]) => { const m = new T.Mesh(kg, yapi); m.position.set(x, 0, z); m.scale.x = y; ust.add(m); return { m, v, z, x, y }; });
+const kg = kayikGeo(), KAYIK = [[-17, 50, .55, 1], [34, 40, -.42, -1], [-62, 44, .3, 1]].map(([x, z, v, y]) => { const m = new T.Mesh(kg, yapi); m.position.set(x, 0, z); m.scale.x = y; ust.add(m); return { m, v, z, x, y }; });
 // su
 const hedef = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, generateMipmaps: false });
 const su = new T.Mesh(new T.PlaneGeometry(700, 126, 20, 40).rotateX(-Math.PI / 2).translate(0, 0, 85), mat(B.suV, B.suF, { tYan: { value: hedef.texture } })); suS.add(su);
@@ -35,12 +36,29 @@ const su = new T.Mesh(new T.PlaneGeometry(700, 126, 20, 40).rotateX(-Math.PI / 2
 const kare = new T.PlaneGeometry(2, 2), EN = 420;
 const ka = { aK: new T.InstancedBufferAttribute(new Float32Array(EN * 4), 4), aY: new T.InstancedBufferAttribute(new Float32Array(EN * 3), 3), aI: new T.InstancedBufferAttribute(new Float32Array(EN), 1) };
 const kgeo = new T.InstancedBufferGeometry(); kgeo.index = kare.index; kgeo.setAttribute('position', kare.attributes.position); for (const k in ka) { ka[k].setUsage(T.DynamicDrawUsage); kgeo.setAttribute(k, ka[k]); }
-const KU = { uGel: { value: 0 }, uBoy: { value: 2.3 }, uRuz: { value: new T.Vector3(1, 0, 0) }, uMX: { value: MX - 1.6 } };
+const KU = { uGel: { value: 0 }, uBoy: { value: 2.3 }, uRuz: { value: new T.Vector3(1, 0, 0) }, uMX: { value: MX - 1.6 }, uOt: { value: new T.Vector3() } };
 const kan = new T.Mesh(kgeo, mat(B.kanV, B.kanF, KU, { blending: T.AdditiveBlending, depthWrite: false, transparent: true })); kan.frustumCulled = false; isk.add(kan);
 // ipler
-const ipM = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...U, ...KU }, vertexShader: `attribute vec2 aQ; varying float vA; uniform float uT,uGel,uMX; uniform vec3 uRuz; void main(){ vec3 p=position; float L=aQ.x; float sal=(sin(uT*.9+p.x*.13)*.6+sin(uT*1.7+p.x*.21)*.25)*uRuz.x+exp(-pow((p.x-uRuz.y)*.22,2.))*uRuz.z*sin(uT*5.); p.x+=sal*L*.012; float s=smoothstep(.55,1.,clamp(uGel*1.55-aQ.y*.55,0.,1.)); p.y+=L*(1.-s); vA=L<0.?1.:(L>0.?.35:.6)*s; if(aQ.y<0.) vA=1.; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
+const ipM = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...U, ...KU }, vertexShader: `attribute vec2 aQ; varying float vA; uniform float uT,uGel,uMX; uniform vec3 uRuz,uOt; void main(){ vec3 p=position+uOt; float L=aQ.x; float sal=(sin(uT*.9+p.x*.13)*.6+sin(uT*1.7+p.x*.21)*.25)*uRuz.x+exp(-pow((p.x-uRuz.y)*.22,2.))*uRuz.z*sin(uT*5.); p.x+=sal*L*.012; float s=smoothstep(.55,1.,clamp(uGel*1.55-aQ.y*.55,0.,1.)); p.y+=L*(1.-s); vA=L<0.?1.:(L>0.?.35:.6)*s; if(aQ.y<0.) vA=1.; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
   fragmentShader: `varying float vA; uniform float uYan; void main(){ gl_FragColor=vec4(mix(vec3(.30,.33,.42),vec3(.62,.42,.25),uYan),vA*.55); }` });
 const ip = new T.LineSegments(new T.BufferGeometry(), ipM); ip.frustumCulled = false; isk.add(ip);
+// gönderenin adı: iki kayık arasında, suyun üstünde kandillerle
+const AN = 360, ADZ = 82, ag = new T.InstancedBufferGeometry(), aa = { aK: new T.InstancedBufferAttribute(new Float32Array(AN * 4), 4), aY: new T.InstancedBufferAttribute(new Float32Array(AN * 3), 3), aI: new T.InstancedBufferAttribute(new Float32Array(AN), 1) };
+ag.index = kare.index; ag.setAttribute('position', kare.attributes.position); for (const k in aa) ag.setAttribute(k, aa[k]); ag.instanceCount = 0;
+const AU = { uGel: { value: 1 }, uBoy: { value: 1.05 }, uRuz: { value: new T.Vector3(1, 0, 0) }, uMX: { value: 0 }, uOt: { value: new T.Vector3(60, 0, 0) } };
+const adK = new T.Mesh(ag, mat(B.kanV, B.kanF, AU, { blending: T.AdditiveBlending, depthWrite: false, transparent: true })); adK.frustumCulled = false; isk.add(adK);
+const adIp = new T.LineSegments(new T.BufferGeometry(), new T.ShaderMaterial({ ...{ transparent: true, depthWrite: false }, uniforms: { ...U, ...AU }, vertexShader: ipM.vertexShader, fragmentShader: ipM.fragmentShader })); adIp.frustumCulled = false; isk.add(adIp);
+const direk = new T.CylinderGeometry(.07, .1, 5.6, 7).toNonIndexed(); { const n = direk.attributes.position.count; direk.deleteAttribute('uv'); direk.setAttribute('aM', new T.BufferAttribute(new Float32Array(n * 3).map((_, i) => [3, -99, .8][i % 3]), 3)); direk.setAttribute('aL', new T.BufferAttribute(new Float32Array(n * 2).fill(1), 2)); }
+const ciftK = [-1, 1].map(y => { const g = new T.Group(), k = new T.Mesh(kg, yapi), d = new T.Mesh(direk, yapi); k.scale.set(.62 * y, .62, .62); k.position.x = y * 1.5; d.position.y = 3; g.add(k, d); ust.add(g); return g; });
+let ad = '', AK = [], adW = 6, adX = 60, adHedef = 60;
+function adYaz(yeniAd) { const t = temizle(yeniAd).toLocaleUpperCase('tr').replace(/[^ ]/g, h => HARF[h] ? h : h.normalize('NFD')[0]).replace(/./g, h => h === ' ' || HARF[h] ? h : '').trim(); if (t === ad) return; const esk = ad; ad = t; if (!t) { adHedef = 60; return; }
+  let ort = 0; while (ort < esk.length && esk[ort] === t[ort]) ort++; const q = diz([t], 19, 3.4, 1); AK = q.nokta.slice(0, AN).map((p, j) => ({ x: p.x, y: p.y + 3.15, harf: p.harf, i: p.harf < ort ? 1 : 0, t: simdi + (p.harf - ort) * .09 + (j % 9) * .018 + (esk ? 0 : 1.1) })); adW = Math.max(5, Math.max(...AK.map(k => Math.abs(k.x))) * 2 + 2.2); adHedef = 0;
+  const ipY = x => 5.35 - .45 * (1 - (x / (adW / 2)) ** 2), P = [], Q = []; for (let n = 0; n < 24; n++) for (const e of [n, n + 1]) { const x = (e / 24 - .5) * adW; P.push(x, ipY(x), ADZ); Q.push(0, -1); }
+  AK.forEach((k, n) => { aa.aK.setXYZW(n, k.x, k.y, ADZ, (n * .618) % 1); aa.aY.setXYZ(n, ipY(k.x), 0, 0); }); const gor = new Set(); AK.slice().sort((a, b) => a.y - b.y).forEach(k => { const s = Math.round(k.x / .3); if (gor.has(s)) return; gor.add(s); P.push(k.x, ipY(k.x), ADZ, k.x, k.y, ADZ); Q.push(0, 0, ipY(k.x) - k.y, 0); });
+  adIp.geometry.dispose(); adIp.geometry = new T.BufferGeometry(); adIp.geometry.setAttribute('position', new T.Float32BufferAttribute(P, 3)); adIp.geometry.setAttribute('aQ', new T.Float32BufferAttribute(Q, 2)); aa.aK.needsUpdate = aa.aY.needsUpdate = true; ag.instanceCount = AK.length; }
+function adAdim(dt) { adX = yum(adX, adHedef, adHedef ? 1.1 : 1.7, dt); if (adHedef && adX > 50 && !ad) ag.instanceCount = 0; adGen = yum(adGen, adW, 4, dt); const sal = Math.sin(simdi * .8) * .09; AU.uOt.value.set(adX, sal, 0); AK.forEach((k, n) => { const a = simdi - k.t; if (k.i < 1 || a < 2) k.i = a < 0 ? 0 : a < .12 ? a / .12 * 1.6 : 1 + .6 * Math.exp(-(a - .12) * 4); aa.aI.setX(n, k.i); }); aa.aI.needsUpdate = true;
+  ciftK.forEach((g, i) => { const y = i ? 1 : -1; g.visible = adX < 50; g.position.set(adX + y * adGen / 2, sal, ADZ); g.rotation.z = Math.sin(simdi * .7 + i * 2) * .018; }); }
+let adGen = 6;
 // serbest ışıklar (fener, parmaktaki ateş, kıvılcım)
 const SN = 90, sg = new T.InstancedBufferGeometry(); sg.index = kare.index; sg.setAttribute('position', kare.attributes.position); const sA = new T.InstancedBufferAttribute(new Float32Array(SN * 4), 4), sB = new T.InstancedBufferAttribute(new Float32Array(SN * 2), 2); sg.setAttribute('aA', sA); sg.setAttribute('aB', sB);
 const ser = new T.Mesh(sg, mat(`attribute vec4 aA; attribute vec2 aB; varying vec2 vU,vB; uniform float uPiks; void main(){ vU=position.xy; vB=aB; vec4 v=viewMatrix*vec4(aA.xyz,1.); v.xy+=position.xy*max(aA.w,aB.y>1.5?uPiks*-v.z*2.5:0.); gl_Position=projectionMatrix*v; }`,
@@ -48,7 +66,7 @@ const ser = new T.Mesh(sg, mat(`attribute vec4 aA; attribute vec2 aB; varying ve
 
 // ---- söz asmak ----
 const halat = x => SEREFE + .9 - 2.6 * (1 - (x / MX) ** 2); // iki şerefe arasındaki ip
-let K = [], soz = 0, yanan = 0, durum = 'bekle', uYanH = 0;
+let masa = false, K = [], soz = 0, yanan = 0, durum = 'bekle', uYanH = 0;
 function as(i) {
   soz = i; const r = diz(SOZLER[i].satir, 47.5, 20.5), alt = 50;
   K = r.nokta.map((p, j) => ({ x: p.x, y: p.y + alt, s: (Math.sin(j * 78.233) * 43758.5453 % 1 + 1) % 1, y0: 0, i: 0, h: 0, t: 0, j }));
@@ -68,41 +86,43 @@ function hepsi(hiz = .011) { if (durum !== 'hazir') return; const s = K.filter(k
 function kontrol(bek = 0) { if (durum !== 'hazir') return; if (yanan < K.length && yanan >= K.length * .93) { K.filter(k => !k.h).forEach((k, i) => yak(k, .15 + i * .05)); bek = .6; } if (yanan === K.length) { durum = 'tamam'; setTimeout(bitti, bek * 1000 + 900); } }
 
 // ---- ekran yazıları ----
-const dok = matchMedia('(pointer: coarse)').matches, yol = dok ? 'Parmağını gezdir, kandilleri yak.' : 'Fareyi üstünde gezdir, kandilleri yak.';
-const say_ = (a, b) => window.sayac?.olay(a, b), ADRES = 'https://raufenc.com/mahya/';
-let hediye = null, prova = false, secili = 0;
-const ipucu = a => { $('ipucu').classList.toggle('gizli', !a); if (a) $('ipucu').classList.remove('az'); };
-function karsila() { const h = hediye; $('hitap').textContent = h?.kime ? h.kime + ',' : ''; $('hitap').hidden = !h?.kime; $('davet').textContent = h ? (h.kimden ? h.kimden + (h.siz ? ' size' : ' sana') + ' bir mahya astı.' : 'Sana bir mahya asıldı.') : 'İki minarenin arasında bir söz asılı.'; $('nasil').textContent = h ? 'Ne yazdığını görmek için kandilleri yak.' : yol; ipucu(true); }
-function bitti() { ipucu(false); const s = SOZLER[soz]; $('soz').textContent = s.ad; $('not').textContent = s.not; $('imza').textContent = hediye?.kimden || ''; $('imza').hidden = !hediye?.kimden; $('birine').textContent = prova ? 'Göndermeye dön' : hediye ? 'Sen de birine as' : 'Sevdiğine mahya as'; $('haber').hidden = !hediye || prova || DENEME; $('haber').href = 'https://wa.me/?text=' + encodeURIComponent(`Astığın mahyanın kandillerini yaktım: “${s.ad}” 🌙`); $('son').classList.remove('gizli'); say_(hediye && !prova ? 'hediye-acildi' : 'yakildi', s.id); }
-function yeni(i, h = null) { hediye = h; $('son').classList.add('gizli'); kapat(); gelB = simdi; gelY = -1; durum = 'gidiyor'; K.forEach(k => { k.h = 0; }); setTimeout(() => { as(i); karsila(); }, sakin ? 200 : 1900); }
-$('bilgi').onclick = () => ac('nedir'); $('hepsi').onclick = () => hepsi();
-// gönderme kâğıdı
-$('liste').replaceChildren(...SOZLER.map((s, i) => { const l = document.createElement('label'), r = document.createElement('input'), t = document.createElement('span'); r.type = 'radio'; r.name = 'soz'; r.id = 'soz-' + s.id; r.value = i; r.onchange = () => { secili = i; guncel(); }; t.textContent = s.ad; l.append(r, t); return l; }));
-const kime = $('kime'), kimden = $('kimden'); try { kimden.value = localStorage.getItem('mahya-ad') || ''; } catch (e) {}
-function ileti() { const k = temizle(kime.value); return { bag: ADRES + '#' + yaz(SOZLER[secili].id, kime.value, kimden.value), yazi: (k ? k + ', sana' : 'Sana') + ' bir mahya astım. Ne yazdığını görmek için kandilleri yak:' }; }
-function guncel() { const m = ileti(); $('onizle').textContent = m.yazi; $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(m.yazi + '\n' + m.bag); }
-kime.oninput = kimden.oninput = guncel;
-const gitti = y => { try { localStorage.setItem('mahya-ad', temizle(kimden.value)); } catch (e) {} say_('asildi', SOZLER[secili].id); say_('yol', y); };
-$('birine').onclick = () => { if (!prova) { secili = hediye || soz ? soz : 2; kime.value = ''; } prova = false; $('soz-' + SOZLER[secili].id).checked = true; guncel(); ac('gonder'); };
-$('wa').onclick = () => gitti('whatsapp'); $('kopya').onclick = async () => { const m = ileti(); try { await navigator.clipboard.writeText(m.yazi + '\n' + m.bag); $('kopya').textContent = 'Kopyalandı'; setTimeout(() => { $('kopya').textContent = 'Kopyala'; }, 2200); gitti('kopya'); } catch (e) { $('kopya').textContent = 'Kopyalanamadı'; } };
-if (navigator.share && !DENEME) { $('baska').hidden = false; $('baska').onclick = async () => { const m = ileti(); try { await navigator.share({ text: m.yazi, url: m.bag }); gitti('paylas'); } catch (e) {} }; }
-if (DENEME) { $('yollar').hidden = true; $('prova').className = 'asil'; $('deneme').hidden = false; }
-$('prova').onclick = () => { prova = true; yeni(secili, { kime: temizle(kime.value), kimden: temizle(kimden.value) }); };
-$('gform').onsubmit = e => e.preventDefault();
-function ac(id) { $(id).showModal(); $(id).scrollTop = 0; } function kapat() { document.querySelectorAll('dialog[open]').forEach(d => d.close()); }
+// İki hâl var. Masa: söz seç, adını yaz, gönder. Alan: gelen mahyayı parmağıyla yakan kişi.
+const dok = matchMedia('(pointer: coarse)').matches, say_ = (a, b) => window.sayac?.olay(a, b), ADRES = 'https://raufenc.com/mahya/';
+let hediye = null, gelen = null, prova = false, uyardi = false, zaman = 0; const kimden = $('kimden');
+const goster = (id, a) => { $(id).classList.toggle('gizli', !a); if (a) olc(); }, ipucu = a => { goster('ipucu', a); if (a) $('ipucu').classList.remove('az'); };
+function karsila() { const h = hediye; $('hitap').textContent = h.kime ? h.kime + ',' : ''; $('hitap').hidden = !h.kime; $('davet').textContent = h.kimden ? h.kimden + ' sana bir mahya astı.' : 'Sana bir mahya asıldı.'; ipucu(true); }
+function masaAc() { clearTimeout(zaman); ipucu(false); goster('son', false); masa = true; prova = false; hediye = null; $('bas').textContent = gelen ? 'Şimdi sen birine mahya as' : 'Sevdiğine bir mahya as'; $('haber').hidden = !gelen; $('prova').hidden = !!gelen; $('soz-' + SOZLER[soz].id).checked = true; kaydir(); adYaz(kimden.value); guncel(); goster('masa', true); }
+function bitti() { if (masa) return; ipucu(false); const s = SOZLER[soz]; $('soz').textContent = s.ad; $('not').textContent = s.not; $('sira').textContent = prova ? 'Göndermeye dön' : 'Sen de birine as'; adYaz(hediye?.kimden || ''); goster('son', true); if (!prova) { gelen = { ...hediye, ad: s.ad }; say_('hediye-acildi', s.id); } zaman = setTimeout(masaAc, 9000); }
+function degis(i) { gelB = simdi; gelY = -1; durum = 'gidiyor'; K.forEach(k => { k.h = 0; }); clearTimeout(degis.z); degis.z = setTimeout(() => as(i), sakin ? 150 : masa ? 480 : 1900); }
+$('sira').onclick = masaAc; $('bilgi').onclick = () => $('nedir').showModal(); $('hepsi').onclick = () => hepsi();
+const GUN = gunun(), sirali = SOZLER.map((s, i) => [s, i]).sort((a, b) => (b[0].id === GUN) - (a[0].id === GUN));
+$('sozs').replaceChildren(...sirali.map(([s, i]) => { const l = document.createElement('label'), g = document.createElement('input'), t = document.createElement('span'); g.type = 'radio'; g.name = 'soz'; g.id = 'soz-' + s.id; g.onchange = () => { soz = i; ses.ac(); degis(i); guncel(); kaydir(); }; t.textContent = s.ad; l.append(g, t); return l; }));
+const kaydir = () => { const c = $('sozs'), l = c.querySelector('input:checked')?.parentNode; if (l) c.scrollTo({ left: l.offsetLeft - (c.clientWidth - l.offsetWidth) / 2, behavior: sakin ? 'auto' : 'smooth' }); };
+try { kimden.value = localStorage.getItem('mahya-ad') || ''; } catch (e) {}
+const ileti = () => ({ yazi: 'Sana bir mahya astım. Ne yazdığını görmek için kandilleri yak:', bag: ADRES + '#' + yaz(SOZLER[soz].id, '', kimden.value) });
+function guncel() { const m = ileti(); $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(m.yazi + '\n' + m.bag); if (gelen) $('haber').href = 'https://wa.me/?text=' + encodeURIComponent(`Astığın mahyanın kandillerini yaktım: “${gelen.ad}” 🌙`); }
+kimden.oninput = () => { adYaz(kimden.value); guncel(); try { localStorage.setItem('mahya-ad', temizle(kimden.value)); } catch (e) {} if (temizle(kimden.value)) $('bas').textContent = 'Güzel. Şimdi gönder.'; };
+$('gform').onsubmit = e => { e.preventDefault(); kimden.blur(); };
+const adsiz = e => { if (temizle(kimden.value) || uyardi) return false; uyardi = true; e.preventDefault(); $('bas').textContent = 'Adını yaz ki kimden geldiğini bilsin.'; kimden.focus(); return true; };
+const gitti = y => { say_('asildi', SOZLER[soz].id); say_('yol', y); };
+$('wa').onclick = e => { if (!adsiz(e)) gitti('whatsapp'); };
+$('baska').textContent = navigator.share ? 'Başka yoldan' : 'Bağlantıyı kopyala';
+$('baska').onclick = async e => { if (adsiz(e)) return; const m = ileti(), b = $('baska'); try { if (navigator.share) await navigator.share({ text: m.yazi, url: m.bag }); else { await navigator.clipboard.writeText(m.yazi + '\n' + m.bag); b.textContent = 'Kopyalandı'; setTimeout(() => { b.textContent = 'Bağlantıyı kopyala'; }, 2200); } gitti('baska'); } catch (x) {} };
+$('prova').onclick = () => { prova = true; masa = false; goster('masa', false); hediye = { kimden: temizle(kimden.value) }; adYaz(''); degis(soz); setTimeout(karsila, 1900); };
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('.kapat')) d.close(); }));
 $('sesd').onclick = () => { const a = ses.cevir(); $('sesd').setAttribute('aria-pressed', a); $('sesd').textContent = a ? 'Ses açık' : 'Ses kapalı'; };
 
 // ---- kadraj: dik çizgiler dik kalsın diye kamera yatay bakar, çerçeve kaydırılır ----
 let W = 1, H = 1, kad = [0, 0, 0, 0], dpr = Math.min(devicePixelRatio || 1, 2), gx = 0;
 function frus(c, l, r, b, t) { const n = 2, f = 900; c.projectionMatrix.makePerspective(l * n, r * n, t * n, b * n, n, f); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }
-function boyut(w = innerWidth, h = innerHeight, d = dpr) {
-  W = w; H = h; R.setPixelRatio(d); R.setSize(w, h, false); const a = w / h, top = Math.max(.735, .455 / a), t = .565 + (top - .735) * .32, yy = top * a / 2; kad = [-yy, yy, t - top, t];
-  U.uKad.value.set(...kad); const ky = [-yy * 1.05, yy * 1.05, -.004, Math.max(-(t - top) * 1.12 + .03, .2)]; U.uKadY.value.set(...ky);
-  a < 1.25 ? U.uAy.value.set(-.055, Math.min(t - .085, .56)) : U.uAy.value.set(-Math.min(yy * .74, .42), t - .11); U.uPiks.value = U.uPx.value = top / h / Math.min(d, 2) * 1.0;
-  hedef.setSize(Math.round(w * d * .6), Math.round(h * d * .6 * Math.min(1, (ky[3]) / top * 1.5)));
-}
-addEventListener('resize', () => boyut());
+// altF: alttaki yazı bölümünün ekrandaki payı; kayıklar hep onun üstünde kalır.
+let altF = .2, altH = .2, kadF = .2;
+function olc() { const e = [...document.querySelectorAll('.alt:not(.gizli)')].reduce((m, x) => Math.max(m, x.id === 'masa' ? x.offsetHeight - 6 : x.offsetHeight * .8), 0); altH = Math.min(.46, Math.max(.16, e / innerHeight)); }
+function kadraj(f = altF) { kadF = f; const a = W / H, top = Math.max(.455 / a, .665 / (1 - f)), t = Math.min(.74, top * (1 - f) - .1), yy = top * a / 2; kad = [-yy, yy, t - top, t];
+  U.uKad.value.set(...kad); U.uKadY.value.set(-yy * 1.05, yy * 1.05, -.004, Math.max(-(t - top) * 1.12 + .03, .2));
+  a < 1.25 ? U.uAy.value.set(-.055, Math.min(t - .085, .56)) : U.uAy.value.set(-Math.min(yy * .74, .42), t - .11); U.uPiks.value = U.uPx.value = top / H / Math.min(R.getPixelRatio(), 2); return top; }
+function boyut(w = innerWidth, h = innerHeight, d = dpr, f) { W = w; H = h; R.setPixelRatio(d); R.setSize(w, h, false); if (f == null) olc(); const top = kadraj(f); hedef.setSize(Math.round(w * d * .6), Math.round(h * d * .6 * Math.min(1, U.uKadY.value.w / top * 1.5))); }
+addEventListener('resize', () => { if (document.activeElement === kimden && innerWidth === W) return; boyut(); }); kimden.addEventListener('blur', () => setTimeout(() => boyut(), 300));
 
 // ---- dokunma ----
 const el = { x: 0, y: -99, hx: 0, hy: 0, var: 0, son: -9 };
@@ -117,9 +137,10 @@ for (const o of ['pointerup', 'pointercancel', 'pointerleave']) tuval.addEventLi
 addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === document.body) { e.preventDefault(); hepsi(); } });
 
 // ---- döngü ----
-const yum = (a, b, h, dt) => a + (b - a) * (1 - Math.exp(-h * dt)); let gozX = 0;
+let gozX = 0;
 function adim(dt) {
-  simdi += dt; U.uT.value = simdi; const g = Math.min(1, (simdi - gelB) / (sakin ? .1 : gelY > 0 ? 3.4 : 1.8)); KU.uGel.value = gelY > 0 ? g : 1 - g; if (durum === 'geliyor' && g >= 1) durum = 'hazir';
+  simdi += dt; adAdim(dt); U.uT.value = simdi; const g = Math.min(1, (simdi - gelB) / (sakin ? .1 : masa ? (gelY > 0 ? 1.35 : .5) : gelY > 0 ? 3.4 : 1.8)); KU.uGel.value = gelY > 0 ? g : 1 - g; if (durum === 'geliyor' && g >= 1) { durum = 'hazir'; if (masa) hepsi(.0045); }
+  altF = yum(altF, altH, 3, dt);
   let top = 0; for (const k of K) { const a = simdi - k.t; let v = k.i; if (k.h) { if (a > 0) v = a < .12 ? a / .12 * 1.9 : 1 + .9 * Math.exp(-(a - .12) * 4.2); } else v = yum(v, 0, 5, dt); k.i = v; top += Math.min(v, 1); ka.aI.setX(k.j, v); } ka.aI.needsUpdate = true;
   const o = K.length ? top / K.length : 0; U.uYan.value = yum(U.uYan.value, o, 2.2, dt); U.uGece.value = yum(U.uGece.value, .18 + .82 * Math.min(1, o * 1.1), .9, dt);
   KU.uRuz.value.z = yum(KU.uRuz.value.z, 0, 1.6, dt);
@@ -130,6 +151,7 @@ function adim(dt) {
   for (let i = kiv.length - 1; i >= 0; i--) { const k = kiv[i]; k.o -= dt / k.d; if (k.o <= 0) { kiv.splice(i, 1); continue; } k.vx += Math.sin(simdi * 5 + i) * dt * 2; k.x += k.vx * dt; k.y += k.vy * dt; koy(k.x, k.y, MZ + .6, .13 * k.o + .03, k.o * k.o, 2); } sg.instanceCount = n; sA.needsUpdate = sB.needsUpdate = true;
 }
 function ciz() {
+  if (W === innerWidth && Math.abs(kadF - altF) > .0008) kadraj();
   cam.updateMatrixWorld(); frus(cam, ...kad); U.uCam.value.copy(cam.position);
   const ky = U.uKadY.value; yan.position.set(cam.position.x, -cam.position.y, cam.position.z); yan.updateMatrixWorld(); frus(yan, ky.x, ky.y, ky.z, ky.w);
   U.uSon.value = 0; gokK.value.copy(ky); R.setRenderTarget(hedef); R.clear(); R.render(ark, yan); R.render(ust, yan); R.render(isk, yan);
@@ -140,14 +162,14 @@ let son = 0, say = 0, sure = 0; function don(t) { const dt = Math.min(.05, (t - 
 
 // ---- resim (WhatsApp durumu ve hikâye boyu) ----
 export function resim(gw = 1080, gh = 1920, yazili = true) {
-  const w = W, h = H, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = gw; c.height = gh; boyut(gw, gh, 1); ciz(); x.drawImage(tuval, 0, 0); boyut(w, h); ciz();
-  if (yazili) { x.textAlign = 'center'; x.shadowColor = '#06101f'; x.shadowBlur = 22; x.fillStyle = '#f6e7cc'; x.font = '50px Marcellus, serif'; x.fillText(SOZLER[soz].not, gw / 2, gh - 300, gw - 120); if (hediye?.kimden) { x.font = '40px Marcellus, serif'; x.fillText(hediye.kimden, gw / 2, gh - 236); } x.font = '30px "Alegreya Sans", sans-serif'; x.globalAlpha = .72; x.fillText('raufenc.com/mahya', gw / 2, gh - 130); }
+  const w = W, h = H, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = gw; c.height = gh; boyut(gw, gh, 1, .2); ciz(); x.drawImage(tuval, 0, 0); boyut(w, h); ciz();
+  if (yazili) { x.textAlign = 'center'; x.shadowColor = '#06101f'; x.shadowBlur = 22; x.fillStyle = '#f6e7cc'; x.font = '50px Marcellus, serif'; x.fillText(SOZLER[soz].not, gw / 2, gh - 250, gw - 120); x.font = '30px "Alegreya Sans", sans-serif'; x.globalAlpha = .72; x.fillText('raufenc.com/mahya', gw / 2, gh - 130); }
   return new Promise(r => c.toBlob(r, 'image/jpeg', .92));
 }
 (async () => { const d = DENEME && window.claude?.use ? await window.claude.use('downloads').catch(() => null) : null, b = $('resim'), ad = 'mahya.jpg';
   if (DENEME && !d) return; b.hidden = false; b.onclick = async () => { const bl = await resim(); say_('resim', SOZLER[soz].id); try { if (d) return await d.save({ filename: ad, data: bl }); const f = new File([bl], ad, { type: bl.type }); if (dok && navigator.canShare?.({ files: [f] })) return await navigator.share({ files: [f] }); const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = ad; a.click(); } catch (e) {} }; })();
 
-boyut(); U.uGece.value = .18; { const h = oku(window.HEDIYE ?? location.hash) || (DENEME ? { id: 'kandil', kime: 'Rauf Bey', kimden: 'Claude', siz: 1 } : null), i = SOZLER.findIndex(s => s.id === (h?.id || gunun())); if (h && i >= 0) hediye = h; as(Math.max(0, i)); karsila(); }
-addEventListener('hashchange', () => { const h = oku(location.hash), i = h ? SOZLER.findIndex(s => s.id === h.id) : -1; if (i >= 0) { prova = false; yeni(i, h); } });
-window.mahya = { adim, ciz, hepsi, dokun, yeni, boyut, K: () => K, resim, yaz, durum: () => durum };
+boyut(); altF = altH; U.uGece.value = .18; { const h = oku(window.HEDIYE ?? location.hash), i = SOZLER.findIndex(s => s.id === (h?.id || GUN)); if (h && i >= 0) hediye = h; else masa = true; as(Math.max(0, i)); hediye ? karsila() : masaAc(); }
+addEventListener('hashchange', () => { const h = oku(location.hash), i = h ? SOZLER.findIndex(s => s.id === h.id) : -1; if (i < 0) return; hediye = h; prova = masa = false; clearTimeout(zaman); goster('masa', false); goster('son', false); adYaz(''); degis(i); setTimeout(karsila, 1900); });
+window.mahya = { adim, ciz, hepsi, dokun, degis, boyut, adYaz, K: () => K, resim, yaz, durum: () => durum };
 if (!window.DUR) requestAnimationFrame(t => { son = t; don(t); });
