@@ -36,6 +36,8 @@
     });
   }
 
+  Object.assign(A.ic, { balon, konustur, sayiSor });
+
   // ---------- Çuvallar: 24 çuvalın 1/3'ü, 1/4'ü arabalara ----------
   A.oyunlar.cuval = async (kap, prm, ctx) => {
     const g = govde(kap); g.classList.add("vakali"); const olaylar = [], N = prm.toplam, gitti = Array(N).fill(false);

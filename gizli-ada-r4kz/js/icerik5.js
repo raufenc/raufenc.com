@@ -19,6 +19,7 @@
   // ---- Birinci hafta: sıfırdan. Günde 3–5 kelime, 1–2 kalıp. Cümleler 1–4 kelime; Türkçesi altında.
   const GOR = (w) => E(`I see ${ad(w)}.`), mer = (yeni, tekrar, tur, ekstra) => { const c = {}; yeni.concat(tekrar, ekstra || []).forEach((w) => { E(w); c[w] = GOR(w); }); return { yeni, tekrar, tur, ekstra: ekstra || [], cumle: c }; };   // ekstra: yalnız önceki günleri kolay geçtiyse açılır
   const k1 = (n, tr, sec) => ({ n: E(n), tr, sec: sec.map(([t, ttr, ok, tepki, ttr2]) => [E(t), ok, tepki ? E(tepki) : "", ttr, ttr2 || ""]) });
+  A.NY = { E, k1, mer };   // ikinci hafta da aynı kalıpları kullanır
   const G1 = [
     g(201, "Hello!", "İlk dört kelimen cebinde: boat, star, cat, radio. Yarın Nora senden bir şey isteyecek!", [
       { oyun: "enkonus", ad: "İskelede Biri Var", yazi: "Fırtınada bir tekne yanaşmış. Denizci Türkçe bilmiyor. Martı Kaptan sana fısıldayacak.", prm: { destek: 2, satir: [

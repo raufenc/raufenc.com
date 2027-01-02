@@ -1,6 +1,6 @@
 // Gizli Ada — çekirdek: yardımcılar, ses, kayıt, durum
 window.Ada = (() => {
-  const SURUM = 13;
+  const SURUM = 14;
   const ONIZLEME = location.hash === "#onizleme";   // önizleme: her bölge açık, ilerleme saklanmaz
   const sahne = document.getElementById("sahne");
   const $ = (s, r = document) => r.querySelector(s);
@@ -35,12 +35,12 @@ window.Ada = (() => {
     async function cal(ad) {
       ac(); const b = await yukle(ad);
       if (!b || !ctx) return false;
-      return new Promise((ok) => {
-        try { const s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.onended = () => { if (calan === s) calan = null; ok(true); }; calan = s; s.start(); }
+      return new Promise((ok) => {   // susturulsa da, tablet sesi kesse de mutlaka çözülür: oyun sesi beklerken takılmaz
+        try { const s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.bitir = ok; s.onended = () => { if (calan === s) calan = null; ok(true); }; calan = s; s.start(); setTimeout(() => ok(true), b.duration * 1000 + 1500); }
         catch (e) { ok(false); }
       });
     }
-    function sus() { try { if (calan) { calan.onended = null; calan.stop(); calan = null; } } catch (e) {} }
+    function sus() { try { if (calan) { const c = calan; calan = null; c.onended = null; if (c.bitir) c.bitir(false); c.stop(); } } catch (e) {} }
     function sure(ad) { return tampon[ad] ? tampon[ad].duration : 0; }
     // küçük efektler: sentezlenir
     function fx(tur, kat) { kat = kat || 1;
@@ -171,7 +171,7 @@ window.Ada = (() => {
         for (let i = 0; i < n; i++) ist[i] = !!(a.ist[i] || (b.ist || [])[i]);
         d.gun[g] = { ist, tarih: a.tarih || b.tarih || "" };
       });
-      d.kristal = Math.max(d.kristal || 0, u.kristal || 0); d.enIyi = Math.max(d.enIyi || 0, u.enIyi || 0); ["rota", "sayi", "varil", "plan", "kim", "ada2", "ada3", "firtina"].forEach((x) => { d[x] = Math.max(d[x] || 0, u[x] || 0); }); ["esarp", "ceket", "etek"].forEach((x) => { d[x] = d[x] || u[x] || ""; }); ["kayik", "degson"].forEach((x) => { if (!d[x] && u[x]) d[x] = u[x]; }); d.tuzak = Math.max(d.tuzak || 0, u.tuzak || 0); if (u.kara) d.kara = Object.assign({}, u.kara, d.kara); if (u.sefer) d.sefer = Object.assign({}, u.sefer, d.sefer); if (u.kel) { d.kel = d.kel || {}; Object.keys(u.kel).forEach((w) => { const a = d.kel[w] || [0, 0], b = u.kel[w]; if (b[0] + b[1] > a[0] + a[1]) d.kel[w] = b; }); }
+      d.kristal = Math.max(d.kristal || 0, u.kristal || 0); d.enIyi = Math.max(d.enIyi || 0, u.enIyi || 0); ["rota", "sayi", "varil", "plan", "kim", "ada2", "ada3", "firtina"].forEach((x) => { d[x] = Math.max(d[x] || 0, u[x] || 0); }); ["esarp", "ceket", "etek"].forEach((x) => { d[x] = d[x] || u[x] || ""; }); ["kayik", "degson"].forEach((x) => { if (!d[x] && u[x]) d[x] = u[x]; }); d.tuzak = Math.max(d.tuzak || 0, u.tuzak || 0); if (u.bostan) d.bostan = Object.assign({}, u.bostan, d.bostan); if (u.yemegim && !d.yemegim) d.yemegim = u.yemegim; d.servis = Math.max(d.servis || 0, u.servis || 0); if (u.kara) d.kara = Object.assign({}, u.kara, d.kara); if (u.sefer) d.sefer = Object.assign({}, u.sefer, d.sefer); if (u.kel) { d.kel = d.kel || {}; Object.keys(u.kel).forEach((w) => { const a = d.kel[w] || [0, 0], b = u.kel[w]; if (b[0] + b[1] > a[0] + a[1]) d.kel[w] = b; }); }
       d.ilk = d.ilk && u.ilk ? Math.min(d.ilk, u.ilk) : (d.ilk || u.ilk || 0);
     }
     function sakla() {
@@ -192,7 +192,7 @@ window.Ada = (() => {
     const depo = {}, yol = (ad) => "gorsel/" + ad + (ad.indexOf("bg_") === 0 ? ".jpg" : ".webp");
     const al = (ad) => { if (!depo[ad]) { const i = new Image(); i.src = yol(ad); depo[ad] = i; } return depo[ad]; };
     const hazir = (ad) => { const i = al(ad); return i.complete && i.naturalWidth > 0 ? i : null; };
-    const onYukle = () => ["bg_acilis", "bg_harita", "bg_kosu", "kiz_kos", "bg_d_tahta", "bg_d_kum", "bg_d_su", "kayik", "cicek", "bg_kumsal", "bg_orman", "bg_magara", "bg_tepe", "bg_fener", "kiz_on", "kiz_arka", "kapi", "yildiz", "kaya", "palmiye", "kristal", "tas", "papagan", "atesbocegi", "yarasa", "kabuk", "parsomen", "tahta", "bg_harita2", "bg_kosu2", "bg_batik", "bg_carsi", "bg_selale", "bg_yanardag", "bg_saat", "marti", "kaplumbaga", "yengec", "ahtapot", "varil", "sise", "hazine", "miknatis", "kalkan", "kartarka", "cicek", "pusula", "bg_harita3", "bg_bahce", "bg_kopru", "bg_ocak", "bg_fenerler", "bg_kapi"].forEach(al);
+    const onYukle = () => ["bg_acilis", "bg_harita", "bg_kosu", "kiz_kos", "bg_d_tahta", "bg_d_kum", "bg_d_su", "kayik", "cicek", "bg_kumsal", "bg_orman", "bg_magara", "bg_tepe", "bg_fener", "kiz_on", "kiz_arka", "kiz_asci", "kapi", "yildiz", "kaya", "palmiye", "kristal", "tas", "papagan", "atesbocegi", "yarasa", "kabuk", "parsomen", "tahta", "bg_harita2", "bg_kosu2", "bg_batik", "bg_carsi", "bg_selale", "bg_yanardag", "bg_saat", "marti", "kaplumbaga", "yengec", "ahtapot", "varil", "sise", "hazine", "miknatis", "kalkan", "kartarka", "cicek", "pusula", "bg_harita3", "bg_bahce", "bg_kopru", "bg_ocak", "bg_fenerler", "bg_kapi"].forEach(al);
     return { yol, al, hazir, onYukle };
   })();
 
@@ -273,7 +273,7 @@ window.Ada = (() => {
     return new Promise((ok) => {
       const e = ekran("orta", o.bg);
       const k = el("div", "kart");
-      if (o.kiz) { const kz = kizResmi("kiz_on"); kz.className = "kiz"; k.appendChild(kz); }
+      if (o.kiz) { const kz = kizResmi(typeof o.kiz === "string" ? o.kiz : "kiz_on"); kz.className = "kiz"; k.appendChild(kz); }
       if (o.rozet) k.appendChild(el("div", "rozet", `<img src="${Gorsel.yol(o.rozet)}" alt="">`));
       k.appendChild(el("h2", "", o.baslik));
       if (o.yazi) k.appendChild(el("p", "", o.yazi));
