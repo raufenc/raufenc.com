@@ -35,6 +35,10 @@ export const ses = {
     ton(t, .42, 92, { son: 41, dbv: -5 }); ton(t, .2, 184, { tip: 'triangle', son: 70, dbv: -12 }); his(t, .5, 7500, { tip: 'lowpass', son: 260, q: .6, dbv: -3, yankı: .7 }); his(t, .16, 2600, { tip: 'highpass', q: .5, dbv: -11 }); for (let k = 0; k < 6; k++) his(t + .06 + k * .045 + rnd(0, .03), .02, rnd(1400, 4200), { q: 2, dbv: -13 - k, pan: rnd(-.5, .5) }); tel(t, RE * 2, -15, .6); if (kademe > 2) tel(t + .02, RE * 4, -19, .6);
     yatak.kis();
   }),
+  top: cal(({ pan, ara, altin, i, n, kademe }) => { const t = c.currentTime + .002, v = t + .125, hizli = ara < 110; yatak.dokun(ara); ton(t, .3, 118 * rnd(.95, 1.05), { son: 38, dbv: -7, pan: pan * .5 }); his(t, .2, 5200, { tip: 'lowpass', son: 300, q: .6, dbv: -8, pan, yankı: .5 }); his(t, .02, 2600, { tip: 'highpass', q: .5, dbv: -17, pan });
+    if (altin) { tel(v, perde(i, n, 4), -16, .8, { pan: pan * .5 }); return; } his(v, .16, 4800, { tip: 'lowpass', son: 500, q: .5, dbv: -11, pan, yankı: .35 }); if (!hizli) for (let k = 0, g = v; k < 4; k++) { his(g, .012, rnd(900, 2800), { q: 1.6, dbv: -15, pan }); g += rnd(.012, .04); } tel(v, perde(i, n), -21 + kademe * .8, .24, { pan: pan * .4 }); }),
+  devAdim: cal(y => { const t = c.currentTime; ton(t, .26, 58, { son: 34, dbv: -22 + y * 10 }); his(t, .14, 380, { tip: 'lowpass', son: 90, dbv: -26 + y * 9 }); }),
+  surVur: cal(() => { const t = c.currentTime; ton(t, .7, 74, { son: 30, dbv: -3 }); his(t, .8, 3800, { tip: 'lowpass', son: 120, q: .6, dbv: -4, yankı: .9 }); for (let k = 0; k < 9; k++) his(t + .1 + k * .06 + rnd(0, .03), .03, rnd(500, 1900), { q: 2, dbv: -14 - k, pan: rnd(-.6, .6) }); yatak.kis(); }),
   kademe: cal(() => { const t = c.currentTime; his(t, .3, 400, { son: 4200, q: 1.4, dbv: -20 }); ton(t + .28, .8, RE / 2, { tip: 'triangle', dbv: -9 }); tel(t + .28, RE * 1.5, -12, .8); tel(t + .28, RE * 3, -16, .8); }),
   yanlis: cal(() => ton(c.currentTime, .12, 196, { son: 165, dbv: -21, lp: 600 })),
   bitis: cal(() => { const t = c.currentTime; [0, 2, 4, 7].forEach((k, i) => tel(t + i * .085, RE * 2 * ORAN[k], -13, 1.2)); ton(t + .26, 1.2, RE / 2, { tip: 'triangle', dbv: -12 }); }),

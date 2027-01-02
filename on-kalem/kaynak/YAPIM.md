@@ -13,3 +13,6 @@
 - Âyet ve hadîs metinlerinde `S.vakur` açıktır: patlama, konfeti, çarpma karesi ve ses yazısı çıkmaz. Böyle kalmalı.
 - Kırılan kelimelere insan, hayvan, çiçek, yiyecek ve kişi adı konmaz.
 - Hata sahneyi karartmaz, seriyi sıfırlamaz; yalnız bulunulan kademenin tabanına indirir.
+- **Surlar (`kale.js`)**: ova `../ova.webp` (16:9, ufuk yukarıdan %42), dev `../dev.webp`. Dev tek saydam resimden kesilir: `python3 dev-kes.py dev.png ../dev.webp` (eklemler `PARCA` içinde yüzdeyle). Resimler yüklenemezse oyun kendiliğinden taş kırma ekranıyla açılır.
+- Resimler Codex ile çizilir (Rauf, 2 Ocak 2027). Higgsfield kullanılmaz.
+- Zorluk, oyuncunun ölçülen hızından hesaplanır (`kaleAkis`); dev durdurdukça ısınır (`M.isi`), sur vurulunca gevşer.

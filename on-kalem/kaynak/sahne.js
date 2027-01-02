@@ -1,6 +1,7 @@
 // On Kalem: üç boyutlu sahne. "Cilt" yönü: deri zemin, fildişi harf, tek mürekkep rengi; altın yalnız hak edilince.
 import * as T from 'three';
 import HARF from './harfler.json';
+import { kaleKur } from './kale.js';
 
 // Türkçe Q: kod harf el+parmak. l/r sol-sağ; s serçe, y yüzük, o orta, i işaret, b başparmak
 const SIRA = [
@@ -179,9 +180,10 @@ export function sahneKur(tuval, ayar) {
   const api = {
     tuslar, kelimeKoy, get kelime() { return kelime; }, hedef: null, kalemGoster: true, kor: false, sis: 0, yavasT: 0, vakur: false, kapakta: true, kam, sahne: s, cizici: r,
     kendiKir(i) { const kl = kelime; if (kl && !kl.hr[i].durum) vur(kl, i, false); }, yuru(z) { if (kelime) { kelime.z = z; if (kelime.t > .24) kelime.g.position.z = z; } }, yerlestir() { if (kelime && kelime.t < .2) kelime.t = Math.max(kelime.t, .2); }, yavaslat(sn) { if (!sakin) api.yavasT = sn; },
-    at(h, i, sonMu) { const t = tuslar[h], kl = kelime; if (!kl) return; agirT = 0; t.bas = 0; t.isi = 1;
+    tusVur(h) { const t = tuslar[h]; agirT = 0; t.bas = 0; t.isi = 1;
       const u = ucanlar.find(q => q.t >= 1) || ucanlar.reduce((a, b) => a.t > b.t ? a : b); u.t = 0; u.g.visible = true; u.y.material.map = t.y?.material.map || null; u.y.visible = !!t.y; u.x = t.x; u.z = t.z; u.yon = t.x > 0 ? 1 : -1; u.k.material.emissive.copy(RENK.vurgu); if (sakin || api.vakur) { u.t = 9; u.g.visible = false; }
-      halka(0, t.x, .5, t.z, .2, 1.15, .24, RENK.vurgu, true); t.k.getWorldPosition(v1); v1.y += .5; if (!api.vakur) sac(v1.x, v1.y, v1.z, 5, RENK.vurgu, 'nokta', .8);
+      halka(0, t.x, .5, t.z, .2, 1.15, .24, RENK.vurgu, true); t.k.getWorldPosition(v1); v1.y += .5; if (!api.vakur) sac(v1.x, v1.y, v1.z, 5, RENK.vurgu, 'nokta', .8); return t; },
+    at(h, i, sonMu) { const kl = kelime; if (!kl) return; api.tusVur(h);
       const m = mermiler.find(q => q.t >= 1) || mermiler[0], e = kl.hr[i]; e.yolda = true; m.t = 0; m.a = v1.clone(); m.b = new T.Vector3(e.x * kl.o, kl.yuk + .5 * kl.o, kl.z + .6 * kl.o); m.hd.geometry = yassi(h, true); m.hy.geometry = yassi(h); m.H = Math.min(kl.o, 2.2) * .56; m.hy.material = kl.al ? altinM : vurguM; m.kg.children[1].material = m.hy.material; m.g.visible = !api.vakur;
       isler.push({ t: .083, f: () => { vur(kl, i, sonMu); ayar.carpti?.(i, kl.al, sonMu); if (sonMu) { yik(kl); ayar.yikildi?.(kl.al, kl); } } }); if (sonMu) { kelime = null; eskiBekler = true; bekleyen = kl; } },
     patlat() { const kl = kelime; if (!kl) return; kelime = null; eskiBekler = true; yik(kl); },
@@ -196,15 +198,20 @@ export function sahneKur(tuval, ayar) {
     boyut, adim,
   };
   const beyaz = new T.Color('#fff4e6');
-  let bekleyen = null, hedefCilt = null; const isin = new T.Raycaster();
+  const isik0 = { ana: [ana.color.clone(), ana.intensity, ana.position.clone()], ortam: ortam.intensity };
+  const ic = { HARF, butun, parcalar, tasM, kirikM, altinlar, cevre, duzlu, GUR, U, RENK, sac, bulut, yonga, halka, duzM, semse, yassi, KARA, FILDISI, DER, sarsil(g, buyuk) { tekme = Math.max(tekme, Math.min(1.6, g)); if (buyuk && !sakin) { yalpaT = 0; yalpaG = g * .55; zoom = Math.max(zoom, .5); } } };
+  api.kale = null; api.kaleYukle = () => api.kale ??= kaleKur({ s, kam, ic, ayar });
+  api.kaleAc = v => { const k = api.kale; if (!k || k.acik === v) return; k.acik = k.kok.visible = v; fon.visible = zemin.visible = !v; k.temizle(); if (v) { ana.color.set('#ffe0bd'); ana.intensity = 2.6; ortam.intensity = .75; } else { ana.color.copy(isik0.ana[0]); ana.intensity = isik0.ana[1]; ortam.intensity = isik0.ortam; } boyut(sonW, sonH); };
+  let sonW = 1, sonH = 1, bekleyen = null, hedefCilt = null; const isin = new T.Raycaster();
   function kaldir(k) { s.remove(k.g); for (const h of k.hr) { if (k.al) h.m.material.userData.bos = true; } }
   function ciltYaz(a) { const c = hedefCilt; if (!c) return; U.ic.value.lerp(c.ic, a); U.dis.value.lerp(c.dis, a); U.vurgu.value.lerp(c.vurgu, a); zeminM.color.lerp(c.zemin, a); RENK.vurgu.copy(U.vurgu.value); RENK.oz.lerp(c.oz, a); vurguM.color.copy(RENK.vurgu); ucM.color.copy(RENK.vurgu); ozM.color.copy(RENK.oz); kenar.color.lerp(beyaz.clone().lerp(c.kir, .38), a); kenar2.color.copy(kenar.color); ortam.color.copy(c.kir); }
 
   let kamZ = 12, kamY = 5, bakY = 1.5, bakK = 1, kapK = 1, temelFov = 38;
   function boyut(w, h) {
-    r.setSize(w, h, false); r.getDrawingBufferSize(U.ekran.value); kam.aspect = w / h; portre = w / h < .95; temelFov = kam.fov = portre ? 48 : 38; const yari = Math.tan(kam.fov * Math.PI / 360), genis = 12.7, gz = genis / 2 / (yari * kam.aspect), dz = Math.max(portre ? 0 : 9.4, gz);
+    sonW = w; sonH = h; r.setSize(w, h, false); r.getDrawingBufferSize(U.ekran.value); kam.aspect = w / h; portre = w / h < .95; temelFov = kam.fov = portre ? 48 : 38; const yari = Math.tan(kam.fov * Math.PI / 360), genis = 12.7, gz = genis / 2 / (yari * kam.aspect), dz = Math.max(portre ? 0 : 9.4, gz);
     kamZ = 6.3 + dz; kamY = portre ? 6 + dz * .2 : 5.1; if (!portre && kam.aspect < 1.5) kamY += (1.5 - kam.aspect) * 4;
     const egim = Math.atan((kamY - .1) / (kamZ - 7.35)), bak = y => kamY - Math.tan(egim - Math.atan(y * yari)) * kamZ, dar = kam.aspect < .62; bakY = bak(dar ? .56 : portre ? .8 : .95); bakK = bak(dar ? .30 : portre ? .55 : 1.34) - bakY;
+    if (api.kale?.acik) { const y = kam.aspect < .95 ? (dar ? .60 : .74) : .97; kamY = portre ? 6.4 : 5; bakY = kamY - Math.tan(Math.atan((kamY - .1) / (kamZ - 7.35)) - Math.atan(y * yari)) * kamZ; bakK = kamY - Math.tan(Math.atan((kamY - .1) / (kamZ - 7.35)) - Math.atan((portre ? .62 : 1.25) * yari)) * kamZ - bakY; }
     const uz = kamZ - HZ, gy = 2 * uz * yari; W = gy * kam.aspect * (portre ? .9 : .8); Hmax = gy * (portre ? .17 : .275); kam.updateProjectionMatrix();
   }
 
@@ -238,10 +245,11 @@ export function sahneKur(tuval, ayar) {
     for (let i = 0; i < NK; i++) { const q = kd[i]; if (q.o > 0) { q.o -= d * q.h; q.vy -= q.g * d; if (q.tur === 'kivilcim') { const f = Math.exp(-d * 5); q.vx *= f; q.vy *= f; } q.x += q.vx * d; q.y += q.vy * d; q.z += q.vz * d; if (q.tur === 'nokta' && q.y < .04 && q.z < 1.5) { q.y = .04; q.vy *= -.35; } gecici.position.set(q.x, q.y, q.z); if (q.tur === 'kivilcim') { gecici.quaternion.copy(kam.quaternion); gecici.rotateZ(Math.atan2(q.vy, q.vx) - Math.PI / 2); gecici.scale.set(q.b * .2, q.b * (.5 + q.o), 1); } else { q.a += q.w * d; gecici.rotation.set(q.a, q.b2, q.a * .6); gecici.scale.setScalar(q.b * 2 * Math.min(1, q.o * 4)); } } else { gecici.scale.setScalar(0); gecici.position.set(0, -9, 0); } gecici.updateMatrix(); kiv.setMatrixAt(i, gecici.matrix); } kiv.instanceMatrix.needsUpdate = true;
     gecici.rotation.set(0, 0, 0); for (let i = 0; i < NB; i++) { const q = bd[i]; if (q.t < 1) { q.t += d / q.sure; const t = Math.min(1, q.t), R = q.R * (t < .35 ? ara(.3, 1, ust(t / .35)) : 1 - kup((t - .35) / .65)); gecici.position.set(q.x + q.vx * kup(t), q.y + t * .25, q.z); gecici.scale.setScalar(Math.max(.0001, R)); gecici.updateMatrix(); bI.setMatrixAt(i, gecici.matrix); gecici.scale.setScalar(R > .01 ? R + .045 : 0); } else gecici.scale.setScalar(0); gecici.updateMatrix(); if (q.t >= 1) bI.setMatrixAt(i, gecici.matrix); bD.setMatrixAt(i, gecici.matrix); } bI.instanceMatrix.needsUpdate = bD.instanceMatrix.needsUpdate = true;
     for (let i = 0; i < NY; i++) { const q = yd[i]; if (q.o > 0) { q.o -= d; q.vy -= 26 * d; q.x += q.vx * d; q.y += q.vy * d; q.z += q.vz * d; if (q.y < .06 && q.vy < 0) { q.y = .06; q.vy *= -.32; q.vx *= .6; q.vz *= .6; } q.a += q.wa * d; q.c += q.wc * d; gecici.position.set(q.x, q.y, q.z); gecici.rotation.set(q.a, q.c, 0); gecici.scale.setScalar(q.b * Math.min(1, q.o * 6)); } else { gecici.scale.setScalar(0); gecici.position.set(0, -9, 0); } gecici.updateMatrix(); yI.setMatrixAt(i, gecici.matrix); } yI.instanceMatrix.needsUpdate = true;
+    api.kale?.adim(d, dt, zaman);
     // kamera
     tekme = Math.max(0, tekme - dt / .09); yalpaT += dt; zoom *= Math.exp(-dt * 9); egikH *= Math.exp(-dt * 9); egik += (egikH - egik) * Math.min(1, dt * 26); kapK += ((api.kapakta ? 1 : 0) - kapK) * Math.min(1, dt * 4);
     const q = sakin ? 0 : 1, y = Math.exp(-yalpaT / .15) * yalpaG * .0046 * q; kam.position.set(Math.sin(zaman * .25) * .14 * q, kamY, kamZ); kam.lookAt(0, bakY + kapK * bakK, 0);
-    kam.rotateX(-tekme * .0036 * (1 + kademe * .15) * q + y * Math.sin(yalpaT * 50)); kam.rotateY(y * Math.cos(yalpaT * 50)); kam.rotateZ(egik * q); const fv = temelFov * (1 - .03 * zoom * q); if (Math.abs(fv - kam.fov) > .001) { kam.fov = fv; kam.updateProjectionMatrix(); } if (!api.cizme) r.render(s, kam);
+    kam.rotateX(-tekme * .0036 * (1 + kademe * .15) * q + y * Math.sin(yalpaT * 50)); kam.rotateY(y * Math.cos(yalpaT * 50)); kam.rotateZ(egik * q); const fv = temelFov * (1 - .03 * zoom * q); if (Math.abs(fv - kam.fov) > .001) { kam.fov = fv; kam.updateProjectionMatrix(); } if (api.kale?.acik) { const e = new T.Vector3(0, 0, -1).applyQuaternion(kam.quaternion); api.kale.ufuk(.5 - .5 * (Math.asin(e.y) >= 0 ? 1 : 1) * Math.tan(Math.asin(e.y)) / Math.tan(kam.fov * Math.PI / 360)); api.kale.kay(kam.position.x * .004 - e.x * .25, 0); } if (!api.cizme) r.render(s, kam);
   }
   let olc = 0, say = 0, kotu = 0, isin_ = 0; api.hizOlc = (dt, w, h) => { if ((isin_ += dt) < 2.5) return; olc += dt; if (++say < 45) return; const f = say / olc; olc = say = 0; if (f >= 44) { kotu = 0; return; } if (++kotu < 3) return; kotu = 0; if (!U.ucuz.value && f < 36) { U.ucuz.value = 1; return; } if (oran > 1) { oran = Math.max(1, oran * .78); r.setPixelRatio(oran); boyut(w, h); } else if (ana.castShadow && f < 36) ana.castShadow = false; else if (oran > .7 && f < 30) { oran = .7; r.setPixelRatio(oran); boyut(w, h); } };
   api.cilt('bordo', true); return api;
