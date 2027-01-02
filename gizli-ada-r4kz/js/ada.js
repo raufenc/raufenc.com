@@ -85,8 +85,8 @@
   async function serbest() {
     const e = A.ekran("", "bg_kosu"); let cikti = false; ustBar(e, () => { cikti = true; kapat(); harita(); });
     await A.oyunlar.serbest(e, {}, { kapat: (f) => kapatList.push(f), ara() {}, kaydet: (o) => {
-      const rekor = o.mesafe > (D().enIyi || 0); if (rekor) { D().enIyi = o.mesafe; A.Durum.sakla(); } const t0 = A.simdi() - o.sn * 1000; if (!cikti) A.Kayit.yaz("kayitlar/serbest-" + t0, { tur: "serbest", t0, tarih: A.bugun(), ozet: o }); return { rekor, enIyi: D().enIyi || 0 };
-    } });
+      const al = o.mod === "firtina" ? "firtina" : "enIyi", rekor = o.mesafe > (D()[al] || 0); if (rekor) { D()[al] = o.mesafe; A.Durum.sakla(); } const t0 = A.simdi() - o.sn * 1000; if (!cikti) A.Kayit.yaz("kayitlar/serbest-" + t0, { tur: "serbest", t0, tarih: A.bugun(), ozet: o }); return { rekor, enIyi: D()[al] || 0 };
+    }, durum: () => ({ acik: A.ONIZLEME || (D().enIyi || 0) >= 10000, sahil: D().enIyi || 0, firtina: D().firtina || 0 }) });
   }
   function ikiKisilik() {
     const e = A.ekran("orta", "bg_kumsal"); ustBar(e, harita);

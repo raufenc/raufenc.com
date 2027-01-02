@@ -59,6 +59,17 @@
     { dizi: [P("d", 2, 2), P("d", 4, 2), P("d", 3, 2), P("d", 5, 2), P("d", 4, 2)], c: [P("d", 6, 2), P("d", 5, 2), P("d", 3, 2), P("d", 7, 2)] },
     { dizi: [P("d", 1, 0), P("k", 2, 1), P("d", 4, 0)], c: [P("k", 8, 1), P("d", 8, 1), P("k", 6, 1), P("k", 5, 1)] },
   ];
+  // üçüncü set: ikinci sette takıldığı kurallar, daha küçük adımlarla; ip: yanlıştan sonra gösterilir
+  A.ORUNTU3 = [
+    { dizi: [P("d", 1, 0), P("d", 2, 1), P("d", 3, 0)], c: [P("d", 4, 1), P("d", 4, 0), P("d", 3, 1), P("d", 5, 1)], ip: "İki şey birden değişiyor: sayı bir artıyor, renk bir o bir bu." },
+    { dizi: [P("k", 1, 0), P("k", 1, 0), P("k", 1, 1), P("k", 1, 1), P("k", 1, 0), P("k", 1, 0)], c: [P("k", 1, 1), P("k", 1, 0), P("k", 1, 2), P("d", 1, 1)], ip: "Renklere ikişer ikişer bak." },
+    { dizi: [P("d", 2, 3), P("k", 2, 3), P("u", 2, 3), P("d", 2, 3), P("k", 2, 3)], c: [P("u", 2, 3), P("d", 2, 3), P("k", 2, 3), P("u", 3, 3)], ip: "Üç şekil sırayla dönüyor. Baştan say: birinci, ikinci, üçüncü…" },
+    { dizi: [P("d", 1, 3), P("k", 2, 3), P("u", 3, 3), P("d", 4, 3)], c: [P("k", 5, 3), P("u", 5, 3), P("d", 5, 3), P("k", 4, 3)], ip: "Şekiller üçlü sırayla dönüyor. Sayı da her adımda bir artıyor." },
+    { dizi: [P("k", 1, 1), P("k", 3, 1), P("k", 5, 1)], c: [P("k", 7, 1), P("k", 6, 1), P("k", 8, 1), P("k", 5, 1)], ip: "Her adımda kaç tane ekleniyor?" },
+    { dizi: [P("k", 1, 1), P("k", 2, 1), P("k", 4, 1)], c: [P("k", 7, 1), P("k", 6, 1), P("k", 5, 1), P("k", 8, 1)], ip: "Önce 1 eklendi, sonra 2. Şimdi kaç eklenir?" },
+    { dizi: [P("d", 1, 2), P("d", 3, 2), P("d", 2, 2), P("d", 4, 2), P("d", 3, 2)], c: [P("d", 5, 2), P("d", 4, 2), P("d", 2, 2), P("d", 6, 2)], ip: "İki artıyor, bir azalıyor, iki artıyor…" },
+    { dizi: [P("o", 1, 0, 0), P("o", 1, 1, 90), P("o", 1, 0, 180)], c: [P("o", 1, 1, 270), P("o", 1, 0, 270), P("o", 1, 1, 0), P("o", 1, 1, 90)], ip: "Ok her adımda çeyrek dönüyor. Renk de bir o bir bu." },
+  ];
   A.ESLER = { anlam: [["ıssız", "tenha"], ["cömert", "eli açık"], ["özlem", "hasret"], ["delil", "kanıt"], ["ansızın", "birdenbire"], ["kuşku", "şüphe"], ["yanıt", "cevap"], ["ödün", "taviz"], ["neşe", "sevinç"], ["olanak", "imkân"]] };
 
   // yarınki bölgelere yeni oyunlar
@@ -90,6 +101,7 @@
     { no: 8, ad: "Şelale", bg: "bg_selale", x: 50.1, y: 47, ist: [
       { oyun: "plan", ad: "Sisli Harita", yazi: "Yolu aklında tut: kayalar sisin içinde kaybolabilir.", prm: { adet: 6 } },
       { oyun: "eslesme", ad: "Eş Taşlar", yazi: "Taşları çevir, anlamı aynı olan kelimeleri eşle.", prm: { set: "anlam", cift: 8 } },
+      { oyun: "oruntu", ad: "Şelalenin Şifresi", yazi: "Taşların bir kuralı var. Şaşırırsan şelale fısıldayacak.", prm: { set: 3 } },
       { oyun: "isik", ad: "Işık Taşları", yazi: "Taşlar daha uzun sıralarla yanacak. Hazır mısın?", prm: { baslangic: 4 } },
     ] },
     { no: 9, ad: "Yanardağ", bg: "bg_yanardag", x: 61.5, y: 27.8, ist: [
