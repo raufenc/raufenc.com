@@ -159,3 +159,5 @@ input[type=range]{width:100%;height:48px;accent-color:var(--dom)}.buyuk{font:800
 .kart{max-height:calc(100vh - 20px);overflow:auto;width:min(620px,100%);padding:14px 26px 16px}.kart .on{font-size:16px}.kart h2{font-size:32px;margin:7px 0 2px}.kart .en{margin-bottom:8px;font-size:17px}.kart .ne{font-size:17px;padding-top:9px}.kart .ek{font-size:13.5px;margin-top:7px}.kart .ana{margin-top:10px;padding:12px 24px 9px;font-size:19px}
 #giris{padding-block:14px 46px;gap:10px}#giris h1{font-size:min(13vw,31vh)}#giris p{font-size:18px}#giris .ana,#giris .ana.k{font-size:18px;padding:12px 18px 9px}#giris footer{font-size:12px;bottom:6px}
 }
+
+.kisi.kalkik{z-index:3}

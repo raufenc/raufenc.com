@@ -42,12 +42,12 @@ const Ses = (() => {
 const dunya = $('#dunya'), alt = $('#alt'), alan = $('#alan');
 for (const [i, k] of SIRA.entries()) {
   const e = document.createElement('div'); e.className = 'kisi yok'; e.dataset.k = k; e.dataset.i = 0; e.style.left = KISI[k].x + '%';
-  e.innerHTML = `<div class="hale"></div><div class="zip"><div class="b">${[1, 2, 3, 4].map((p, j) => `<img src="img/${k}-${p}.webp" alt="" style="height:calc(var(--kh)*${OLCU[k][j][0]});transform:translateX(-${OLCU[k][j][1] * 100}%)"${j === 1 ? ' class="on"' : ''}>`).join('')}</div></div>`;
+  e.innerHTML = `<div class="hale"></div><div class="zip"><div class="b">${[1, 2, 3, 4].map((p, j) => `<img src="img/${k}-${p}.webp" alt="" style="height:calc(var(--kh)*${OLCU[k][j][0]});transform:${k === 'kerem' && j === 2 ? `translateX(-${(1 - OLCU[k][j][1]) * 100}%) scaleX(-1)` : `translateX(-${OLCU[k][j][1] * 100}%)`}"${j === 1 ? ' class="on"' : ''}>`).join('')}</div></div>`;
   dunya.append(e); KISI[k].e = e;
 }
 const yuz = $('#yuzler'); yuz.innerHTML = SIRA.map(k => `<div data-k="${k}" title="${KISI[k].ad}"><img src="img/${k}-yuz.webp" alt="${KISI[k].ad}"><i><b></b><b></b><b></b></i></div>`).join('');
 const yuzYaz = () => SIRA.forEach(k => { const n = isikTop(k), e = $(`[data-k=${k}]`, yuz); e.dataset.i = n; $$('b', e).forEach((b, i) => b.classList.toggle('v', i < n)); KISI[k].e.dataset.i = n });
-function poz(k, p, zip = true) { const e = KISI[k].e, n = POZ[p]; $$('img', e).forEach((i, j) => i.classList.toggle('on', j === n)); if (zip && !az) { e.classList.remove('zipla'); void e.offsetWidth; e.classList.add('zipla') } }
+function poz(k, p, zip = true) { const e = KISI[k].e, n = POZ[p]; $$('img', e).forEach((i, j) => i.classList.toggle('on', j === n)); if (zip && !az) { e.classList.remove('zipla'); void e.offsetWidth; e.classList.add('zipla') } e.classList.toggle('kalkik', n === 2) }
 function kamera(x = 50) { const W = dunya.offsetWidth, w = innerWidth; dunya.style.transform = `translateX(${Math.round(Math.max(w - W, Math.min(0, w / 2 - W * x / 100)))}px)`; dunya.dataset.x = x }
 addEventListener('resize', () => kamera(+dunya.dataset.x || 50));
 function yer(liste = {}, arka) { // yer({ayse:50, kerem:[30,'sonuk']}) : sahnedekiler

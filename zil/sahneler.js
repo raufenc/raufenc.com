@@ -3,19 +3,29 @@ const SAHNE = [
 { saat: '08.40', ad: 'Parmak', alt: 'İlk ders', r: '#dc4f36', r2: '#f5b62e', async f() {
   sinifta({ kerem: 'sakin' });
   await soyle('ben', 'Günaydın 5-B! Hemen başlayalım. Yarım pidenin yarısı, kaç pide eder?');
-  poz('zeynep', 'parlak'); await soyle('zeynep', 'Ben! Ben! Ben biliyorum!', 'parlak');
+  await soyle('zeynep', 'Ben! Ben! Ben biliyorum!', 'parlak');
+  await soyle('ben', 'Parmağını gördüm Zeynep. Önce herkese yedi saniye düşünme payı. Sözü ondan sonra vereceğim.');
+  await soyle('zeynep', 'Tamam. Ama unutmayın, ilk ben kaldırdım!', 'parlak');
   await soyle(null, 'Kerem’in dudakları kıpırdadı. Cevabı biliyor. Ama parmağı masanın altında.'); poz('kerem', 'sonuk'); kamera(10);
   let ilk = true, ok = false;
   while (!ok) {
     const n = await oyunla(() => beklemeOyunu(ilk), 'gecti');
     if (n === 'bekledi' || n === 'gecti') { ok = true; poz('kerem', 'parlak'); if (n === 'bekledi') isik('kerem') }
-    else { poz('kerem', 'sonuk'); await (n === 'zeynep' ? soyle('zeynep', 'Çeyrek! Bitti, geçelim mi?', 'parlak') : soyle('ben', 'Çeyrek. Neyse, devam edelim.')); await soyle(null, 'Kerem’in parmağı masanın altına geri döndü. Cevap bulundu, Kerem kayboldu.'); ilk = false; await soyle('ben', 'Dur, bir soru daha. Çeyreğin yarısı kaç eder? Bu sefer acelemiz yok.') }
+    else { poz('kerem', 'sonuk'); await (n === 'zeynep' ? soyle('zeynep', 'Çeyrek!', 'parlak') : soyle('ben', 'Çeyrek. Neyse, devam edelim.')); await soyle(null, 'Cevap geldi. Düşünmeye yeni başlayanlar kalemini bıraktı. Kerem’in parmağı masanın altında kaldı.'); ilk = false; await soyle('ben', 'Bir soru daha. Çeyreğin yarısı kaç eder? Bu sefer gerçekten herkese yedi saniye.') }
   }
-  poz('zeynep', 'sakin'); await soyle('kerem', ilk ? 'Şey… çeyrek. Çünkü yarımı ikiye böldüm, dört tane olunca bir pide oluyor.' : 'Şey… sekizde bir. Çeyreği de ikiye böldüm.', 'parlak');
-  const c = await sec('Kerem ilk defa konuştu. Ne dersiniz?', ['Aferin, çok zekisin!', 'Bunu kafanda nasıl gördün? Anlatsana.', 'Doğru. Sıradaki soru.']);
-  if (c === 1) { await soyle('kerem', 'Pideyi düşündüm. Sonra bizim evdeki tepsiyi… Tahtaya çizebilir miyim?', 'parlak'); isik('kerem', 'b'); await soyle('yusuf', 'Vay, Kerem konuşuyormuş!', 'parlak') }
+  if (innerWidth < innerHeight) yer({ kerem: [38, 'parlak'], zeynep: [63, 'parlak'] }); poz('kerem', 'parlak'); poz('zeynep', 'parlak'); kamera(50); await soyle(null, 'İki parmak havada: Zeynep’inki… ve ilk defa Kerem’inki.'); kamera(50);
+  const h = await sec('Zeynep ilk kaldırmıştı. Kerem ise ilk defa kaldırdı. Sözü nasıl verirsiniz?', ['Kerem, sen söyle! Zeynep, sen indir.', 'Önce Kerem. Zeynep, ardından senin yolunu dinleyeceğiz.', 'Hep birlikte söyleyin!']);
+  if (h === 0) await soyle(null, 'Zeynep’in parmağı ağır ağır indi.');
+  if (h === 2) { await soyle(null, 'Sesler birbirine karıştı. En kısık olanı Kerem’inkiydi.'); await soyle('ben', 'Böyle duyamadım. Tek tek: önce Kerem, sonra Zeynep.') }
+  poz('zeynep', h ? 'sakin' : 'sonuk'); await soyle('kerem', ilk ? 'Çeyrek. Çünkü yarımı ikiye böldüm, dört tane olunca bir pide oluyor.' : 'Sekizde bir. Çeyreği de ikiye böldüm.', 'parlak');
+  const c = await sec('Kerem parmak kaldırdı ve söyledi. Ne dersiniz?', ['Aferin, çok zekisin!', 'Bunu kafanda nasıl gördün? Anlatsana.', 'Doğru. Sıradaki soru.']);
+  if (c === 1) { await soyle('kerem', 'Pideyi düşündüm. Sonra bizim evdeki tepsiyi… Tahtaya çizebilir miyim?', 'parlak'); isik('kerem', 'b') }
   else if (c === 0) await soyle('kerem', 'Teşekkür ederim. (Ya bir dahakine bilemezsem?)', 'dusunen'); else await soyle('kerem', 'Peki.', 'sakin');
-  await kart('egilim', 'Kerem cevabı zaten biliyordu. Bilgisi de vardı, becerisi de. Eksik olan, parmağını kaldıran istekti. Siz ona yedi saniye verdiniz. Uyandırdığınız şeyin bir adı var:', ['e1-5', 'e1-4', 'kavramsal-beceri', ...(c === 1 ? ['gelistirici'] : [])]);
+  let gonul = h > 0;
+  if (!h) { await soyle('zeynep', 'İlk ben kaldırmıştım ama…', 'sonuk'); gonul = await sec('Kerem’i kazandınız. Ya Zeynep?', ['Sen zaten hep biliyorsun.', 'Haklısın. Beklemeyi de bildin. Senin yolunu duyalım.']) === 1; if (!gonul) await soyle('zeynep', 'Peki. Bir daha kaldırmam.', 'sonuk') }
+  else await soyle('ben', 'Zeynep, söz verdiğim gibi sıra sende. Sen nasıl buldun?');
+  if (gonul) { await soyle('zeynep', ilk ? 'Ben pideyi baştan dörde böldüm. İki dilim yarım etti, biri çeyrek!' : 'Ben pideyi baştan sekize böldüm. İki dilim çeyrek etti, biri sekizde bir!', 'parlak'); isik('zeynep'); await soyle('kerem', 'Aa, bu yol da güzelmiş.', 'parlak'); await soyle(null, 'İki ayrı yol, aynı cevap. Kimsenin parmağı boşa kalkmadı.') }
+  await kart('egilim', 'Kerem’in bilgisi de vardı, becerisi de. Eksik olan, parmağını kaldıran istekti. ' + (gonul ? 'Düşünme payını bütün sınıfa verdiniz: Kerem cesaretini buldu, Zeynep hevesini kaybetmedi.' : 'Kerem’inki uyandı, Zeynep’inki biraz söndü; çünkü o istek ilgisiz kalınca küsüyor.') + ' Bunun bir adı var:', ['e1-5', 'e1-4', 'kavramsal-beceri', 'd14', ...(c === 1 ? ['gelistirici'] : [])]);
 } },
 { saat: '09.20', ad: 'Neden?', alt: 'Bahçe', r: '#2f7f8f', r2: '#f5b62e', async f() {
   sinifta(); await soyle('ayse', 'Öğretmenim! Sabah gölgem upuzundu. Öğlen nereye gidiyor?', 'parlak');
@@ -94,11 +104,11 @@ const SAHNE = [
 ];
 /* ——— 1. bekleme ——— */
 function beklemeOyunu(ilk) {
-  const T = 7000, el = alanAc(`<div class="bek"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fbf7ec"/><circle cx="60" cy="60" r="50" fill="none" stroke="#f5b62e" stroke-width="13" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/><text x="60" y="76" text-anchor="middle" font-family="GS" font-weight="800" font-size="46" fill="#1f2f3c">0</text></svg><p class="yaz">Bekleyin. Hiçbir şeye basmayın.</p></div>`);
-  const h = $('circle:nth-child(2)', el), t = $('text', el), y = $('.yaz', el), soz = [[1500, 'Sessizlik uzun geliyor, değil mi?'], [3000, 'Kerem gözlerini kaldırdı…', 'dusunen'], [4700, 'Zeynep patlayacak. Siz dayanın.', 'sakin'], [6000, 'Parmağı kıpırdadı!']];
+  const T = 7000, el = alanAc(`<div class="bek"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fbf7ec"/><circle cx="60" cy="60" r="50" fill="none" stroke="#f5b62e" stroke-width="13" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/><text x="60" y="76" text-anchor="middle" font-family="GS" font-weight="800" font-size="46" fill="#1f2f3c">0</text></svg><p class="yaz">Herkes düşünüyor. Hiçbir şeye basmayın.</p></div>`);
+  const h = $('circle:nth-child(2)', el), t = $('text', el), y = $('.yaz', el), soz = [[1500, 'Sessizlik uzun geliyor, değil mi?'], [3000, 'Kerem gözlerini kaldırdı…', 'dusunen'], [4700, 'Zeynep sözünü tutuyor, bekliyor. Siz de dayanın.', 'sakin'], [6000, 'Parmağı kıpırdadı!']];
   return new Promise(r => {
     const t0 = performance.now(); let bit = false, son = -1, si = 0; const kur = (ms, ad, m, st) => setTimeout(() => { if (bit || !el.isConnected) return; const b = document.createElement('button'); b.className = 'fis durt'; b.textContent = m; b.style.cssText = st; alan.append(b); Ses.pat(); b.onclick = () => ver(ad) }, ms / HIZ);
-    kur(1100, 'zeynep', 'Zeynep söylesin', 'right:5%;bottom:34%'); kur(2700, 'ben', 'Ben söyleyeyim, geçelim', 'left:5%;bottom:20%'); kur(4200, 'zeynep', 'Zeynep, sen söyle!', 'right:9%;bottom:12%'); kur(5400, 'ben', 'Vakit yok!', 'left:14%;bottom:42%');
+    kur(1100, 'zeynep', 'İlk parmağa söz ver', 'right:5%;bottom:34%'); kur(2700, 'ben', 'Ben söyleyeyim, geçelim', 'left:5%;bottom:20%'); kur(4200, 'zeynep', 'Haydi Zeynep, söyle!', 'right:9%;bottom:12%'); kur(5400, 'ben', 'Vakit yok!', 'left:14%;bottom:42%');
     const ver = s => { if (bit) return; bit = true; kapa(el); r(s) };
     const f = () => { if (bit || !el.isConnected) return; const g = (performance.now() - t0) * HIZ, n = g / 1000 | 0; h.setAttribute('stroke-dashoffset', 314 * (1 - Math.min(1, g / T))); if (n !== son) { son = n; t.textContent = Math.min(7, n); Ses.tik() } while (si < soz.length && g > soz[si][0]) { y.textContent = soz[si][1]; if (soz[si][2]) poz('kerem', soz[si][2]); si++ } if (g >= T) { poz('kerem', 'parlak'); Ses.dogru(); return ver('bekledi') } requestAnimationFrame(f) }; f();
   });
@@ -206,7 +216,7 @@ async function final() {
   const s = await sec('Boş sınıfta defterinizi açtınız. Yarın için ne yazarsınız?', ['Yarın daha uzun bekleyeceğim.', 'Ayşe’nin yeni sorusuyla başlayacağım.', 'Yusuf’un kardeşini soracağım.']); D.y = s; kaydet();
   await kart('ogretmen-yansitmalari', 'Dersten sonra kendine ve derse ayna tutmak. Döngü burada kapanır ve yarın sabah yeniden açılır. Adı:', ['kb2-15', 'sdb1-3', 'e3-1']);
   await soyle(null, 'Defterin arkasından bir not düştü. Nermin Öğretmen’in yazısı:'); await soyle(null, '“Bugün yaptıklarınızı bir kitaba bakarak yapmadınız. Ama her birinin kitapta bir yeri var.”');
-  sus(); const H = [['08.40', 'Bir çocuğa yedi saniye beklediniz', 'egilim'], ['09.20', '“Neden” sorusunun peşinden bahçeye çıktınız', 'kb2-8'], ['10.10', 'Yaprağı ölçütle buluşturdunuz', 'ogrenme-ciktisi'], ['11.00', 'Kuralı ve kalbi birlikte korudunuz', 'ede'], ['12.15', 'Sessiz bir çocuğun hâlini paylaştınız', 'sdb2-3'], ['13.20', 'Beş çocuğa beş ayrı yol açtınız', 'farklilastirma'], ['14.00', 'Damladan barajı gördünüz', 'sistem-dusuncesi'], ['14.40', 'Not yerine iz topladınız', 'ogrenme-kanitlari'], ['15.00', 'Kendinize ayna tuttunuz', 'ogretmen-yansitmalari']];
+  sus(); const H = [['08.40', 'Bütün sınıfa düşünme payı verdiniz', 'egilim'], ['09.20', '“Neden” sorusunun peşinden bahçeye çıktınız', 'kb2-8'], ['10.10', 'Yaprağı ölçütle buluşturdunuz', 'ogrenme-ciktisi'], ['11.00', 'Kuralı ve kalbi birlikte korudunuz', 'ede'], ['12.15', 'Sessiz bir çocuğun hâlini paylaştınız', 'sdb2-3'], ['13.20', 'Beş çocuğa beş ayrı yol açtınız', 'farklilastirma'], ['14.00', 'Damladan barajı gördünüz', 'sistem-dusuncesi'], ['14.40', 'Not yerine iz topladınız', 'ogrenme-kanitlari'], ['15.00', 'Kendinize ayna tuttunuz', 'ogretmen-yansitmalari']];
   const e = document.createElement('div'); e.id = 'son'; $('#oyun').append(e); SIRA.forEach(k => KISI[k].e.classList.add('yok'));
   e.innerHTML = `<h2 class="puan" style="font-size:clamp(28px,5vw,54px)">Bugün bir model yaşadınız</h2><div class="hrt">${H.map((h, i) => `<div style="animation-delay:${i * .42 / HIZ}s"><time>${h[0]}</time><span>${h[1]}</span><button type="button" style="--r:${RENK[Kid[h[2]].a]}" data-h="${h[2]}">${esc(sadeAd(Kid[h[2]]))}<small lang="en">${esc(Kid[h[2]].en.replace(/ \(.*/, ''))}</small></button></div>`).join('')}</div>`; $$('[data-h]', e).forEach(b => b.onclick = () => kartBak(b.dataset.h, b)); for (let i = 0; i < 9; i++) setTimeout(Ses.kagit, i * 420 / HIZ); await bekle(4100); await dugme('Bunun adı ne?', e);
   e.style.visibility = 'hidden'; await kart('model', 'Dokuz parça, tek gün, tek örgü. Birini çekseniz öteki sökülürdü. Bütününün adı:', ['maarif', 'yetkin-erdemli', 'profil', 'orgu', 'butuncul', 'ortak-metin']); e.style.visibility = '';
